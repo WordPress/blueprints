@@ -5,8 +5,8 @@
 		"description": "Installs the free BrightDesk Gantt Chart from Text block and opens a page whose project timeline is drawn from plain lines like 'Design pages, 2026-01-12, 8d'. Edit the page and change a line to see the chart redraw.",
 		"author": "indragni",
 		"categories": [
-			"Content",
-			"Blocks"
+			"Gutenberg",
+			"Productivity"
 		]
 	},
 	"landingPage": "/?pagename=gantt-demo",

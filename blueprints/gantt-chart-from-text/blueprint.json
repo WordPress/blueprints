@@ -1,0 +1,36 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Gantt chart from a text plan",
+		"description": "Installs the free BrightDesk Gantt Chart from Text block and opens a page whose project timeline is drawn from plain lines like 'Design pages, 2026-01-12, 8d'. Edit the page and change a line to see the chart redraw.",
+		"author": "indragni",
+		"categories": [
+			"Content",
+			"Blocks"
+		]
+	},
+	"landingPage": "/?pagename=gantt-demo",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "brightdesk-gantt-chart"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Website launch plan','post_name'=>'gantt-demo','post_content'=>wp_slash(base64_decode('PCEtLSB3cDpwYXJhZ3JhcGggLS0+CjxwPlRoaXMgY2hhcnQgaXMgZHJhd24gZnJvbSB0aGUgcGxhaW4gdGV4dCBiZWxvdyBpdC4gRWRpdCB0aGUgcGFnZSBhbmQgY2hhbmdlIGFueSBsaW5lIHRvIHNlZSBpdCByZWRyYXcuPC9wPgo8IS0tIC93cDpwYXJhZ3JhcGggLS0+Cgo8IS0tIHdwOmJyaWdodGRlc2svZ2FudHQtY2hhcnQgeyJ0aGVtZSI6InNsYXRlIn0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWJyaWdodGRlc2stZ2FudHQtY2hhcnQgYmQtZ2FudHQiIGRhdGEtdGhlbWU9InNsYXRlIiBkYXRhLXRpdGxlPSIiPjxwcmUgY2xhc3M9ImJkLWdhbnR0X19wbGFuIj5QbGFuIGxhdW5jaCwgMjAyNi0wMS0wNSwgNWQKV3JpdGUgY29weSwgMjAyNi0wMS0wOCwgNmQKRGVzaWduIHBhZ2VzLCAyMDI2LTAxLTEyLCA4ZApCdWlsZCBzaXRlLCAyMDI2LTAxLTE5LCAxMGQKUmV2aWV3IGFuZCBmaXgsIDIwMjYtMDEtMzAsIDRkCkdvIGxpdmUsIDIwMjYtMDItMDQsIDFkPC9wcmU+PC9kaXY+CjwhLS0gL3dwOmJyaWdodGRlc2svZ2FudHQtY2hhcnQgLS0+'))));"
+		}
+	]
+}

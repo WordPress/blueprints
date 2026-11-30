@@ -1,0 +1,38 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Embed two interactive calculators using Shortcode blocks",
+		"author": "FunAppsWorld",
+		"description": "Edit a group-walk page with two working Shortcode blocks. Change carpool and bottle inputs, then copy a block into another post.",
+		"categories": [
+			"Education",
+			"Content",
+			"Plugins"
+		]
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/FunAppsWorld/blueprints/field-trip-shortcode-lesson/blueprints/field-trip-calculators/field-calculators.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Field Trip Notebook",
+				"blogdescription": "Tools for planning a group walk"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$page_id = wp_insert_post( array(\n\t'post_type' => 'page',\n\t'post_status' => 'publish',\n\t'post_title' => 'Plan a group walk with two calculators',\n\t'post_name' => 'plan-a-group-walk',\n\t'post_content' => <<<'HTML'\n<!-- wp:paragraph --><p>Thirteen people have signed up for Saturday’s walk. Three cars are coming. Can everyone get to the trailhead?</p><!-- /wp:paragraph -->\n<!-- wp:shortcode -->[field_calculator app=\"leaveword\"]<!-- /wp:shortcode -->\n<!-- wp:paragraph --><p>Open <strong>Try your own numbers</strong> and change Cars confirmed from 3 to 4. The last walker now has a seat.</p><!-- /wp:paragraph -->\n<!-- wp:shortcode -->[field_calculator app=\"dropkin\"]<!-- /wp:shortcode -->\n<!-- wp:paragraph --><p>A bottle weighing 220 g with 650 mL of water leaves 130 g of a 1,000 g allowance. Increase the water to 850 mL and look at the sign of the answer.</p><!-- /wp:paragraph -->\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Put one in your own post</h2><!-- /wp:heading -->\n<!-- wp:list {\"ordered\":true} --><ol class=\"wp-block-list\"><!-- wp:list-item --><li>In the admin bar, select <strong>Edit Page</strong>. Open List View and find the two Shortcode blocks on this page.</li><!-- /wp:list-item --><!-- wp:list-item --><li>In a new post, insert a <strong>Shortcode</strong> block and paste the following line.</li><!-- /wp:list-item --></ol><!-- /wp:list -->\n<!-- wp:code --><pre class=\"wp-block-code\"><code>&#91;field_calculator app=\"leaveword\"&#93;</code></pre><!-- /wp:code -->\n<!-- wp:paragraph --><p>Preview the post and change a number. To add the bottle example, use <code>dropkin</code> in place of <code>leaveword</code>. Other examples are available under <strong>Tools → Field Calculators</strong>.</p><!-- /wp:paragraph -->\nHTML\n) );\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $page_id );"
+		}
+	]
+}

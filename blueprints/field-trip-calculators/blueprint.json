@@ -17,7 +17,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/FunAppsWorld/blueprints/field-trip-shortcode-lesson/blueprints/field-trip-calculators/field-calculators.zip"
+				"url": "https://raw.githubusercontent.com/FunAppsWorld/blueprints/field-trip-shortcode-lesson/blueprints/field-trip-calculators/field-calculators-1.0.0.zip"
 			},
 			"options": {
 				"activate": true

@@ -226,7 +226,7 @@
       "Content",
       "CPT"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/custom-post/screenshot.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/custom-post/screenshot-mobile.jpg",
     "featured": false
   },
@@ -282,8 +282,8 @@
     "title": "Fancy Dashboard Widget",
     "description": "A blueprint to display statistics about users, posts and comments on a WordPress site.",
     "author": "muryamsultana",
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/fancy-dashboard_widget/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/flight-log/blueprint.json": {
@@ -370,14 +370,14 @@
     "featured": false
   },
   "blueprints/install-plugin-from-gist/blueprint.json": {
-    "title": "Install plugin from a gist",
+    "title": "Install plugin from a PHP file",
     "author": "zieladam",
-    "description": "Install and activate a WordPress plugin from a .php file stored in a gist.",
+    "description": "Install and activate a WordPress plugin from a single .php file downloaded over the network.",
     "categories": [
       "plugins"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/install-plugin-from-gist/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/install-plugin-from-gist/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/latest-gutenberg/blueprint.json": {
@@ -433,7 +433,7 @@
     "categories": [
       "block-editor"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/blocky-formats/screenshot.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/blocky-formats/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/blocky-formats/screenshot-mobile.jpg",
     "featured": false
   },
@@ -541,6 +541,8 @@
       "Testing",
       "Content"
     ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/rtl-testing-site/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/rtl-testing-site/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/reset-data-and-import-content/blueprint.json": {
@@ -555,7 +557,7 @@
       "import",
       "content"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/reset-data-and-import-content/screenshot.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/reset-data-and-import-content/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/reset-data-and-import-content/screenshot-mobile.jpg",
     "featured": false
   },
@@ -651,7 +653,7 @@
       "themes",
       "content"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/theme-a11y-test/screenshot.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/theme-a11y-test/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/theme-a11y-test/screenshot-mobile.jpg",
     "featured": false
   },
@@ -765,8 +767,8 @@
     "categories": [
       "Testing"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/beta-rc/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/beta-rc/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/beta-rc/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/beta-rc/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/wp-debug-lab/blueprint.json": {

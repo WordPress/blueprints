@@ -20,14 +20,14 @@
 			"step": "importWxr",
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/fix/blueprint-validation-failures/blueprints/beta-rc/a11y-theme-unit-test-data.xml"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/beta-rc/a11y-theme-unit-test-data.xml"
 			}
 		},
 		{
 			"step": "importWxr",
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/fix/blueprint-validation-failures/blueprints/beta-rc/themeunittestdata.wordpress.xml"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/beta-rc/themeunittestdata.wordpress.xml"
 			}
 		},
 		{

@@ -17,7 +17,7 @@
 			"path": "/wordpress/wp-content/plugins/0-plugin.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/fix/blueprint-validation-failures/blueprints/install-plugin-from-gist/block-hooks-demo.php"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/install-plugin-from-gist/block-hooks-demo.php"
 			}
 		},
 		{

@@ -260,8 +260,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>Latest Gutenberg plugin</h2>
 <p>A preview of the latest version of the Gutenberg plugin.</p>
-<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/latest-gutenberg/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/latest-gutenberg/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/latest-gutenberg/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/latest-gutenberg/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/latest-gutenberg/screenshot.jpg" alt="Latest Gutenberg plugin screenshot" width="400"></p>
 <br clear="all">
 

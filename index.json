@@ -532,6 +532,17 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/rss-reader/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/rtl-testing-site/blueprint.json": {
+    "title": "RTL Testing Site",
+    "description": "A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.",
+    "author": "softglazee",
+    "categories": [
+      "Themes",
+      "Testing",
+      "Content"
+    ],
+    "featured": false
+  },
   "blueprints/reset-data-and-import-content/blueprint.json": {
     "title": "Reset data and import content (with logs)",
     "description": "It resets default data before importing custom content. It also logs the state of the content after each step.",

@@ -364,8 +364,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>RTL Testing Site</h2>
 <p>A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.</p>
-<p><small>By <a href="https://github.com/softglazee">@softglazee</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/rtl-testing-site/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1d4bb685a08f5941cb41ec6322854d5a1478c124/blueprints/rtl-testing-site/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1d4bb685a08f5941cb41ec6322854d5a1478c124/blueprints/rtl-testing-site/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/softglazee">@softglazee</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/rtl-testing-site/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6b858f55810ab017a5ccffb289a0cc7f68719843/blueprints/rtl-testing-site/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6b858f55810ab017a5ccffb289a0cc7f68719843/blueprints/rtl-testing-site/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><em>No screenshot yet for RTL Testing Site. Open it in Playground.</em></p>
 <br clear="all">
 

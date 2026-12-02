@@ -1,0 +1,48 @@
+.catalog-csv-review .ccr-panel {
+	max-width: 56rem;
+	margin-top: 1.25rem;
+	padding: 0.5rem 1.25rem 1rem;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.catalog-csv-review label {
+	display: block;
+	margin: 0.75rem 0 0.25rem;
+	font-weight: 600;
+}
+
+.catalog-csv-review input,
+.catalog-csv-review select {
+	max-width: 100%;
+}
+
+.catalog-csv-review .ccr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+
+.catalog-csv-review details {
+	margin-top: 1rem;
+}
+
+.catalog-csv-review summary {
+	cursor: pointer;
+}
+
+.catalog-csv-review .ccr-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: 0.5rem 1rem;
+}
+
+.catalog-csv-review .ccr-columns select {
+	width: 100%;
+}
+
+.catalog-csv-review #ccr-finding-count {
+	font-weight: 600;
+}

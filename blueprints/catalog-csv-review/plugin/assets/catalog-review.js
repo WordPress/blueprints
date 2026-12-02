@@ -7,6 +7,9 @@
     const rows = [];
     let row = [], field = '', quoted = false, closed = false;
     let cells = 0;
+    function recordName() {
+      return rows.length ? 'data record ' + rows.length : 'the header';
+    }
     function finishField() {
       row.push(field);
       field = '';
@@ -31,13 +34,13 @@
         else { quoted = false; closed = true; }
       } else if (c === ',') finishField();
       else if (c === '\r' || c === '\n') {
-        finishRow();
+        if (row.length || field.length || closed) finishRow();
         if (c === '\r' && text[i + 1] === '\n') i++;
       } else if (c === '"' && field === '' && !closed) quoted = true;
-      else if (c === '"' || closed) throw new Error('Unexpected quotation mark or text after a quoted field in record ' + (rows.length + 1) + '.');
+      else if (c === '"' || closed) throw new Error('Unexpected quotation mark or text after a quoted field in ' + recordName() + '.');
       else field += c;
     }
-    if (quoted) throw new Error('The final quoted field is incomplete.');
+    if (quoted) throw new Error('Incomplete quoted field in ' + recordName() + '.');
     if (row.length || field.length || closed) finishRow();
     const headers = rows.shift();
     if (!headers || !rows.length) throw new Error('Include a header and at least one data record.');
@@ -121,13 +124,15 @@
     return match;
   }
   function usableSpec(value) {
-    if (!/^https?:\/\//i.test(value) || /\s/.test(value)) return false;
+    if (!/^https?:\/\/[^/\\?#\s]+/i.test(value) || /[\s\\]/.test(value)) return false;
     try { return Boolean(new URL(value).hostname); } catch { return false; }
   }
   function diagnose(data, sku, mapping) {
     if (sku === ambiguousColumn) throw new Error('More than one column matches the selling SKU. Choose the SKU column to check.');
     const cols = {};
-    const used = new Set([sku]);
+    const used = new Map([[sku, 'SKU']]);
+    const fieldLabels = { gtin: 'GTIN', uom: 'Selling unit', spec: 'Specification link',
+      card: 'Related-card part number', target: 'Destination part number' };
     for (const key of Object.keys(fieldNames)) {
       if (key === 'sku') continue;
       let index = mapping ? mapping[key] : column(data.headers, key);
@@ -139,8 +144,11 @@
         throw new Error('Choose a column from this file for each field.');
       }
       if (index >= 0) {
-        if (used.has(index)) throw new Error('Each field needs a different CSV column. Change the repeated selection or choose “Skip this field”.');
-        used.add(index);
+        if (used.has(index)) {
+          throw new Error(fieldLabels[key] + ' uses the same CSV column as ' + used.get(index) +
+            '. Choose a different column for ' + fieldLabels[key] + ' or select “Skip this field”.');
+        }
+        used.set(index, fieldLabels[key]);
       }
       cols[key] = index;
     }
@@ -241,6 +249,7 @@
       try {
         result = diagnose(data, Number(select.value), mapping);
       } catch (error) {
+        el('optional-mapping').open = true;
         status.textContent = error.message;
         return;
       }

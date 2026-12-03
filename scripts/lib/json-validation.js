@@ -44,6 +44,17 @@ export function reportError(filePath, message) {
 	console.error(`${filePath}: ${message}`);
 }
 
+export function reportWarning(filePath, message) {
+	if (process.env.GITHUB_ACTIONS) {
+		console.log(
+			`::warning file=${escapeWorkflowCommand(filePath)}::${escapeWorkflowCommand(message)}`
+		);
+		return;
+	}
+
+	console.warn(`${filePath}: warning: ${message}`);
+}
+
 function escapeWorkflowCommand(value) {
 	return String(value)
 		.replaceAll('%', '%25')

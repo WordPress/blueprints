@@ -52,6 +52,22 @@ test('detects a copy that only changes meta, $schema and key order', () => {
 	assert.match(errors[0], /copy of blueprints\/original\/blueprint\.json/);
 });
 
+test('detects copies that contain nothing but meta', () => {
+	const errors = findDuplicateErrors(
+		'blueprints/new/blueprint.json',
+		{ meta: { title: 'B', author: 'octocat' } },
+		[
+			{
+				path: 'blueprints/empty/blueprint.json',
+				blueprint: { meta: { title: 'A', author: 'octocat' } },
+			},
+		],
+	);
+
+	assert.equal(errors.length, 1);
+	assert.match(errors[0], /copy of blueprints\/empty\/blueprint\.json/);
+});
+
 test('detects a reused title regardless of case and spacing', () => {
 	const errors = findDuplicates({
 		meta: { title: '  coffee   SHOP ', author: 'hubot' },

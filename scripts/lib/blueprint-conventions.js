@@ -53,9 +53,7 @@ function contentFingerprint(blueprint) {
 	}
 
 	const { $schema, meta, ...content } = blueprint;
-	return Object.keys(content).length > 0
-		? JSON.stringify(sortKeys(content))
-		: null;
+	return JSON.stringify(sortKeys(content));
 }
 
 function titleFingerprint(blueprint) {

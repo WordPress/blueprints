@@ -1,0 +1,46 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Build a solar installer quote page",
+		"author": "gerritcloete",
+		"description": "Try a fictional homeowner estimate, then edit the quote page in the WordPress block editor. The calculator loads from SizeSolar.",
+		"categories": [
+			"Website",
+			"Examples"
+		]
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/gerritcloete/blueprints/solar-installer-quote-page/blueprints/solar-installer-quote-page/calculator.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/mu-plugins"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/topo-playground-preview.php",
+			"data": "<?php\n/* The hosted Playground can preview the block. Account setup takes place in the guide tab. */\nadd_action( 'enqueue_block_assets', static function () {\n    wp_register_style( 'topo-playground-preview', false, array(), null );\n    wp_enqueue_style( 'topo-playground-preview' );\n    wp_add_inline_style( 'topo-playground-preview', '.wp-block-sizesolar-quote-calculator a[href^=\"https://sizesolar.com/en/sign-up?\"], .wp-block-sizesolar-quote-calculator a[href=\"https://sizesolar.com/en/dashboard/widget\"] { display: none; }' );\n} );\n"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Example Solar",
+				"blogdescription": ""
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n$page = get_page_by_path( 'solar-calculator-preview' );\n$page_id = wp_insert_post( array(\n    'ID'          => $page ? $page->ID : 0,\n    'post_type'   => 'page',\n    'post_name'   => 'solar-calculator-preview',\n    'post_title'  => 'Estimate your solar system',\n    'post_status' => 'publish',\n), true );\nif ( is_wp_error( $page_id ) ) {\n    throw new RuntimeException( $page_id->get_error_message() );\n}\n\n$content = '<!-- wp:paragraph --><p>To put this calculator on your website, open <code>toposoftware.co.za/wp</code> in a new browser tab.</p><!-- /wp:paragraph -->'\n    . \"\\n\\n\"\n    . '<!-- wp:sizesolar/quote-calculator {\"calculatorUrl\":\"https://sizesolar.com/embed/demo\"} -->'\n    . '<p class=\"wp-block-sizesolar-quote-calculator\"><a href=\"https://sizesolar.com/embed/demo\">Open solar calculator</a></p>'\n    . '<!-- /wp:sizesolar/quote-calculator -->';\n$updated = wp_update_post( array( 'ID' => $page_id, 'post_content' => wp_slash( $content ) ), true );\nif ( is_wp_error( $updated ) ) {\n    throw new RuntimeException( $updated->get_error_message() );\n}\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $page_id );"
+		}
+	]
+}

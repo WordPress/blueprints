@@ -11,6 +11,7 @@ jobs:
             PR_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
             PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
             GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
+            PR_AUTHOR: ${{ github.event.pull_request.user.login }}
             BLUEPRINT_SCHEMA_URL: "https://raw.githubusercontent.com/WordPress/wordpress-playground/trunk/packages/playground/blueprints/public/blueprint-schema.json"
 
         steps:
@@ -29,6 +30,8 @@ jobs:
                   merge_base="$(git merge-base "origin/${GITHUB_BASE_REF}" HEAD)"
                   git diff --name-only "${merge_base}" HEAD > "${RUNNER_TEMP}/changed-files.txt"
                   echo "CHANGED_FILES_PATH=${RUNNER_TEMP}/changed-files.txt" >> "${GITHUB_ENV}"
+                  git diff --name-only --find-renames --diff-filter=A "${merge_base}" HEAD > "${RUNNER_TEMP}/added-files.txt"
+                  echo "ADDED_FILES_PATH=${RUNNER_TEMP}/added-files.txt" >> "${GITHUB_ENV}"
 
             - name: Setup Node.js
               uses: actions/setup-node@v5

@@ -15,6 +15,22 @@ export function getChangedFiles() {
 	throw new Error('CHANGED_FILES_PATH or CHANGED_FILES must be provided.');
 }
 
+// Files the pull request creates. Renamed files are not included.
+export function getAddedFiles() {
+	if (process.env.ADDED_FILES) {
+		return process.env.ADDED_FILES.split(/\r?\n/).filter(Boolean);
+	}
+
+	if (process.env.ADDED_FILES_PATH) {
+		return fs
+			.readFileSync(process.env.ADDED_FILES_PATH, 'utf8')
+			.split(/\r?\n/)
+			.filter(Boolean);
+	}
+
+	return [];
+}
+
 export function getTouchedBlueprintDirectories() {
 	const blueprintDirs = new Set();
 

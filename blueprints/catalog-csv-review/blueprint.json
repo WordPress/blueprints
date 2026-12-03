@@ -1,0 +1,67 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Review a catalog CSV",
+		"author": "hunterrosskonopasek-crypto",
+		"description": "Check catalog identifiers, selling units, specification links, and related part numbers locally in your browser. Try the fictional sample, inspect five findings, and download the review worksheet.",
+		"categories": [
+			"Education"
+		]
+	},
+	"landingPage": "/wp-admin/tools.php?page=catalog-csv-review",
+	"login": true,
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/assets"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/catalog-csv-review.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/catalog-csv-review.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/LICENSE",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/LICENSE"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/assets/catalog-review.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/assets/catalog-review.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/assets/catalog-review.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/assets/catalog-review.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/catalog-csv-review/assets/catalog-template.csv",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/assets/catalog-template.csv"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "catalog-csv-review/catalog-csv-review.php"
+		}
+	]
+}

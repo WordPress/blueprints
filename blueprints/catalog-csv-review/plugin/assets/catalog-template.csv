@@ -1,0 +1,4 @@
+sku,gtin,uom,spec_url,card_mpn,destination_mpn
+001,036000291452,EA,https://example.com/valve.pdf,V-10,V-10
+002,036000291453,,spec.pdf,V-20,V-25
+002,96385074,PK,https://example.com/elbow.pdf,E-30,E-30

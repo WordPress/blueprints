@@ -274,8 +274,8 @@
       "Apps",
       "Productivity"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/family-wiki/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/family-wiki/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/7f48f27432b413dadf2c497c017cbcdbaf19875e/blueprints/family-wiki/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/7f48f27432b413dadf2c497c017cbcdbaf19875e/blueprints/family-wiki/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/fancy-dashboard_widget/blueprint.json": {

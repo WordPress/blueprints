@@ -266,7 +266,7 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/gb-more-experiments/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/familypedia/blueprint.json": {
+  "blueprints/family-wiki/blueprint.json": {
     "title": "Familypedia",
     "description": "Like Wikipedia, but private and just for your family. Each relative gets a page for their story and photos, with calendar and birthdays generated automatically. Compatible with other family tree apps via GEDCOM import/export.",
     "author": "Alex Kirk",
@@ -274,8 +274,8 @@
       "Apps",
       "Productivity"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/familypedia/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/familypedia/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/family-wiki/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/family-wiki/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/fancy-dashboard_widget/blueprint.json": {

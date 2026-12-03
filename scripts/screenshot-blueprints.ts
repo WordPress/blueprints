@@ -316,7 +316,7 @@ async function shootBlueprint(
       console.log(`WordPress content detection timed out for ${slug}, taking screenshot anyway`);
     }
 
-    if (slug === 'familypedia') {
+    if (slug === 'family-wiki') {
       // Require the seeded biography, rather than capturing a Blueprint error.
       await wpContentFrame.locator('main h1').filter({ hasText: 'Elisabeth von Bayern' }).waitFor({ timeout: 60_000 });
       const facts = wpContentFrame.locator('.familypedia-infobox');

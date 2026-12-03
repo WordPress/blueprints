@@ -16,7 +16,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/gerritcloete/blueprints/solar-installer-quote-page/blueprints/solar-installer-quote-page/calculator.zip"
+				"url": "https://raw.githubusercontent.com/gerritcloete/blueprints/282a1ce63fc31a951acfbf72f4aa1a1363ea5027/blueprints/solar-installer-quote-page/calculator.zip"
 			},
 			"options": {
 				"activate": true

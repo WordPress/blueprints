@@ -1,0 +1,31 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Track which printed QR code led to a WooCommerce order",
+		"description": "Open two sample orders in WooCommerce. Use Order attribution to see which sale came from the flyer QR code and which came from the parcel insert.",
+		"author": "gerritcloete",
+		"categories": ["WooCommerce", "Store"]
+	},
+	"landingPage": "/",
+	"login": true,
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/woocommerce/woocommerce/releases/download/11.3.1/woocommerce.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\nif ( get_option( 'topo_print_demo_page' ) ) {\n    return;\n}\n\ndelete_transient( '_wc_activation_redirect' );\nupdate_option( 'woocommerce_onboarding_profile', array( 'completed' => true ) );\nupdate_option( 'woocommerce_feature_order_attribution_enabled', 'yes' );\nupdate_option( 'woocommerce_allow_tracking', 'no' );\nupdate_option( 'woocommerce_show_marketplace_suggestions', 'no' );\nupdate_option( 'blogname', 'Print campaign demo' );\nupdate_option( 'blogdescription', '' );\n\n$product = new WC_Product_Simple();\n$product->set_name( 'Sample postcard' );\n$product->set_virtual( true );\n$product->set_regular_price( '0' );\n$product->set_status( 'publish' );\n$product->save();\n\n$links = array();\nforeach ( array( 'flyer' => 'Open the flyer order', 'parcel-insert' => 'Open the parcel insert order' ) as $source => $label ) {\n    $order = wc_create_order();\n    if ( is_wp_error( $order ) ) {\n        throw new RuntimeException( $order->get_error_message() );\n    }\n    $order->set_created_via( 'playground-demo' );\n    $order->add_product( $product, 1 );\n    $order->update_meta_data( '_wc_order_attribution_source_type', 'utm' );\n    $order->update_meta_data( '_wc_order_attribution_utm_source', $source );\n    $order->update_meta_data( '_wc_order_attribution_utm_medium', 'qr' );\n    $order->update_meta_data( '_wc_order_attribution_utm_campaign', 'fictional-december' );\n    $order->set_status( 'processing' );\n    $order->calculate_totals();\n    $order->save();\n    $url = $order->get_edit_order_url() . '#woocommerce-order-source-data';\n    $links[] = '<p><a href=\"' . esc_url( $url ) . '\">' . esc_html( $label ) . '</a></p>';\n}\n\n$content = '<p>Two fictional customers ordered the same postcard. One scanned a flyer. The other scanned a parcel insert.</p>'\n    . implode( '', $links )\n    . '<p>In <strong>Order attribution</strong>, open the details to compare the source. Both orders use the same campaign and the medium <strong>qr</strong>.</p>'\n    . '<p>These are zero-value sample orders.</p>'\n    . '<p><a href=\"https://toposoftware.co.za/print-qr-campaign-links?report=woocommerce&amp;utm_source=wordpress_playground&amp;utm_medium=referral&amp;utm_campaign=woo_order_demo\" target=\"_blank\" rel=\"noopener noreferrer\">Create QR codes for your own flyer and parcel insert</a></p>';\n$page = wp_insert_post( array(\n    'post_type' => 'page',\n    'post_status' => 'publish',\n    'post_title' => 'Which printed code led to this order?',\n    'post_content' => $content,\n), true );\nif ( is_wp_error( $page ) ) {\n    throw new RuntimeException( $page->get_error_message() );\n}\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $page );\nupdate_option( 'topo_print_demo_page', $page );"
+		}
+	]
+}

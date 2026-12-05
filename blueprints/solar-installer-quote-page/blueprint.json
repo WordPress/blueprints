@@ -3,7 +3,7 @@
 	"meta": {
 		"title": "Build a solar installer quote page",
 		"author": "gerritcloete",
-		"description": "Try a fictional homeowner estimate, then edit the quote page in the WordPress block editor. The calculator loads from SizeSolar.",
+		"description": "Try a solar calculator on a fictional installer's site, then edit the quote page in the WordPress block editor. SizeSolar provides the panel and battery estimate.",
 		"categories": [
 			"Website",
 			"Examples"

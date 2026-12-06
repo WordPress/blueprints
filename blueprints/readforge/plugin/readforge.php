@@ -379,11 +379,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 .rf-book { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: grab; }
 .rf-book b { display: block; font-size: 14px; }
 .rf-au { color: var(--muted); font-size: 12.5px; }
-.rf-bar { margin-top: 8px; height: 9px; border-radius: 999px; background: var(--bg); overflow: hidden; cursor: pointer; position: relative; }
-.rf-bar i { display: block; height: 100%; background: #f59e0b; pointer-events: none; }
+.rf-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 9px; margin: 10px 0 0; border-radius: 999px; background: linear-gradient(to right, #f59e0b var(--p, 0%), var(--bg) var(--p, 0%)); cursor: pointer; }
+.rf-range::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #f59e0b; border: 2px solid var(--card); box-shadow: 0 0 0 1px #f59e0b; }
+.rf-range::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; border: 2px solid var(--card); box-shadow: 0 0 0 1px #f59e0b; }
+.rf-range::-moz-range-track { background: transparent; }
 .rf-pct { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.rf-stars { display: flex; gap: 2px; margin-top: 6px; font-size: 15px; cursor: pointer; color: var(--line); }
-.rf-stars .on { color: var(--star); }
+.rf-stars { display: flex; gap: 2px; margin-top: 6px; }
+.rf-star { padding: 0 1px; border: 0; background: none; font-size: 15px; line-height: 1; cursor: pointer; color: var(--line); }
+.rf-star.on { color: var(--star); }
+.rf-range:focus-visible, .rf-star:focus-visible, .rf-move:focus-visible, .rf-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .rf-foot { display: flex; align-items: center; margin-top: 6px; }
 .rf-date { font-size: 11px; color: var(--muted); }
 .rf-move { margin-left: auto; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 11.5px; }
@@ -439,13 +443,13 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 				<span class="rf-au"><?php echo esc_html( $author ); ?></span>
 				<?php endif; ?>
 				<?php if ( 'reading' === $key ) : ?>
-				<div class="rf-bar" title="<?php esc_attr_e( 'Click to set progress', 'readforge' ); ?>"><i style="width:<?php echo esc_attr( $progress ); ?>%"></i></div>
-				<span class="rf-pct"><?php echo (int) $progress; ?>%</span>
+				<input type="range" class="rf-range" min="0" max="100" step="5" style="--p:<?php echo (int) $progress; ?>%" value="<?php echo (int) $progress; ?>" data-saved="<?php echo (int) $progress; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: book title */ __( 'Reading progress for “%s”', 'readforge' ), $book->post_title ) ); ?>" aria-valuetext="<?php echo esc_attr( $progress . '%' ); ?>">
+				<span class="rf-pct" aria-hidden="true"><?php echo (int) $progress; ?>%</span>
 				<?php endif; ?>
 				<?php if ( 'finished' === $key ) : ?>
-				<div class="rf-stars" title="<?php esc_attr_e( 'Click to rate', 'readforge' ); ?>">
+				<div class="rf-stars" role="group" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: book title */ __( 'Rating for “%s”', 'readforge' ), $book->post_title ) ); ?>">
 					<?php for ( $s = 1; $s <= 5; $s++ ) : ?>
-					<span class="<?php echo esc_attr( $s <= $rating ? 'on' : '' ); ?>" data-star="<?php echo (int) $s; ?>">★</span>
+					<button type="button" class="rf-star<?php echo $s <= $rating ? ' on' : ''; ?>" data-star="<?php echo (int) $s; ?>" aria-pressed="<?php echo $s === $rating ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number of stars */ _n( '%d star', '%d stars', $s, 'readforge' ), $s ) ); ?>">★</button>
 					<?php endfor; ?>
 				</div>
 				<?php endif; ?>
@@ -466,7 +470,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 		<?php endforeach; ?>
 	</div>
 
-	<p class="rf-hint"><?php esc_html_e( 'Drag a book between shelves (or use its shelf menu) · click the progress bar to log where you are · click the stars to rate a finished book · dropping a book on Finished counts it toward this year\'s goal.', 'readforge' ); ?></p>
+	<p class="rf-hint"><?php esc_html_e( 'Drag a book between shelves (or use its shelf menu) · slide the progress bar to log where you are · click the stars to rate a finished book · dropping a book on Finished counts it toward this year\'s goal.', 'readforge' ); ?></p>
 </div>
 <script>
 (function () {
@@ -497,7 +501,19 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 	}
 
 	function moveBook(book, shelf) {
-		post('move', { book: book.dataset.book, shelf: shelf }).then(reloadOrWarn);
+		post('move', { book: book.dataset.book, shelf: shelf }).then(function (res) {
+			if (!res.success) {
+				// Put the shelf menu back so it matches where the book still is.
+				book.querySelector('.rf-move').value = book.closest('.rf-shelf').dataset.shelf;
+			}
+			reloadOrWarn(res);
+		});
+	}
+
+	function setPct(range, value) {
+		range.closest('.rf-book').querySelector('.rf-pct').textContent = value + '%';
+		range.setAttribute('aria-valuetext', value + '%');
+		range.style.setProperty('--p', value + '%');
 	}
 
 	document.addEventListener('click', function (e) {
@@ -509,27 +525,43 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 			return;
 		}
 
-		if (e.target.classList.contains('rf-bar')) {
-			var rect = e.target.getBoundingClientRect();
-			var pct = Math.round((e.clientX - rect.left) / rect.width * 100);
-			post('progress', { book: book.dataset.book, progress: pct }).then(function (res) {
-				if (!res.success) { showError(res); return; }
-				e.target.querySelector('i').style.width = res.data.progress + '%';
-				book.querySelector('.rf-pct').textContent = res.data.progress + '%';
-			});
-			return;
-		}
-
-		if (e.target.dataset && e.target.dataset.star) {
+		if (e.target.classList.contains('rf-star')) {
 			var stars = e.target.closest('.rf-stars');
 			var val = parseInt(e.target.dataset.star, 10);
 			post('rate', { book: book.dataset.book, rating: val }).then(function (res) {
 				if (!res.success) { showError(res); return; }
-				stars.querySelectorAll('span').forEach(function (s, i) {
+				stars.querySelectorAll('.rf-star').forEach(function (s, i) {
 					s.classList.toggle('on', i < res.data.rating);
+					s.setAttribute('aria-pressed', i + 1 === res.data.rating ? 'true' : 'false');
 				});
 			});
 		}
+	});
+
+	// Progress: live label while sliding, save when the value is committed
+	// (mouse release, touch end, or each arrow/Home/End/Page key press).
+	document.addEventListener('input', function (e) {
+		if (e.target.classList.contains('rf-range')) setPct(e.target, e.target.value);
+	});
+	document.addEventListener('change', function (e) {
+		var range = e.target;
+		if (!range.classList.contains('rf-range')) return;
+		var book = range.closest('.rf-book');
+		post('progress', { book: book.dataset.book, progress: range.value }).then(function (res) {
+			var value = res.success ? res.data.progress : range.dataset.saved;
+			if (!res.success) showError(res);
+			range.value = value;
+			range.dataset.saved = value;
+			setPct(range, value);
+		});
+	});
+
+	// Sliding the range must not start dragging the whole card.
+	document.addEventListener('pointerdown', function (e) {
+		if (e.target.classList.contains('rf-range')) e.target.closest('.rf-book').draggable = false;
+	});
+	document.addEventListener('pointerup', function () {
+		document.querySelectorAll('.rf-book').forEach(function (b) { b.draggable = true; });
 	});
 
 	// Keyboard / touch friendly shelf switcher.

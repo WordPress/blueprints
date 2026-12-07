@@ -24,20 +24,13 @@
 			"step": "writeFile",
 			"path": "/wordpress/wp-content/plugins/readforge/readforge.php",
 			"data": {
-				"resource": "bundled",
-				"path": "/plugin/readforge.php"
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/muryamsultana/blueprints/ReadApp/blueprints/readforge/plugin/readforge.php"
 			}
 		},
 		{
 			"step": "activatePlugin",
 			"pluginPath": "readforge/readforge.php"
-		},
-		{
-			"step": "setSiteOptions",
-			"options": {
-				"blogname": "ReadForge",
-				"blogdescription": "Your shelves, your ratings, your data"
-			}
 		}
 	]
 }

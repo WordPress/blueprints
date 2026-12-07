@@ -21,6 +21,8 @@ class ReadForge {
 	const NONCE     = 'readforge_action';
 	const GOAL      = 'readforge_goal';
 	const MAX_BOOKS = 500;
+	// Users must be able to publish, since books are saved as published posts.
+	const CAP = 'publish_posts';
 
 	private static function shelves() {
 		return array(
@@ -49,6 +51,13 @@ class ReadForge {
 		add_action( 'wp_ajax_readforge_goal', array( __CLASS__, 'ajax_goal' ) );
 		add_action( 'wp_ajax_readforge_delete', array( __CLASS__, 'ajax_delete' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'admin_menu' ) );
+		// A closure, so My Apps can trace the registration back to this file.
+		add_filter(
+			'my_apps_plugins',
+			function ( $apps ) {
+				return self::register_my_app( $apps );
+			}
+		);
 		register_activation_hook( __FILE__, array( __CLASS__, 'activate' ) );
 	}
 
@@ -150,11 +159,27 @@ class ReadForge {
 		return $page ? get_permalink( $page ) : home_url( '/' . self::PAGE_SLUG . '/' );
 	}
 
+	/**
+	 * Adds the ReadForge launcher tile to My Apps (matches app-meta.json).
+	 */
+	private static function register_my_app( $apps ) {
+		$apps['readforge'] = array(
+			'name'            => __( 'ReadForge', 'readforge' ),
+			'description'     => __( 'A private reading tracker with shelves, progress, ratings and a yearly goal.', 'readforge' ),
+			'url'             => self::app_url(),
+			'dashicon'        => 'dashicons-book',
+			'icon_background' => 'linear-gradient(135deg, #7c3aed, #c084fc)',
+			'icon_color'      => '#fff',
+			'icon_shadow'     => true,
+		);
+		return $apps;
+	}
+
 	public static function admin_menu() {
 		$hook = add_menu_page(
 			__( 'Books', 'readforge' ),
 			__( 'Books', 'readforge' ),
-			'edit_posts',
+			self::CAP,
 			'readforge',
 			'__return_empty_string',
 			'dashicons-book',
@@ -177,7 +202,7 @@ class ReadForge {
 	}
 
 	private static function check_request() {
-		if ( ! current_user_can( 'edit_posts' ) || ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
+		if ( ! current_user_can( self::CAP ) || ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
 			self::fail( __( 'You are not allowed to do that.', 'readforge' ), 403 );
 		}
 	}
@@ -293,7 +318,7 @@ class ReadForge {
 		if ( ! is_user_logged_in() ) {
 			auth_redirect();
 		}
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		if ( ! current_user_can( self::CAP ) ) {
 			wp_die(
 				esc_html__( 'Sorry, you are not allowed to view this reading list.', 'readforge' ),
 				esc_html__( 'ReadForge', 'readforge' ),
@@ -305,17 +330,20 @@ class ReadForge {
 	}
 
 	private static function render_app() {
-		$shelves  = self::shelves();
-		$books    = get_posts(
-			array(
-				'post_type'      => self::CPT,
-				'posts_per_page' => self::MAX_BOOKS,
-				'no_found_rows'  => true,
-				'post_status'    => 'publish',
-				'orderby'        => 'modified',
-				'order'          => 'DESC',
-			)
+		$shelves = self::shelves();
+		$query   = array(
+			'post_type'      => self::CPT,
+			'posts_per_page' => self::MAX_BOOKS,
+			'no_found_rows'  => true,
+			'post_status'    => 'publish',
+			'orderby'        => 'modified',
+			'order'          => 'DESC',
 		);
+		// Users who can't edit others' posts only see (and can only change) their own books.
+		if ( ! current_user_can( 'edit_others_posts' ) ) {
+			$query['author'] = get_current_user_id();
+		}
+		$books    = get_posts( $query );
 		$by_shelf = array_fill_keys( array_keys( $shelves ), array() );
 		$year     = (int) wp_date( 'Y' );
 		$done     = 0;
@@ -335,6 +363,13 @@ class ReadForge {
 		$goal     = max( 1, (int) get_option( self::GOAL, 12 ) );
 		$nonce    = wp_create_nonce( self::NONCE );
 		$can_goal = current_user_can( 'manage_options' );
+		if ( defined( 'MY_APPS_VERSION' ) ) {
+			$back_url   = home_url( '/my-apps/' );
+			$back_label = __( 'My Apps', 'readforge' );
+		} else {
+			$back_url   = admin_url();
+			$back_label = __( 'Dashboard', 'readforge' );
+		}
 
 		header( 'Content-Type: text/html; charset=utf-8' );
 		?>
@@ -347,16 +382,18 @@ class ReadForge {
 <style>
 :root {
 	--bg: #f6f7f9; --card: #ffffff; --text: #1a202c; --muted: #64748b;
-	--line: #e2e8f0; --accent: #7c3aed; --star: #f59e0b;
+	--line: #e2e8f0; --accent: #7c3aed; --star: #f59e0b; --star-off: #7c8799;
 }
 @media (prefers-color-scheme: dark) {
-	:root { --bg: #141020; --card: #1f1a30; --text: #ece8f8; --muted: #9a92b8; --line: #2e2749; }
+	:root { --bg: #141020; --card: #1f1a30; --text: #ece8f8; --muted: #9a92b8; --line: #2e2749; --star-off: #7a72a0; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
 .rf-wrap { max-width: 1020px; margin: 0 auto; padding: 22px 16px 60px; }
 .rf-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .rf-top h1 { font-size: 24px; margin: 0; }
+.rf-back { display: inline-block; margin-bottom: 4px; color: var(--muted); font-size: 12.5px; text-decoration: none; }
+.rf-back:hover, .rf-back:focus-visible { color: var(--accent); text-decoration: underline; }
 .rf-top h1 span { color: var(--accent); }
 .rf-goal { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
 .rf-goal b { font-size: 18px; white-space: nowrap; }
@@ -385,14 +422,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 .rf-range::-moz-range-track { background: transparent; }
 .rf-pct { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .rf-stars { display: flex; gap: 2px; margin-top: 6px; }
-.rf-star { padding: 0 1px; border: 0; background: none; font-size: 15px; line-height: 1; cursor: pointer; color: var(--line); }
+.rf-star { padding: 0 1px; border: 0; background: none; font-size: 15px; line-height: 1; cursor: pointer; color: var(--star-off); }
 .rf-star.on { color: var(--star); }
 .rf-range:focus-visible, .rf-star:focus-visible, .rf-move:focus-visible, .rf-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .rf-foot { display: flex; align-items: center; margin-top: 6px; }
 .rf-date { font-size: 11px; color: var(--muted); }
 .rf-move { margin-left: auto; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 11.5px; }
 .rf-del { margin-left: 4px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; opacity: .5; }
-.rf-del:hover { opacity: 1; color: #ef4444; }
+.rf-del:hover, .rf-del:focus-visible { opacity: 1; color: #ef4444; }
+.rf-add button:disabled { opacity: .6; cursor: progress; }
 .rf-hint { margin-top: 14px; color: var(--muted); font-size: 12.5px; }
 @media (max-width: 760px) { .rf-board { grid-template-columns: 1fr; } .rf-shelf { min-height: 0; } }
 </style>
@@ -400,20 +438,23 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 <body>
 <div class="rf-wrap">
 	<div class="rf-top">
-		<h1>📚 Read<span>Forge</span></h1>
+		<div class="rf-brand">
+			<a class="rf-back" href="<?php echo esc_url( $back_url ); ?>">&larr; <?php echo esc_html( $back_label ); ?></a>
+			<h1>📚 Read<span>Forge</span></h1>
+		</div>
 		<div class="rf-goal">
 			<b><?php echo (int) $done; ?> / <span id="rf-goalnum"><?php echo (int) $goal; ?></span></b>
 			<span class="rf-goalbar"><i id="rf-goalfill" style="width:<?php echo esc_attr( min( 100, round( $done / $goal * 100 ) ) ); ?>%"></i></span>
 			<span style="color:var(--muted);font-size:12.5px"><?php echo esc_html( sprintf( /* translators: %d: year */ __( 'books in %d — goal:', 'readforge' ), $year ) ); ?></span>
-			<input type="number" id="rf-goal" min="1" max="999" value="<?php echo (int) $goal; ?>" aria-label="<?php esc_attr_e( 'Yearly goal', 'readforge' ); ?>"<?php disabled( ! $can_goal ); ?>>
+			<input type="number" id="rf-goal" min="1" max="999" value="<?php echo (int) $goal; ?>" data-saved="<?php echo (int) $goal; ?>" aria-label="<?php esc_attr_e( 'Yearly goal', 'readforge' ); ?>"<?php disabled( ! $can_goal ); ?>>
 		</div>
 	</div>
 
 	<div class="rf-addcard">
 		<form class="rf-add" id="rf-add">
-			<input type="text" name="title" placeholder="<?php esc_attr_e( 'Book title', 'readforge' ); ?>" required>
-			<input type="text" name="author" placeholder="<?php esc_attr_e( 'Author', 'readforge' ); ?>">
-			<select name="shelf">
+			<input type="text" name="title" placeholder="<?php esc_attr_e( 'Book title', 'readforge' ); ?>" aria-label="<?php esc_attr_e( 'Book title', 'readforge' ); ?>" required>
+			<input type="text" name="author" placeholder="<?php esc_attr_e( 'Author', 'readforge' ); ?>" aria-label="<?php esc_attr_e( 'Author', 'readforge' ); ?>">
+			<select name="shelf" aria-label="<?php esc_attr_e( 'Shelf for the new book', 'readforge' ); ?>">
 				<?php foreach ( $shelves as $key => $shelf ) : ?>
 				<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $shelf['label'] ); ?></option>
 				<?php endforeach; ?>
@@ -560,9 +601,11 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 	document.addEventListener('pointerdown', function (e) {
 		if (e.target.classList.contains('rf-range')) e.target.closest('.rf-book').draggable = false;
 	});
-	document.addEventListener('pointerup', function () {
+	function restoreDraggable() {
 		document.querySelectorAll('.rf-book').forEach(function (b) { b.draggable = true; });
-	});
+	}
+	document.addEventListener('pointerup', restoreDraggable);
+	document.addEventListener('pointercancel', restoreDraggable);
 
 	// Keyboard / touch friendly shelf switcher.
 	document.addEventListener('change', function (e) {
@@ -571,7 +614,12 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 	});
 
 	document.getElementById('rf-goal').addEventListener('change', function () {
-		post('goal', { goal: this.value }).then(reloadOrWarn);
+		var input = this;
+		post('goal', { goal: input.value }).then(function (res) {
+			// On failure, put the last saved goal back.
+			if (!res.success) input.value = input.dataset.saved;
+			reloadOrWarn(res);
+		});
 	});
 
 	// Drag between shelves.
@@ -607,8 +655,14 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -app
 	document.getElementById('rf-add').addEventListener('submit', function (e) {
 		e.preventDefault();
 		var f = e.target;
+		var button = f.querySelector('button[type=submit]');
+		if (button.disabled) return;
+		button.disabled = true;
 		post('add', { title: f.title.value, author: f.author.value, shelf: f.shelf.value })
-			.then(reloadOrWarn);
+			.then(function (res) {
+				if (!res.success) button.disabled = false;
+				reloadOrWarn(res);
+			});
 	});
 })();
 </script>

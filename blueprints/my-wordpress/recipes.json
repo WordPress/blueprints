@@ -360,7 +360,7 @@
 		"title": "Own Your Reading Life",
 		"tagline": "Your shelves, your ratings, your quotes — on your own site",
 		"description": "Book platforms know everything you read, rate, and highlight — and they use it to sell to you. This workflow rebuilds the whole experience on your own WordPress: shelves with a yearly goal, a notebook of quotes and thoughts per book, and a reader that follows your favorite authors — private by default.",
-		"icon": "📚",
+		"icon": "📖",
 		"gradient": "linear-gradient(135deg, #7c3aed 0%, #db2777 100%)",
 		"steps": [
 			{

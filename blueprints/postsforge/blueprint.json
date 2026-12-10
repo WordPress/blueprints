@@ -9,7 +9,7 @@
 			"Productivity"
 		]
 	},
-	"landingPage": "/calendar/",
+	"landingPage": "/wp-admin/admin.php?page=postsforge",
 	"preferredVersions": {
 		"php": "8.2",
 		"wp": "latest"

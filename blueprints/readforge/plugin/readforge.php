@@ -364,7 +364,8 @@ class ReadForge {
 		$nonce    = wp_create_nonce( self::NONCE );
 		$can_goal = current_user_can( 'manage_options' );
 		if ( defined( 'MY_APPS_VERSION' ) ) {
-			$back_url   = home_url( '/my-apps/' );
+			// /my-apps/ is a rewrite rule, so Plain permalinks need the query var instead.
+			$back_url   = get_option( 'permalink_structure' ) ? home_url( '/my-apps/' ) : add_query_arg( 'my_apps', '1', home_url( '/' ) );
 			$back_label = __( 'My Apps', 'readforge' );
 		} else {
 			$back_url   = admin_url();

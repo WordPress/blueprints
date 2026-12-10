@@ -71,6 +71,12 @@ Here's an example:
 }
 ```
 
+Pull request validation also checks that:
+
+-   `meta.title` and `meta.author` are present and not empty.
+-   The Blueprint is not a copy of another one in the gallery: its title must be unique, and its content outside of `meta` must differ.
+-   `meta.author` of a new Blueprint matches the GitHub username of the person who opened the pull request. A mismatch only produces a warning, because you may be submitting on behalf of someone else.
+
 ## App icons
 
 A Blueprint in the `Apps` category can declare an icon for the My Apps App Store in an `app-meta.json` file next to `blueprint.json`. The `icon` is either a Dashicon name (`"dashicons-book"`), a short emoji, or a URL.

@@ -1,18 +1,33 @@
 import fs from 'node:fs';
 
+// Reads a newline-separated list from $NAME, or from the file at $NAME_PATH.
+function readFileList(name) {
+	const inline = process.env[name];
+	const listPath = process.env[`${name}_PATH`];
+
+	if (!inline && !listPath) {
+		return null;
+	}
+
+	return (inline || fs.readFileSync(listPath, 'utf8'))
+		.split(/\r?\n/)
+		.filter(Boolean);
+}
+
 export function getChangedFiles() {
-	if (process.env.CHANGED_FILES) {
-		return process.env.CHANGED_FILES.split(/\r?\n/).filter(Boolean);
+	const changedFiles = readFileList('CHANGED_FILES');
+	if (!changedFiles) {
+		throw new Error(
+			'CHANGED_FILES_PATH or CHANGED_FILES must be provided.',
+		);
 	}
 
-	if (process.env.CHANGED_FILES_PATH) {
-		return fs
-			.readFileSync(process.env.CHANGED_FILES_PATH, 'utf8')
-			.split(/\r?\n/)
-			.filter(Boolean);
-	}
+	return changedFiles;
+}
 
-	throw new Error('CHANGED_FILES_PATH or CHANGED_FILES must be provided.');
+// Files the pull request creates. Renamed files are not included.
+export function getAddedFiles() {
+	return readFileList('ADDED_FILES') ?? [];
 }
 
 export function getTouchedBlueprintDirectories() {

@@ -28,9 +28,9 @@ jobs:
               run: |
                   set -euo pipefail
                   merge_base="$(git merge-base "origin/${GITHUB_BASE_REF}" HEAD)"
-                  git diff --name-only "${merge_base}" HEAD > "${RUNNER_TEMP}/changed-files.txt"
+                  git -c core.quotePath=false diff --name-only "${merge_base}" HEAD > "${RUNNER_TEMP}/changed-files.txt"
                   echo "CHANGED_FILES_PATH=${RUNNER_TEMP}/changed-files.txt" >> "${GITHUB_ENV}"
-                  git diff --name-only --find-renames --diff-filter=A "${merge_base}" HEAD > "${RUNNER_TEMP}/added-files.txt"
+                  git -c core.quotePath=false diff --name-only --find-renames --diff-filter=A "${merge_base}" HEAD > "${RUNNER_TEMP}/added-files.txt"
                   echo "ADDED_FILES_PATH=${RUNNER_TEMP}/added-files.txt" >> "${GITHUB_ENV}"
 
             - name: Setup Node.js
@@ -41,7 +41,7 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            - name: Test Blueprint URL handling
+            - name: Test PR Blueprint validation
               run: npm run test:pr-blueprint-urls
 
             - name: Validate Blueprint JSON

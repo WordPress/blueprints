@@ -63,23 +63,31 @@ function titleFingerprint(blueprint) {
 		: null;
 }
 
-export function findDuplicateErrors(blueprintPath, blueprint, otherBlueprints) {
-	const content = contentFingerprint(blueprint);
-	const title = titleFingerprint(blueprint);
+// What duplicate detection compares, computed once per Blueprint.
+export function fingerprintBlueprint(blueprintPath, blueprint) {
+	return {
+		path: blueprintPath,
+		content: contentFingerprint(blueprint),
+		title: titleFingerprint(blueprint),
+	};
+}
+
+export function findDuplicateErrors(blueprintPath, blueprint, gallery) {
+	const { content, title } = fingerprintBlueprint(blueprintPath, blueprint);
 	const errors = [];
 
-	for (const other of otherBlueprints) {
+	for (const other of gallery) {
 		if (other.path === blueprintPath) {
 			continue;
 		}
 
-		if (content && contentFingerprint(other.blueprint) === content) {
+		if (content && other.content === content) {
 			errors.push(
 				`This Blueprint is a copy of ${other.path}: everything except "meta" is identical.`,
 			);
 		}
 
-		if (title && titleFingerprint(other.blueprint) === title) {
+		if (title && other.title === title) {
 			errors.push(
 				`"meta.title" is already used by ${other.path}. Choose a unique title so the gallery entries can be told apart.`,
 			);
@@ -95,6 +103,7 @@ export function findAuthorMismatch(blueprint, pullRequestAuthor) {
 	// A missing author is already reported by findMetadataErrors().
 	if (
 		!isFilledString(author) ||
+		!isFilledString(pullRequestAuthor) ||
 		author.toLowerCase() === pullRequestAuthor.toLowerCase()
 	) {
 		return null;
@@ -104,6 +113,10 @@ export function findAuthorMismatch(blueprint, pullRequestAuthor) {
 }
 
 export function readGalleryBlueprints(rootDir = 'blueprints') {
+	if (!fs.existsSync(rootDir)) {
+		return [];
+	}
+
 	const blueprints = [];
 
 	for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
@@ -117,10 +130,9 @@ export function readGalleryBlueprints(rootDir = 'blueprints') {
 		}
 
 		try {
-			blueprints.push({
-				path: blueprintPath,
-				blueprint: readJson(blueprintPath),
-			});
+			blueprints.push(
+				fingerprintBlueprint(blueprintPath, readJson(blueprintPath)),
+			);
 		} catch {
 			// Invalid JSON is reported when its own directory is validated.
 		}

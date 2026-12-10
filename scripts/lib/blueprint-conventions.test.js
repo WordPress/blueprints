@@ -5,6 +5,8 @@ import {
 	findAuthorMismatch,
 	findDuplicateErrors,
 	findMetadataErrors,
+	fingerprintBlueprint,
+	readGalleryBlueprints,
 } from './blueprint-conventions.js';
 
 const original = {
@@ -16,10 +18,14 @@ const original = {
 	},
 };
 
+const gallery = [fingerprintBlueprint(original.path, original.blueprint)];
+
 function findDuplicates(blueprint) {
-	return findDuplicateErrors('blueprints/new/blueprint.json', blueprint, [
-		original,
-	]);
+	return findDuplicateErrors(
+		'blueprints/new/blueprint.json',
+		blueprint,
+		gallery,
+	);
 }
 
 test('accepts a Blueprint with a title and an author', () => {
@@ -57,10 +63,9 @@ test('detects copies that contain nothing but meta', () => {
 		'blueprints/new/blueprint.json',
 		{ meta: { title: 'B', author: 'octocat' } },
 		[
-			{
-				path: 'blueprints/empty/blueprint.json',
-				blueprint: { meta: { title: 'A', author: 'octocat' } },
-			},
+			fingerprintBlueprint('blueprints/empty/blueprint.json', {
+				meta: { title: 'A', author: 'octocat' },
+			}),
 		],
 	);
 
@@ -91,7 +96,7 @@ test('accepts a Blueprint with its own title and content', () => {
 
 test('does not compare a Blueprint with itself', () => {
 	assert.deepEqual(
-		findDuplicateErrors(original.path, original.blueprint, [original]),
+		findDuplicateErrors(original.path, original.blueprint, gallery),
 		[],
 	);
 });
@@ -99,4 +104,28 @@ test('does not compare a Blueprint with itself', () => {
 test('compares the author with the pull request opener, ignoring case', () => {
 	assert.equal(findAuthorMismatch(original.blueprint, 'OctoCat'), null);
 	assert.match(findAuthorMismatch(original.blueprint, 'hubot'), /hubot/);
+});
+
+test('rejects required meta fields that are not strings', () => {
+	assert.equal(
+		findMetadataErrors({ meta: { title: 42, author: ['octocat'] } }).length,
+		2,
+	);
+});
+
+test('reports a reused title and copied content together', () => {
+	assert.equal(findDuplicates(original.blueprint).length, 2);
+});
+
+test('skips the author comparison without a pull request author', () => {
+	for (const pullRequestAuthor of [undefined, '', '  ']) {
+		assert.equal(
+			findAuthorMismatch(original.blueprint, pullRequestAuthor),
+			null,
+		);
+	}
+});
+
+test('reads an empty gallery from a missing directory', () => {
+	assert.deepEqual(readGalleryBlueprints('does-not-exist'), []);
 });

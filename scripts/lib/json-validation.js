@@ -36,7 +36,7 @@ export function readJson(filePath) {
 export function reportError(filePath, message) {
 	if (process.env.GITHUB_ACTIONS) {
 		console.log(
-			`::error file=${escapeWorkflowCommand(filePath)}::${escapeWorkflowCommand(message)}`
+			`::error file=${escapeWorkflowProperty(filePath)}::${escapeWorkflowData(message)}`
 		);
 		return;
 	}
@@ -47,7 +47,7 @@ export function reportError(filePath, message) {
 export function reportWarning(filePath, message) {
 	if (process.env.GITHUB_ACTIONS) {
 		console.log(
-			`::warning file=${escapeWorkflowCommand(filePath)}::${escapeWorkflowCommand(message)}`
+			`::warning file=${escapeWorkflowProperty(filePath)}::${escapeWorkflowData(message)}`
 		);
 		return;
 	}
@@ -55,11 +55,16 @@ export function reportWarning(filePath, message) {
 	console.warn(`${filePath}: warning: ${message}`);
 }
 
-function escapeWorkflowCommand(value) {
+function escapeWorkflowData(value) {
 	return String(value)
 		.replaceAll('%', '%25')
 		.replaceAll('\r', '%0D')
 		.replaceAll('\n', '%0A');
+}
+
+// Properties such as file= are delimited by ":" and ",", so escape those too.
+function escapeWorkflowProperty(value) {
+	return escapeWorkflowData(value).replaceAll(':', '%3A').replaceAll(',', '%2C');
 }
 
 export function ajvPath(instancePath) {

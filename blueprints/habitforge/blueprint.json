@@ -4,9 +4,12 @@
 		"title": "HabitForge",
 		"description": "A private habit tracker. Daily check-ins, streaks, and GitHub-style heatmaps — all stored locally in your own WordPress.",
 		"author": "muryamsultana",
-		"categories": ["Apps", "Productivity"]
+		"categories": [
+			"Apps",
+			"Productivity"
+		]
 	},
-	"landingPage": "/habits/",
+	"landingPage": "/wp-admin/admin.php?page=habitforge",
 	"preferredVersions": {
 		"php": "8.2",
 		"wp": "latest"
@@ -21,20 +24,13 @@
 			"step": "writeFile",
 			"path": "/wordpress/wp-content/plugins/habitforge/habitforge.php",
 			"data": {
-				"resource": "bundled",
-				"path": "/plugin/habitforge.php"
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/muryamsultana/blueprints/HabitForge/blueprints/habitforge/plugin/habitforge.php"
 			}
 		},
 		{
 			"step": "activatePlugin",
 			"pluginPath": "habitforge/habitforge.php"
-		},
-		{
-			"step": "setSiteOptions",
-			"options": {
-				"blogname": "HabitForge",
-				"blogdescription": "Build habits, one day at a time"
-			}
 		}
 	]
 }

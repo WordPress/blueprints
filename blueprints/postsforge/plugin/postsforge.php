@@ -21,9 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostsForge {
 
-	const PAGE_SLUG = 'calendar';
-	const NONCE     = 'postsforge_action';
-	const MAX_POSTS = 500;
+	const PAGE_SLUG   = 'calendar';
+	const PAGE_OPTION = 'postsforge_page_id';
+	const NONCE       = 'postsforge_action';
+	const MAX_POSTS   = 500;
 
 	/**
 	 * Post statuses shown on the calendar.
@@ -51,11 +52,14 @@ class PostsForge {
 	}
 
 	/**
-	 * Creates the Calendar page on activation.
+	 * Creates the app's own page on activation and remembers its ID.
+	 *
+	 * An existing page that happens to use the `calendar` slug is never taken
+	 * over; WordPress gives the new page a unique slug (e.g. calendar-2) instead.
 	 */
 	public static function activate() {
-		if ( ! get_page_by_path( self::PAGE_SLUG ) ) {
-			wp_insert_post(
+		if ( ! self::page_id() ) {
+			$id = wp_insert_post(
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
@@ -64,8 +68,21 @@ class PostsForge {
 					'post_content' => '',
 				)
 			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_option( self::PAGE_OPTION, (int) $id );
+			}
 		}
 		flush_rewrite_rules();
+	}
+
+	/**
+	 * ID of the page created by this plugin, or 0 if it is missing.
+	 *
+	 * @return int
+	 */
+	private static function page_id() {
+		$id = (int) get_option( self::PAGE_OPTION, 0 );
+		return ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) ? $id : 0;
 	}
 
 	/**
@@ -74,8 +91,8 @@ class PostsForge {
 	 * @return string
 	 */
 	private static function app_url() {
-		$page = get_page_by_path( self::PAGE_SLUG );
-		return $page ? get_permalink( $page ) : home_url( '/' . self::PAGE_SLUG . '/' );
+		$id = self::page_id();
+		return $id ? get_permalink( $id ) : home_url( '/' );
 	}
 
 	/**
@@ -173,7 +190,8 @@ class PostsForge {
 			array(
 				'post_type'     => 'post',
 				'post_status'   => 'draft',
-				'post_title'    => $title,
+				// wp_insert_post() unslashes its input, so re-slash to keep backslashes.
+				'post_title'    => wp_slash( $title ),
 				'post_date'     => $local,
 				'post_date_gmt' => get_gmt_from_date( $local ),
 			),
@@ -229,7 +247,8 @@ class PostsForge {
 	 * Renders the app on the Calendar page for users who can edit posts.
 	 */
 	public static function maybe_render_app() {
-		if ( ! is_page( self::PAGE_SLUG ) ) {
+		$page_id = self::page_id();
+		if ( ! $page_id || ! is_page( $page_id ) ) {
 			return;
 		}
 		if ( ! is_user_logged_in() ) {
@@ -249,15 +268,17 @@ class PostsForge {
 	/**
 	 * Gets the month's posts grouped by local day (Y-m-d).
 	 *
-	 * @param int $year  Year.
-	 * @param int $month Month (1-12).
+	 * @param int  $year      Year.
+	 * @param int  $month     Month (1-12).
+	 * @param bool $truncated Set to true when the month has more than MAX_POSTS posts.
 	 * @return array<string, WP_Post[]>
 	 */
-	private static function month_posts( $year, $month ) {
+	private static function month_posts( $year, $month, &$truncated = false ) {
 		$query = array(
 			'post_type'      => 'post',
 			'post_status'    => self::$statuses,
-			'posts_per_page' => self::MAX_POSTS,
+			// One extra row tells us whether the month went over the limit.
+			'posts_per_page' => self::MAX_POSTS + 1,
 			'no_found_rows'  => true,
 			'orderby'        => 'date',
 			'order'          => 'ASC',
@@ -272,8 +293,13 @@ class PostsForge {
 		if ( ! current_user_can( 'edit_others_posts' ) ) {
 			$query['author'] = get_current_user_id();
 		}
+		$posts     = get_posts( $query );
+		$truncated = count( $posts ) > self::MAX_POSTS;
+		if ( $truncated ) {
+			array_pop( $posts );
+		}
 		$by_day = array();
-		foreach ( get_posts( $query ) as $post ) {
+		foreach ( $posts as $post ) {
 			// post_date is stored in site time; its first 10 characters are the local day.
 			$by_day[ substr( $post->post_date, 0, 10 ) ][] = $post;
 		}
@@ -297,7 +323,7 @@ class PostsForge {
 		$start_dow  = (int) $first->format( 'w' ); // 0 = Sunday.
 		$prev       = $first->modify( '-1 month' )->format( 'Y-m' );
 		$next       = $first->modify( '+1 month' )->format( 'Y-m' );
-		$by_day     = self::month_posts( $year, $month );
+		$by_day     = self::month_posts( $year, $month, $truncated );
 		$nonce      = wp_create_nonce( self::NONCE );
 		$app_url    = self::app_url();
 
@@ -385,6 +411,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -ap
 @media (hover: none) { .pf-addbtn { opacity: .8; } }
 .pf-addbtn:hover { color: var(--accent); }
 .pf-quick { width: 100%; border: 1px solid var(--accent); border-radius: 7px; padding: 3px 6px; font-size: 12px; background: var(--bg); color: var(--text); }
+.pf-notice { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--draft); border-radius: 9px; background: var(--card); font-size: 13px; }
 .pf-hint { margin-top: 14px; color: var(--muted); font-size: 12.5px; }
 @media (max-width: 700px) {
 	.pf-grid { grid-template-columns: repeat(7, minmax(44px, 1fr)); gap: 4px; }
@@ -408,6 +435,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -ap
 			<a href="<?php echo esc_url( add_query_arg( 'postsforge_month', $next, $app_url ) ); ?>" aria-label="<?php esc_attr_e( 'Next month', 'postsforge' ); ?>">→</a>
 		</div>
 	</div>
+
+		<?php if ( $truncated ) : ?>
+	<p class="pf-notice" role="status">
+			<?php
+			/* translators: %d: maximum number of posts shown */
+			echo esc_html( sprintf( __( 'This month has more than %1$d posts, so only the first %2$d are shown. Use Posts → All Posts to see the rest.', 'postsforge' ), self::MAX_POSTS, self::MAX_POSTS ) );
+			?>
+	</p>
+	<?php endif; ?>
 
 	<div class="pf-legend">
 		<?php foreach ( $labels as $status => $label ) : ?>
@@ -510,7 +546,9 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -ap
 			}
 		});
 		input.addEventListener('blur', function () {
-			setTimeout(function () { if (!saving) input.remove(); }, 150);
+			// Disabling the input during a save also blurs it, so only remove it
+			// if it is still idle and not focused (a failed save refocuses it).
+			setTimeout(function () { if (!saving && document.activeElement !== input) input.remove(); }, 150);
 		});
 	});
 

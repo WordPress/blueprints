@@ -45,7 +45,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/seed-student-cv.php'; unlink( '/wordpress/seed-student-cv.php' );"
+			"code": "<?php try { require '/wordpress/seed-student-cv.php'; } finally { unlink( '/wordpress/seed-student-cv.php' ); }"
 		}
 	]
 }

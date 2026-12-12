@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Student CV — Editorial Paper",
-		"description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three switchable style variations.",
+		"description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.",
 		"author": "fellyph",
 		"categories": ["Website", "Personal", "Education"]
 	},
@@ -45,7 +45,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/seed-student-cv.php'; unlink( '/wordpress/seed-student-cv.php' );"
+			"code": "<?php try { require '/wordpress/seed-student-cv.php'; } finally { unlink( '/wordpress/seed-student-cv.php' ); }"
 		}
 	]
 }

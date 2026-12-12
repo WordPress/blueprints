@@ -8,11 +8,15 @@
 require_once '/wordpress/wp-load.php';
 
 $pattern_file = get_theme_file_path( 'patterns/cv-starter.php' );
-$cv_markup    = '';
-if ( file_exists( $pattern_file ) ) {
-	ob_start();
-	include $pattern_file;
-	$cv_markup = trim( ob_get_clean() );
+if ( ! is_readable( $pattern_file ) ) {
+	throw new RuntimeException( 'Cannot read patterns/cv-starter.php in the active theme.' );
+}
+
+ob_start();
+require $pattern_file;
+$cv_markup = trim( ob_get_clean() );
+if ( '' === $cv_markup ) {
+	throw new RuntimeException( 'The CV starter pattern produced no content.' );
 }
 
 $cv_page_id = wp_insert_post(
@@ -21,9 +25,13 @@ $cv_page_id = wp_insert_post(
 		'post_name'    => 'cv',
 		'post_status'  => 'publish',
 		'post_type'    => 'page',
-		'post_content' => $cv_markup,
-	)
+		'post_content' => wp_slash( $cv_markup ),
+	),
+	true
 );
+if ( is_wp_error( $cv_page_id ) ) {
+	throw new RuntimeException( $cv_page_id->get_error_message() );
+}
 
 $log_page_id = wp_insert_post(
 	array(
@@ -32,8 +40,12 @@ $log_page_id = wp_insert_post(
 		'post_status'  => 'publish',
 		'post_type'    => 'page',
 		'post_content' => '',
-	)
+	),
+	true
 );
+if ( is_wp_error( $log_page_id ) ) {
+	throw new RuntimeException( $log_page_id->get_error_message() );
+}
 
 $ml_term = term_exists( 'Machine Learning', 'category' );
 if ( ! $ml_term ) {
@@ -67,14 +79,10 @@ wp_insert_post(
 	)
 );
 
-if ( ! is_wp_error( $cv_page_id ) && $cv_page_id ) {
-	update_option( 'show_on_front', 'page' );
-	update_option( 'page_on_front', $cv_page_id );
-}
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $cv_page_id );
+update_option( 'page_for_posts', $log_page_id );
 
-if ( ! is_wp_error( $log_page_id ) && $log_page_id ) {
-	update_option( 'page_for_posts', $log_page_id );
-}
-
-update_option( 'permalink_structure', '/%postname%/' );
+global $wp_rewrite;
+$wp_rewrite->set_permalink_structure( '/%postname%/' );
 flush_rewrite_rules();

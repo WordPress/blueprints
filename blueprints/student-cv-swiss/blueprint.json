@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Student CV — Swiss Grid",
+		"description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
+		"author": "fellyph",
+		"categories": ["Website", "Personal", "Education"]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "resetData"
+		},
+		{
+			"step": "login"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Tomasz Kowalski",
+				"blogdescription": "M.Arch. Urban Systems & Sustainable Design"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "bundled",
+				"path": "./swiss-cv.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/seed-student-cv.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./seed.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/seed-student-cv.php'; unlink( '/wordpress/seed-student-cv.php' );"
+		}
+	]
+}

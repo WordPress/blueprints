@@ -125,6 +125,7 @@
 		"description": "Follow friends and consume their content in your WordPress",
 		"author": "Alex Kirk",
 		"categories": ["Apps", "Social"],
+		"source_url": "https://github.com/akirk/friends",
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/rss-reader/icon.png"
 	},
 	"blueprints/session-planner-for-wordcamps/blueprint.json": {

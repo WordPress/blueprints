@@ -60,6 +60,7 @@
 		"description": "Like Wikipedia, but private and just for your family. Each relative gets a page for their story and photos, with calendar and birthdays generated automatically. Compatible with other family tree apps via GEDCOM import/export.",
 		"author": "Alex Kirk",
 		"categories": ["Apps", "Productivity"],
+		"source_url": "https://github.com/akirk/family-wiki",
 		"icon": "dashicons-groups",
 		"icon_background": "linear-gradient(135deg, #11998e, #38ef7d)",
 		"icon_color": "#fff",

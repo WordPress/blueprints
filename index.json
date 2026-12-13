@@ -609,6 +609,45 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/showcase-plugin-with-media/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/student-cv-studio/blueprint.json": {
+    "title": "Student CV \u2014 Dark Studio",
+    "description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
+    "author": "fellyph",
+    "categories": [
+      "Website",
+      "Personal",
+      "Education"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot-mobile.jpg",
+    "featured": false
+  },
+  "blueprints/student-cv-editorial/blueprint.json": {
+    "title": "Student CV \u2014 Editorial Paper",
+    "description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.",
+    "author": "fellyph",
+    "categories": [
+      "Website",
+      "Personal",
+      "Education"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot-mobile.jpg",
+    "featured": false
+  },
+  "blueprints/student-cv-swiss/blueprint.json": {
+    "title": "Student CV \u2014 Swiss Grid",
+    "description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
+    "author": "fellyph",
+    "categories": [
+      "Website",
+      "Personal",
+      "Education"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot-mobile.jpg",
+    "featured": false
+  },
   "blueprints/stylish-press/blueprint.json": {
     "title": "Stylish Press",
     "description": "A Woo store with custom theme, content, and products.",

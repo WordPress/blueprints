@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Student CV — Dark Studio",
+		"title": "Student CV \u2014 Dark Studio",
 		"description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
 		"author": "fellyph",
 		"categories": ["Website", "Personal", "Education"]

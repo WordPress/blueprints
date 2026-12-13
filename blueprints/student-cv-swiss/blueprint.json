@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Student CV — Swiss Grid",
+		"title": "Student CV \u2014 Swiss Grid",
 		"description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
 		"author": "fellyph",
 		"categories": ["Website", "Personal", "Education"]

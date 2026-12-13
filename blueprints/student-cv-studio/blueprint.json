@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Student CV — Dark Studio",
+		"description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
+		"author": "fellyph",
+		"categories": ["Website", "Personal", "Education"]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "resetData"
+		},
+		{
+			"step": "login"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Priya Nair",
+				"blogdescription": "B.S. Data Science & Computational Media"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "bundled",
+				"path": "./studio-cv.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/seed-student-cv.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./seed.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php try { require '/wordpress/seed-student-cv.php'; } finally { unlink( '/wordpress/seed-student-cv.php' ); }"
+		}
+	]
+}

@@ -412,24 +412,24 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>Student CV — Dark Studio</h2>
 <p>A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-studio/screenshot.jpg" alt="Student CV — Dark Studio screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Student CV — Editorial Paper</h2>
 <p>A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-editorial/screenshot.jpg" alt="Student CV — Editorial Paper screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Student CV — Swiss Grid</h2>
 <p>A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-swiss/screenshot.jpg" alt="Student CV — Swiss Grid screenshot" width="400"></p>
 <br clear="all">
 

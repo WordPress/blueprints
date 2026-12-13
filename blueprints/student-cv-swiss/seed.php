@@ -51,9 +51,12 @@ $urban_term = term_exists( 'Urban Systems', 'category' );
 if ( ! $urban_term ) {
 	$urban_term = wp_insert_term( 'Urban Systems', 'category' );
 }
-$urban_cat = is_array( $urban_term ) ? (int) $urban_term['term_id'] : 1;
+if ( is_wp_error( $urban_term ) ) {
+	throw new RuntimeException( $urban_term->get_error_message() );
+}
+$urban_cat = (int) $urban_term['term_id'];
 
-wp_insert_post(
+$shade_post_id = wp_insert_post(
 	array(
 		'post_title'    => 'Measuring Street-Level Shade With Open LiDAR Datasets',
 		'post_name'     => 'measuring-street-level-shade',
@@ -63,10 +66,14 @@ wp_insert_post(
 		'post_category' => array( $urban_cat ),
 		'post_excerpt'  => 'A reproducible QGIS and Python workflow for turning municipal point clouds into walkable summer shade maps.',
 		'post_content'  => '<!-- wp:paragraph --><p>Municipal tree inventories rarely tell you where pedestrians actually have shade at 15:00 in July. Combining open airborne LiDAR with building footprints lets students compute hourly shadow persistence across an entire district in under twenty minutes.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>We published the QGIS processing model alongside our transit-stop audit so neighboring municipalities can reuse the script without commercial GIS licenses.</p><!-- /wp:paragraph -->',
-	)
+	),
+	true
 );
+if ( is_wp_error( $shade_post_id ) ) {
+	throw new RuntimeException( $shade_post_id->get_error_message() );
+}
 
-wp_insert_post(
+$timber_post_id = wp_insert_post(
 	array(
 		'post_title'    => 'Detailing Demountable Timber Connections for Narrow Urban Lots',
 		'post_name'     => 'demountable-timber-connections',
@@ -76,8 +83,12 @@ wp_insert_post(
 		'post_category' => array( $urban_cat ),
 		'post_excerpt'  => 'Studio notes on dry-jointed CLT floor cassettes, transport widths, and keeping assembly cranes off residential side streets.',
 		'post_content'  => '<!-- wp:paragraph --><p>Infill sites under seven meters wide penalize conventional formwork. Designing every timber cassette around standard delivery truck widths allowed dry-bolted assembly in four days with reversible fasteners for future reuse.</p><!-- /wp:paragraph -->',
-	)
+	),
+	true
 );
+if ( is_wp_error( $timber_post_id ) ) {
+	throw new RuntimeException( $timber_post_id->get_error_message() );
+}
 
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $cv_page_id );

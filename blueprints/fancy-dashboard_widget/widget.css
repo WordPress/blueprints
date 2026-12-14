@@ -1,0 +1,116 @@
+#fancy_dashboard_widget .inside {
+	container-type: inline-size;
+	margin: 0;
+	padding: 0 16px 16px;
+}
+
+#fancy_dashboard_widget ul,
+#fancy_dashboard_widget li,
+#fancy_dashboard_widget h3 {
+	margin: 0;
+}
+
+#fancy_dashboard_widget .site-stats {
+	display: grid;
+	padding: 6px 0 12px;
+}
+
+#fancy_dashboard_widget .site-stats :is(li, a) {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	min-height: 46px;
+	overflow-wrap: anywhere;
+}
+
+#fancy_dashboard_widget .site-stats a {
+	width: 100%;
+	border-radius: 4px;
+	text-decoration: none;
+}
+
+#fancy_dashboard_widget .site-stats a:is(:hover, :focus) {
+	background: #f6f7f7;
+	text-decoration: underline;
+}
+
+#fancy_dashboard_widget .dashicons {
+	flex: none;
+	padding: 6px;
+	border-radius: 6px;
+	background: #edf1ff;
+	color: #304bc4;
+}
+
+#fancy_dashboard_widget .dashicons-groups {
+	background: #e4f6ed;
+	color: #136b49;
+}
+
+#fancy_dashboard_widget .dashicons-admin-comments {
+	background: #f3ecff;
+	color: #7341ac;
+}
+
+#fancy_dashboard_widget strong {
+	margin-inline-start: auto;
+	color: #1e1e1e;
+	font-size: 17px;
+	font-variant-numeric: tabular-nums;
+}
+
+#fancy_dashboard_widget .recent-posts-header,
+#fancy_dashboard_widget .recent-posts li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 4px 12px;
+	padding-top: 12px;
+	overflow-wrap: anywhere;
+}
+
+#fancy_dashboard_widget .recent-posts-header {
+	align-items: center;
+	border-top: 1px solid #ddd;
+}
+
+#fancy_dashboard_widget .recent-posts li + li {
+	margin-top: 12px;
+	border-top: 1px solid #eee;
+}
+
+#fancy_dashboard_widget .recent-posts a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+#fancy_dashboard_widget time {
+	color: #50575e;
+}
+
+/* A desktop dashboard column can be narrower than the widget on a phone. */
+@container (min-width: 330px) {
+	#fancy_dashboard_widget .site-stats {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 6px;
+		padding: 16px 0;
+	}
+
+	#fancy_dashboard_widget .site-stats :is(li, a) {
+		flex-direction: column;
+		gap: 4px;
+		text-align: center;
+	}
+
+	#fancy_dashboard_widget strong {
+		order: 1;
+		margin: 0;
+		font-size: 20px;
+	}
+
+	#fancy_dashboard_widget .site-stats span:not(.dashicons) {
+		order: 2;
+	}
+}

@@ -1,33 +1,18 @@
-# Showcase custom plugin from own server with media files and custom theme
+# Popup field guide
 
-➡ Custom theme is customized child theme of twentytwentyfour
+Open the demo and select **Open a popup** or the mountain photo. Both use the same CSS selector, `.open-demo`. Close the dialog with Escape or the close button.
 
-### Installing theme
+- **Hover** over the hint button with a pointer. Move away to dismiss the hint.
+- **Wait** 15 seconds after the page loads to see a fixed banner. Dismiss it before trying the next popup.
+- **Open a note** and scroll. Compare the attached note with the fixed banner and the modal dialog.
+- **Go to photo** to bring the forest into view. The scroll trigger fires once per page load.
 
-Custom child theme is zipped and installed as [URLReference](https://wordpress.github.io/wordpress-playground/blueprints/steps/resources#urlreference) with
-[InstallTheme](https://wordpress.github.io/wordpress-playground/blueprints/steps#InstallThemeStep) step.
+Use **Edit Page** in the WordPress toolbar to change a popup block, save the page and test the result. The guide includes examples of customizing the close button in JavaScript and PHP.
 
-### Installing plugin
+## How the Blueprint works
 
-Plugin is installed from _WordPress.org_ repository. If your plugin is not (yet) there, you could self-host it and install it as [URLReference](https://wordpress.github.io/wordpress-playground/blueprints/steps/resources#urlreference) resource.
-
-### Importing media files into file system
-
-Here, the [unzip](https://wordpress.github.io/wordpress-playground/blueprints/steps#UnzipStep) step is used:
-zip all the folders in upload folder and in unzip step unpack them to respective path `/site-slug/wp-content/uploads`, where slug
-is the custom slug if given, e.g. for `site-slug=mysite` in URL query, path would be `/site-mysite/wp-content/uploads`. If custom slug is not given, replace site-slug
-with `wordpress`. In this example, all media content from 2024 year is packed as 2024 folder in _.zip_ file, just as it appears in WordPress content directory.
-
-### Setting defaults
-
-`setSiteOptions` step is used to set home page and other default WP options, and `landingPage` json property is used to start on front page instead of admin.
-In your example, you would replace `page_on_front` option with page ID which is front page (if you have front page and not blog list as homepage).
-
-### Transfering content
-
-> For transferring content, WXR file is used. The same could be probably achieved with sql dump and runsql step.
-
-After exporting WXR from standard WordPress installation, URL-s in file have to be adjusted. For example, do search-replace to replace
-`https://myserver.com/` into `/`, which is the url root in playground.
-
-If sql export-import is used, I propose similarly to use wp-cli search-replace command with export option to do same url string replacement.
+1. Install MakeITeasy Popup and MakeITeasy Back to Top from WordPress.org. Install Twenty Twenty-Four and activate its [bundled child theme](assets/twentytwentyfour-child.zip).
+2. Extract [the media archive](assets/2024.zip) into `/wordpress/wp-content/uploads`. Keep the year and month directories intact so the file paths match the WordPress export.
+3. Replace the child theme’s front-page template in Playground so the guide supplies its own heading. Load [the guide stylesheet](assets/guide.css) as the theme’s custom CSS.
+4. Copy the [WordPress export](assets/makeiteasypopupblock.WordPress.2024-06-20.xml) to Playground’s temporary filesystem. Resolve image sources against the current site’s uploads URL before importing the file with `importWxr`. This lets the front end and block editor use the same media.
+5. Find the imported page by its slug, `popup-field-guide`, and set it as the static front page. The importer can assign different IDs on different installations.

@@ -26,7 +26,7 @@
 >
 
 <channel>
-	<title>MakeITeasy popup block</title>
+	<title>Popup field guide</title>
 	<link>/</link>
 	<description>Block demo</description>
 	<pubDate>Mon, 23 Sep 2024 10:43:00 +0000</pubDate>
@@ -35,7 +35,7 @@
 	<wp:base_site_url>/</wp:base_site_url>
 	<wp:base_blog_url>/</wp:base_blog_url>
 
-		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[generatepress]]></wp:author_login><wp:author_email><![CDATA[lovro@makeiteasy.hr]]></wp:author_email><wp:author_display_name><![CDATA[generatepress]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+		<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[generatepress]]></wp:author_login><wp:author_email><![CDATA[author@example.org]]></wp:author_email><wp:author_display_name><![CDATA[generatepress]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
 
 		<wp:category>
 		<wp:term_id>1</wp:term_id>
@@ -90,369 +90,258 @@
 
 <image>
 	<url>/wp-content/uploads/2024/06/temporary-logo-150x150.png</url>
-	<title>MakeITeasy popup block</title>
+	<title>Popup field guide</title>
 	<link>/</link>
 	<width>32</width>
 	<height>32</height>
 </image> 
 
 		<item>
-		<title><![CDATA[makeITeasy popup]]></title>
+		<title><![CDATA[Popup field guide]]></title>
 		<link>/</link>
 		<pubDate>Fri, 22 Dec 2023 23:34:51 +0000</pubDate>
 		<dc:creator><![CDATA[generatepress]]></dc:creator>
 		<guid isPermaLink="false">/?page_id=2</guid>
 		<description></description>
-		<content:encoded><![CDATA[<!-- wp:paragraph {"dropCap":true} -->
-<p class="has-drop-cap">Introducing the <strong>makeITeasy popup</strong>, an innovative block designed to enhance your content creation experience by seamlessly integrating a versatile popup solution directly into the editor.</p>
-<!-- /wp:paragraph -->
+		<content:encoded><![CDATA[<!-- wp:html -->
+<nav class="guide-nav" aria-label="Field guide">
+  <a class="guide-home" href="#guide"><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2" y="9" width="25" height="21" rx="3"/><rect x="9" y="2" width="25" height="21" rx="3" fill="var(--guide-accent)"/><path d="M9 9h25"/></svg>Block Workshop</a>
+  <a href="#triggers">Triggers</a>
+  <a href="#behavior">Behavior</a>
+  <a href="#editor">Editor</a>
+  <a href="#code">Code</a>
+</nav>
+<!-- /wp:html -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"finger","style":{"typography":{"fontSize":"4.3rem"}}} -->
-<p class="finger" style="font-size:4.3rem">☞</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"guide-hero"} -->
+<div class="wp-block-group guide-hero"><!-- wp:group {"className":"guide-intro"} -->
+<div class="wp-block-group guide-intro"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading" id="guide">Popup<br><em>field guide</em></h1>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Please scroll slowly through the page to experience all the interactive popups which have been set to demo this neat block. And off course, it will be open source, in the wordpress.org directory!</p>
+<p>Try four ways to open a popup, then change how each one works in the WordPress block editor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<button type="button" id="open-click-popup" class="open-demo guide-primary" aria-haspopup="dialog">Open a popup <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<button class="guide-window open-demo" type="button" aria-label="Open the mountain photo popup" aria-haspopup="dialog">
+  <span class="guide-titlebar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="/wp-content/uploads/2024/05/bailey-zindel-NRQV-hBF10M-unsplash-1536x1025.jpg" width="1536" height="1025" alt="Sunset between two peaks above a forested river"/>
+  <svg class="guide-pointer" viewBox="0 0 105 122" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"><path d="M29 32 99 68 70 77 91 108 74 119 53 87 34 110Z" fill="var(--guide-paper)"/><path d="m8 10 9 10M3 40l12-3M39 4l-3 13"/></svg>
+</button>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:makeiteasy/popup {"openType":"on click","openSelector":".open-demo","closeButtonPosition":"beside","accessibleDialogLabel":"Click trigger","anchor":"guide-click"} -->
+<div aria-hidden="true" data-open-type="on click" data-open-selector=".open-demo" data-opening-time="0s" data-waiting-after-closing="-1s" data-exit-intent-delay="0" data-show-again-in="0" id="guide-click" class="wp-block-makeiteasy-popup open-on-click popup-floating popup-modal makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-guide-click="true"><div role="dialog" aria-modal="true" aria-label="Click trigger" class=" makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You opened a modal</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The buttons and the photo share the selector <code>.open-demo</code>. Try scrolling the page behind it, then press Escape or use the close button.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2024/05/hendrik-cornelissen-qrcOR33ErA-unsplash-768x465.jpg" alt="A mountain stream running through a pine forest"/></figure>
+<!-- /wp:image --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-click="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
+<!-- /wp:makeiteasy/popup -->
+
+<!-- wp:group {"className":"guide-section"} -->
+<div class="wp-block-group guide-section"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="triggers">Popup triggers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"guide-rows"} -->
+<div class="wp-block-group guide-rows"><!-- wp:group {"className":"guide-row"} -->
+<div class="wp-block-group guide-row"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Click</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Press the button or use Enter to open the dialog.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<button type="button" class="open-demo" aria-haspopup="dialog">Try a click</button>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"guide-row"} -->
+<div class="wp-block-group guide-row"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Hover</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Move the pointer over the button for a hint. Keep essential information available without hovering.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<button type="button" id="open-hover-popup" aria-haspopup="dialog">Hover here</button>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"guide-row"} -->
+<div class="wp-block-group guide-row"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Timer</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A banner appears 15 seconds after the page loads. Close it to try another example.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:quote {"fontSize":"medium"} -->
-<blockquote class="wp-block-quote has-medium-font-size"><!-- wp:paragraph -->
-<p>This user-friendly block empowers you to create <strong>engaging popups</strong> with customizable content, styles, and triggers, all within the familiar Gutenberg editor interface. Whether you want to highlight <strong>special offers</strong>, <strong>gather email subscriptions</strong>, or <strong>display important announcements</strong>, the makeITeasy popup provides a powerful and intuitive solution, allowing you to captivate your audience's attention without leaving the editor. Elevate your website's interactivity and functionality effortlessly with WP Popup Block.</p>
-<!-- /wp:paragraph --></blockquote>
-<!-- /wp:quote -->
+<!-- wp:group {"className":"guide-row"} -->
+<div class="wp-block-group guide-row"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Scroll</h3>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>You will in no time create beautiful popups, possibilities will inspire you like these images of nature. </p>
+<p>Bring the forest photo into view to open a popup once per page load.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}}}} -->
-<div class="wp-block-column" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:image {"id":280,"sizeSlug":"full","linkDestination":"none","className":"is-style-rounded"} -->
-<figure class="wp-block-image size-full is-style-rounded"><img src="/wp-content/uploads/2024/05/bailey-zindel-NRQV-hBF10M-unsplash.jpg" alt="" class="wp-image-280"/><figcaption class="wp-element-caption">Photo by <a href="https://unsplash.com/@baileyzindel?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Bailey Zindel</a> on <a href="https://unsplash.com/photos/body-of-water-surrounded-by-trees-NRQV-hBF10M?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Unsplash</a></figcaption></figure>
+<!-- wp:paragraph -->
+<p><a href="#forest">Go to photo</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:makeiteasy/popup {"openType":"on hover","openSelector":"#open-hover-popup","waitingAfterClosing":"0.5s","modalityType":"modeless","closeButtonPosition":"beside","accessibleDialogLabel":"Hover trigger","anchor":"guide-hover"} -->
+<div data-open-type="on hover" data-open-selector="#open-hover-popup" data-opening-time="0s" data-waiting-after-closing="0.5s" data-exit-intent-delay="0" data-show-again-in="0" id="guide-hover" class="wp-block-makeiteasy-popup open-on-hover popup-floating popup-modeless makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1"><div role="dialog" aria-modal="false" aria-label="Hover trigger" class=" makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">A hint on hover</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Move the pointer away to close this hint. Touch and keyboard users need another way to reach the same information.</p>
+<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-hover="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
+<!-- /wp:makeiteasy/popup -->
+
+<!-- wp:makeiteasy/popup {"openingTime":"15s","layoutType":"fixed","modalityType":"modeless","fixedPopupPosition":"top","closeButtonPosition":"beside","accessibleDialogLabel":"Timer trigger","anchor":"guide-timer"} -->
+<div data-open-type="on timer" data-opening-time="15s" data-waiting-after-closing="-1s" data-exit-intent-delay="0" data-show-again-in="0" id="guide-timer" class="wp-block-makeiteasy-popup open-on-timer popup-floating popup-fixed popup-modeless position-top makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1"><div role="dialog" aria-modal="false" aria-label="Timer trigger" class=" makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:paragraph -->
+<p><strong>15 seconds have passed.</strong> Close this timed banner to try another popup.</p>
+<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-timer="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
+<!-- /wp:makeiteasy/popup -->
+
+<!-- wp:group {"className":"guide-section"} -->
+<div class="wp-block-group guide-section"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="behavior">Modal or modeless?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"guide-copy"} -->
+<div class="wp-block-group guide-copy"><!-- wp:paragraph -->
+<p>A <strong>modal</strong> holds your attention until you close it. A <strong>modeless</strong> popup lets you keep using the page. Open this note and scroll to see how it stays attached to its button.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<button type="button" id="open-note" aria-haspopup="dialog">Open a note</button>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:makeiteasy/popup {"openType":"on click","openSelector":"#open-note","layoutType":"attached","modalityType":"modeless","attachedBaseElement":"#open-note","closeButtonPosition":"beside","accessibleDialogLabel":"Attached note","anchor":"guide-attached"} -->
+<div data-open-type="on click" data-open-selector="#open-note" data-opening-time="0s" data-waiting-after-closing="-1s" data-exit-intent-delay="0" data-attached-base-element="#open-note" data-show-again-in="0" id="guide-attached" class="wp-block-makeiteasy-popup open-on-click popup-attached popup-modeless makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1"><div role="dialog" aria-modal="false" aria-label="Attached note" class=" makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">An attached note</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This block follows the button. The timed banner stays fixed to the screen.</p>
+<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-attached="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
+<!-- /wp:makeiteasy/popup -->
+
+<!-- wp:group {"className":"guide-forest"} -->
+<div class="wp-block-group guide-forest"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="forest">The scroll trigger</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"open-on-image"} -->
+<figure class="wp-block-image size-full open-on-image"><img src="/wp-content/uploads/2024/05/johannes-plenio-RwHv7LgeC7s-unsplash-1024x683.jpg" alt="Sunlight through tall trees on a forest path"/></figure>
 <!-- /wp:image --></div>
-<!-- /wp:column -->
+<!-- /wp:group -->
 
-<!-- wp:column {"width":"50.3%","style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}}}} -->
-<div class="wp-block-column" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;flex-basis:50.3%"><!-- wp:image {"id":281,"scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-rounded"} -->
-<figure class="wp-block-image size-full is-style-rounded"><img src="/wp-content/uploads/2024/05/hendrik-cornelissen-qrcOR33ErA-unsplash.jpg" alt="" class="wp-image-281" style="object-fit:cover"/><figcaption class="wp-element-caption">Photo by <a href="https://unsplash.com/@the_bracketeer?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Hendrik Cornelissen</a> on <a href="https://unsplash.com/photos/time-lapse-photography-of-river--qrcOR33ErA?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Unsplash</a></figcaption></figure>
+<!-- wp:makeiteasy/popup {"openType":"on scroll","openSelector":".open-on-image","closeButtonPosition":"beside","accessibleDialogLabel":"Scroll trigger","anchor":"guide-scroll"} -->
+<div aria-hidden="true" data-open-type="on scroll" data-open-selector=".open-on-image" data-opening-time="0s" data-waiting-after-closing="-1s" data-exit-intent-delay="0" data-show-again-in="0" id="guide-scroll" class="wp-block-makeiteasy-popup open-on-scroll popup-floating popup-modal makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-guide-scroll="true"><div role="dialog" aria-modal="true" aria-label="Scroll trigger" class=" makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">The forest came into view</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The scroll trigger watches the image block with the class <code>open-on-image</code>. In the editor, change the selector to another block’s class and test where the popup opens.</p>
+<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-scroll="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
+<!-- /wp:makeiteasy/popup -->
+
+<!-- wp:group {"className":"guide-section"} -->
+<div class="wp-block-group guide-section"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="editor">Try the editor</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"guide-copy"} -->
+<div class="wp-block-group guide-copy"><!-- wp:paragraph -->
+<p>Choose <strong>Edit Page</strong> in the WordPress toolbar. Open the popup controls and show the popup blocks. If the shortcut is hidden, look in the editor’s three-dot menu under Plugins.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2024/06/image.png" alt="Popup controls in the editor toolbar, beside the save button"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Select the click popup in List View. Change its heading, save the page and open the popup again to see your edit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To pause an example without deleting its content, turn off <strong>Popup is enabled</strong> in the block settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2024/05/image.png" alt="The enabled switch in the popup block settings"/></figure>
 <!-- /wp:image --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Types of popup activation:</h2>
+<!-- wp:group {"className":"guide-section"} -->
+<div class="wp-block-group guide-section"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="code">Inside the code</h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|10"}}}} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"width":"25%","style":{"color":{"gradient":"linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%)"},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-column has-background" style="background:linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%);padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);flex-basis:25%"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">On timer. </h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>The popup will open after 15 seconds of looking at this page.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"25%","style":{"color":{"gradient":"linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%)"},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-column has-background" style="background:linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%);padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);flex-basis:25%"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">On click.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Click<button id="open-click-popup" tabindex="0" style="font: 500 normal var(--wp--preset--font-size--small) var(--wp--preset--font-family--body); background: var(--wp--preset--color--contrast-2); border: none; border-radius: 100px; color: var(--wp--preset--color--base); padding: 0.3rem 0.6rem; margin: 0 0.3em; cursor: pointer;">this button</button>to open popup</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"25%","style":{"color":{"gradient":"linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%)"},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-column has-background" style="background:linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%);padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);flex-basis:25%"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">On scroll. </h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Scroll down to image element to open popup.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"25%","style":{"color":{"gradient":"linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%)"},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-column has-background" style="background:linear-gradient(180deg,rgb(238,238,238) 0%,rgb(219,171,136) 100%);padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);flex-basis:25%"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">On hover. </h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Hovering over element opens popup.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"style":{"spacing":{"padding":{"left":"1.2rem","right":"1.2rem","top":"0.6rem","bottom":"0.6rem"}}}} -->
-<div class="wp-block-button" id="open-hover-popup"><a class="wp-block-button__link wp-element-button" style="padding-top:0.6rem;padding-right:1.2rem;padding-bottom:0.6rem;padding-left:1.2rem">Hover over me!</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:makeiteasy/popup {"openType":"on timer","openingTime":"15s","closeButtonPosition":"beside","style":{"shadow":"var:preset|shadow|natural","spacing":{"blockGap":"var:preset|spacing|10"}},"backgroundColor":"base-2","layout":{"type":"constrained","contentSize":""}} -->
-<div aria-hidden="true" data-opening-time="15s" data-waiting-after-closing="-1s" data-show-again-in="0" id="x9rmsitqev" class="wp-block-makeiteasy-popup open-on-timer popup-floating popup-modal makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-x9rmsitqev="true"><div role="dialog" aria-modal="true" class="has-base-2-background-color has-background makeiteasy-popup-wrapper" style="box-shadow:var(--wp--preset--shadow--natural)"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">This popup opens after 15 seconds.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Popups that open after a certain time are useful for capturing user attention at strategic moments. They can serve purposes such as displaying important announcements, promoting special offers, encouraging newsletter sign-ups, or providing reminders and feedback requests.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>This timed approach can help ensure that users have had time to engage with the main content before being prompted with additional information or actions.</p>
-<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-x9rmsitqev="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:makeiteasy/popup {"openType":"on click","openSelector":"#open-click-popup","openingTime":"1s","closeButtonPosition":"beside","style":{"color":{"background":"#b4f4cf"},"shadow":"var:preset|shadow|natural","spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"constrained","contentSize":""}} -->
-<div aria-hidden="true" data-open-selector="#open-click-popup" data-opening-time="1s" data-waiting-after-closing="-1s" data-show-again-in="0" id="x9rrsitqev" class="wp-block-makeiteasy-popup open-on-click popup-floating popup-modal makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-x9rrsitqev="true"><div role="dialog" aria-modal="true" class="has-background makeiteasy-popup-wrapper" style="background-color:#b4f4cf;box-shadow:var(--wp--preset--shadow--natural)"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">This popup opens on click.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Opening a popup by clicking on an element on a web page is useful because it enhances user experience by providing additional information or functionality without navigating away from the current page. </p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>This can be beneficial for displaying detailed content, forms, or interactive elements in a convenient and focused manner, improving user engagement and efficiency.</p>
-<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-x9rrsitqev="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:makeiteasy/popup {"openType":"on hover","openSelector":"#open-hover-popup","waitingAfterClosing":"0.5s","modalityType":"modeless","style":{"spacing":{"blockGap":"var:preset|spacing|10"},"color":{"background":"#f2efaa"},"shadow":"var:preset|shadow|natural"}} -->
-<div data-open-selector="#open-hover-popup" data-opening-time="5s" data-waiting-after-closing="0.5s" data-show-again-in="0" id="hey1xtnw84w" class="wp-block-makeiteasy-popup open-on-hover popup-floating popup-modeless makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-hey1xtnw84w="true"><div role="dialog" aria-modal="false" class="has-above-close has-background makeiteasy-popup-wrapper" style="background-color:#f2efaa;box-shadow:var(--wp--preset--shadow--natural)"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">This popup opens when hovered.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Opening a popup on hover is useful for providing immediate, context-sensitive information or tooltips without requiring a click. However, keep in mind that using such popups is not accessible, so try using them only to convey not very important information. </p>
-<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-hey1xtnw84w="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Popups modality</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>So far, you've seen only modal popups. However, modeless popups also exist.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:quote {"fontSize":"medium"} -->
-<blockquote class="wp-block-quote has-medium-font-size"><!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Modal popup</strong>:<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>page is not scrollable</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>interaction with elements on page is not possible</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"style":{"spacing":{"margin":{"top":"var:preset|spacing|10"}}}} -->
-<li style="margin-top:var(--wp--preset--spacing--10)"><strong>Modeless popup</strong>:<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>page can be scrolled</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>interaction with other elements on page is possible</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></blockquote>
-<!-- /wp:quote -->
-
-<!-- wp:paragraph {"className":"modeless-open-paragraph boxed","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"gradient":"gradient-1"} -->
-<p class="modeless-open-paragraph boxed has-gradient-1-gradient-background has-background" style="margin-bottom:var(--wp--preset--spacing--20)">Clicking on this paragraph, a popup will open below it, which is modeless and will not block site interactivity. If there is not enough space below, popup will jump above. Try scrolling until popup does not fit below anymore.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:makeiteasy/popup {"openType":"on click","openSelector":".modeless-open-paragraph","layoutType":"attached","modalityType":"modeless","attachedBaseElement":".modeless-open-paragraph","hasCloseButton":false,"closeButtonPosition":"beside","style":{"color":{"background":"#cde3c2"},"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"constrained","justifyContent":"center"}} -->
-<div data-open-selector=".modeless-open-paragraph" data-opening-time="5s" data-waiting-after-closing="-1s" data-attached-base-element=".modeless-open-paragraph" data-show-again-in="0" id="hovffr1bww" class="wp-block-makeiteasy-popup open-on-click popup-attached popup-modeless makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-hovffr1bww="true"><div role="dialog" aria-modal="false" class="has-background makeiteasy-popup-wrapper" style="background-color:#cde3c2"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3,"style":{"typography":{"fontSize":"1.2rem"}}} -->
-<h3 class="wp-block-heading" style="font-size:1.2rem">A modeless popup.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Popup does not have to have close button, clicking outside closes it.</p>
-<!-- /wp:paragraph --></div></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:paragraph -->
-<p>If this features are not enough to convince you to use this block, scroll to read more. Popups can be turned on and off in admin. There is a switch "Popup is enabled" </p>
-<!-- /wp:paragraph -->
-
-<!-- wp:image {"id":534,"sizeSlug":"full","linkDestination":"none","align":"center"} -->
-<figure class="wp-block-image aligncenter size-full"><img src="/wp-content/uploads/2024/05/image.png" alt="" class="wp-image-534"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:paragraph -->
-<p id="open-band-popup">Popup can also open as horizontal or vertical band. It should open just now at the top of page.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:makeiteasy/popup {"openSelector":"#open-band-popup","layoutType":"fixed","modalityType":"modeless","fixedPopupPosition":"top","closeButtonPosition":"beside","gradient":"gradient-2"} -->
-<div data-open-selector="#open-band-popup" data-opening-time="5s" data-waiting-after-closing="-1s" data-show-again-in="0" id="o21tpqgrl6" class="wp-block-makeiteasy-popup open-on-scroll popup-floating popup-fixed popup-modeless position-top makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1"><div role="dialog" aria-modal="false" class="has-gradient-2-gradient-background has-background makeiteasy-popup-wrapper"><div class="makeiteasy-popup-content-wrapper"><!-- wp:paragraph -->
-<p>This bar is also popup you can often see on web pages </p>
-<!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-o21tpqgrl6="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">User Features</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Now, I invite you to check admin part, because this is the point of blocks – having easy editing experience. The best way would be to open this page in the admin: click on "Edit Page" in the admin toolbar. You can as well open it in new tab, in order not to loose reading position in this text.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Once in admin, you will notice a lot of popup blocks which may introduce clutter into your editing experience. Don't worry! There is a button in the editor which opens sidebar where you can control whether all these popups are visible.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:image {"id":591,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2024/06/image.png" alt="" class="wp-image-591"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:paragraph -->
-<p>Once opened, you can toggle to show the popups or hide them from UI, making admin side more similar to what your visitors will see in the front when popups are not activated. However, to edit popups and their content, this toggle must be enabled.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>If you accidentally or by purpose removed (unpinned) this button, you can still show this sidebar by clicking "Options" (three dots) and choosing "Show popup control" under Plugins section.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:image {"id":594,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2024/06/image-1.png" alt="" class="wp-image-594"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:paragraph {"style":{"color":{"gradient":"linear-gradient(180deg,rgb(254,254,254) 0%,rgb(234,202,185) 100%)"}}} -->
-<p class="has-background" style="background:linear-gradient(180deg,rgb(254,254,254) 0%,rgb(234,202,185) 100%)">And here is the image, which, when scrolled to and when shown whole on the screen, will trigger popup.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:image {"id":390,"sizeSlug":"large","linkDestination":"none","className":"open-on-image is-style-rounded"} -->
-<figure class="wp-block-image size-large open-on-image is-style-rounded"><img src="/wp-content/uploads/2024/05/johannes-plenio-RwHv7LgeC7s-unsplash-1024x683.jpg" alt="" class="wp-image-390"/><figcaption class="wp-element-caption">Photo by <a href="https://unsplash.com/@jplenio?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Johannes Plenio</a> on <a href="https://unsplash.com/photos/forest-heat-by-sunbeam-RwHv7LgeC7s?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Unsplash</a></figcaption></figure>
-<!-- /wp:image -->
-
-<!-- wp:makeiteasy/popup {"openSelector":".open-on-image","style":{"spacing":{"blockGap":"var:preset|spacing|10"},"shadow":"var:preset|shadow|natural"},"gradient":"gradient-1"} -->
-<div aria-hidden="true" data-open-selector=".open-on-image" data-opening-time="5s" data-waiting-after-closing="-1s" data-show-again-in="0" id="hey1xtn84w" class="wp-block-makeiteasy-popup open-on-scroll popup-floating popup-modal makeiteasy-popup-outermost"><div class="makeiteasy-popup-overlay" tabindex="-1" data-micromodal-close-hey1xtn84w="true"><div role="dialog" aria-modal="true" class="has-above-close has-gradient-1-gradient-background has-background makeiteasy-popup-wrapper" style="box-shadow:var(--wp--preset--shadow--natural)"><div class="makeiteasy-popup-content-wrapper"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">This popup opens when scrolled to image.</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>This is a little longer popup to showcase possibilities of popup - it can have any block inside, including images, videos, etc.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:embed {"url":"https://www.youtube.com/watch?v=IUN664s7N-c","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
-<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-https://www.youtube.com/watch?v=IUN664s7N-c
-</div></figure>
-<!-- /wp:embed --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-hey1xtn84w="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
-<!-- /wp:makeiteasy/popup -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Developer Features</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>This block is planned to be extensible, so with time, more filters and actions will be added. Currently, there is only one javascript filter:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:preformatted {"backgroundColor":"base-2"} -->
-<pre class="wp-block-preformatted has-base-2-background-color has-background">makeiteasy/popup/closeButtonIconElement</pre>
-<!-- /wp:preformatted -->
-
-<!-- wp:paragraph -->
-<p>You can customize close icon in javascript by using following two ways:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">1. using javascript filter</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p> (@wordpress/scripts dependency is needed):</p>
+<!-- wp:group {"className":"guide-copy"} -->
+<div class="wp-block-group guide-copy"><!-- wp:paragraph -->
+<p>The child theme changes the close icon with a JavaScript filter. This example returns a React component from the filter in the block editor.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->
-<pre class="wp-block-code"><code>import { ReactComponent as CloseIcon } from '../assets/close-x.svg';
-
-addFilter( 'makeiteasy-closeButtonIcon', 'makeiteasy/makeiteasy-popup/close-icon', () =&gt; (&lt;CloseIcon /&gt;) );</code></pre>
+<pre class="wp-block-code"><code>wp.hooks.addFilter(
+    'makeiteasy-closeButtonIcon',
+    'workshop/close-icon',
+    () =&gt; () =&gt; wp.element.createElement(
+        'span', { 'aria-hidden': true }, '×'
+    )
+);</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph -->
-<p>Where close-x.svg is svg file of close button image. Take care that svg file does not have any malicious javascript. The best is that it doesn't have any javascript embedded at all. If you don't know how to check, don't take svg files from unreliable sources.</p>
+<p>Changing saved markup can cause validation errors in existing blocks. To change only the front end, use the PHP render filter instead. This example adds a class to the close button so you can style it with CSS.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p>Do note that if you customize a close button in this way, it will affect all blocks and if blocks are already present in pages/posts on those you will get message "This block contains unexpected or invalid content.", with option to repair block with button "Attempt block recovery", which will repair block, replacing the old close button with new one.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:paragraph -->
-<p>In fact, close button on this demo page has been customized using javascript filter. This is how default close button looks:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:image {"id":661,"width":"34px","height":"auto","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full is-resized"><img src="/wp-content/uploads/2024/06/close-x-1.png" alt="" class="wp-image-661" style="width:34px;height:auto"/></figure>
-<!-- /wp:image --></div>
+<!-- wp:code -->
+<pre class="wp-block-code"><code>add_filter( 'render_block_makeiteasy/popup', function ( $html ) {
+    $tags = new WP_HTML_Tag_Processor( $html );
+    if ( $tags-&gt;next_tag( array( 'class_name' =&gt; 'makeiteasy-popup-close' ) ) ) {
+        $tags-&gt;add_class( 'guide-close' );
+    }
+    return $tags-&gt;get_updated_html();
+} );</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph -->
-<p>You can also customize icon in another way, using PHP.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading" id="hovertext">2. using PHP</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>You can also change close button using PHP code, here is an example:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:code {"fontSize":"small"} -->
-<pre class="wp-block-code has-small-font-size"><code>add_action( 'render_block_makeiteasy/popup', function($content) {
-  $svg = file_get_contents( __DIR__ . '/path_to_file/close-button-dark.svg' );
-  return preg_replace(
-    '~(&lt;button.*class="makeiteasy-popup-close".*?&gt;).*(&lt;/button&gt;)~m',
-    "$1$svg$2",
-    $content
-    );
-} );</code></pre>
-<!-- /wp:code -->
-
-<!-- wp:paragraph -->
-<p>In this case, close icon is changed when rendering and there is no problem with block editor complaining about block being broken. However, change in this case will be visible only on front end and block in the editor will not look the same as on front.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"style":{"color":{"background":"#e1ede1"}}} -->
-<p class="has-background" style="background-color:#e1ede1">Note:<br>When wordpress HTML API (WP_HTML_Processor) becomes more developed to include replacing nodes, it will be also possible to do this using that tool.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Current limitations and plans</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>This plugin is submitted to wordpress.org repository, review is awaited and it should be soon. Upon approval, source code will be published both in SVN and on github repositories.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>If you would like to use this plugin sooner on your site, or you have suggestions or requests, write to me at <a href="mailto:lovro@makeiteasy.hr">lovro@makeiteasy.hr</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Due to limitations of micromodal javascript library used for popups, only one popup can be simultaneously present on page. This is planned to be fixed, by not using micromodal for non-modal popups.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>I plan to move from micromodal.js to native <code>&lt;dialog&gt;</code> element, because it is widely available since 2022 and offers better accessibility. Migration will be done seamlessly, users with current version will be able to switch without issues.</p>
-<!-- /wp:paragraph -->]]></content:encoded>
+<!-- wp:group {"className":"guide-credits"} -->
+<div class="wp-block-group guide-credits"><!-- wp:paragraph -->
+<p>Photography by <a href="https://unsplash.com/@baileyzindel">Bailey Zindel</a>, <a href="https://unsplash.com/@the_bracketeer">Hendrik Cornelissen</a> and <a href="https://unsplash.com/@jplenio">Johannes Plenio</a> on Unsplash.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>2</wp:post_id>
 		<wp:post_date><![CDATA[2023-12-22 23:34:51]]></wp:post_date>
@@ -461,7 +350,7 @@ addFilter( 'makeiteasy-closeButtonIcon', 'makeiteasy/makeiteasy-popup/close-icon
 		<wp:post_modified_gmt><![CDATA[2024-09-23 10:42:26]]></wp:post_modified_gmt>
 		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
 		<wp:ping_status><![CDATA[open]]></wp:ping_status>
-		<wp:post_name><![CDATA[sample-page]]></wp:post_name>
+		<wp:post_name><![CDATA[popup-field-guide]]></wp:post_name>
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>0</wp:post_parent>
 		<wp:menu_order>0</wp:menu_order>
@@ -475,14 +364,6 @@ addFilter( 'makeiteasy-closeButtonIcon', 'makeiteasy/makeiteasy-popup/close-icon
 							<wp:postmeta>
 		<wp:meta_key><![CDATA[_edit_last]]></wp:meta_key>
 		<wp:meta_value><![CDATA[1]]></wp:meta_value>
-		</wp:postmeta>
-							<wp:postmeta>
-		<wp:meta_key><![CDATA[_oembed_39cd9e5dc1551b00c44aa218199fa818]]></wp:meta_key>
-		<wp:meta_value><![CDATA[<iframe title="The Breathtaking Beauty of Nature | HD" width="500" height="281" src="https://www.youtube.com/embed/IUN664s7N-c?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>]]></wp:meta_value>
-		</wp:postmeta>
-							<wp:postmeta>
-		<wp:meta_key><![CDATA[_oembed_time_39cd9e5dc1551b00c44aa218199fa818]]></wp:meta_key>
-		<wp:meta_value><![CDATA[1727088165]]></wp:meta_value>
 		</wp:postmeta>
 							</item>
 					<item>

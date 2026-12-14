@@ -12,8 +12,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2><strong>Coffee Shop</strong></h2>
 <p>A stylish WooCommerce coffee shop storefront with custom theme, products, and content.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/brewcommerce/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/49ec479bc669a754d3e9e10269ff1e9fde88df95/blueprints/brewcommerce/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/49ec479bc669a754d3e9e10269ff1e9fde88df95/blueprints/brewcommerce/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/brewcommerce/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/brewcommerce/screenshot.jpg" alt="Coffee Shop screenshot" width="400"></p>
 <br clear="all">
 

@@ -19,8 +19,8 @@
       "WooCommerce",
       "Store"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/e3183200f04bac17b650ef303be934a0be5fe957/blueprints/brewcommerce/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/brewcommerce/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot-mobile.jpg",
     "featured": true
   },
   "blueprints/friends-cors/blueprint.json": {

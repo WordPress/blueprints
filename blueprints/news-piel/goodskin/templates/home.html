@@ -1,0 +1,60 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"frame"} -->
+<main class="wp-block-group frame">
+	<!-- wp:query {"queryId":1,"query":{"perPage":1,"postType":"post","order":"desc","orderBy":"date","sticky":"ignore","inherit":false},"className":"lead"} -->
+	<div class="wp-block-query lead">
+		<!-- wp:post-template -->
+			<!-- wp:group {"className":"intro"} -->
+			<div class="wp-block-group intro">
+				<!-- wp:paragraph {"className":"eyebrow"} -->
+				<p class="eyebrow">Featured story</p>
+				<!-- /wp:paragraph -->
+				<!-- wp:post-title {"level":1} /-->
+				<!-- wp:post-excerpt {"excerptLength":23,"showMoreOnNewLine":false} /-->
+				<!-- wp:read-more {"content":"Read article"} /-->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:post-featured-image {"className":"portrait"} /-->
+		<!-- /wp:post-template -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:group {"className":"section-heading"} -->
+	<div class="wp-block-group section-heading">
+		<!-- wp:heading -->
+		<h2 class="wp-block-heading">Latest <em>stories</em></h2>
+		<!-- /wp:heading -->
+		<!-- wp:details {"className":"topics"} -->
+		<details class="wp-block-details topics"><summary>Browse topics</summary>
+			<!-- wp:categories /-->
+		</details>
+		<!-- /wp:details -->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:query {"queryId":2,"query":{"perPage":6,"offset":1,"postType":"post","order":"desc","orderBy":"date","sticky":"ignore","inherit":false},"className":"stories"} -->
+	<div class="wp-block-query stories">
+		<!-- wp:post-template -->
+			<!-- wp:post-featured-image {"sizeSlug":"large"} /-->
+			<!-- wp:post-terms {"term":"category","separator":" · "} /-->
+			<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"large"} /-->
+			<!-- wp:post-date /-->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<!-- wp:query-pagination-previous {"label":"Newer stories"} /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next {"label":"Older stories"} /-->
+		<!-- /wp:query-pagination -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>No stories found. Try a different topic or search term.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:pattern {"slug":"piel/reviews"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

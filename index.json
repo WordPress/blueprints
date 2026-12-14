@@ -656,8 +656,8 @@
       "Woocommerce",
       "Site"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/stylish-press/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/stylish-press/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/symfony-package-radar/blueprint.json": {

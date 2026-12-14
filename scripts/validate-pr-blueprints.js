@@ -1,12 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { getTouchedBlueprintDirectories } from './lib/changed-files.js';
+import {
+	findAuthorMismatch,
+	findDuplicateErrors,
+	findMetadataErrors,
+	readGalleryBlueprints,
+} from './lib/blueprint-conventions.js';
+import {
+	getAddedFiles,
+	getTouchedBlueprintDirectories,
+} from './lib/changed-files.js';
 import {
 	ajvPath,
 	createBlueprintValidator,
 	readJson,
 	reportError,
+	reportWarning,
 } from './lib/json-validation.js';
 import { isAllowedBlueprintResourceUrl } from './lib/raw-github-url.js';
 
@@ -97,6 +107,9 @@ async function main() {
 		(source) =>
 			`https://raw.githubusercontent.com/${source.repository}/${source.ref}/`
 	);
+	const addedFiles = new Set(getAddedFiles());
+	const galleryBlueprints = readGalleryBlueprints();
+	const pullRequestAuthor = process.env.PR_AUTHOR;
 	let validateBlueprint;
 	let failed = false;
 
@@ -116,6 +129,31 @@ async function main() {
 			failed = true;
 			reportError(blueprintJsonPath, `Invalid JSON: ${error.message}`);
 			continue;
+		}
+
+		const conventionErrors = [
+			...findMetadataErrors(blueprint),
+			...findDuplicateErrors(
+				path.posix.join(blueprintDir, 'blueprint.json'),
+				blueprint,
+				galleryBlueprints
+			),
+		];
+		for (const error of conventionErrors) {
+			failed = true;
+			reportError(blueprintJsonPath, error);
+		}
+
+		// Only new Blueprints: edits to existing ones often come from someone
+		// other than the original author.
+		if (
+			pullRequestAuthor &&
+			addedFiles.has(path.posix.join(blueprintDir, 'blueprint.json'))
+		) {
+			const mismatch = findAuthorMismatch(blueprint, pullRequestAuthor);
+			if (mismatch) {
+				reportWarning(blueprintJsonPath, mismatch);
+			}
 		}
 
 		validateBlueprint ??= await createBlueprintValidator();
@@ -153,7 +191,9 @@ async function main() {
 			continue;
 		}
 
-		console.log(`Valid Blueprint: ${blueprintJsonPath}`);
+		if (conventionErrors.length === 0) {
+			console.log(`Valid Blueprint: ${blueprintJsonPath}`);
+		}
 	}
 
 	if (failed) {

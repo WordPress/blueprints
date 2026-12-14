@@ -52,35 +52,44 @@ $stories = array(
 
 foreach ( $stories as $index => list( $title, $content, $comment ) ) {
 	$slug = sanitize_title( $title );
-	if ( get_page_by_path( $slug, OBJECT, 'post' ) ) {
+	$post = get_page_by_path( $slug, OBJECT, array( 'post' ) );
+	if ( $post ) {
+		// Leave unrelated posts that happen to use the same slug alone.
+		if ( $post->post_content !== $content ) {
+			continue;
+		}
+		$post_id = $post->ID;
+	} else {
+		$date    = current_datetime()->modify( '-' . ( 3 * $index + 1 ) . ' days' );
+		$post_id = wp_insert_post(
+			array(
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_content' => $content,
+				'post_status'  => 'publish',
+				'post_author'  => $authors[ $index % count( $authors ) ],
+				'post_date'    => $date->format( 'Y-m-d H:i:s' ),
+			),
+			true
+		);
+		if ( is_wp_error( $post_id ) ) {
+			throw new RuntimeException( $post_id->get_error_message() );
+		}
+	}
+
+	// A previous run may have created the post but stopped before its comment.
+	$sample_comment = array(
+		'comment_author'  => 'Sam Rivera',
+		'comment_content' => $comment,
+	);
+	if ( wp_list_filter( get_comments( array( 'post_id' => $post_id ) ), $sample_comment ) ) {
 		continue;
 	}
 
-	$date    = current_datetime()->modify( '-' . ( 3 * $index + 1 ) . ' days' );
-	$post_id = wp_insert_post(
-		array(
-			'post_title'   => $title,
-			'post_name'    => $slug,
-			'post_content' => $content,
-			'post_status'  => 'publish',
-			'post_author'  => $authors[ $index % count( $authors ) ],
-			'post_date'    => $date->format( 'Y-m-d H:i:s' ),
-		),
-		true
-	);
-	if ( is_wp_error( $post_id ) ) {
-		throw new RuntimeException( $post_id->get_error_message() );
-	}
-
-	if ( ! wp_insert_comment(
-		array(
-			'comment_post_ID'  => $post_id,
-			'comment_author'   => 'Sam Rivera',
-			'comment_content'  => $comment,
-			'comment_approved' => 1,
-			'comment_date'     => $date->modify( '+2 hours' )->format( 'Y-m-d H:i:s' ),
-		)
-	) ) {
+	$sample_comment['comment_post_ID']  = $post_id;
+	$sample_comment['comment_approved'] = 1;
+	$sample_comment['comment_date']     = get_post_datetime( $post_id )->modify( '+2 hours' )->format( 'Y-m-d H:i:s' );
+	if ( ! wp_insert_comment( $sample_comment ) ) {
 		throw new RuntimeException( 'Could not add a comment to ' . $title );
 	}
 }

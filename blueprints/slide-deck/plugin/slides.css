@@ -1,0 +1,189 @@
+/* Each slide is its own type scale, from the pattern inserter to the projector. */
+.wp-block-group.pg-slide {
+	--paper: #fff;
+	--text: #212035;
+	--accent: #6240cd;
+	--face: system-ui, sans-serif;
+	container-type: inline-size;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	box-sizing: border-box;
+	aspect-ratio: 16 / 9;
+	width: 100%;
+	max-width: none;
+	padding: 6% 7%;
+	background: var(--paper);
+	color: var(--text);
+	text-align: left;
+	font-family: var(--face);
+}
+:is(.pg-slide,.pg-swatch).pg-community { --paper: #234adc; --text: #fffbed; --accent: #acfcde; }
+:is(.pg-slide,.pg-swatch).pg-workshop { --paper: #ffdfc5; --text: #341f19; --accent: #973108; }
+:is(.pg-slide,.pg-swatch).pg-developer { --paper: #131729; --text: #c1ff94; --accent: #c5ccfa; --face: ui-monospace, monospace; }
+:is(.pg-slide,.pg-swatch).pg-minimal { --paper: #eae8db; --text: #21251f; --accent: #515140; }
+:is(.pg-slide,.pg-swatch).pg-speaker, .pg-portrait.pg-plain { --paper: #e8ddff; --text: #271841; --accent: #593585; }
+.wp-block-group.pg-slide.pg-portrait {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 43%;
+	column-gap: 5%;
+	align-content: center;
+}
+.pg-slide.pg-portrait > .pg-field-2 { font-size: 4.1cqw; font-weight: 550; text-wrap: balance; }
+.pg-slide.wp-block-group.pg-portrait > .wp-block-image {
+	grid-area: 1 / 2 / 4 / 3;
+	align-self: center;
+	width: 100%;
+	margin: 0;
+}
+.pg-slide.pg-portrait .wp-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow: 1cqw 1cqw var(--text);
+}
+.pg-portrait.pg-community .wp-block-image img { box-shadow: 1.4cqw 1.4cqw #ddfc68; }
+.pg-portrait.pg-workshop .wp-block-image img {
+	border-radius: 50% 50% 3% 3%;
+	box-shadow: 1.2cqw 1.2cqw #f8501a;
+}
+.pg-portrait.pg-developer .wp-block-image img {
+	border-radius: 4%;
+	outline: .5cqw solid var(--text);
+	box-shadow: 1.6cqw 1.6cqw #816fff;
+}
+.pg-portrait.pg-minimal .wp-block-image img {
+	border-radius: 0;
+	box-shadow: none;
+}
+.pg-slide.pg-code { --paper: #131729; --text: #c1ff94; --accent: #c5ccfa; }
+.pg-slide.wp-block-group > :is(h2,p,pre,figure) {
+	z-index: 1;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	font: 450 3.75cqw/1.35 var(--face);
+	letter-spacing: -.025em;
+	color: inherit;
+	overflow-wrap: anywhere;
+}
+.pg-slide.wp-block-group > :is(h2,p,pre) + * { margin-block-start: 2.4cqw; }
+.pg-slide.wp-block-group > .pg-field-0 {
+	color: var(--accent);
+	text-transform: uppercase;
+	font-size: 2.4cqw;
+	font-weight: 650;
+	letter-spacing: .12em;
+}
+.pg-slide.wp-block-group > h2 {
+	font-size: 7.3cqw;
+	line-height: 1.07;
+	font-weight: 690;
+	letter-spacing: -.045em;
+	text-wrap: balance;
+}
+.pg-slide.wp-block-group.pg-minimal > h2 { font-family: Georgia, serif; font-weight: 400; }
+.pg-slide.wp-block-group.pg-title > h2 { font-size: 11cqw; max-width: 58%; line-height: .98; }
+.pg-slide.pg-title > p.pg-field-2 { font-size: 3.2cqw; margin-top: 5cqw; }
+.pg-slide.pg-title > p.pg-field-0 { margin-bottom: 4cqw; }
+/* The block editor reserves ::after for its hover and selection outlines. */
+.pg-slide.pg-title::before {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	right: 6%;
+	width: 33%;
+	aspect-ratio: 1;
+}
+/* Lightweight artwork shared by the picker, editor and printed slides. */
+:is(.pg-title,.pg-swatch).pg-community::before {
+	background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 320' fill='none' stroke='%23141419' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='rotate(-12 126 116)'%3E%3Cpath fill='%23fffbec' d='M60 51Q9 51 9 107v20q0 52 50 54l-14 40 72-40h40q55 0 55-55v-19q0-56-55-56Z'/%3E%3Cpath d='M71 88v17m45-17v17' stroke-width='11'/%3E%3Cpath d='M59 123q31 47 70-3'/%3E%3C/g%3E%3Cg transform='rotate(12 196 218)'%3E%3Cpath fill='%23ddfc68' d='M110 202a90 76 0 1 1 159 50l15 42-56-18a90 76 0 0 1-118-74Z'/%3E%3Cpath d='M153 190q10-22 20 0m35 0q11-22 21 0'/%3E%3Cpath fill='%23141419' d='M157 209q33 11 67 0-5 38-35 38-28 0-32-38Z'/%3E%3C/g%3E%3Cpath fill='%23ff946b' d='M229 4q6 45 45 46-40 8-44 47-8-43-46-47 41-6 45-46Z'/%3E%3Cpath stroke='%23fffbed' stroke-width='6' d='m72 240-22 18m37-7-8 26m-17-52-28 3'/%3E%3C/svg%3E");
+}
+:is(.pg-title,.pg-swatch).pg-workshop::before {
+	background: #f8501a;
+	clip-path: polygon(39% 0,61% 0,61% 26%,78% 8%,93% 23%,75% 40%,100% 40%,100% 61%,75% 61%,93% 78%,78% 93%,61% 75%,61% 100%,39% 100%,39% 75%,22% 93%,7% 78%,25% 61%,0 61%,0 40%,25% 40%,7% 23%,22% 8%,39% 26%);
+	transform: rotate(-12deg);
+}
+:is(.pg-title,.pg-swatch).pg-developer::before {
+	background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke-width='4' stroke-linejoin='round' stroke='%23b5ff84'%3E%3Cpath d='M25 42h124v92H25z' fill='%23816fff' stroke='%23816fff'/%3E%3Cpath fill='%23131729' d='M14 30h124v92H14z'/%3E%3Cpath d='M14 52h124M26 41h5m5 0h5m5 0h5'/%3E%3Cpath d='m40 72 22 15-22 15m33-2h31' stroke-width='9'/%3E%3C/svg%3E");
+	transform: rotate(7deg);
+}
+:is(.pg-title,.pg-swatch).pg-minimal::before {
+	background: repeating-radial-gradient(ellipse closest-side, #242622 0 2%, transparent 2.5% 8%);
+	transform: rotate(28deg) scaleX(.68);
+	border-radius: 50%;
+}
+.pg-title.pg-minimal::before { aspect-ratio: 4 / 5; }
+.pg-title.pg-community::before { width: 40%; right: 3%; aspect-ratio: 15 / 16; }
+.pg-slide.pg-community.pg-title > h2 { font-size: 12.5cqw; letter-spacing: -.05em; font-weight: 800; }
+.pg-title.pg-community > .pg-field-0 { color: #ddfc68; font-size: 2.8cqw; }
+.pg-title.pg-community > .pg-field-2 { font-weight: 550; }
+.pg-slide.pg-stat > h2 { font-size: 22cqw; }
+.pg-slide.pg-closing > h2, .pg-slide.pg-section > h2 { font-size: 10cqw; }
+.pg-slide.pg-quote > h2 { font-style: italic; }
+.pg-slide.pg-agenda > p:not(.pg-field-0) { white-space: pre-wrap; }
+/* Keep the code surface and text paired in the editor, preview and print. */
+.pg-slide.wp-block-group > pre.wp-block-code {
+	box-sizing: border-box;
+	width: 100%;
+	margin-block-start: 3cqw;
+	padding: .7em 1em;
+	border: 1px solid #485572;
+	border-radius: .45em;
+	background: #202940;
+	color: #c1ff94;
+	font: 450 3.2cqw/1.5 ui-monospace, monospace;
+	letter-spacing: normal;
+	white-space: pre-wrap;
+	tab-size: 4;
+}
+.pg-slide .wp-block-code > code {
+	display: block;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	white-space: inherit;
+	overflow-wrap: anywhere;
+}
+.wp-block-group.pg-slide:is(.pg-columns,.pg-comparison,.pg-image) {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0,1fr));
+	column-gap: 6%;
+	align-content: center;
+}
+.pg-slide:is(.pg-columns,.pg-comparison) > :is(h2,.pg-field-0) { grid-column: span 2; }
+.pg-slide.pg-comparison > .pg-field-3 { grid-area: 4 / 1; }
+.pg-slide.pg-comparison > :is(.pg-field-2,.pg-field-4) { font-weight: bold; color: var(--accent); }
+.pg-slide.pg-image > figure { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+.pg-slide.pg-image img { max-height: 42cqw; object-fit: contain; }
+.editor-styles-wrapper .pg-slide { box-shadow: 0 0 0 1px #8884; }
+/* Let the scrolling view reflow on phones. Present and print keep the slide canvas. */
+@media screen and (max-width: 620px) {
+	.pg-studio:not(.pg-playing) .pg-deck > .pg-slide {
+		aspect-ratio: auto;
+		min-height: 55vw;
+		padding: 24px 6%;
+		grid-template-columns: 1fr;
+	}
+	.pg-studio:not(.pg-playing) .pg-deck .pg-slide > :is(h2,p,pre,figure) { grid-area: auto; }
+	.pg-studio:not(.pg-playing) .pg-deck .pg-slide > :is(p,pre) { font-size: 1rem; }
+	.pg-studio:not(.pg-playing) .pg-deck .pg-slide > .pg-field-0 { font-size: .875rem; }
+	.pg-studio:not(.pg-playing) .pg-deck .pg-title > p { max-width: 58%; }
+	.pg-studio:not(.pg-playing) .pg-deck .pg-slide > h2 { font-size: max(1.5rem, 8cqw); }
+	.pg-studio:not(.pg-playing) .pg-deck .pg-portrait > .wp-block-image {
+		grid-row: 1;
+		width: 45%;
+		margin-bottom: 1rem;
+	}
+	.pg-studio:not(.pg-playing) .pg-deck .pg-slide > .pg-field-4 { margin-top: 1.5rem; }
+}
+@media print {
+	body.pg-studio .pg-deck > .pg-slide:is(.pg-columns,.pg-comparison,.pg-image,.pg-portrait) { display: grid !important; }
+}

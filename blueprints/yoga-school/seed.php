@@ -45,8 +45,8 @@ if ( empty( $upload_dir['error'] ) && ! empty( $upload_dir['path'] ) ) {
 			continue;
 		}
 		$target_path = trailingslashit( $upload_dir['path'] ) . $filename;
-		if ( ! file_exists( $target_path ) ) {
-			copy( $source_path, $target_path );
+		if ( ! file_exists( $target_path ) && ! copy( $source_path, $target_path ) ) {
+			continue;
 		}
 		$attachment_id = wp_insert_attachment(
 			array(
@@ -58,7 +58,7 @@ if ( empty( $upload_dir['error'] ) && ! empty( $upload_dir['path'] ) ) {
 			),
 			$target_path
 		);
-		if ( ! is_wp_error( $attachment_id ) ) {
+		if ( $attachment_id && ! is_wp_error( $attachment_id ) ) {
 			$meta = wp_generate_attachment_metadata( $attachment_id, $target_path );
 			if ( is_array( $meta ) ) {
 				wp_update_attachment_metadata( $attachment_id, $meta );

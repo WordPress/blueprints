@@ -1,0 +1,32 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"frame"} -->
+<main class="wp-block-group frame">
+	<!-- wp:group {"className":"story-head"} -->
+	<div class="wp-block-group story-head">
+		<!-- wp:group {"className":"intro"} -->
+		<div class="wp-block-group intro">
+			<!-- wp:post-terms {"term":"category","separator":" · "} /-->
+			<!-- wp:post-title {"level":1} /-->
+			<!-- wp:post-date /-->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:post-featured-image {"className":"portrait"} /-->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:group {"className":"reading","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group reading">
+		<!-- wp:post-content /-->
+		<!-- wp:template-part {"slug":"comments"} /-->
+		<!-- wp:group {"className":"adjacent"} -->
+		<div class="wp-block-group adjacent">
+			<!-- wp:post-navigation-link {"type":"previous","label":"Previous story","showTitle":true,"linkLabel":true} /-->
+			<!-- wp:post-navigation-link {"label":"Next story","showTitle":true,"linkLabel":true} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

@@ -6,23 +6,163 @@
 		"author": "WordPress.com",
 		"categories": ["Website", "News", "Blog"]
 	},
+	"landingPage": "/",
 	"login": true,
 	"siteOptions": {
-		"blogname": "Goodskin"
+		"blogname": "Goodskin",
+		"blogdescription": "Evidence-based skincare."
 	},
 	"steps": [
 		{
 			"step": "resetData"
 		},
 		{
-			"step": "installTheme",
-			"themeData": {
+			"step": "unzip",
+			"zipFile": {
 				"resource": "bundled",
-				"path": "./piel.zip"
+				"path": "./assets.zip"
 			},
-			"options": {
-				"activate": true
+			"extractToPath": "/wordpress/wp-content"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/functions.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/functions.php"
 			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/parts/comments.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/parts/comments.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/parts/footer.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/parts/footer.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/parts/header.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/parts/header.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/patterns/navigation.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/patterns/navigation.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/patterns/reviews.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/patterns/reviews.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/patterns/stories.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/patterns/stories.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/patterns/subscribe.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/patterns/subscribe.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/seal.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/seal.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/style.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/style.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/404.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/404.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/home.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/home.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/page.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/page.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/search.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/search.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/templates/single.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/templates/single.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/goodskin/theme.json",
+			"data": {
+				"resource": "bundled",
+				"path": "./goodskin/theme.json"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "goodskin"
 		},
 		{
 			"step": "importWxr",
@@ -30,6 +170,18 @@
 				"resource": "bundled",
 				"path": "./content.xml"
 			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/goodskin-media.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./media.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php try { require '/wordpress/goodskin-media.php'; } finally { unlink( '/wordpress/goodskin-media.php' ); }"
 		}
 	]
 }

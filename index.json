@@ -106,8 +106,8 @@
       "News",
       "Blog"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/news-piel/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/news-piel/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot-mobile.jpg",
     "featured": true
   },
   "blueprints/organization-kentwood/blueprint.json": {

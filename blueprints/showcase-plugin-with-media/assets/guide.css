@@ -81,10 +81,6 @@
 	border-color: var(--guide-accent);
 	background: var(--guide-accent);
 }
-.wp-block-post-content :is(a,button):focus-visible {
-	outline: 3px solid var(--guide-accent);
-	outline-offset: 4px;
-}
 .guide-hero button.guide-window {
 	--step: clamp(1rem, 1.65vw, 1.6rem);
 	position: relative;
@@ -95,6 +91,10 @@
 	padding: 0;
 	margin: calc(2 * var(--step)) 0 0;
 	border-radius: 14px;
+}
+.wp-block-post-content :is(a,button):focus-visible {
+	outline: 3px solid var(--guide-accent);
+	outline-offset: 4px;
 }
 .guide-window::before, .guide-window::after {
 	content: "";

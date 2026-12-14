@@ -2,7 +2,7 @@
 
 Open the demo and select **Open a popup** or the mountain photo. Both use the same CSS selector, `.open-demo`. Close the dialog with Escape or the close button.
 
-- **Hover** over the hint button with a pointer. Move away to dismiss the hint.
+- **Hover** over the hint button or tab to it and press Enter or Space. Move the pointer away or press Escape to dismiss the hint.
 - **Wait** 15 seconds after the page loads to see a fixed banner. Dismiss it before trying the next popup.
 - **Open a note** and scroll. Compare the attached note with the fixed banner and the modal dialog.
 - **Go to photo** to bring the forest into view. The scroll trigger fires once per page load.

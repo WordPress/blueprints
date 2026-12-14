@@ -177,11 +177,17 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Move the pointer over the button for a hint. Keep essential information available without hovering.</p>
+<p>Hover over the button or press Enter or Space while it has focus to open the hint.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<button type="button" id="open-hover-popup" aria-haspopup="dialog">Hover here</button>
+<button type="button" id="open-hover-popup" aria-haspopup="dialog" aria-controls="guide-hover">Hover here</button>
+<script>
+// Route native button activation through the popup block’s hover handler.
+document.getElementById( 'open-hover-popup' ).addEventListener( 'click', function () {
+	this.dispatchEvent( new PointerEvent( 'pointerover' ) );
+} );
+</script>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 
@@ -217,7 +223,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Move the pointer away to close this hint. Touch and keyboard users need another way to reach the same information.</p>
+<p>Move the pointer away or press Escape to close this hint. Always give people a way to open hints without hovering.</p>
 <!-- /wp:paragraph --></div><button aria-label="Close modal" class="makeiteasy-popup-close" data-micromodal-close-guide-hover="true" style="position:static"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="currentColor" d="M16.751 9.069a1.095 1.095 0 1 0-1.493-1.602l-3.203 2.986-2.986-3.204a1.095 1.095 0 0 0-1.602 1.493l2.986 3.203-3.204 2.986a1.095 1.095 0 0 0 1.493 1.602l3.204-2.986 2.986 3.204a1.095 1.095 0 1 0 1.601-1.493l-2.985-3.204z"></path><circle cx="12" cy="12" r="10.656" fill="none" stroke="#000" stroke-width="2"></circle></svg></button></div></div></div>
 <!-- /wp:makeiteasy/popup -->
 

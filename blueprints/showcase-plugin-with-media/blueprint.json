@@ -8,7 +8,7 @@
 	},
 	"preferredVersions": {
 		"php": "8.3",
-		"wp": "6.7"
+		"wp": "latest"
 	},
 	"landingPage": "/",
 	"steps": [

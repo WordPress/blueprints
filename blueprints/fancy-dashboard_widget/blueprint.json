@@ -59,7 +59,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/tmp/fancy-dashboard-seed.php';"
+			"code": "<?php require '/tmp/fancy-dashboard-seed.php'; flush_rewrite_rules( false );"
 		}
 	]
 }

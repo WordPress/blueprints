@@ -3,6 +3,7 @@
 import { chromium, devices, type Page } from 'playwright';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { screenshotSource } from './lib/screenshot-source.js';
 
 const ROOT = path.resolve( process.cwd() );
 const PLUGINS_DIR = path.join( ROOT, 'plugins-user-contributed' );
@@ -32,13 +33,14 @@ async function hasScreenshot( plugin: PluginEntry ): Promise<boolean> {
 }
 
 async function listUserContributedPlugins(): Promise<PluginEntry[]> {
+	const { repo, ref } = screenshotSource();
 	const entries = await fs.readdir( PLUGINS_DIR );
 	return entries
 		.filter( ( e ) => e.endsWith( '.json' ) )
 		.map( ( e ) => {
 			const slug = e.replace( /\.json$/, '' );
 			const blueprintPath = `plugins-user-contributed/${e}`;
-			const rawUrl = `https://raw.githubusercontent.com/wordpress/blueprints/trunk/${blueprintPath}`;
+			const rawUrl = `https://raw.githubusercontent.com/${repo}/${ref}/${blueprintPath}`;
 			return {
 				slug,
 				source: 'user-contributed' as const,
@@ -123,6 +125,7 @@ async function takeScreenshot(
 					const body = document.body;
 					return body && body.children.length > 0;
 				},
+				undefined,
 				{ timeout: 120_000 }
 			);
 		} catch {

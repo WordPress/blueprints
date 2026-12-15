@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { buildCatalog, filterCatalog, readQuery, writeQuery } from './plugin-gallery.js';
+import { screenshotSource } from './screenshot-source.js';
 
 const community = {
 	'plugins-user-contributed/example-mail.json': {
@@ -67,4 +73,38 @@ test('shareable queries round trip without dropping unrelated parameters', () =>
 	}
 	writeQuery(params, readQuery(new URLSearchParams()));
 	assert.equal(params.toString(), 'utm_source=docs');
+});
+
+function tempDirectory(t) {
+	const dir = mkdtempSync(join(tmpdir(), 'plugin-gallery-'));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	return dir;
+}
+
+test('the index no longer lists deleted community blueprints when the last one is removed', t => {
+	const cwd = tempDirectory(t);
+	mkdirSync(join(cwd, 'plugins-user-contributed'));
+	mkdirSync(join(cwd, 'plugins-data'));
+	const index = join(cwd, 'plugins-data', 'user-contributed.json');
+	writeFileSync(index, JSON.stringify(community));
+
+	const build = fileURLToPath(new URL('../build-plugins-gallery.ts', import.meta.url));
+	execFileSync(process.execPath, ['--import', import.meta.resolve('tsx'), build], { cwd });
+	assert.deepEqual(JSON.parse(readFileSync(index, 'utf8')), {});
+});
+
+test('screenshots use explicit overrides, then the pull request head, then trunk', t => {
+	const event = join(tempDirectory(t), 'event.json');
+	const defaults = { repo: 'WordPress/blueprints', ref: 'trunk' };
+	assert.deepEqual(screenshotSource({}), defaults);
+	const env = { GITHUB_EVENT_PATH: event };
+	assert.deepEqual(screenshotSource(env), defaults);
+	const head = { repo: { full_name: 'contributor/blueprints' }, sha: 'abc123' };
+	writeFileSync(event, JSON.stringify({ pull_request: { head } }));
+	assert.deepEqual(screenshotSource(env), { repo: head.repo.full_name, ref: head.sha });
+	assert.deepEqual(screenshotSource({
+		...env,
+		BLUEPRINTS_RAW_REPO: 'example/gallery',
+		BLUEPRINTS_RAW_REF: 'feature/demo',
+	}), { repo: 'example/gallery', ref: 'feature/demo' });
 });

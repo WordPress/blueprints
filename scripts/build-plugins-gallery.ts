@@ -142,12 +142,8 @@ async function main() {
 
 	const userContributedIndex = await buildUserContributedIndex();
 
-	if ( Object.keys( userContributedIndex ).length === 0 ) {
-		console.log( 'No plugin blueprints found in plugins-user-contributed/' );
-	} else {
-		await fs.writeFile( USER_CONTRIBUTED_OUTPUT, JSON.stringify( userContributedIndex, null, '\t' ) );
-		console.log( `Wrote ${Object.keys( userContributedIndex ).length} user-contributed plugins` );
-	}
+	await fs.writeFile( USER_CONTRIBUTED_OUTPUT, JSON.stringify( userContributedIndex, null, '\t' ) );
+	console.log( `Wrote ${Object.keys( userContributedIndex ).length} user-contributed plugins` );
 
 	await enrichWporgIndex();
 

@@ -1,0 +1,32 @@
+{
+  "landingPage": "/wp-admin/admin.php?page=wp_file_manager",
+  "steps": [
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/wp-file-manager---playground-compatibility-0.php",
+      "data": "<?php\n/**\n * Plugin Name: WP File Manager - Playground Compatibility\n * Description: Disable external command probes in the Playground filesystem driver.\n */\nadd_action( 'wp_ajax_mk_file_folder_manager', function () {\n    foreach ( array( 'TAR', 'GZIP', 'BZIP2', 'XZ', 'ZIP', 'UNZIP', 'RAR', 'UNRAR', '7Z', 'CONVERT', 'IDENTIFY', 'EXIFTRAN', 'JPEGTRAN', 'FFMPEG' ) as $tool ) {\n        $key = \"ELFINDER_{$tool}_PATH\";\n        if ( ! defined( $key ) ) {\n            define( $key, '' );\n        }\n    }\n    if ( ! defined( 'ELFINDER_IMAGEMAGICK_PS' ) ) {\n        define( 'ELFINDER_IMAGEMAGICK_PS', false );\n    }\n\n    $lib = WP_PLUGIN_DIR . '/wp-file-manager/lib/php/';\n    if ( ! is_readable( $lib . 'elFinderVolumeLocalFileSystem.class.php' ) ) {\n        return;\n    }\n    require_once $lib . 'elFinderVolumeDriver.class.php';\n    require_once $lib . 'elFinderVolumeLocalFileSystem.class.php';\n\n    class elFinderVolumeLocalFileSystem_Playground extends elFinderVolumeLocalFileSystem {\n        protected function procExec( $command, &$output = '', &$return_var = -1, &$error_output = '', $cwd = null ) {\n            $output = $error_output = '';\n            $return_var = -1;\n            return $return_var;\n        }\n    }\n}, 1 );\n"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wp-file-manager"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// The plugin hardcodes the driver. Change only its name in this disposable install\n// so the original AJAX callback still enforces capabilities, nonces and file restrictions.\n$file = '/wordpress/wp-content/plugins/wp-file-manager/file_folder_manager.php';\n$source = file_get_contents( $file );\n$driver = \"'LocalFileSystem_Playground'\";\nif ( false === strpos( $source, $driver ) ) {\n    $source = str_replace( \"'LocalFileSystem'\", $driver, $source, $count );\n    if ( 1 !== $count || false === file_put_contents( $file, $source ) ) {\n        throw new RuntimeException( 'Cannot select the Playground file manager driver.' );\n    }\n}\n"
+    }
+  ],
+  "meta": {
+    "title": "File Manager",
+    "author": "Alex Kirk"
+  }
+}

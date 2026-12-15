@@ -11,7 +11,7 @@
 	--paper: #faf8ee;
 	--orange: #ff622f;
 	--blue: #1637cf;
-	--gutter: max(6vw, (100vw - 1300px) / 2);
+	--gutter: max(6%, (100% - 1300px) / 2);
 	--flip-display: Flipside, Impact, sans-serif;
 }
 
@@ -110,6 +110,7 @@ body .site-navigation ul.menu > li:last-child a {
 }
 
 @media (min-width: 768px) {
+	.flip-feature { container-type: inline-size; }
 	.flip-feature > .elementor-widget-image { flex: 1; }
 }
 
@@ -121,7 +122,7 @@ body .site-navigation ul.menu > li:last-child a {
 .flip-intro h1.elementor-heading-title,
 .flip-catalog h2.elementor-heading-title,
 body.woocommerce h1 {
-	font: 700 clamp(80px, 11.2vw, 166px)/.93 var(--flip-display);
+	font: 700 min(12.7cqi, 166px)/.93 var(--flip-display);
 	text-transform: uppercase;
 	color: var(--ink);
 	letter-spacing: -.025em;

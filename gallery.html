@@ -2,1035 +2,120 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>WordPress Blueprints Gallery</title>
-    <script type="module">
-        import { h, render, Component } from 'https://esm.sh/preact@10.19.3';
-        import { useState, useEffect } from 'https://esm.sh/preact@10.19.3/hooks';
-        window.h = h;
-        window.Component = Component;
-        window.useState = useState;
-        window.useEffect = useEffect;
-        window.render = render;
-    </script>
+    <link rel="preconnect" href="https://esm.sh" crossorigin>
     <script id="blueprint-data" type="application/json">{"blueprints/portfolio-vueo/blueprint.json":{"title":"Art Gallery","description":"An art gallery created with the Vueo theme.","author":"WordPress.com","categories":["Website","Personal"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/portfolio-vueo/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/portfolio-vueo/screenshot-mobile.jpg","featured":true},"blueprints/brewcommerce/blueprint.json":{"title":"Coffee Shop","description":"A stylish WooCommerce coffee shop storefront with custom theme, products, and content.","author":"adamziel","categories":["WooCommerce","Store"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot-mobile.jpg","featured":true},"blueprints/friends-cors/blueprint.json":{"title":"Feed Reader with the Friends Plugin","description":"By using the Friends plugin, you can read feeds from the web in Playground, and even via ActivityPub","author":"akirk","categories":["rss","social web"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/friends-cors/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/friends-cors/screenshot-mobile.jpg","featured":true},"blueprints/news-spiel/blueprint.json":{"title":"Gaming News","description":"A gaming news site created with the Spiel theme.","author":"WordPress.com","categories":["Website","News"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/news-spiel/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/news-spiel/screenshot-mobile.jpg","featured":true},"blueprints/organization-koinonia/blueprint.json":{"title":"Non-profit Organization","description":"A non-profit organization site created with the Koinonia theme.","author":"WordPress.com","categories":["Website","Organization"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/organization-koinonia/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/organization-koinonia/screenshot-mobile.jpg","featured":true},"blueprints/personal-substrata/blueprint.json":{"title":"Personal Blog","description":"A personal blog site created with the Substrata theme.","author":"WordPress.com","categories":["Website","Personal","Blog"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/personal-substrata/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-substrata/screenshot-mobile.jpg","featured":true},"blueprints/personal-readymade/blueprint.json":{"title":"Personal Resume","description":"A resume site created with the Readymade theme.","author":"WordPress.com","categories":["Website","Personal"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/personal-readymade/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-readymade/screenshot-mobile.jpg","featured":true},"blueprints/portfolio-grammer/blueprint.json":{"title":"Photography Portfolio","description":"A photography portfolio created with the Grammer theme.","author":"WordPress.com","categories":["Website","Personal","Photography"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/portfolio-grammer/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/portfolio-grammer/screenshot-mobile.jpg","featured":true},"blueprints/news-piel/blueprint.json":{"title":"Skincare Blog","description":"A skincare blog created with the Piel theme.","author":"WordPress.com","categories":["Website","News","Blog"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot-mobile.jpg","featured":true},"blueprints/organization-kentwood/blueprint.json":{"title":"University Website","description":"A university website created with the Kentwood theme.","author":"WordPress.com","categories":["Website","Organization","Education"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/organization-kentwood/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/organization-kentwood/screenshot-mobile.jpg","featured":true},"blueprints/ai-assistant/blueprint.json":{"title":"AI Assistant","description":"AI-powered chat interface to modify your WordPress to your liking. Bring your own key or use a local LLM","author":"Alex Kirk","categories":["Apps","AI"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/a1ee70103fbdb00db170dccbcda39a0b0419b10d/blueprints/ai-assistant/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/a1ee70103fbdb00db170dccbcda39a0b0419b10d/blueprints/ai-assistant/screenshot-mobile.jpg","featured":false},"blueprints/apiary-press/blueprint.json":{"title":"Apiary Press","description":"Track beehives and record hive visits.","author":"Francesco Bigiarini","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/apiary-press/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/apiary-press/screenshot-mobile.jpg","featured":false},"blueprints/chat-to-blog/blueprint.json":{"title":"Chat to Blog","description":"Import media from Beeper chats and create blog posts. Requires Beeper Desktop running.","author":"Alex Kirk","categories":["Apps","Media"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/26507076d7a5042627d039fc2a10af8332295413/blueprints/chat-to-blog/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/chat-to-blog/screenshot-mobile.jpg","featured":false},"blueprints/post-collection/blueprint.json":{"title":"Collect Posts from the Web","description":"Use the Post Collection Plugin to save articles from around the web","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/26507076d7a5042627d039fc2a10af8332295413/blueprints/post-collection/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/post-collection/screenshot-mobile.jpg","featured":false},"blueprints/collectibles/blueprint.json":{"title":"Collectibles","description":"Catalog your collections — coins, stamps, banknotes, trading cards, records, books, comics, watches, or whatever else you keep in a drawer. Each kind of collection asks for the fields and the grading scale that kind actually uses, and every collection has photos, tags, wishlists and totals.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/1fbc221c937530c9b743a241c9d93c86837bef62/blueprints/collectibles/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/collectibles/screenshot-mobile.jpg","featured":false},"blueprints/cook-app/blueprint.json":{"title":"Cook App","description":"Store your recipes in your WordPress. All the basics like ingredients, step, portion calculator. Paste a URL to pull a recipe in from the web. AI enabled so that you can get help with adapting and creating new recipes.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/cook-app/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/cook-app/screenshot-mobile.jpg","featured":false},"blueprints/create-block-theme/blueprint.json":{"title":"Create Block Theme","description":"Blueprint to install Create Block Theme and start editing right away","author":"jonathanbossenger","categories":["Editor","theme"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/create-block-theme/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/create-block-theme/screenshot-mobile.jpg","featured":false},"blueprints/user-meta/blueprint.json":{"title":"Creating a new user for the blog","description":"This is a simple example to update user meta data","author":"fellyph","categories":["meta"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/user-meta/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/user-meta/screenshot-mobile.jpg","featured":false},"blueprints/custom-post/blueprint.json":{"title":"Custom Post Type: Books","description":"Blueprint that added a custom post type to playground","author":"bph","categories":["Content","CPT"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/custom-post/screenshot-mobile.jpg","featured":false},"blueprints/admin-notice/blueprint.json":{"title":"Display Admin Notice","description":"Blueprint to add a tiny mu-plugin and display an admin notice","author":"bph","categories":["Admin","notices"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/admin-notice/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/admin-notice/screenshot-mobile.jpg","featured":false},"blueprints/family-wiki/blueprint.json":{"title":"Familypedia","description":"Like Wikipedia, but private and just for your family. Each relative gets a page for their story and photos, with calendar and birthdays generated automatically. Compatible with other family tree apps via GEDCOM import/export.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/7f48f27432b413dadf2c497c017cbcdbaf19875e/blueprints/family-wiki/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/7f48f27432b413dadf2c497c017cbcdbaf19875e/blueprints/family-wiki/screenshot-mobile.jpg","featured":false},"blueprints/fancy-dashboard_widget/blueprint.json":{"title":"Fancy Dashboard Widget","description":"Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.","author":"muryamsultana","screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg","featured":false},"blueprints/flight-log/blueprint.json":{"title":"Flight Log","description":"A private flight log and statistics app for WordPress.","author":"Alex Kirk","categories":["Apps","Travel"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/flight-log/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/flight-log/screenshot-mobile.jpg","featured":false},"blueprints/gutenberg-guidelines/blueprint.json":{"title":"Gutenberg Guidelines Experiment enabled","author":"smithjw1","description":"Enables the Gutenberg Guidelines experiment from the Gutenberg Experiments page","categories":["Gutenberg","Experiments"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/26507076d7a5042627d039fc2a10af8332295413/blueprints/gutenberg-guidelines/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/gutenberg-guidelines/screenshot-mobile.jpg","featured":false},"blueprints/households/blueprint.json":{"title":"Households","description":"A WordPress app for running a household, or several. A home is a place with its own address: its people, the facts the house needs you to know, the things kept there and what needs doing.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/1fbc221c937530c9b743a241c9d93c86837bef62/blueprints/households/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/households/screenshot-mobile.jpg","featured":false},"blueprints/theme-starter-content/blueprint.json":{"title":"Import Theme Starter Content","author":"bph","description":"Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)","categories":["Themes","Starter Content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/theme-starter-content/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/theme-starter-content/screenshot-mobile.jpg","featured":false},"blueprints/file-starter-content/blueprint.json":{"title":"Import a standalone starter content via a blueprint step","author":"bph","description":"Blueprint to use a stand-alone starter content file and then to import it. Click on 'Subscriptions'","categories":["Themes","Starter Content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/file-starter-content/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/file-starter-content/screenshot-mobile.jpg","featured":false},"blueprints/translations/blueprint.json":{"title":"Install WordPress language packs","author":"adamziel","description":"Installs and activates the latest WordPress Japanese translation pack from https://translate.wordpress.org/ – both for WordPress core and for the friends plugin.","categories":["core"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/translations/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/translations/screenshot-mobile.jpg","featured":false},"blueprints/install-plugin-from-gist/blueprint.json":{"title":"Install plugin from a PHP file","author":"zieladam","description":"Install and activate a WordPress plugin from a single .php file downloaded over the network.","categories":["plugins"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot-mobile.jpg","featured":false},"blueprints/latest-gutenberg/blueprint.json":{"title":"Latest Gutenberg plugin","author":"zieladam","description":"A preview of the latest version of the Gutenberg plugin.","categories":["plugins"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/latest-gutenberg/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/latest-gutenberg/screenshot-mobile.jpg","featured":false},"blueprints/learn-app/blueprint.json":{"title":"Learn WordPress","description":"A personal study helper for Learn WordPress courses with course plans, lesson checklists, dates, and progress tracking.","author":"WordPress","categories":["Apps","Education"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/e2c00fbaedfa72a344457eac1c548b8cef91ff50/blueprints/learn-app/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/learn-app/screenshot-mobile.jpg","featured":false},"blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json":{"title":"Loading, activating, and configuring a theme from a GitHub repository.","description":"This is a good example of typical steps used on a theme's loading, activation and configuration","author":"richtabor","categories":["theme"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/install-activate-setup-theme-from-gh-repo/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/install-activate-setup-theme-from-gh-repo/screenshot-mobile.jpg","featured":false},"blueprints/login-as-editor/blueprint.json":{"title":"Login as an editor","description":"Test WordPress functionality as an editor rather than an administrator.","author":"bacoords","categories":["User","Role"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/login-as-editor/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/login-as-editor/screenshot-mobile.jpg","featured":false},"blueprints/blocky-formats/blueprint.json":{"title":"Markdown and Trac Syntax Editor","description":"Edit Markdown and Trac formatting in the block editor thanks to the blocky-formats plugin!","author":"adamziel","categories":["block-editor"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/blocky-formats/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/blocky-formats/screenshot-mobile.jpg","featured":false},"blueprints/memex/blueprint.json":{"title":"Memex","description":"Turn WordPress into a note-taking app with bi-directional links, automatic backlinks, daily notes, tags, and reminders. Import notes from Obsidian, Notion, Evernote, or Roam Research with one click.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/memex/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/memex/screenshot-mobile.jpg","featured":false},"blueprints/woo-shipping/blueprint.json":{"title":"Minimal WooCommerce Setup with Sample Products, Shipping, and Payment Method","description":"To create a WordPress Playground instance that installs WooCommerce, adds a custom flat rate shipping method via a plugin, imports WooCommerce sample products XML to demonstrate the shipping method on the cart/checkout pages, and enables the Direct Bank Transfer payment method.","author":"calvinrodrigues500","categories":["woocommerce","shipping","flat_rate"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/woo-shipping/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woo-shipping/screenshot-mobile.jpg","featured":false},"blueprints/my-wordpress/blueprint.json":{"title":"My WordPress","description":"A welcome experience for persistent WordPress Playground instances. Lets you personalize your site name and optionally import content from an RSS feed.","author":"Alex Kirk","categories":["Playground","Onboarding"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/3b22238787ef3630d7cf3001fd1fc8b852c1dde4/blueprints/my-wordpress/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/my-wordpress/screenshot-mobile.jpg","featured":false},"blueprints/personal-crm/blueprint.json":{"title":"Personal CRM","description":"Manage your contacts and relationships directly from WordPress","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/personal-crm/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-crm/screenshot-mobile.jpg","featured":false},"blueprints/playground-builder/blueprint.json":{"title":"Playground Builder","description":"Compose WordPress Playground blueprints from plugins, themes, versions, language settings, and launch URLs.","author":"Alex Kirk","categories":["Apps","Development"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/e2c00fbaedfa72a344457eac1c548b8cef91ff50/blueprints/playground-builder/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/playground-builder/screenshot-mobile.jpg","featured":false},"blueprints/welcome/blueprint.json":{"title":"Playground Welcome Landing Page","description":"Landing page for the WordPress Playground giving a quick overview of the features and capabilities of the platform.","author":"fellyph","categories":["meta"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/6136d0c14d4f5fbce54f226188839f5fe2c525ab/blueprints/welcome/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/6136d0c14d4f5fbce54f226188839f5fe2c525ab/blueprints/welcome/screenshot-mobile.jpg","featured":false},"blueprints/showcase-plugin-with-media/blueprint.json":{"title":"Popup field guide","description":"Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.","author":"Lovor01","categories":["plugin","demo","media","images"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/screenshot-mobile.jpg","featured":false},"blueprints/postsforge/blueprint.json":{"title":"PostsForge","description":"An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.","author":"muryamsultana","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/screenshot-mobile.jpg","featured":false},"blueprints/use-pretty-permalinks/blueprint.json":{"title":"Pretty permalinks","description":"Set the permalink structure to use pretty permalinks.","author":"bgrgicak","categories":["Settings"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/use-pretty-permalinks/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/use-pretty-permalinks/screenshot-mobile.jpg","featured":false},"blueprints/rss-reader/blueprint.json":{"title":"RSS Reader","description":"Follow friends and consume their content in your WordPress","author":"Alex Kirk","categories":["Apps","Social"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/26507076d7a5042627d039fc2a10af8332295413/blueprints/rss-reader/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/rss-reader/screenshot-mobile.jpg","featured":false},"blueprints/rtl-testing-site/blueprint.json":{"title":"RTL Testing Site","description":"A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.","author":"softglazee","categories":["Themes","Testing","Content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/rtl-testing-site/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/rtl-testing-site/screenshot-mobile.jpg","featured":false},"blueprints/reset-data-and-import-content/blueprint.json":{"title":"Reset data and import content (with logs)","description":"It resets default data before importing custom content. It also logs the state of the content after each step.","author":"juanmaguitar","categories":["reset","log","debug","debug","import","content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/reset-data-and-import-content/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/reset-data-and-import-content/screenshot-mobile.jpg","featured":false},"blueprints/redirect-upload-requests/blueprint.json":{"title":"Serve media files from another host","description":"Redirect any requests to files within the uploads directory to an external host. This is useful when you have a lot of image attachments in your playground but don’t want to include them all in the blueprint.","author":"ivanblagdan","categories":["Settings"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/redirect-upload-requests/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/redirect-upload-requests/screenshot-mobile.jpg","featured":false},"blueprints/session-planner-for-wordcamps/blueprint.json":{"title":"Session Planner for WordCamps","description":"Plan the WordCamp you are attending: save sessions from the schedule, follow a live timeline through your day, and export your notes.","author":"Alex Kirk","categories":["Apps","WordPress"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/709f29b9dd21402d11eb61e299d027f376d29063/blueprints/session-planner-for-wordcamps/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/709f29b9dd21402d11eb61e299d027f376d29063/blueprints/session-planner-for-wordcamps/screenshot-mobile.jpg","featured":false},"blueprints/set-admin-color-scheme/blueprint.json":{"title":"Set the admin color scheme","description":"Set the admin color scheme to Modern using the updateUserMeta step.","author":"ndiego","categories":["user meta"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/set-admin-color-scheme/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/set-admin-color-scheme/screenshot-mobile.jpg","featured":false},"blueprints/yoga-school/blueprint.json":{"title":"Soraia Yoga — Parallax School Landing Page","description":"A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.","author":"fellyph","categories":["Website","Themes","Starter Content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot-mobile.jpg","featured":false},"blueprints/student-cv-studio/blueprint.json":{"title":"Student CV — Dark Studio","description":"A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.","author":"fellyph","categories":["Website","Personal","Education"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot-mobile.jpg","featured":false},"blueprints/student-cv-editorial/blueprint.json":{"title":"Student CV — Editorial Paper","description":"A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.","author":"fellyph","categories":["Website","Personal","Education"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot-mobile.jpg","featured":false},"blueprints/student-cv-swiss/blueprint.json":{"title":"Student CV — Swiss Grid","description":"A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.","author":"fellyph","categories":["Website","Personal","Education"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot-mobile.jpg","featured":false},"blueprints/stylish-press/blueprint.json":{"title":"Stylish Press","description":"A Woo store with custom theme, content, and products.","author":"adamziel","categories":["Woocommerce","Site"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot-mobile.jpg","featured":false},"blueprints/symfony-package-radar/blueprint.json":{"title":"Symfony Package Radar","description":"A PHP-only Symfony app that demonstrates attribute routing, autowiring, Twig, and HttpClient without downloading WordPress, Node.js, Sass, or an asset build step.","author":"adamziel","categories":["Development","Demo"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/eac8ac5407ca1762921c6b6ffa1bff9a1fda1d18/blueprints/symfony-package-radar/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/symfony-package-radar/screenshot-mobile.jpg","featured":false},"blueprints/theme-review-environment/blueprint.json":{"title":"Theme Review Environment","author":"supernovia","description":"Helps new theme reviewers get started faster by installing Theme Check and other recommended plugins, enabling WP-CLI, and turning on debug logging.","categories":["Contributor","Test Environment"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/33461e37bffae081be1b1c1dd81e3742111fd933/blueprints/theme-review-environment/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/theme-review-environment/screenshot-mobile.jpg","featured":false},"blueprints/theme-a11y-test/blueprint.json":{"title":"Theme Tester","description":"Blueprint example to add content and plugins to explore a theme","author":"bph","categories":["themes","content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/theme-a11y-test/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/theme-a11y-test/screenshot-mobile.jpg","featured":false},"blueprints/travel-app/blueprint.json":{"title":"Travel App","description":"A private travel organizer for WordPress: turn booking confirmations into itineraries, follow them on a day-by-day timeline, and keep a travel journal.","author":"Alex Kirk","categories":["Apps","Travel"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/a80e5a747a57502dcf7832e263b38c4d104ba9a8/blueprints/travel-app/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/a80e5a747a57502dcf7832e263b38c4d104ba9a8/blueprints/travel-app/screenshot-mobile.jpg","featured":false},"blueprints/travel-steps/blueprint.json":{"title":"Travel Steps","description":"Create a travel journal with photos, maps, and daily stories. Upload photos directly or connect Immich, with optional routes from Dawarich. Maps use OpenStreetMap tiles.","author":"Donncha O Caoimh","categories":["Apps","Travel"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/20c5963f048920d618a0ab1fe8ebfca565e6d62b/blueprints/travel-steps/screenshot.jpg","featured":false},"blueprints/wpgraphql/blueprint.json":{"title":"Use WPGraphQL to query WordPress","description":"Example that loads WordPress with WPGraphQL active and defaults to the WPGraphQL IDE page to allow users to test GraphQL queries and explore the GraphQL Schema.","author":"jasonbahl","categories":["API","wpgraphql"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/wpgraphql/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/wpgraphql/screenshot-mobile.jpg","featured":false},"blueprints/posts-via-wp-cli/blueprint.json":{"title":"Use wp-cli command to add posts","description":"Blueprint example to add posts via a wp-cli command.","author":"bph","categories":["Content","wpcli"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/posts-via-wp-cli/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/posts-via-wp-cli/screenshot-mobile.jpg","featured":false},"blueprints/wpcli-post-with-image/blueprint.json":{"title":"Use wp-cli to add a post with image","description":"Use wp-cli to create a post from text file with block markup and a featured image","author":"bph","categories":["Content","wpcli"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/wpcli-post-with-image/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/wpcli-post-with-image/screenshot-mobile.jpg","featured":false},"blueprints/woocommerce-test-store-hello-elementor/blueprint.json":{"title":"WooCommerce Store (Hello Elementor)","description":"Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.","author":"alopezari","categories":["WooCommerce","Store"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg","featured":false},"blueprints/woocommerce-product-feed/blueprint.json":{"title":"WooCommerce product feed","description":"Blueprint to create a WooCommerce product and export an XML/CSV product feed","author":"mujuonly","categories":["WooCommerce","Content"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/woocommerce-product-feed/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woocommerce-product-feed/screenshot-mobile.jpg","featured":false},"blueprints/beta-rc/blueprint.json":{"title":"WordPress Beta","description":"Test the latest WordPress Beta or RC release with theme test data and debugging plugins. Only loads the Beta version during the Beta period.","author":"courtneyr-dev","categories":["Testing"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/beta-rc/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/beta-rc/screenshot-mobile.jpg","featured":false},"blueprints/wp-debug-lab/blueprint.json":{"title":"WordPress Debug & Performance Lab","description":"Custom sandbox blueprint for real-time PHP diagnostics, database stress testing, hooks inspection, and memory limit analysis.","author":"Damianponte","categories":["debugging","performance","developer environment"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/b3e429d014eee5c60ebe29741a1d5d5a42a99f27/blueprints/wp-debug-lab/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/b3e429d014eee5c60ebe29741a1d5d5a42a99f27/blueprints/wp-debug-lab/screenshot-mobile.jpg","featured":false},"blueprints/wordopedia/blueprint.json":{"title":"Wordopedia","description":"Search, browse, and save Wikipedia articles and snippets.","author":"Alex Kirk","categories":["Apps","Productivity"],"screenshot_url":"https://raw.githubusercontent.com/wordpress/blueprints/79565317c849887124ea79be74003cdc967239dd/blueprints/wordopedia/screenshot.jpg","screenshot_mobile_url":"https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/wordopedia/screenshot-mobile.jpg","featured":false}}</script>
-    <style>
-        :root {
-            color-scheme: light;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            overflow-y: scroll;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #1f2937;
-            background: #f3f4f6;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: #f3f4f6;
-        }
-
-
-        .hero {
-            background: #1f2937;
-            color: #f9fafb;
-            padding: 3rem 0 2.75rem;
-            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.35);
-        }
-
-        .hero-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .hero-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .hero-logo {
-            width: 48px;
-            height: 48px;
-        }
-
-        .hero-title {
-            font-size: 2.25rem;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        .hero-subtitle {
-            font-size: 1.05rem;
-            color: #d1d5db;
-            max-width: 820px;
-            line-height: 1.7;
-        }
-
-        .hero-link {
-            color: #60a5fa;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .hero-link:hover {
-            text-decoration: underline;
-        }
-
-        .filters-section {
-            background: #f9fafb;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .filters-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.75rem 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .tab-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .tab {
-            padding: 0.6rem 1.2rem;
-            border-radius: 999px;
-            border: 1px solid #d1d5db;
-            background: #ffffff;
-            color: #1f2937;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .tab:hover {
-            border-color: #94a3b8;
-        }
-
-        .tab.active {
-            background: #0f172a;
-            border-color: #0f172a;
-            color: #f9fafb;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .search-block {
-            flex: 1;
-            max-width: 500px;
-        }
-
-        .search-field {
-            position: relative;
-        }
-
-        .search-field input {
-            width: 100%;
-            padding: 0.7rem 1rem 0.7rem 2.6rem;
-            border-radius: 12px;
-            border: 1px solid #d1d5db;
-            background: #ffffff;
-            font-size: 0.95rem;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .search-field input:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        .search-icon {
-            position: absolute;
-            top: 50%;
-            left: 0.9rem;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 1.35rem;
-            pointer-events: none;
-        }
-
-        .gallery-section {
-            flex: 1;
-        }
-
-        .gallery-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 2rem 3rem;
-        }
-
-        .results-summary {
-            margin-bottom: 1.5rem;
-            color: #6b7280;
-            font-size: 0.95rem;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.75rem;
-        }
-
-        .skeleton-grid {
-            opacity: 0.9;
-        }
-
-        .pattern-card {
-            background: #ffffff;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pattern-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.15);
-        }
-
-        .pattern-card-image {
-            display: block;
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            object-position: center top;
-            background: #f3f4f6;
-        }
-
-        .pattern-card-image.placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 230px;
-            font-size: 0.95rem;
-            color: #9ca3af;
-        }
-
-        .pattern-card-body {
-            padding: 1.25rem 1.5rem 1.4rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-            flex: 1;
-        }
-
-        .pattern-card-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            flex-wrap: nowrap;
-        }
-
-        .pattern-card-title {
-            margin: 0;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #111827;
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        .pattern-card-description {
-            margin: 0;
-            font-size: 0.9rem;
-            color: #6b7280;
-            min-height: 2.4rem;
-        }
-
-        .pattern-card-meta {
-            margin: 0;
-            font-size: 0.85rem;
-            color: #6b7280;
-            margin-top: auto;
-        }
-
-        .pattern-card-meta a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .pattern-card-meta a:hover {
-            text-decoration: underline;
-        }
-
-        .pattern-card-meta .meta-separator {
-            color: #d1d5db;
-            margin: 0 0.25rem;
-            font-weight: 600;
-        }
-
-        .btn-try-it {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.25rem;
-            background: #3858e9;
-            color: #ffffff;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: background 0.2s ease, transform 0.1s ease;
-            flex-shrink: 0;
-        }
-
-        .pattern-card-header .btn-try-it {
-            margin-left: auto;
-        }
-
-        .btn-try-it:hover {
-            background: #2a44d0;
-            transform: translateY(-1px);
-        }
-
-        .btn-try-it .btn-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        .btn-view-source {
-            color: #6b7280;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-        }
-
-        .btn-view-source:hover {
-            color: #2563eb;
-            text-decoration: underline;
-        }
-
-        .empty-state {
-            margin-top: 3rem;
-            text-align: center;
-            padding: 3rem;
-            background: #ffffff;
-            border-radius: 16px;
-            border: 1px solid #e5e7eb;
-            color: #6b7280;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-        }
-
-        .empty-state h2 {
-            font-size: 1.6rem;
-            color: #111827;
-            margin-bottom: 0.75rem;
-        }
-
-        .placeholder-card {
-            background: #ffffff;
-            border-radius: 4px;
-            border: 1px solid #e5e7eb;
-            padding-bottom: 1.25rem;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .placeholder-thumb {
-            height: 230px;
-            background: #e5e7eb;
-        }
-
-        .placeholder-body {
-            padding: 0 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
-
-        .placeholder-line {
-            height: 12px;
-            border-radius: 999px;
-            background: #e5e7eb;
-        }
-
-        .placeholder-line.wide {
-            width: 70%;
-        }
-
-        .placeholder-line.medium {
-            width: 55%;
-        }
-
-        .placeholder-line.short {
-            width: 40%;
-        }
-
-        .skeleton-animate {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skeleton-animate::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
-            transform: translateX(-100%);
-            animation: shimmer 1.4s infinite;
-        }
-
-        @keyframes shimmer {
-            100% {
-                transform: translateX(100%);
-            }
-        }
-
-        .no-results h2 {
-            font-size: 1.6rem;
-            color: #111827;
-            margin-bottom: 0.75rem;
-        }
-
-        .footer {
-            background: #f9fafb;
-            padding: 3rem 2rem 3.5rem;
-            color: #6b7280;
-            font-size: 0.9rem;
-            text-align: center;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .footer a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 960px) {
-            .global-nav-inner {
-                gap: 1rem;
-            }
-
-            .hero-title {
-                font-size: 2.4rem;
-            }
-
-            .toolbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .dropdown-group {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .search-block {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .global-nav-inner {
-                padding: 0.65rem 1.25rem;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-            }
-
-            .hero-inner {
-                padding: 0 1.25rem;
-            }
-
-            .filters-inner {
-                padding: 1.5rem 1.25rem;
-            }
-
-            .gallery-inner {
-                padding: 1.5rem 1.25rem 2.5rem;
-            }
-
-            .tab {
-                padding: 0.5rem 1rem;
-                font-size: 0.9rem;
-            }
-
-            .pattern-card-body {
-                padding: 1rem 1.1rem 1.1rem;
-            }
-
-            .pattern-card-header {
-                align-items: center;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
+    <header>
+        <div class="wrap">
+            <nav class="masthead" aria-label="Gallery">
+                <a class="brand" href="https://wordpress.github.io/wordpress-playground/">
+                    <img src="playground-icon.png" alt="" width="48" height="48">
+                    <span>WordPress</span> Playground
+                </a>
+                <a class="back" href="plugins.html">
+                    Plugin Blueprints
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 12h17m-7-7 7 7-7 7"/>
+                    </svg>
+                </a>
+            </nav>
+            <img class="drawing" src="gallery-drawing.svg" alt="">
+            <div class="intro">
+                <h1>Blueprints Gallery</h1>
+                <p>Try ready-made WordPress sites and apps in your browser.</p>
+            </div>
+        </div>
+    </header>
+
     <div id="app"></div>
+    <template id="load-error">
+        <main class="wrap notice" role="alert">
+            <h2>Couldn’t load the gallery</h2>
+            <p>Check your connection, then reload the page.</p>
+            <a class="action" href="">Reload</a>
+        </main>
+    </template>
+    <noscript>Enable JavaScript to search and run blueprints.</noscript>
 
-    <script type="module">
-        const { h, render, useState, useEffect } = window;
-        const dataElement = document.getElementById('blueprint-data');
-        let embeddedIndex = null;
-        if (dataElement) {
-            try {
-                embeddedIndex = JSON.parse(dataElement.textContent || '{}');
-            } catch (error) {
-                console.error('Failed to parse embedded blueprint data.', error);
-            }
-        }
-        window.__EMBEDDED_BLUEPRINT_INDEX__ = embeddedIndex;
+    <div class="wrap">
+        <footer>
+            <p>Have a blueprint to share? <a href="https://github.com/WordPress/blueprints/blob/trunk/CONTRIBUTING.md" target="_blank" rel="noreferrer noopener">Read the contribution guidelines</a></p>
+            <a href="https://wordpress.github.io/wordpress-playground/blueprints/tutorial/" target="_blank" rel="noreferrer noopener">Create a blueprint</a>
+            <a href="https://github.com/WordPress/blueprints/blob/trunk/GALLERY.md" target="_blank" rel="noreferrer noopener">View as Markdown</a>
+            <a href="https://github.com/WordPress/blueprints" target="_blank" rel="noreferrer noopener">View on GitHub</a>
+        </footer>
+    </div>
 
-        const highlightedBlueprints = [
-            'Stylish Press',
-            'Feed Reader with the Friends Plugin',
-            'Gaming News',
-            'Skincare Blog',
-            'Non-profit Organization',
-            'Personal Resume',
-            'Personal Blog',
-            'University Website',
-            'Photography Portfolio',
-            'Art Gallery'
-        ];
+    <script type="module" onerror="document.getElementById('app').append(document.getElementById('load-error').content)">
+        import { h, render } from 'https://esm.sh/preact@10.19.3';
+        import { external, icon, GalleryCard, Toolbar, Filter, Results, useGalleryQuery } from './scripts/lib/gallery-ui.js';
+        import { blueprintLinks, buildCatalog, filterCatalog, readQuery, writeQuery } from './scripts/lib/blueprint-gallery.js';
 
-        function deriveBlueprintData(indexData) {
-            if (!indexData) {
-                return null;
-            }
+        function BlueprintCard({ entry, index }) {
+            const { path, title, author, description } = entry;
+            const profile = /^[a-z0-9-]+$/i.test(author)
+                ? h('a', { ...external, href: 'https://github.com/' + author }, '@' + author)
+                : author;
 
-            const categoryCount = {};
-            const authors = new Set();
-            let highlightedTotal = 0;
-
-            const entries = Object.entries(indexData).map(([path, meta], index) => {
-                const categories = meta.categories || [];
-
-                categories.forEach(cat => {
-                    categoryCount[cat] = (categoryCount[cat] || 0) + 1;
-                });
-
-                if (meta.author) {
-                    authors.add(meta.author);
-                }
-
-                const isHighlighted = highlightedBlueprints.includes(meta.title);
-                if (isHighlighted) {
-                    highlightedTotal += 1;
-                }
-
-                return {
-                    path,
-                    title: meta.title || 'Untitled Blueprint',
-                    description: meta.description || '',
-                    author: meta.author || '',
-                    categories,
-                    screenshot_url: meta.screenshot_url || '',
-                    highlighted: isHighlighted,
-                    order: index
-                };
-            });
-
-            const sortedCategories = Object.entries(categoryCount)
-                .sort((a, b) => b[1] - a[1])
-                .map(([name]) => name);
-
-            return {
-                entries,
-                topCategories: sortedCategories.slice(0, 8),
-                allCategories: sortedCategories,
-                stats: {
-                    totalBlueprints: entries.length,
-                    uniqueCategories: Object.keys(categoryCount).length,
-                    uniqueAuthors: authors.size,
-                    highlighted: highlightedTotal
-                }
-            };
-        }
-
-        const initialBlueprintData = deriveBlueprintData(embeddedIndex);
-
-        function buildPreviewUrl(path) {
-            return `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/trunk/${path}`;
-        }
-
-        function buildEditUrl(path) {
-            return `https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/trunk/${path}`;
-        }
-
-        function buildSourceUrl(path) {
-            return `https://github.com/wordpress/blueprints/blob/trunk/${path}`;
-        }
-
-        function computeFavoriteCount(blueprint) {
-            const seed = `${blueprint.title}|${blueprint.path}`;
-            const hash = Array.from(seed).reduce((total, char) => total + char.charCodeAt(0), 0);
-            return 40 + (hash % 160);
-        }
-
-        function formatNumber(value) {
-            return value.toLocaleString('en-US');
-        }
-
-        function normalizeScreenshotSrc(blueprint) {
-            const rawPrefix = 'https://raw.githubusercontent.com/wordpress/blueprints/';
-            const { screenshot_url: originalSrc = '', path = '' } = blueprint;
-
-            if (originalSrc.startsWith(rawPrefix)) {
-                return originalSrc.replace(/^https:\/\/raw\.githubusercontent\.com\/wordpress\/blueprints\/[^/]+\//, '');
-            }
-
-            if (originalSrc) {
-                return originalSrc;
-            }
-
-            if (path) {
-                return path.replace(/blueprint\.json$/, 'screenshot.jpg');
-            }
-
-            return '';
-        }
-
-        function BlueprintCard({ blueprint }) {
-            const previewUrl = buildPreviewUrl(blueprint.path);
-            const sourceUrl = buildSourceUrl(blueprint.path);
-            const editUrl = buildEditUrl(blueprint.path);
-            const screenshotSrc = normalizeScreenshotSrc(blueprint);
-
-            const metaChildren = [];
-
-            if (blueprint.author) {
-                metaChildren.push('By ');
-                metaChildren.push(h('a', {
-                    href: `https://github.com/${encodeURIComponent(blueprint.author)}`,
-                    target: '_blank',
-                    rel: 'noreferrer noopener'
-                }, `@${blueprint.author}`));
-            }
-
-            const sourceLink = h('a', {
-                href: sourceUrl,
-                target: '_blank',
-                rel: 'noreferrer noopener'
-            }, 'View source');
-
-            const editLink = h('a', {
-                href: editUrl,
-                target: '_blank',
-                rel: 'noreferrer noopener'
-            }, 'Edit');
-
-            const addSeparatorIfNeeded = () => {
-                if (metaChildren.length > 0) {
-                    metaChildren.push(' ');
-                    metaChildren.push(h('span', { className: 'meta-separator' }, '•'));
-                    metaChildren.push(' ');
-                }
-            };
-
-            addSeparatorIfNeeded();
-            metaChildren.push(sourceLink);
-            addSeparatorIfNeeded();
-            metaChildren.push(editLink);
-
-            const metaLine = h('p', { className: 'pattern-card-meta' }, metaChildren);
-
-            return h('article', { className: 'pattern-card' },
-                screenshotSrc
-                    ? h('img', {
-                        className: 'pattern-card-image',
-                        src: screenshotSrc,
-                        alt: `${blueprint.title} screenshot`,
-                        onError: (event) => {
-                            event.target.parentElement.innerHTML = '<div class="pattern-card-image placeholder">No screenshot available</div>';
-                        }
-                    })
-                    : h('div', { className: 'pattern-card-image placeholder' }, 'No screenshot available'),
-                h('div', { className: 'pattern-card-body' },
-                    h('div', { className: 'pattern-card-header' },
-                        h('h2', { className: 'pattern-card-title' }, blueprint.title),
-                        h('a', {
-                            href: previewUrl,
-                            className: 'btn-try-it',
-                            target: '_blank',
-                            rel: 'noreferrer noopener'
-                        },
-                            h('img', {
-                                src: 'playground-icon.png',
-                                className: 'btn-icon',
-                                alt: ''
-                            }),
-                            'Run'
-                        )
-                    ),
-                    blueprint.description && h('p', { className: 'pattern-card-description' }, blueprint.description),
-                    metaLine
-                )
+            return h(GalleryCard, { entry, index, context: title, ...blueprintLinks(path) },
+                h('h2', null, title),
+                author && h('p', { class: 'source' }, icon('user-contributed', 16), 'By ', profile),
+                description && h('p', { class: 'description' }, description)
             );
         }
 
-        function PlaceholderCard() {
-            return h('article', { className: 'placeholder-card' },
-                h('div', { className: 'placeholder-thumb skeleton-animate' }),
-                h('div', { className: 'placeholder-body' },
-                    h('div', { className: 'placeholder-line wide skeleton-animate' }),
-                    h('div', { className: 'placeholder-line medium skeleton-animate' }),
-                    h('div', { className: 'placeholder-line short skeleton-animate' })
-                )
-            );
-        }
-
-        function App() {
-            const blueprintEntries = initialBlueprintData ? initialBlueprintData.entries : [];
-            const blueprints = blueprintEntries;
-            const topCategories = initialBlueprintData ? initialBlueprintData.topCategories : [];
-            const allCategories = initialBlueprintData ? initialBlueprintData.allCategories : [];
-            const stats = initialBlueprintData ? initialBlueprintData.stats : {
-                totalBlueprints: 0,
-                uniqueCategories: 0,
-                uniqueAuthors: 0,
-                highlighted: 0
-            };
-
-            const [filteredBlueprints, setFilteredBlueprints] = useState(blueprintEntries);
-            const [searchTerm, setSearchTerm] = useState('');
-            const [activeCategories, setActiveCategories] = useState(new Set());
-            const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
-            const [sortMode, setSortMode] = useState('gallery');
-            const [selectedFilter, setSelectedFilter] = useState('all');
-            const isLoaded = Boolean(initialBlueprintData);
-
-            useEffect(() => {
-                const params = new URLSearchParams(window.location.search);
-                const searchParam = params.get('search');
-                const categoriesParam = params.get('categories');
-                const featuredParam = params.get('featured');
-                const sortParam = params.get('sort');
-                const filterParam = params.get('filter');
-
-                if (searchParam) {
-                    setSearchTerm(searchParam);
-                }
-
-                if (categoriesParam) {
-                    const categoryList = categoriesParam.split(',').filter(Boolean);
-                    if (categoryList.length > 0) {
-                        setActiveCategories(new Set(categoryList));
-                        setSelectedFilter(categoryList[0]);
-                    }
-                }
-
-                if (featuredParam === 'true') {
-                    setShowFeaturedOnly(true);
-                    setSelectedFilter('featured');
-                }
-
-                if (sortParam) {
-                    setSortMode(sortParam);
-                }
-
-                if (filterParam) {
-                    setSelectedFilter(filterParam === 'curated' ? 'all' : filterParam);
-                }
-            }, []);
-
-            useEffect(() => {
-                if (!initialBlueprintData) {
-                    console.error('Blueprint index data missing. Rebuild gallery.html to embed it.');
-                }
-            }, []);
-
-            useEffect(() => {
-                const params = new URLSearchParams();
-
-                if (searchTerm) {
-                    params.set('search', searchTerm);
-                }
-
-                if (activeCategories.size > 0) {
-                    params.set('categories', Array.from(activeCategories).join(','));
-                }
-
-                if (showFeaturedOnly) {
-                    params.set('featured', 'true');
-                }
-
-                if (sortMode && sortMode !== 'gallery') {
-                    params.set('sort', sortMode);
-                }
-
-                if (selectedFilter && selectedFilter !== 'all') {
-                    params.set('filter', selectedFilter);
-                }
-
-                const newUrl = params.toString()
-                    ? `${window.location.pathname}?${params.toString()}`
-                    : window.location.pathname;
-
-                window.history.replaceState({}, '', newUrl);
-            }, [searchTerm, activeCategories, showFeaturedOnly, sortMode, selectedFilter]);
-
-            useEffect(() => {
-                const term = searchTerm.trim().toLowerCase();
-
-                const filtered = blueprints.filter(bp => {
-                    const matchesSearch = !term ||
-                        bp.title.toLowerCase().includes(term) ||
-                        bp.description.toLowerCase().includes(term) ||
-                        bp.author.toLowerCase().includes(term);
-
-                    const matchesCategory = activeCategories.size === 0 ||
-                        bp.categories.some(cat => activeCategories.has(cat));
-
-                    const matchesFeatured = !showFeaturedOnly || bp.highlighted;
-
-                    return matchesSearch && matchesCategory && matchesFeatured;
-                });
-
-                const sorted = [...filtered];
-
-                if (sortMode === 'alphabetical') {
-                    sorted.sort((a, b) => a.title.localeCompare(b.title));
-                } else if (sortMode === 'author') {
-                    sorted.sort((a, b) =>
-                        (a.author || '').localeCompare(b.author || '') || a.title.localeCompare(b.title)
-                    );
-                } else if (sortMode === 'newest') {
-                    sorted.sort((a, b) => b.path.localeCompare(a.path));
-                } else {
-                    sorted.sort((a, b) => a.order - b.order);
-                }
-
-                setFilteredBlueprints(sorted);
-            }, [searchTerm, activeCategories, blueprints, showFeaturedOnly, sortMode]);
-
-            const navItems = ['News', 'Showcase', 'Hosting', 'Extend', 'Learn', 'Community', 'About'];
-            const baseTabs = ['All', 'Featured'];
-            const tabItems = Array.from(new Set([...baseTabs, ...topCategories.slice(0, 6)]));
-
-            const handleTabClick = (tab) => {
-                if (tab === 'All') {
-                    setActiveCategories(new Set());
-                    setShowFeaturedOnly(false);
-                    setSelectedFilter('all');
-                    return;
-                }
-
-                if (tab === 'Featured') {
-                    setActiveCategories(new Set());
-                    setShowFeaturedOnly(true);
-                    setSelectedFilter('featured');
-                    return;
-                }
-
-                setActiveCategories(new Set([tab]));
-                setShowFeaturedOnly(false);
-                setSelectedFilter(tab);
-            };
-
-            const handleFilterChange = (value) => {
-                if (value === 'curated' || value === 'all') {
-                    setSelectedFilter('all');
-                    setActiveCategories(new Set());
-                    setShowFeaturedOnly(false);
-                    return;
-                }
-
-                if (value === 'featured') {
-                    setSelectedFilter('featured');
-                    setActiveCategories(new Set());
-                    setShowFeaturedOnly(true);
-                    return;
-                }
-
-                setSelectedFilter(value);
-                setActiveCategories(new Set([value]));
-                setShowFeaturedOnly(false);
-            };
-
-            const handleFeaturedToggle = (event) => {
-                const checked = event.target.checked;
-                setShowFeaturedOnly(checked);
-
-                if (checked) {
-                    setSelectedFilter('featured');
-                    setActiveCategories(new Set());
-                } else if (selectedFilter === 'featured') {
-                    setSelectedFilter('all');
-                }
-            };
-
-            const showingAll = selectedFilter === 'all' &&
-                filteredBlueprints.length === blueprints.length &&
-                activeCategories.size === 0 &&
-                !searchTerm &&
-                !showFeaturedOnly;
-
-            const isTabActive = (tab) => {
-                if (tab === 'All') {
-                    return selectedFilter === 'all';
-                }
-                if (tab === 'Featured') {
-                    return selectedFilter === 'featured';
-                }
-                return activeCategories.has(tab);
-            };
-
-            const resultsMessage = !isLoaded
-                ? 'Loading blueprints...'
-                : showingAll
-                    ? `Showing all ${formatNumber(blueprints.length)} blueprints`
-                    : `Showing ${formatNumber(filteredBlueprints.length)} of ${formatNumber(blueprints.length)} blueprints`;
-
-            const filterOptions = [
-                { value: 'all', label: 'All blueprints' },
-                { value: 'featured', label: 'Featured' },
-                ...allCategories.map(cat => ({ value: cat, label: cat }))
-            ];
-
-            const placeholderCards = Array.from({ length: 6 }).map((_, index) =>
-                h(PlaceholderCard, { key: `placeholder-${index}` })
-            );
-
-            const shouldShowSkeletons = !isLoaded;
-            const showEmptyState = isLoaded && filteredBlueprints.length === 0;
-
-            const emptyState = h('div', { className: 'empty-state' },
-                h('h2', null, 'No blueprints match your filters'),
-                h('p', null, 'Try adjusting your search terms or selecting a different category.')
-            );
-
-            const galleryContent = shouldShowSkeletons
-                ? h('div', { className: 'gallery-grid skeleton-grid' }, placeholderCards)
-                : showEmptyState
-                    ? emptyState
-                    : h('div', { className: 'gallery-grid' },
-                        filteredBlueprints.map(bp =>
-                            h(BlueprintCard, {
-                                blueprint: bp,
-                                key: bp.path
-                            })
-                        )
-                    );
-
-            return h('div', { className: 'page' },
-                h('section', { className: 'hero' },
-                    h('div', { className: 'hero-inner' },
-                        h('div', { className: 'hero-header' },
-                            h('img', { 
-                                src: 'playground-icon.png', 
-                                alt: 'WordPress Playground',
-                                className: 'hero-logo'
-                            }),
-                            h('h1', { className: 'hero-title' }, 'WordPress Blueprints Gallery')
-                        ),
-                        h('p', { className: 'hero-subtitle' }, 
-                            'Launch ready-made WordPress environments in seconds. Browse community-created ',
-                            h('a', {
-                                href: 'https://wordpress.github.io/wordpress-playground/',
-                                target: '_blank',
-                                rel: 'noreferrer noopener',
-                                className: 'hero-link'
-                            }, 'WordPress Playground'),
-                            ' blueprints and discover pre-configured setups. Learn how to ',
-                            h('a', {
-                                href: 'https://wordpress.github.io/wordpress-playground/blueprints/tutorial/',
-                                target: '_blank',
-                                rel: 'noreferrer noopener',
-                                className: 'hero-link'
-                            }, 'create your own')
-                        )
-                    )
-                ),
-                h('section', { className: 'filters-section' },
-                    h('div', { className: 'filters-inner' },
-                        h('div', { className: 'tab-list' },
-                            tabItems.map(tab =>
-                                h('button', {
-                                    key: tab,
-                                    className: `tab ${isTabActive(tab) ? 'active' : ''}`,
-                                    onClick: () => handleTabClick(tab)
-                                }, tab)
-                            )
-                        ),
-                        h('div', { className: 'toolbar' },
-                            h('div', { className: 'search-block' },
-                                h('div', { className: 'search-field' },
-                                    h('span', { className: 'search-icon' }, '⌕'),
-                                    h('input', {
-                                        type: 'search',
-                                        placeholder: 'Search blueprints',
-                                        value: searchTerm,
-                                        onInput: (event) => setSearchTerm(event.target.value)
-                                    })
-                                )
-                            )
-                        )
-                    )
-                ),
-                h('main', { className: 'gallery-section' },
-                    h('div', { className: 'gallery-inner' },
-                        h('div', { className: 'results-summary' }, resultsMessage),
-                        galleryContent
-                    )
-                ),
-                h('footer', { className: 'footer' },
-                    h('p', null,
-                        'Want to contribute your own blueprint? Check out the ',
-                        h('a', {
-                            href: 'https://github.com/wordpress/blueprints/blob/trunk/README.md#contributing-your-blueprint',
-                            target: '_blank',
-                            rel: 'noreferrer noopener'
-                        }, 'contribution guidelines')
-                    ),
-                    h('p', { style: { marginTop: '1rem' } },
-                        h('a', { href: 'https://github.com/wordpress/blueprints', target: '_blank' }, 'View on GitHub'),
-                        ' • ',
-                        h('a', { href: 'https://github.com/wordpress/blueprints/blob/trunk/GALLERY.md', target: '_blank' }, 'View as Markdown')
+        function App({ catalog }) {
+            const { query, update, reset, inputProps } = useGalleryQuery(readQuery);
+            const matches = filterCatalog(catalog, query);
+            const selected = query.categories.join(',');
+            const toolbar = h(Toolbar, { label: 'Search blueprints', inputProps },
+                h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter blueprints' },
+                    h(Filter, {
+                        label: 'All', count: matches.all, active: !query.featured,
+                        onClick: () => update({ featured: false }),
+                    }),
+                    h(Filter, {
+                        label: 'Featured', count: matches.featured, active: query.featured,
+                        onClick: () => update({ featured: true }),
+                    }),
+                    h('select', {
+                        class: 'category', 'aria-label': 'Category', value: selected,
+                        onChange: event => update({ categories: event.target.value.split(',').filter(Boolean) }),
+                    },
+                        h('option', { value: '' }, 'All categories'),
+                        selected && !catalog.categories.includes(selected) &&
+                            h('option', { value: selected }, query.categories.join(', ')),
+                        catalog.categories.map(name => h('option', { key: name, value: name }, name))
                     )
                 )
             );
+
+            const results = h(Results, {
+                entries: matches.entries, query, update, writeQuery, card: BlueprintCard,
+                sorts: { gallery: 'Featured first', alphabetical: 'Name (A–Z)', author: 'Author', newest: 'Folder (Z–A)' },
+            },
+                h('p', null, 'Try another search or choose a different category.'),
+                h('button', {
+                    type: 'button', class: 'action',
+                    onClick: () => reset({ categories: [], featured: false }),
+                }, 'Clear search and filters')
+            );
+            return [toolbar, results];
         }
 
-        setTimeout(() => {
-            if (window.h && window.render) {
-                render(h(App), document.getElementById('app'));
-            }
-        }, 100);
+        const app = document.getElementById('app');
+        try {
+            const index = JSON.parse(document.getElementById('blueprint-data').textContent);
+            render(h(App, { catalog: buildCatalog(index) }), app);
+        } catch (error) {
+            console.error(error);
+            app.replaceChildren(document.getElementById('load-error').content);
+        }
     </script>
 </body>
 </html>

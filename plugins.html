@@ -8,272 +8,7 @@
     <link rel="preconnect" href="https://esm.sh" crossorigin>
     <link rel="preload" href="plugins-data/user-contributed.json" as="fetch" crossorigin>
     <link rel="preload" href="plugins-data/wporg-official.json" as="fetch" crossorigin>
-    <style>
-        :root {
-            color-scheme: light dark;
-            --page: #f6f7fb;
-            --surface: #fff;
-            --ink: #131d35;
-            --muted: #505e75;
-            --line: #d9deea;
-            --blue: #2445ce;
-            --tint: #e8edff;
-            --banner: #203dc2;
-            --focus: #173ac5;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --page: #101528;
-                --surface: #192139;
-                --ink: #f5f7ff;
-                --muted: #b7c1d9;
-                --line: #394461;
-                --blue: #a6baff;
-                --tint: #263664;
-                --banner: #172f9e;
-                --focus: #ffda7d;
-            }
-        }
-
-        * { box-sizing: border-box; }
-        html { scrollbar-gutter: stable; }
-        body {
-            margin: 0;
-            min-height: 100dvh;
-            font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: var(--ink);
-            background: var(--page);
-        }
-        h1, h2, p { margin: 0; }
-        a { color: inherit; text-underline-offset: .2em; }
-        a:hover { text-decoration: underline; }
-        button, select, input { font: inherit; color: inherit; }
-        button, select { cursor: pointer; }
-        button { border: 0; background: none; padding: 0; }
-        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-        ::selection { color: #101528; background: #b2e8ff; }
-        .wrap { width: min(91%, 75rem); margin-inline: auto; }
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            clip-path: inset(50%);
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        header {
-            --focus: #ffda7d;
-            color: white;
-            background: var(--banner);
-            overflow: clip;
-        }
-        header .wrap { position: relative; }
-        .brand, .back, .action, .source, .view, .filter {
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .masthead, .toolbar, .summary, .actions, footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .masthead {
-            position: relative;
-            z-index: 1;
-            padding-block: 1.15rem;
-        }
-        .brand { font-size: 1.125rem; letter-spacing: -.025em; }
-        .brand img { width: 2rem; height: auto; }
-        .back { font-size: .94rem; }
-        .intro { padding: 1.4rem 0 2.85rem; position: relative; }
-        h1 {
-            font-size: clamp(2.5rem, 5.2vw, 4.75rem);
-            letter-spacing: -.04em;
-            line-height: 1.08;
-            font-weight: 750;
-            text-wrap: balance;
-        }
-        .intro p { color: #e3ebff; margin-top: .8rem; font-size: 1.125rem; }
-        .drawing {
-            position: absolute;
-            width: min(35vw, 30rem);
-            right: -1%;
-            bottom: -7%;
-            pointer-events: none;
-        }
-
-        search { background: var(--surface); border-bottom: 1px solid var(--line); }
-        .toolbar { min-height: 5.5rem; }
-        .field { flex: 1; position: relative; max-width: 32rem; }
-        .field svg {
-            position: absolute;
-            top: 50%;
-            left: 1rem;
-            transform: translateY(-50%);
-            pointer-events: none;
-            color: var(--muted);
-        }
-        input {
-            width: 100%;
-            min-width: 0;
-            border: 1px solid #8794ab;
-            border-radius: .5rem;
-            padding: .7rem 1rem .7rem 3rem;
-            background: var(--surface);
-            caret-color: var(--blue);
-        }
-        input::placeholder { color: var(--muted); opacity: 1; }
-        .filters { display: flex; align-self: stretch; gap: clamp(.9rem, 2vw, 2.25rem); }
-        .filter {
-            justify-content: center;
-            min-height: 3rem;
-            font-size: .96rem;
-            color: var(--muted);
-            border-block: 3px solid transparent;
-        }
-        .filter:hover, .filter[aria-pressed=true] { color: var(--blue); }
-        .filter[aria-pressed=true] { border-bottom-color: currentColor; }
-        .count {
-            min-width: 3.25rem;
-            padding: .08rem .45rem;
-            background: var(--page);
-            font-variant-numeric: tabular-nums;
-            border-radius: .35rem;
-            font-size: .83rem;
-        }
-        [aria-pressed=true] .count { background: var(--tint); }
-        #app { min-height: 75dvh; }
-        main { min-height: 50dvh; }
-        .summary { min-height: 4.5rem; font-size: .94rem; color: var(--muted); }
-        .summary strong { color: var(--ink); }
-        .summary label { flex-shrink: 0; }
-        select { border: none; background: var(--page); font-weight: 600; padding-block: .6rem; color: var(--ink); }
-        .gallery-grid {
-            display: grid;
-            gap: 1.75rem 1.5rem;
-            grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
-        }
-        .card {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--line);
-            border-radius: .85rem;
-            background: var(--surface);
-            overflow: clip;
-        }
-        .deferred { content-visibility: auto; contain-intrinsic-block-size: auto 390px; }
-        .list .deferred { contain-intrinsic-block-size: auto 108px; }
-        @supports not (content-visibility: auto) {
-            .deferred { contain: layout style paint; }
-        }
-        .preview {
-            display: grid;
-            place-items: center;
-            aspect-ratio: 16 / 9;
-            overflow: clip;
-            background: var(--tint);
-            color: var(--blue);
-            font-size: 2rem;
-            font-weight: 700;
-            border-bottom: 1px solid var(--line);
-        }
-        .preview img { width: 100%; height: 100%; object-fit: cover; min-width: 0; min-height: 0; }
-        .details {
-            padding: 1.2rem 1.25rem;
-            flex: 1;
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-        h2 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; }
-        h2 a { text-decoration: none; }
-        h2 a:hover { color: var(--blue); }
-        .source {
-            display: flex;
-            margin-top: .45rem;
-            font-size: .88rem;
-            font-weight: 400;
-            color: var(--muted);
-        }
-        .source svg, .view svg, .action svg { flex: none; }
-        .actions { margin: 0 1.25rem; padding: .95rem 0; border-top: 1px solid var(--line); }
-        .action {
-            justify-content: center;
-            background: #2546d5;
-            color: white;
-            border-radius: .5rem;
-            min-height: 2.75rem;
-            padding: .55rem 1.2rem;
-            font-size: .94rem;
-        }
-        .action:hover { background: #142ea4; text-decoration: none; }
-        .view { font-size: .91rem; color: var(--blue); min-height: 2.75rem; }
-        .list { display: grid; gap: .75rem; }
-        .list .card { flex-direction: row; align-items: center; padding: 1rem 1.25rem; gap: 1.25rem; }
-        .list .preview { width: 4.75rem; aspect-ratio: 1; flex: none; border: 0; border-radius: .5rem; font-size: 1.5rem; }
-        .list .details, .list .actions { padding: 0; margin: 0; border: 0; }
-        .list h2 { font-size: 1.15rem; }
-        .list .actions { gap: 1.6rem; }
-        .pager { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-block: 2rem; }
-        .notice { padding-block: 4rem; text-align: center; }
-        .notice p { margin: .6rem 0 1.3rem; color: var(--muted); }
-        .loading .preview, .loading .details { background: var(--surface); }
-        .gallery-grid.loading .details { min-height: 11rem; border-top: 1px solid var(--line); }
-        footer { margin-top: 3rem; padding-block: 2rem; flex-wrap: wrap; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
-        footer a { color: var(--blue); }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .filter { transition: color .16s ease, border-color .16s ease; }
-            .action { transition: background-color .16s ease; }
-            .preview img { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
-            @media (hover: hover) {
-                .gallery-grid .card:hover img { transform: scale(1.035); }
-            }
-        }
-        @media (max-width: 60rem) {
-            .toolbar { flex-direction: column; padding-top: 1.25rem; gap: .65rem; }
-            .field { width: 100%; max-width: none; }
-            .filters { justify-content: space-between; }
-            .drawing { right: -6%; }
-            .intro p { max-width: 60%; }
-            .list .card { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
-            .list .actions { grid-column: 1 / -1; }
-        }
-        @media (max-width: 43rem) {
-            .brand, .back { font-size: .9rem; }
-            .brand img { width: 1.7rem; }
-            .intro { padding-block: 1rem 1.8rem; }
-            .intro p { max-width: 35ch; font-size: 1rem; }
-            .drawing { width: 42vw; bottom: 23%; right: -7%; }
-            h1 { max-width: 9ch; font-size: clamp(2.25rem, 10.4vw, 3.25rem); }
-            .filter { font-size: .875rem; gap: .3rem; }
-            .filters { gap: .4rem; }
-            .count { min-width: 0; font-size: .78rem; padding-inline: .3rem; }
-            .gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-            .summary { font-size: .875rem; gap: .5rem; min-height: 4rem; }
-            .list .preview { width: 3.25rem; }
-            .actions, .list .actions, .pager { gap: .65rem; }
-        }
-        @media (max-width: 27rem) {
-            .filter { flex-direction: column; padding-block: .5rem; }
-            .masthead, .summary, .actions, .pager { flex-wrap: wrap; }
-            .summary label span { display: none; }
-            .brand span { display: none; }
-            .view, .action { font-size: .86rem; }
-            .action { padding-inline: .8rem; }
-            .drawing { bottom: 33%; }
-        }
-        @media (forced-colors: active) {
-            .filter[aria-pressed=true] { text-decoration: underline; }
-            .action { border: 1px solid; }
-        }
-    </style>
+    <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
     <header>
@@ -290,39 +25,7 @@
                     </svg>
                 </a>
             </nav>
-            <svg class="drawing" viewBox="0 0 480 240" fill="none" stroke="#90c5ff" aria-hidden="true">
-                <defs>
-                    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
-                        <path d="m0 0 72 36M0 36 72 0" opacity=".32"/>
-                    </pattern>
-                    <linearGradient id="fade">
-                        <stop stop-color="white" stop-opacity="0"/>
-                        <stop offset=".42" stop-color="white"/>
-                        <stop offset=".8" stop-color="white"/>
-                        <stop offset="1" stop-color="white" stop-opacity="0"/>
-                    </linearGradient>
-                    <mask id="edges"><path fill="url(#fade)" stroke="none" d="M0 0h480v240H0z"/></mask>
-                    <path id="layer" d="m252 78 126 63-126 63-126-63z"/>
-                    <path id="cross" d="M-5 0H5M0-5V5"/>
-                </defs>
-                <g mask="url(#edges)">
-                    <path fill="url(#grid)" stroke="none" d="M0 0h480v240H0z"/>
-                    <path stroke-dasharray="4 5" d="M126 40v150m252-150v150M252 0v236M36 60l418 209M34 267 450 59"/>
-                    <use href="#layer" y="21" fill="var(--banner)" fill-opacity=".72"/>
-                    <use href="#layer" fill="var(--banner)" fill-opacity=".88" stroke-width="1.5"/>
-                    <use href="#layer" y="-21" fill="#365ee9" stroke="#c1eaff" stroke-width="1.5"/>
-                    <path d="M126 120v42m252-42v42m-126 21v42" stroke-dasharray="3 4"/>
-                    <g stroke="white" stroke-width="2" stroke-linejoin="round">
-                        <path fill="#5987ff" d="m164 97 88 44 88-44v10l-88 44-88-44z"/>
-                        <path fill="#d2f3ff" d="m164 97 34-17c-32-14 3-32 19-10l35-17 33 16c-24 8 7 26 19 10l36 18-34 17c30 13-4 30-20 10l-34 17-34-17c25-9-6-25-20-10z"/>
-                    </g>
-                    <path d="M252 141v10M184 79V36m123 27V21m12 93v19" stroke-dasharray="3 4"/>
-                    <g stroke="#cdefff" stroke-width="2">
-                        <use href="#cross" x="90" y="81"/><use href="#cross" x="396" y="180"/>
-                        <use href="#cross" x="180" y="198"/><use href="#cross" x="306" y="27"/>
-                    </g>
-                </g>
-            </svg>
+            <img class="drawing" src="gallery-drawing.svg" alt="">
             <div class="intro">
                 <h1>Plugin Blueprints</h1>
                 <p>Try WordPress plugins in your browser. No installation required.</p>
@@ -349,27 +52,11 @@
 
     <script type="module" onerror="document.getElementById('app').append(document.getElementById('load-error').content)">
         import { h, render } from 'https://esm.sh/preact@10.19.3';
-        import { useEffect, useMemo, useRef, useState } from 'https://esm.sh/preact@10.19.3/hooks';
-        import { buildCatalog, filterCatalog, pageSize, readQuery, sources, writeQuery } from './scripts/lib/plugin-gallery.js';
+        import { useEffect, useMemo, useState } from 'https://esm.sh/preact@10.19.3/hooks';
+        import { buildCatalog, filterCatalog, readQuery, sources, writeQuery } from './scripts/lib/plugin-gallery.js';
+        import { external, icon, GalleryCard, Toolbar, Filter, Results, useGalleryQuery } from './scripts/lib/gallery-ui.js';
 
-        const external = { target: '_blank', rel: 'noreferrer noopener' };
         const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-        const format = new Intl.NumberFormat('en-US').format;
-        const icons = {
-            search: 'M20 20l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
-            code: 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
-            run: 'M6 4v16l13-8Z',
-            'user-contributed': 'M15 20v-2a6 6 0 0 0-12 0v2m10-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0m4-3a4 4 0 0 1 0 7m1 3a5 5 0 0 1 3 5v2',
-            wporg: 'm3 17 13-13a3 3 0 0 1 4 4L7 21H3Zm11-11 4 4',
-        };
-
-        function icon(name, size = 18) {
-            return h('svg', {
-                width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': 'true',
-                fill: name === 'run' ? 'currentColor' : 'none', stroke: 'currentColor',
-                'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            }, h('path', { d: icons[name] }));
-        }
 
         async function fetchIndex(name, signal) {
             const response = await fetch('plugins-data/' + name + '.json', { signal });
@@ -382,39 +69,18 @@
         }
 
         function PluginCard({ entry, index }) {
-            const [failed, setFailed] = useState(false);
-            const { slug, title, source, path, screenshot, author } = entry;
+            const { slug, title, source, path, author } = entry;
             const sourceUrl = new URL(path, location.href);
             const runUrl = isLocal && source === 'user-contributed'
                 ? new URL('?run=' + encodeURIComponent(slug), location.href)
                 : new URL('https://playground.wordpress.net/');
             if (runUrl.origin !== location.origin) runUrl.searchParams.set('blueprint-url', sourceUrl.href);
-            const deferred = index >= 6;
             const context = title + ' (' + sources[source] + ')';
-
-            return h('article', { class: deferred ? 'card deferred' : 'card' },
-                h('div', { class: 'preview', 'aria-hidden': 'true' },
-                    screenshot && !failed
-                        ? h('img', {
-                            src: screenshot, alt: '', width: 1920, height: 1080,
-                            loading: deferred ? 'lazy' : 'eager',
-                            decoding: 'async', fetchpriority: index < 2 ? 'high' : 'auto',
-                            onError: () => setFailed(true),
-                        })
-                        : slug.split('-').slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase()
-                ),
-                h('div', { class: 'details' },
-                    h('h2', null, h('a', { ...external, href: 'https://wordpress.org/plugins/' + slug + '/' }, title)),
-                    h('p', { class: 'source' },
-                        icon(source, 16), sources[source],
-                        author && h('span', { 'aria-hidden': 'true' }, '·'), author
-                    )
-                ),
-                h('div', { class: 'actions' },
-                    h('a', { ...external, class: 'view', href: sourceUrl.href, 'aria-label': 'View Blueprint for ' + context },
-                        icon('code'), 'View Blueprint'),
-                    h('a', { ...external, class: 'action', href: runUrl.href, 'aria-label': 'Run ' + context + ' in Playground' },
-                        icon('run'), 'Run')
+            return h(GalleryCard, { entry, index, context, sourceUrl: sourceUrl.href, runUrl: runUrl.href },
+                h('h2', null, h('a', { ...external, href: 'https://wordpress.org/plugins/' + slug + '/' }, title)),
+                h('p', { class: 'source' },
+                    icon(source, 16), sources[source],
+                    author && h('span', { 'aria-hidden': 'true' }, '·'), author
                 )
             );
         }
@@ -423,11 +89,8 @@
             const [catalog, setCatalog] = useState(null);
             const [error, setError] = useState(false);
             const [attempt, setAttempt] = useState(0);
-            const [query, setQuery] = useState(() => readQuery(new URLSearchParams(location.search)));
+            const { query, update, reset, inputProps } = useGalleryQuery(readQuery);
             const { search, filter, sort } = query;
-            const input = useRef(null);
-            const timer = useRef(null);
-            const results = useRef(null);
 
             useEffect(() => {
                 const controller = new AbortController();
@@ -438,7 +101,6 @@
                     setCatalog(buildCatalog(community, official));
                 }).catch(reason => {
                     if (!controller.signal.aborted) {
-                        clearTimeout(timer.current);
                         console.error(reason);
                         setError(true);
                     }
@@ -447,63 +109,6 @@
             }, [attempt]);
 
             const matches = useMemo(() => filterCatalog(catalog?.[sort] || [], search), [catalog, sort, search]);
-            const entries = matches[filter];
-            const pages = Math.ceil(entries.length / pageSize);
-            const page = Math.min(query.page, pages || 1);
-            const start = (page - 1) * pageSize;
-            const visible = entries.slice(start, start + pageSize);
-
-            useEffect(() => {
-                if (!catalog) return;
-                const url = new URL(location.href);
-                writeQuery(url.searchParams, { search, filter, sort, page });
-                if (url.href !== location.href) history.replaceState(history.state, '', url);
-            }, [catalog, search, filter, sort, page]);
-
-            function update(changes) {
-                clearTimeout(timer.current);
-                const value = input.current.value;
-                setQuery(previous => ({ ...previous, search: value, page: 1, ...changes }));
-            }
-
-            function reset() {
-                input.current.value = '';
-                update({ filter: 'all' });
-                input.current.focus();
-            }
-
-            function changePage(next) {
-                update({ page: next });
-                results.current.focus({ preventScroll: true });
-                results.current.scrollIntoView();
-            }
-
-            const toolbar = h('search', { 'aria-label': 'Plugin blueprints' },
-                h('div', { class: 'wrap toolbar' },
-                    h('div', { class: 'field' },
-                        h('label', { class: 'sr-only', for: 'plugin-search' }, 'Search plugins'),
-                        icon('search', 22),
-                        h('input', {
-                            ref: input, id: 'plugin-search', type: 'search',
-                            placeholder: 'Search plugins', defaultValue: search,
-                            onInput: () => {
-                                clearTimeout(timer.current);
-                                timer.current = setTimeout(() => update({}), 120);
-                            },
-                        })
-                    ),
-                    h('div', { class: 'filters', role: 'group', 'aria-label': 'Blueprint source' },
-                        Object.entries(sources).map(([source, label]) =>
-                            h('button', {
-                                key: source, type: 'button', class: 'filter',
-                                'aria-pressed': filter === source,
-                                onClick: () => update({ filter: source }),
-                            }, label, h('span', { class: 'count' }, catalog ? format(matches[source].length) : '…'))
-                        )
-                    )
-                )
-            );
-
             if (error) {
                 return h('main', { class: 'wrap notice', role: 'alert' },
                     h('h2', null, 'Couldn’t load the plugin blueprints'),
@@ -515,57 +120,32 @@
                 );
             }
 
-            const summary = h('div', { class: 'summary' },
-                h('p', { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
-                    catalog
-                        ? h('strong', null, format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints'))
-                        : 'Loading blueprints…',
-                    pages > 1 && h('span', { class: 'sr-only' }, ' – Page ' + page + ' of ' + pages)
-                ),
-                h('label', null,
-                    h('span', null, 'Sort by '),
-                    h('select', {
-                        value: sort, 'aria-label': 'Sort by',
-                        onChange: event => update({ sort: event.target.value }),
-                    },
-                        h('option', { value: 'popular' }, 'Most installs'),
-                        h('option', { value: 'name' }, 'Name (A–Z)')
+            const toolbar = h(Toolbar, { label: 'Search plugins', inputProps },
+                h('div', { class: 'filters', role: 'group', 'aria-label': 'Blueprint source' },
+                    Object.entries(sources).map(([source, label]) =>
+                        h(Filter, {
+                            key: source, label, active: filter === source,
+                            count: catalog && matches[source].length,
+                            onClick: () => update({ filter: source }),
+                        })
                     )
                 )
             );
 
-            const galleryClass = filter === 'user-contributed' ? 'gallery-grid' : 'list';
-            let gallery;
-            if (!catalog) {
-                gallery = h('div', { class: galleryClass + ' loading', 'aria-hidden': 'true' },
-                    Array.from({ length: 6 }, (_, index) =>
-                        h('div', { key: index, class: 'card' },
-                            h('div', { class: 'preview' }), h('div', { class: 'details' }))
-                    )
-                );
-            } else if (!entries.length) {
-                gallery = h('div', { class: 'notice' },
-                    h('h2', null, 'No matching blueprints'),
-                    h('p', null, matches.all.length
-                        ? 'Other sources have results for this search.'
-                        : 'Try a different plugin name or slug.'),
-                    matches.all.length
-                        ? h('button', { type: 'button', class: 'action', onClick: () => update({ filter: 'all' }) }, 'Search all sources')
-                        : h('button', { type: 'button', class: 'action', onClick: reset }, 'Clear search and filters')
-                );
-            } else {
-                gallery = h('div', { class: galleryClass },
-                    visible.map((entry, index) => h(PluginCard, { key: entry.path, entry, index }))
-                );
-            }
-
-            const pager = pages > 1 && h('nav', { class: 'pager', 'aria-label': 'Results pages' },
-                page > 1 && h('button', { class: 'action', type: 'button', onClick: () => changePage(page - 1) }, 'Previous'),
-                h('span', null, 'Page ' + page + ' of ' + pages),
-                page < pages && h('button', { class: 'action', type: 'button', onClick: () => changePage(page + 1) }, 'Next')
+            const results = h(Results, {
+                entries: catalog && matches[filter], query, update, writeQuery,
+                sorts: { popular: 'Most installs', name: 'Name (A–Z)' },
+                layout: filter === 'user-contributed' ? 'gallery-grid' : 'list',
+                card: PluginCard,
+            },
+                h('p', null, matches.all.length
+                    ? 'Other sources have results for this search.'
+                    : 'Try a different plugin name or slug.'),
+                matches.all.length
+                    ? h('button', { type: 'button', class: 'action', onClick: () => update({ filter: 'all' }) }, 'Search all sources')
+                    : h('button', { type: 'button', class: 'action', onClick: () => reset({ filter: 'all' }) }, 'Clear search and filters')
             );
-
-            return [toolbar, h('main', { class: 'wrap', ref: results, tabIndex: -1 }, summary, gallery, pager)];
+            return [toolbar, results];
         }
 
         const app = document.getElementById('app');

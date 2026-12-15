@@ -4,7 +4,6 @@ const format = new Intl.NumberFormat('en-US').format;
 const app = document.getElementById('app');
 const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-// Only static markup goes into the templates. Catalog and query text use DOM properties.
 const cardTemplate = document.createElement('template');
 cardTemplate.innerHTML = `
 	<article class="card">
@@ -94,20 +93,20 @@ function createLayout() {
 	app.innerHTML = `
 		<search>
 			<div class="wrap toolbar">
-				<label class="field">
+				<label class="field" for="gallery-search">
 					<span class="sr-only"></span>
 					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
 						<path d="M20 20l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z"/>
 					</svg>
-					<input type="search" enterkeyhint="search" autocomplete="off">
+					<input id="gallery-search" type="search" enterkeyhint="search" autocomplete="off">
 				</label>
 				<div class="filters" role="group"></div>
 			</div>
 		</search>
-		<main class="wrap" tabindex="-1">
+		<main class="wrap">
 			<div class="summary">
-				<p role="status" aria-atomic="true"><strong>Loading blueprints…</strong><span class="sr-only"></span></p>
-				<label><span>Sort by </span><select aria-label="Sort by"></select></label>
+				<p class="status" role="status" aria-atomic="true" tabindex="-1"><strong>Loading blueprints…</strong><span class="sr-only"></span></p>
+				<label for="gallery-sort"><span>Sort by </span><select id="gallery-sort"></select></label>
 			</div>
 			<div id="results" aria-busy="true">
 				<div class="card" aria-hidden="true"><div class="preview"></div><div class="details"></div></div>
@@ -130,13 +129,14 @@ function createLayout() {
 
 function showLoadError(retry) {
 	const message = document.getElementById('load-error').content.firstElementChild.cloneNode(true);
-	const button = message.querySelector('button');
-	if (button) {
-		button.onclick = () => {
+	const action = message.querySelector('[data-retry]');
+	if (action) {
+		action.addEventListener('click', event => {
+			event.preventDefault();
 			message.remove();
 			app.hidden = false;
 			retry();
-		};
+		});
 	}
 	app.hidden = true;
 	app.after(message);
@@ -148,16 +148,16 @@ function transitionType(currentPage, nextPage) {
 }
 
 function transitionResults(type, paint) {
-	if (!type || !allowMotion.matches || !document.startViewTransition) {
+	const supportsTypedTransitions = typeof document.startViewTransition === 'function'
+		&& CSS.supports('selector(:active-view-transition-type(filter))');
+	if (!type || !allowMotion.matches || !supportsTypedTransitions) {
 		paint();
 		return;
 	}
 
-	const transition = document.startViewTransition(paint);
-	transition.types?.add(type);
-	// A new search or click can supersede an animation before it starts.
+	const transition = document.startViewTransition({ update: paint, types: [type] });
 	transition.ready.catch(error => {
-		if (error.name !== 'AbortError') throw error;
+		if (error.name !== 'AbortError' && error.name !== 'InvalidStateError') throw error;
 	});
 }
 
@@ -170,6 +170,7 @@ export function mountGallery({
 	const group = app.querySelector('.filters');
 	const sort = app.querySelector('select');
 	const main = app.querySelector('main');
+	const status = app.querySelector('.status');
 	const results = app.querySelector('#results');
 	const notice = app.querySelector('.notice');
 	const pager = app.querySelector('.pager');
@@ -178,6 +179,7 @@ export function mountGallery({
 	let query = readLocation();
 	let catalog;
 	let timer;
+	let legacyOption;
 
 	app.querySelector('.field span').textContent = searchLabel;
 	input.placeholder = searchLabel;
@@ -185,6 +187,7 @@ export function mountGallery({
 	group.ariaLabel = filterLabel;
 	for (const [value, label] of Object.entries(filters)) {
 		const button = document.createElement('button');
+		button.type = 'button';
 		button.className = 'filter';
 		button.value = value;
 		const count = document.createElement('span');
@@ -196,15 +199,24 @@ export function mountGallery({
 	}
 	for (const [value, label] of Object.entries(sorts)) sort.add(new Option(label, value));
 
+	const categoryLabel = document.createElement('label');
+	categoryLabel.className = 'sr-only';
+	categoryLabel.htmlFor = 'gallery-category';
+	categoryLabel.textContent = 'Category';
 	const category = document.createElement('select');
+	category.id = 'gallery-category';
 	category.className = 'category';
-	category.ariaLabel = 'Category';
 	category.addEventListener('change', () => update({ categories: category.value.split(',').filter(Boolean) }));
 	sort.addEventListener('change', () => update({ sort: sort.value }));
+	function scheduleSearch() {
+		clearTimeout(timer);
+		timer = setTimeout(() => update({}, true), 120);
+	}
 	input.addEventListener('input', event => {
 		clearTimeout(timer);
-		if (!event.isComposing) timer = setTimeout(() => update({}, true), 120);
+		if (!event.isComposing) scheduleSearch();
 	});
+	input.addEventListener('compositionend', scheduleSearch);
 	previous.addEventListener('click', () => changePage(query.page - 1));
 	next.addEventListener('click', () => changePage(query.page + 1));
 	window.addEventListener('popstate', () => {
@@ -215,27 +227,32 @@ export function mountGallery({
 		render({ type: transitionType(previousPage, query.page) });
 	});
 
-	function update(changes, replace = false) {
+	function update(changes, replace = false, focusResults = false) {
 		clearTimeout(timer);
 		const previousPage = query.page;
 		query = { ...query, search: input.value, page: 1, ...changes };
-		render({ replace, type: transitionType(previousPage, changes.page) });
+		render({ replace, type: transitionType(previousPage, changes.page), focusResults });
 	}
 
 	function changePage(page) {
-		update({ page });
-		main.focus({ preventScroll: true });
-		main.scrollIntoView();
+		update({ page }, false, true);
 	}
 
 	function renderControls(matches) {
 		sort.value = query.sort;
 		if (catalog?.categories) {
-			const selected = query.categories.join(',');
+			if (legacyOption) {
+				legacyOption.remove();
+				legacyOption = undefined;
+			}
+			const canonical = query.categories.length === 1
+				? catalog.categories.find(name => name.toLowerCase() === query.categories[0].toLowerCase())
+				: undefined;
+			const selected = canonical || query.categories.join(',');
 			category.value = selected;
-			// Preserve legacy links with multiple categories.
 			if (selected && !category.value) {
-				category.add(new Option(query.categories.join(', '), selected, false, true));
+				legacyOption = new Option(query.categories.join(', '), selected, false, true);
+				category.add(legacyOption);
 			}
 		}
 
@@ -264,7 +281,7 @@ export function mountGallery({
 		};
 	}
 
-	function render({ replace = true, type } = {}) {
+	function render({ replace = true, type, focusResults = false } = {}) {
 		if (!catalog) {
 			renderControls();
 			return;
@@ -284,13 +301,12 @@ export function mountGallery({
 		const state = query;
 		results.setAttribute('aria-busy', 'true');
 		transitionResults(type, () => {
-			// Only the latest query should paint after the browser takes its snapshot.
 			if (state !== query) return;
 			renderControls(matches);
 			const total = format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints');
 			const position = 'Page ' + page + ' of ' + pages;
-			main.querySelector('strong').textContent = total;
-			main.querySelector('.sr-only').textContent = pages > 1 ? ' – ' + position : '';
+			status.querySelector('strong').textContent = total;
+			status.querySelector('.sr-only').textContent = pages > 1 ? ' – ' + position : '';
 			results.replaceChildren(...visible.map(renderCard));
 			results.setAttribute('aria-busy', 'false');
 			pager.hidden = pages <= 1;
@@ -299,6 +315,10 @@ export function mountGallery({
 			pageLabel.textContent = position;
 			notice.hidden = entries.length > 0;
 			if (!entries.length) showEmptyState(matches.all.length > 0);
+			if (focusResults) {
+				main.scrollIntoView();
+				status.focus({ preventScroll: true });
+			}
 		});
 	}
 
@@ -317,7 +337,7 @@ export function mountGallery({
 		if (catalog.categories) {
 			category.add(new Option('All categories', ''));
 			for (const name of catalog.categories) category.add(new Option(name, name));
-			group.append(category);
+			group.append(categoryLabel, category);
 		}
 		render();
 	}

@@ -5,10 +5,14 @@
     --ink: #131d35;
     --muted: #505e75;
     --line: #d9deea;
+    --field-border: #8794ab;
     --blue: #2445ce;
     --tint: #e8edff;
     --banner: #203dc2;
     --focus: #173ac5;
+    --action-bg: #2546d5;
+    --action-hover: #142ea4;
+    --action-ink: #fff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,10 +22,14 @@
         --ink: #f5f7ff;
         --muted: #b7c1d9;
         --line: #394461;
+        --field-border: #8794ab;
         --blue: #a6baff;
         --tint: #263664;
         --banner: #172f9e;
         --focus: #ffda7d;
+        --action-bg: #8aa4ff;
+        --action-hover: #a6baff;
+        --action-ink: #101528;
     }
 }
 
@@ -104,7 +112,7 @@ search { background: var(--surface); border-bottom: 1px solid var(--line); }
 .field svg {
     position: absolute;
     top: 50%;
-    left: 1rem;
+    inset-inline-start: 1rem;
     transform: translateY(-50%);
     pointer-events: none;
     color: var(--muted);
@@ -112,9 +120,10 @@ search { background: var(--surface); border-bottom: 1px solid var(--line); }
 input {
     width: 100%;
     min-width: 0;
-    border: 1px solid #8794ab;
+    border: 1px solid var(--field-border);
     border-radius: .5rem;
-    padding: .7rem 1rem .7rem 3rem;
+    padding-block: .7rem;
+    padding-inline: 3rem 1rem;
     background: var(--surface);
     caret-color: var(--blue);
 }
@@ -195,14 +204,14 @@ h2 a:hover { color: var(--blue); }
 .actions { margin: 0 1.25rem; padding: .95rem 0; border-top: 1px solid var(--line); }
 .action {
     justify-content: center;
-    background: #2546d5;
-    color: white;
+    background: var(--action-bg);
+    color: var(--action-ink);
     border-radius: .5rem;
     min-height: 2.75rem;
     padding: .55rem 1.2rem;
     font-size: .94rem;
 }
-.action:hover { background: #142ea4; text-decoration: none; }
+.action:hover { background: var(--action-hover); text-decoration: none; }
 .view { font-size: .91rem; color: var(--blue); min-height: 2.75rem; }
 .list { display: grid; gap: .75rem; }
 .list .card { flex-direction: row; align-items: center; padding: 1rem 1.25rem; gap: 1.25rem; }
@@ -219,7 +228,6 @@ footer { margin-top: 3rem; padding-block: 2rem; flex-wrap: wrap; border-top: 1px
 footer a { color: var(--blue); }
 
 @media (prefers-reduced-motion: no-preference) {
-    /* Same-origin links between the two galleries use a short crossfade. */
     ::view-transition-group(root) { animation-duration: .2s; }
 
     /* Keep the controls live while the results or empty state change. */
@@ -285,7 +293,14 @@ footer a { color: var(--blue); }
 @media (max-width: 27rem) {
     .filter { flex-direction: column; padding-block: .5rem; }
     .masthead, .summary, .actions, .pager { flex-wrap: wrap; }
-    .summary label span { display: none; }
+    .summary label span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+    }
     .brand span { display: none; }
     .view, .action { font-size: .86rem; }
     .action { padding-inline: .8rem; }
@@ -296,7 +311,6 @@ footer a { color: var(--blue); }
     .action { border: 1px solid; }
 }
 
-/* The main gallery includes a category picker, descriptions and an Edit link. */
 .category {
     align-self: center;
     max-width: 13rem;
@@ -309,7 +323,7 @@ footer a { color: var(--blue); }
     font-size: .94rem;
     color: var(--muted);
 }
-.edit { margin-right: auto; }
+.edit { margin-inline-end: auto; }
 @media (max-width: 43rem) {
     .category { max-width: 42%; font-size: .875rem; }
 }

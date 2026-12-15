@@ -16,16 +16,24 @@ test('both galleries work with only repository files', async t => {
 		window.resultTransitions = [];
 		window.addEventListener('pagereveal', event => {
 			window.galleryTransition = !!event.viewTransition;
+			window.revealSnapshot = {
+				appChildren: document.getElementById('app')?.children.length ?? 0,
+				articles: document.querySelectorAll('article').length,
+			};
 		});
-		document.addEventListener('animationstart', event => {
-			if (event.animationName === 'results-in') {
-				window.resultTransitions.push(...(document.activeViewTransition?.types || []));
-			}
-		});
+		const start = Document.prototype.startViewTransition;
+		if (start) {
+			Document.prototype.startViewTransition = function (...args) {
+				const transition = start.apply(this, args);
+				transition.ready.then(() => {
+					window.resultTransitions.push(...(transition.types || []));
+				}, () => {});
+				return transition;
+			};
+		}
 	});
 	const expectTransition = type => page.waitForFunction(value => window.resultTransitions.includes(value), type);
 
-	// Mirror the GitHub Pages subdirectory without starting a server or using a CDN.
 	const external = [];
 	await page.route('**/*', route => {
 		const url = new URL(route.request().url());
@@ -78,12 +86,35 @@ test('both galleries work with only repository files', async t => {
 	assert.equal(await category.inputValue(), 'Website,Store');
 	await category.selectOption('');
 	await resultsReady();
+	assert.equal(await category.locator('option[value="Website,Store"]').count(), 0);
 	await page.goBack();
 	await resultsReady();
 	assert.equal(await category.inputValue(), 'Website,Store');
 	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
 
-	// Rapid filter changes must leave the latest selection on screen and controls clickable.
+	await page.goto(base + 'gallery.html?categories=website');
+	await resultsReady();
+	assert.equal(await category.inputValue(), 'Website');
+	const websiteOptions = await category.locator('option').evaluateAll(options =>
+		options.filter(option => option.value.toLowerCase() === 'website').length
+	);
+	assert.equal(websiteOptions, 1);
+
+	await page.evaluate(() => {
+		const field = document.getElementById('gallery-search');
+		field.focus();
+		field.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }));
+		field.value = 'photography';
+		field.dispatchEvent(new InputEvent('input', { data: 'photography', isComposing: true, bubbles: true }));
+		field.dispatchEvent(new CompositionEvent('compositionend', { data: 'photography' }));
+	});
+	await page.waitForURL(/search=photography/);
+	await resultsReady();
+	assert.ok((await titles()).some(title => /photography/i.test(title)));
+
+	await page.goto(base + 'gallery.html');
+	await resultsReady();
+
 	const blockedControls = await page.evaluate(async () => {
 		const [all, featured] = document.querySelectorAll('.filter');
 		all.click();
@@ -93,25 +124,54 @@ test('both galleries work with only repository files', async t => {
 		return [...document.querySelectorAll('input, select')].filter(control => {
 			const { x, y, width, height } = control.getBoundingClientRect();
 			return document.elementFromPoint(x + width / 2, y + height / 2) !== control;
-		}).map(control => control.ariaLabel || control.type);
+		}).map(control => control.ariaLabel || control.id || control.type);
 	});
 	assert.deepEqual(blockedControls, []);
 	await resultsReady();
 	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
 
+	await button('Next').focus();
+	await page.keyboard.press('Enter');
+	await resultsReady();
+	assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('status')), true);
+
+	await page.evaluate(() => {
+		const duplicate = document.createElement('div');
+		duplicate.id = 'duplicate-vt';
+		duplicate.style.viewTransitionName = 'gallery-results';
+		document.body.append(duplicate);
+	});
+	await button(/^Featured/).click();
+	await resultsReady();
+	await page.evaluate(() => document.getElementById('duplicate-vt')?.remove());
+
 	await page.evaluate(() => document.activeViewTransition?.finished);
 	await page.getByRole('link', { name: 'Plugin Blueprints', exact: true }).click();
 	await page.waitForFunction(() => window.galleryTransition);
+	assert.ok(await page.evaluate(() => window.revealSnapshot.appChildren > 0));
 	await page.evaluate(() => document.activeViewTransition?.finished);
+	await resultsReady();
+	await page.getByRole('link', { name: 'All Blueprints', exact: true }).click();
+	await page.waitForFunction(() => window.galleryTransition);
+	assert.equal(await page.evaluate(() => window.revealSnapshot.articles), 24);
+	await page.evaluate(() => document.activeViewTransition?.finished);
+	await resultsReady();
 
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.getByRole('link', { name: 'All Blueprints', exact: true }).click();
+	await page.getByRole('link', { name: 'Plugin Blueprints', exact: true }).click();
 	await page.waitForFunction(() => window.galleryTransition === false);
 	await resultsReady();
-	await button(/^Featured/).click();
+	await button(/^All/).click();
 	assert.equal(await page.evaluate(() => !!document.activeViewTransition), false);
-	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
+	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.evaluate(() => {
+		const supports = CSS.supports.bind(CSS);
+		CSS.supports = (...args) => args.join(' ').includes('active-view-transition-type') ? false : supports(...args);
+	});
+	await button(/^By Author/).click();
+	assert.equal(await page.evaluate(() => !!document.activeViewTransition), false);
+	await resultsReady();
 	await page.evaluate(() => { document.startViewTransition = undefined; });
 	await button(/^All/).click();
 	assert.equal((await titles()).length, 24);

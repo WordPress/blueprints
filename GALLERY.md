@@ -348,8 +348,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>Popup field guide</h2>
 <p>Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.</p>
-<p><small>By <a href="https://github.com/Lovor01">@Lovor01</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Lovor01">@Lovor01</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/32dc460d31f0e02d55bcd8395a710d918262ede8/blueprints/showcase-plugin-with-media/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/32dc460d31f0e02d55bcd8395a710d918262ede8/blueprints/showcase-plugin-with-media/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/showcase-plugin-with-media/screenshot.jpg" alt="Popup field guide screenshot" width="400"></p>
 <br clear="all">
 

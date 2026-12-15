@@ -1,6 +1,6 @@
 // scripts/screenshot-plugins.ts
 // Takes screenshots of plugin blueprints using WordPress Playground
-import { chromium, devices } from 'playwright';
+import { chromium, devices, type Page } from 'playwright';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
@@ -14,19 +14,17 @@ type PluginEntry = {
 	blueprintUrl: string;
 };
 
-function getScreenshotPath( slug: string ): string {
+function getScreenshotPath( { slug, source }: PluginEntry ): string {
+	if ( source === 'user-contributed' ) {
+		return path.join( PLUGINS_DIR, `${slug}.jpg` );
+	}
 	const letter = slug.charAt( 0 ).toLowerCase();
 	return path.join( DATA_DIR, letter, `${slug}.jpg` );
 }
 
-function getScreenshotUrl( slug: string ): string {
-	const letter = slug.charAt( 0 ).toLowerCase();
-	return `plugins-data/${letter}/${slug}.jpg`;
-}
-
-async function hasScreenshot( slug: string ): Promise<boolean> {
+async function hasScreenshot( plugin: PluginEntry ): Promise<boolean> {
 	try {
-		const st = await fs.stat( getScreenshotPath( slug ) );
+		const st = await fs.stat( getScreenshotPath( plugin ) );
 		return st.isFile();
 	} catch {
 		return false;
@@ -71,10 +69,10 @@ async function ensureDir( filePath: string ): Promise<void> {
 }
 
 async function takeScreenshot(
-	page: Awaited<ReturnType<Awaited<ReturnType<typeof chromium.launch>>['newContext']>>['newPage'] extends () => Promise<infer P> ? P : never,
-	slug: string,
-	blueprintUrl: string
+	page: Page,
+	plugin: PluginEntry
 ): Promise<boolean> {
+	const { slug, blueprintUrl } = plugin;
 	const url = `https://playground.wordpress.net/?mode=seamless&blueprint-url=${encodeURIComponent( blueprintUrl )}`;
 
 	try {
@@ -142,7 +140,7 @@ async function takeScreenshot(
 			console.log( `Failed to set zoom for ${slug}, continuing anyway` );
 		}
 
-		const out = getScreenshotPath( slug );
+		const out = getScreenshotPath( plugin );
 		await ensureDir( out );
 		await wpFrame.screenshot( { path: out, type: 'jpeg', quality: 70 } );
 
@@ -178,7 +176,7 @@ async function main() {
 
 	const toShoot: PluginEntry[] = [];
 	for ( const plugin of plugins ) {
-		if ( ! ( await hasScreenshot( plugin.slug ) ) ) {
+		if ( ! ( await hasScreenshot( plugin ) ) ) {
 			toShoot.push( plugin );
 		}
 	}
@@ -192,20 +190,25 @@ async function main() {
 	console.log( `Taking screenshots for ${batch.length} plugins (${toShoot.length} total missing)` );
 
 	const browser = await chromium.launch( { headless: true } );
-	const context = await browser.newContext( {
-		...devices['Desktop Chrome'],
-		deviceScaleFactor: 1,
-		viewport: { width: 1920, height: 1080 },
-	} );
+	try {
+		const context = await browser.newContext( {
+			...devices['Desktop Chrome'],
+			deviceScaleFactor: 1,
+			viewport: { width: 1920, height: 1080 },
+		} );
 
-	for ( const plugin of batch ) {
-		console.log( `Processing ${plugin.slug} (${plugin.source})...` );
-		const page = await context.newPage();
-		await takeScreenshot( page, plugin.slug, plugin.blueprintUrl );
-		await page.close();
+		for ( const plugin of batch ) {
+			console.log( `Processing ${plugin.slug} (${plugin.source})...` );
+			const page = await context.newPage();
+			try {
+				await takeScreenshot( page, plugin );
+			} finally {
+				await page.close();
+			}
+		}
+	} finally {
+		await browser.close();
 	}
-
-	await browser.close();
 	console.log( 'Done.' );
 }
 

@@ -54,23 +54,6 @@ async function hasScreenshot( slug: string ): Promise<boolean> {
 	}
 }
 
-function getLegacyScreenshotPath( slug: string ): string {
-	return path.join( PLUGINS_DIR, `${slug}.jpg` );
-}
-
-function getLegacyScreenshotUrl( slug: string ): string {
-	return `plugins-user-contributed/${slug}.jpg`;
-}
-
-async function hasLegacyScreenshot( slug: string ): Promise<boolean> {
-	try {
-		const st = await fs.stat( getLegacyScreenshotPath( slug ) );
-		return st.isFile();
-	} catch {
-		return false;
-	}
-}
-
 async function readBlueprint( filepath: string ): Promise<Blueprint | null> {
 	try {
 		const content = await fs.readFile( filepath, 'utf8' );
@@ -82,6 +65,7 @@ async function readBlueprint( filepath: string ): Promise<Blueprint | null> {
 
 async function buildUserContributedIndex(): Promise<Record<string, UserContributedEntry>> {
 	const entries = await fs.readdir( PLUGINS_DIR );
+	const files = new Set( entries );
 	const jsonFiles = entries.filter( ( e ) => e.endsWith( '.json' ) );
 
 	const unsortedEntries: Array<{ path: string; entry: UserContributedEntry }> = [];
@@ -99,12 +83,10 @@ async function buildUserContributedIndex(): Promise<Record<string, UserContribut
 		const relativePath = `plugins-user-contributed/${file}`;
 		const meta = blueprint.meta || {};
 
-		let screenshotUrl = '';
-		if ( await hasScreenshot( slug ) ) {
-			screenshotUrl = getScreenshotUrl( slug );
-		} else if ( await hasLegacyScreenshot( slug ) ) {
-			screenshotUrl = getLegacyScreenshotUrl( slug );
-		}
+		// The same plugin can have a different author preview under plugins-data/.
+		const screenshotUrl = files.has( `${slug}.jpg` )
+			? `plugins-user-contributed/${slug}.jpg`
+			: '';
 
 		unsortedEntries.push( {
 			path: relativePath,

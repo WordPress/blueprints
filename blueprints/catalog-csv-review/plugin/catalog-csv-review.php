@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Catalog CSV Review
  * Description: Review catalog identifiers, selling units, and specification links locally in your browser.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: MIT
@@ -28,14 +28,16 @@ add_action( 'admin_enqueue_scripts', function ( $hook_suffix ) {
 	if ( 'tools_page_catalog-csv-review' !== $hook_suffix ) {
 		return;
 	}
-	wp_enqueue_style( 'catalog-csv-review', plugins_url( 'assets/catalog-review.css', __FILE__ ), array(), '1.0.0' );
-	wp_enqueue_script( 'catalog-csv-review', plugins_url( 'assets/catalog-review.js', __FILE__ ), array(), '1.0.0', true );
+	wp_enqueue_style( 'catalog-csv-review', plugins_url( 'assets/catalog-review.css', __FILE__ ), array(), '1.0.1' );
+	wp_enqueue_script( 'catalog-csv-review', plugins_url( 'assets/catalog-review.js', __FILE__ ), array(), '1.0.1', true );
 } );
 
 function catalog_csv_review_page() {
 	if ( ! current_user_can( catalog_csv_review_capability() ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.' ) );
 	}
+	$template_path = __DIR__ . '/assets/catalog-template.csv';
+	$template_csv  = is_readable( $template_path ) ? file_get_contents( $template_path ) : false;
 	?>
 	<div class="wrap catalog-csv-review">
 		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
@@ -47,7 +49,7 @@ function catalog_csv_review_page() {
 			<label for="ccr-sample-file">Catalog CSV</label>
 			<input id="ccr-sample-file" type="file" accept=".csv,text/csv" aria-describedby="ccr-file-help">
 			<div class="ccr-actions">
-				<button type="button" class="button" id="ccr-try-example">Try a fictional sample</button>
+				<button type="button" class="button" id="ccr-try-example" data-csv="<?php echo esc_attr( (string) $template_csv ); ?>" <?php disabled( false === $template_csv ); ?>>Try a fictional sample</button>
 				<a href="<?php echo esc_url( plugins_url( 'assets/catalog-template.csv', __FILE__ ) ); ?>" download="catalog-template.csv">Download the CSV template</a>
 			</div>
 			<details>

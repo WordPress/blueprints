@@ -46,3 +46,8 @@
 .catalog-csv-review #ccr-finding-count {
 	font-weight: 600;
 }
+
+.catalog-csv-review .ccr-error {
+	color: #b32d2e;
+	font-weight: 600;
+}

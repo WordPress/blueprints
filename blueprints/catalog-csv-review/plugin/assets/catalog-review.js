@@ -138,7 +138,7 @@
       let index = mapping ? mapping[key] : column(data.headers, key);
       if (index === undefined || (!mapping && index === sku)) index = -1;
       if (index === ambiguousColumn) {
-        throw new Error('More than one column matches ' + fieldNames[key][0] + '. Choose the intended column or “Skip this field”.');
+        throw new Error('More than one column matches ' + fieldLabels[key] + '. Choose the intended column or “Skip this field”.');
       }
       if (!Number.isInteger(index) || index < -1 || index >= data.headers.length) {
         throw new Error('Choose a column from this file for each field.');
@@ -223,12 +223,16 @@
     const optional = Object.fromEntries(Object.keys(fieldNames).filter(key => key !== 'sku')
       .map(key => [key, el('sample-' + key)]));
     let data = null, result = null, revision = 0, isExample = false;
+    function showStatus(message, error = false) {
+      status.classList.toggle('ccr-error', error);
+      status.textContent = message;
+    }
     function reset() {
       revision++;
       isExample = false;
       data = null;
       result = null;
-      status.textContent = '';
+      showStatus('');
       select.replaceChildren();
       for (const field of Object.values(optional)) field.replaceChildren();
       el('optional-mapping').open = false;
@@ -242,18 +246,18 @@
 
       result = null;
       if (!data || select.value === '') {
-        status.textContent = 'Choose the column that contains your selling SKU.';
+        showStatus('Choose the column that contains your selling SKU.', true);
         return;
       }
       const mapping = Object.fromEntries(Object.entries(optional).map(([key, field]) => [key, Number(field.value)]));
       try {
         result = diagnose(data, Number(select.value), mapping);
       } catch (error) {
-        el('optional-mapping').open = true;
-        status.textContent = error.message;
+        if (Number(select.value) !== ambiguousColumn) el('optional-mapping').open = true;
+        showStatus(error.message, true);
         return;
       }
-      status.textContent = isExample ? 'Fictional example loaded.' : 'Report ready.';
+      showStatus(isExample ? 'Fictional example loaded.' : 'Report ready.');
       el('report-heading').textContent = isExample ? 'Fictional example report' : 'Catalog report';
       el('finding-count').textContent = summary(result);
       el('checks-run').textContent = result.checks.map(key => checkLabels[key]).join(' · ');
@@ -303,13 +307,13 @@
         try { text = new TextDecoder('utf-8', {fatal:true}).decode(bytes); }
         catch { throw new Error('Export a UTF-8 CSV and try again.'); }
         loadText(text);
-      } catch (error) { if (current === revision) status.textContent = error.message; }
+      } catch (error) { if (current === revision) showStatus(error.message, true); }
     });
     for (const field of [select, ...Object.values(optional)]) field.addEventListener('change', render);
     el('clear-sample').addEventListener('click', () => { reset(); input.value = ''; input.focus(); });
-    el('try-example').addEventListener('click', () => {
+    el('try-example').addEventListener('click', event => {
       reset(); input.value = '';
-      loadText('sku,uom,spec_url,card_mpn,destination_mpn\n001,EA,https://example.com/valve.pdf,V-10,V-10\n002,,spec.pdf,V-20,V-25\n002,PK,https://example.com/elbow.pdf,E-30,E-30', true);
+      loadText(event.currentTarget.dataset.csv, true);
     });
     function download(content, type, filename) {
       const url = URL.createObjectURL(new Blob([content], {type}));

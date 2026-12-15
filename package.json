@@ -5,13 +5,14 @@
   "scripts": {
     "shots": "tsx scripts/screenshot-blueprints.ts",
     "build-plugins": "tsx scripts/build-plugins-gallery.ts",
+    "test:plugins": "node --test scripts/lib/plugin-gallery.test.js",
     "shots-plugins": "tsx scripts/screenshot-plugins.ts",
     "shots-plugins:wporg": "tsx scripts/screenshot-plugins.ts --source=wporg",
     "shots-plugins:user": "tsx scripts/screenshot-plugins.ts --source=user-contributed",
     "sync-wporg": "./scripts/sync-wporg-data.sh",
     "sync:app-icons": "node scripts/sync-app-icons.js",
     "build:apps-json": "node scripts/build-apps-json.js",
-    "test:pr-blueprint-urls": "node --test scripts/lib/raw-github-url.test.js scripts/lib/blueprint-conventions.test.js scripts/lib/json-validation.test.js && python3 reindex_postprocess.py --test",
+    "test:pr-blueprint-urls": "node --test scripts/lib/raw-github-url.test.js scripts/lib/blueprint-conventions.test.js scripts/lib/json-validation.test.js scripts/lib/plugin-gallery.test.js && python3 reindex_postprocess.py --test",
     "validate:pr-blueprints": "node scripts/validate-pr-blueprints.js",
     "validate:my-wordpress-json": "node scripts/validate-my-wordpress-json.js"
   },

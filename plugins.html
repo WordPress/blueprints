@@ -2,839 +2,589 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plugin Blueprints Gallery</title>
-    <script type="module">
-        import { h, render, Component } from 'https://esm.sh/preact@10.19.3';
-        import { useState, useEffect } from 'https://esm.sh/preact@10.19.3/hooks';
-        window.h = h;
-        window.Component = Component;
-        window.useState = useState;
-        window.useEffect = useEffect;
-        window.render = render;
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Plugin Blueprints Gallery – WordPress Playground</title>
+    <link rel="preconnect" href="https://esm.sh" crossorigin>
+    <link rel="preload" href="plugins-data/user-contributed.json" as="fetch" crossorigin>
+    <link rel="preload" href="plugins-data/wporg-official.json" as="fetch" crossorigin>
     <style>
         :root {
-            color-scheme: light;
+            color-scheme: light dark;
+            --page: #f6f7fb;
+            --surface: #fff;
+            --ink: #131d35;
+            --muted: #505e75;
+            --line: #d9deea;
+            --blue: #2445ce;
+            --tint: #e8edff;
+            --banner: #203dc2;
+            --focus: #173ac5;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #101528;
+                --surface: #192139;
+                --ink: #f5f7ff;
+                --muted: #b7c1d9;
+                --line: #394461;
+                --blue: #a6baff;
+                --tint: #263664;
+                --banner: #172f9e;
+                --focus: #ffda7d;
+            }
         }
 
-        html {
-            overflow-y: scroll;
-        }
-
+        * { box-sizing: border-box; }
+        html { scrollbar-gutter: stable; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #1f2937;
-            background: #f3f4f6;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: #f3f4f6;
-        }
-
-        .hero {
-            background: #1f2937;
-            color: #f9fafb;
-            padding: 3rem 0 2.75rem;
-            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.35);
-        }
-
-        .hero-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .hero-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .hero-logo {
-            width: 48px;
-            height: 48px;
-        }
-
-        .hero-title {
-            font-size: 2.25rem;
-            font-weight: 700;
             margin: 0;
+            min-height: 100dvh;
+            font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--page);
+        }
+        h1, h2, p { margin: 0; }
+        a { color: inherit; text-underline-offset: .2em; }
+        a:hover { text-decoration: underline; }
+        button, select, input { font: inherit; color: inherit; }
+        button, select { cursor: pointer; }
+        button { border: 0; background: none; padding: 0; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+        ::selection { color: #101528; background: #b2e8ff; }
+        .wrap { width: min(91%, 75rem); margin-inline: auto; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            clip-path: inset(50%);
+            overflow: hidden;
+            white-space: nowrap;
         }
 
-        .hero-subtitle {
-            font-size: 1.05rem;
-            color: #d1d5db;
-            max-width: 820px;
-            line-height: 1.7;
+        header {
+            --focus: #ffda7d;
+            color: white;
+            background: var(--banner);
+            overflow: clip;
         }
-
-        .hero-link {
-            color: #60a5fa;
+        header .wrap { position: relative; }
+        .brand, .back, .action, .source, .view, .filter {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
             text-decoration: none;
             font-weight: 600;
         }
-
-        .hero-link:hover {
-            text-decoration: underline;
-        }
-
-        .filters-section {
-            background: #f9fafb;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .filters-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.75rem 2rem;
+        .masthead, .toolbar, .summary, .actions, footer {
             display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 1rem;
             align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
         }
-
-        .search-block {
-            flex: 1;
-            max-width: 500px;
-        }
-
-        .filter-chips {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-chip {
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            border: 1px solid #d1d5db;
-            background: #ffffff;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #4b5563;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .filter-chip:hover {
-            border-color: #9ca3af;
-            background: #f9fafb;
-        }
-
-        .filter-chip.active {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
-        }
-
-        .filter-chip .chip-count {
-            margin-left: 0.35rem;
-            opacity: 0.7;
-        }
-
-        .search-field {
+        .masthead {
             position: relative;
+            z-index: 1;
+            padding-block: 1.15rem;
         }
-
-        .search-field input {
-            width: 100%;
-            padding: 0.7rem 1rem 0.7rem 2.6rem;
-            border-radius: 12px;
-            border: 1px solid #d1d5db;
-            background: #ffffff;
-            font-size: 0.95rem;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        .brand { font-size: 1.125rem; letter-spacing: -.025em; }
+        .brand img { width: 2rem; height: auto; }
+        .back { font-size: .94rem; }
+        .intro { padding: 1.4rem 0 2.85rem; position: relative; }
+        h1 {
+            font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+            letter-spacing: -.04em;
+            line-height: 1.08;
+            font-weight: 750;
+            text-wrap: balance;
         }
-
-        .search-field input:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        .search-icon {
+        .intro p { color: #e3ebff; margin-top: .8rem; font-size: 1.125rem; }
+        .drawing {
             position: absolute;
-            top: 50%;
-            left: 0.9rem;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 1.35rem;
+            width: min(35vw, 30rem);
+            right: -1%;
+            bottom: -7%;
             pointer-events: none;
         }
 
-        .gallery-section {
-            flex: 1;
+        search { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .toolbar { min-height: 5.5rem; }
+        .field { flex: 1; position: relative; max-width: 32rem; }
+        .field svg {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--muted);
         }
-
-        .gallery-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 2rem 3rem;
+        input {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #8794ab;
+            border-radius: .5rem;
+            padding: .7rem 1rem .7rem 3rem;
+            background: var(--surface);
+            caret-color: var(--blue);
         }
-
-        .results-summary {
-            margin-bottom: 1.5rem;
-            color: #6b7280;
-            font-size: 0.95rem;
+        input::placeholder { color: var(--muted); opacity: 1; }
+        .filters { display: flex; align-self: stretch; gap: clamp(.9rem, 2vw, 2.25rem); }
+        .filter {
+            justify-content: center;
+            min-height: 3rem;
+            font-size: .96rem;
+            color: var(--muted);
+            border-block: 3px solid transparent;
         }
-
+        .filter:hover, .filter[aria-pressed=true] { color: var(--blue); }
+        .filter[aria-pressed=true] { border-bottom-color: currentColor; }
+        .count {
+            min-width: 3.25rem;
+            padding: .08rem .45rem;
+            background: var(--page);
+            font-variant-numeric: tabular-nums;
+            border-radius: .35rem;
+            font-size: .83rem;
+        }
+        [aria-pressed=true] .count { background: var(--tint); }
+        #app { min-height: 75dvh; }
+        main { min-height: 50dvh; }
+        .summary { min-height: 4.5rem; font-size: .94rem; color: var(--muted); }
+        .summary strong { color: var(--ink); }
+        .summary label { flex-shrink: 0; }
+        select { border: none; background: var(--page); font-weight: 600; padding-block: .6rem; color: var(--ink); }
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.75rem;
+            gap: 1.75rem 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
         }
-
-        .skeleton-grid {
-            opacity: 0.9;
-        }
-
-        .pattern-card {
-            background: #ffffff;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pattern-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.15);
-        }
-
-        .pattern-card-image {
-            display: block;
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            object-position: center top;
-            background: #f3f4f6;
-        }
-
-        .pattern-card-image.placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 230px;
-            font-size: 0.95rem;
-            color: #9ca3af;
-        }
-
-        .pattern-card-body {
-            padding: 1.25rem 1.5rem 1.4rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-            flex: 1;
-        }
-
-        .pattern-card-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            flex-wrap: nowrap;
-        }
-
-        .pattern-card-title {
-            margin: 0;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #111827;
-            flex: 1 1 auto;
+        .card {
             min-width: 0;
-        }
-
-        .pattern-card-meta {
-            margin: 0;
-            font-size: 0.85rem;
-            color: #6b7280;
-            margin-top: auto;
-        }
-
-        .pattern-card-meta a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .pattern-card-meta a:hover {
-            text-decoration: underline;
-        }
-
-        .pattern-card-meta .meta-separator {
-            color: #d1d5db;
-            margin: 0 0.25rem;
-            font-weight: 600;
-        }
-
-        .source-badge {
-            display: inline-block;
-            padding: 0.15rem 0.4rem;
-            border-radius: 3px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        .source-badge.official {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .source-badge.community {
-            background: #e0e7ff;
-            color: #4338ca;
-        }
-
-        .pattern-card-title a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .pattern-card-title a:hover {
-            text-decoration: underline;
-        }
-
-        .btn-try-it {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.25rem;
-            background: #3858e9;
-            color: #ffffff;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: background 0.2s ease, transform 0.1s ease;
-            flex-shrink: 0;
-        }
-
-        .pattern-card-header .btn-try-it {
-            margin-left: auto;
-        }
-
-        .btn-try-it:hover {
-            background: #2a44d0;
-            transform: translateY(-1px);
-        }
-
-        .btn-try-it .btn-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        .empty-state {
-            margin-top: 3rem;
-            text-align: center;
-            padding: 3rem;
-            background: #ffffff;
-            border-radius: 16px;
-            border: 1px solid #e5e7eb;
-            color: #6b7280;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-        }
-
-        .empty-state h2 {
-            font-size: 1.6rem;
-            color: #111827;
-            margin-bottom: 0.75rem;
-        }
-
-        .placeholder-card {
-            background: #ffffff;
-            border-radius: 4px;
-            border: 1px solid #e5e7eb;
-            padding-bottom: 1.25rem;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            border: 1px solid var(--line);
+            border-radius: .85rem;
+            background: var(--surface);
+            overflow: clip;
         }
-
-        .placeholder-thumb {
-            height: 230px;
-            background: #e5e7eb;
+        .deferred { content-visibility: auto; contain-intrinsic-block-size: auto 390px; }
+        .list .deferred { contain-intrinsic-block-size: auto 108px; }
+        @supports not (content-visibility: auto) {
+            .deferred { contain: layout style paint; }
         }
-
-        .placeholder-body {
-            padding: 0 1.5rem;
+        .preview {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 16 / 9;
+            overflow: clip;
+            background: var(--tint);
+            color: var(--blue);
+            font-size: 2rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--line);
+        }
+        .preview img { width: 100%; height: 100%; object-fit: cover; min-width: 0; min-height: 0; }
+        .details {
+            padding: 1.2rem 1.25rem;
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        h2 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; }
+        h2 a { text-decoration: none; }
+        h2 a:hover { color: var(--blue); }
+        .source {
             display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+            margin-top: .45rem;
+            font-size: .88rem;
+            font-weight: 400;
+            color: var(--muted);
         }
-
-        .placeholder-line {
-            height: 12px;
-            border-radius: 999px;
-            background: #e5e7eb;
+        .source svg, .view svg, .action svg { flex: none; }
+        .actions { margin: 0 1.25rem; padding: .95rem 0; border-top: 1px solid var(--line); }
+        .action {
+            justify-content: center;
+            background: #2546d5;
+            color: white;
+            border-radius: .5rem;
+            min-height: 2.75rem;
+            padding: .55rem 1.2rem;
+            font-size: .94rem;
         }
+        .action:hover { background: #142ea4; text-decoration: none; }
+        .view { font-size: .91rem; color: var(--blue); min-height: 2.75rem; }
+        .list { display: grid; gap: .75rem; }
+        .list .card { flex-direction: row; align-items: center; padding: 1rem 1.25rem; gap: 1.25rem; }
+        .list .preview { width: 4.75rem; aspect-ratio: 1; flex: none; border: 0; border-radius: .5rem; font-size: 1.5rem; }
+        .list .details, .list .actions { padding: 0; margin: 0; border: 0; }
+        .list h2 { font-size: 1.15rem; }
+        .list .actions { gap: 1.6rem; }
+        .pager { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-block: 2rem; }
+        .notice { padding-block: 4rem; text-align: center; }
+        .notice p { margin: .6rem 0 1.3rem; color: var(--muted); }
+        .loading .preview, .loading .details { background: var(--surface); }
+        .gallery-grid.loading .details { min-height: 11rem; border-top: 1px solid var(--line); }
+        footer { margin-top: 3rem; padding-block: 2rem; flex-wrap: wrap; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+        footer a { color: var(--blue); }
 
-        .placeholder-line.wide {
-            width: 70%;
-        }
-
-        .placeholder-line.medium {
-            width: 55%;
-        }
-
-        .placeholder-line.short {
-            width: 40%;
-        }
-
-        .skeleton-animate {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skeleton-animate::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
-            transform: translateX(-100%);
-            animation: shimmer 1.4s infinite;
-        }
-
-        @keyframes shimmer {
-            100% {
-                transform: translateX(100%);
+        @media (prefers-reduced-motion: no-preference) {
+            .filter { transition: color .16s ease, border-color .16s ease; }
+            .action { transition: background-color .16s ease; }
+            .preview img { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+            @media (hover: hover) {
+                .gallery-grid .card:hover img { transform: scale(1.035); }
             }
         }
-
-        .footer {
-            background: #f9fafb;
-            padding: 3rem 2rem 3.5rem;
-            color: #6b7280;
-            font-size: 0.9rem;
-            text-align: center;
-            border-top: 1px solid #e5e7eb;
+        @media (max-width: 60rem) {
+            .toolbar { flex-direction: column; padding-top: 1.25rem; gap: .65rem; }
+            .field { width: 100%; max-width: none; }
+            .filters { justify-content: space-between; }
+            .drawing { right: -6%; }
+            .intro p { max-width: 60%; }
+            .list .card { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+            .list .actions { grid-column: 1 / -1; }
         }
-
-        .footer a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
+        @media (max-width: 43rem) {
+            .brand, .back { font-size: .9rem; }
+            .brand img { width: 1.7rem; }
+            .intro { padding-block: 1rem 1.8rem; }
+            .intro p { max-width: 35ch; font-size: 1rem; }
+            .drawing { width: 42vw; bottom: 23%; right: -7%; }
+            h1 { max-width: 9ch; font-size: clamp(2.25rem, 10.4vw, 3.25rem); }
+            .filter { font-size: .875rem; gap: .3rem; }
+            .filters { gap: .4rem; }
+            .count { min-width: 0; font-size: .78rem; padding-inline: .3rem; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+            .summary { font-size: .875rem; gap: .5rem; min-height: 4rem; }
+            .list .preview { width: 3.25rem; }
+            .actions, .list .actions, .pager { gap: .65rem; }
         }
-
-        .footer a:hover {
-            text-decoration: underline;
+        @media (max-width: 27rem) {
+            .filter { flex-direction: column; padding-block: .5rem; }
+            .masthead, .summary, .actions, .pager { flex-wrap: wrap; }
+            .summary label span { display: none; }
+            .brand span { display: none; }
+            .view, .action { font-size: .86rem; }
+            .action { padding-inline: .8rem; }
+            .drawing { bottom: 33%; }
         }
-
-        @media (max-width: 960px) {
-            .hero-title {
-                font-size: 2.4rem;
-            }
-
-            .toolbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .search-block {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero-inner {
-                padding: 0 1.25rem;
-            }
-
-            .filters-inner {
-                padding: 1.5rem 1.25rem;
-            }
-
-            .gallery-inner {
-                padding: 1.5rem 1.25rem 2.5rem;
-            }
-
-            .pattern-card-body {
-                padding: 1rem 1.1rem 1.1rem;
-            }
-
-            .pattern-card-header {
-                align-items: center;
-            }
+        @media (forced-colors: active) {
+            .filter[aria-pressed=true] { text-decoration: underline; }
+            .action { border: 1px solid; }
         }
     </style>
 </head>
 <body>
+    <header>
+        <div class="wrap">
+            <nav class="masthead" aria-label="Gallery">
+                <a class="brand" href="https://wordpress.github.io/wordpress-playground/">
+                    <img src="playground-icon.png" alt="" width="48" height="48">
+                    <span>WordPress</span> Playground
+                </a>
+                <a class="back" href="gallery.html">
+                    All Blueprints
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 12h17m-7-7 7 7-7 7"/>
+                    </svg>
+                </a>
+            </nav>
+            <svg class="drawing" viewBox="0 0 480 240" fill="none" stroke="#90c5ff" aria-hidden="true">
+                <defs>
+                    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+                        <path d="m0 0 72 36M0 36 72 0" opacity=".32"/>
+                    </pattern>
+                    <linearGradient id="fade">
+                        <stop stop-color="white" stop-opacity="0"/>
+                        <stop offset=".42" stop-color="white"/>
+                        <stop offset=".8" stop-color="white"/>
+                        <stop offset="1" stop-color="white" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="edges"><path fill="url(#fade)" stroke="none" d="M0 0h480v240H0z"/></mask>
+                    <path id="layer" d="m252 78 126 63-126 63-126-63z"/>
+                    <path id="cross" d="M-5 0H5M0-5V5"/>
+                </defs>
+                <g mask="url(#edges)">
+                    <path fill="url(#grid)" stroke="none" d="M0 0h480v240H0z"/>
+                    <path stroke-dasharray="4 5" d="M126 40v150m252-150v150M252 0v236M36 60l418 209M34 267 450 59"/>
+                    <use href="#layer" y="21" fill="var(--banner)" fill-opacity=".72"/>
+                    <use href="#layer" fill="var(--banner)" fill-opacity=".88" stroke-width="1.5"/>
+                    <use href="#layer" y="-21" fill="#365ee9" stroke="#c1eaff" stroke-width="1.5"/>
+                    <path d="M126 120v42m252-42v42m-126 21v42" stroke-dasharray="3 4"/>
+                    <g stroke="white" stroke-width="2" stroke-linejoin="round">
+                        <path fill="#5987ff" d="m164 97 88 44 88-44v10l-88 44-88-44z"/>
+                        <path fill="#d2f3ff" d="m164 97 34-17c-32-14 3-32 19-10l35-17 33 16c-24 8 7 26 19 10l36 18-34 17c30 13-4 30-20 10l-34 17-34-17c25-9-6-25-20-10z"/>
+                    </g>
+                    <path d="M252 141v10M184 79V36m123 27V21m12 93v19" stroke-dasharray="3 4"/>
+                    <g stroke="#cdefff" stroke-width="2">
+                        <use href="#cross" x="90" y="81"/><use href="#cross" x="396" y="180"/>
+                        <use href="#cross" x="180" y="198"/><use href="#cross" x="306" y="27"/>
+                    </g>
+                </g>
+            </svg>
+            <div class="intro">
+                <h1>Plugin Blueprints</h1>
+                <p>Try WordPress plugins in your browser. No installation required.</p>
+            </div>
+        </div>
+    </header>
+
     <div id="app"></div>
+    <template id="load-error">
+        <main class="wrap notice" role="alert">
+            <h2>Couldn’t load the gallery</h2>
+            <p>Check your connection, then reload the page.</p>
+            <a class="action" href="">Reload</a>
+        </main>
+    </template>
+    <noscript>Enable JavaScript to search and run plugin blueprints.</noscript>
 
-    <script type="module">
-        const { h, render, useState, useEffect } = window;
+    <div class="wrap">
+        <footer>
+            <p>Have a blueprint to share? <a href="https://github.com/WordPress/blueprints/blob/trunk/CONTRIBUTING.md" target="_blank" rel="noreferrer noopener">Read the contribution guidelines</a></p>
+            <a href="https://github.com/WordPress/blueprints" target="_blank" rel="noreferrer noopener">View on GitHub</a>
+        </footer>
+    </div>
 
-        async function fetchPluginData() {
-            const [userContributed, wporgOfficial] = await Promise.all([
-                fetch('plugins-data/user-contributed.json').then(r => r.json()),
-                fetch('plugins-data/wporg-official.json').then(r => r.json())
-            ]);
+    <script type="module" onerror="document.getElementById('app').append(document.getElementById('load-error').content)">
+        import { h, render } from 'https://esm.sh/preact@10.19.3';
+        import { useEffect, useMemo, useRef, useState } from 'https://esm.sh/preact@10.19.3/hooks';
+        import { buildCatalog, filterCatalog, pageSize, readQuery, sources, writeQuery } from './scripts/lib/plugin-gallery.js';
 
-            const entries = [];
+        const external = { target: '_blank', rel: 'noreferrer noopener' };
+        const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+        const format = new Intl.NumberFormat('en-US').format;
+        const icons = {
+            search: 'M20 20l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
+            code: 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
+            run: 'M6 4v16l13-8Z',
+            'user-contributed': 'M15 20v-2a6 6 0 0 0-12 0v2m10-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0m4-3a4 4 0 0 1 0 7m1 3a5 5 0 0 1 3 5v2',
+            wporg: 'm3 17 13-13a3 3 0 0 1 4 4L7 21H3Zm11-11 4 4',
+        };
 
-            for (const [path, meta] of Object.entries(userContributed)) {
-                const slug = path.replace(/\.json$/, '').replace(/^plugins-user-contributed\//, '');
-                entries.push({
-                    path,
-                    slug,
-                    title: meta.title || slug,
-                    author: meta.author || '',
-                    screenshot_url: meta.screenshot_url || '',
-                    active_installs: 0,
-                    source: 'user-contributed'
-                });
+        function icon(name, size = 18) {
+            return h('svg', {
+                width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': 'true',
+                fill: name === 'run' ? 'currentColor' : 'none', stroke: 'currentColor',
+                'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+            }, h('path', { d: icons[name] }));
+        }
+
+        async function fetchIndex(name, signal) {
+            const response = await fetch('plugins-data/' + name + '.json', { signal });
+            if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
+            const data = await response.json();
+            if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                throw new Error('Invalid plugin index: ' + name);
             }
-
-            for (const [slug, meta] of Object.entries(wporgOfficial)) {
-                const existingIndex = entries.findIndex(e => e.slug === slug);
-                if (existingIndex >= 0) {
-                    entries[existingIndex].active_installs = meta.active_installs || 0;
-                    entries[existingIndex].hasOfficialBlueprint = true;
-                } else {
-                    entries.push({
-                        path: null,
-                        slug,
-                        title: meta.name || slug,
-                        author: '',
-                        screenshot_url: meta.screenshot_url || '',
-                        active_installs: meta.active_installs || 0,
-                        source: 'wporg'
-                    });
-                }
-            }
-
-            return {
-                entries,
-                stats: {
-                    totalBlueprints: entries.length,
-                    userContributed: Object.keys(userContributed).length,
-                    wporgOfficial: Object.keys(wporgOfficial).length
-                }
-            };
+            return data;
         }
 
-        function buildPreviewUrl(blueprint) {
-            if (blueprint.source === 'wporg') {
-                const blueprintUrl = `https://wordpress.org/plugins/wp-json/plugins/v1/plugin/${blueprint.slug}/blueprint.json`;
-                return `https://playground.wordpress.net/?blueprint-url=${encodeURIComponent(blueprintUrl)}`;
-            }
-            const rawUrl = `https://raw.githubusercontent.com/wordpress/blueprints/trunk/${blueprint.path}`;
-            return `https://playground.wordpress.net/?blueprint-url=${encodeURIComponent(rawUrl)}`;
-        }
+        function PluginCard({ entry, index }) {
+            const [failed, setFailed] = useState(false);
+            const { slug, title, source, path, screenshot, author } = entry;
+            const sourceUrl = new URL(path, location.href);
+            const runUrl = isLocal && source === 'user-contributed'
+                ? new URL('?run=' + encodeURIComponent(slug), location.href)
+                : new URL('https://playground.wordpress.net/');
+            if (runUrl.origin !== location.origin) runUrl.searchParams.set('blueprint-url', sourceUrl.href);
+            const deferred = index >= 6;
+            const context = title + ' (' + sources[source] + ')';
 
-        function buildSourceUrl(blueprint) {
-            if (blueprint.source === 'wporg') {
-                return `https://wordpress.org/plugins/wp-json/plugins/v1/plugin/${blueprint.slug}/blueprint.json`;
-            }
-            return `https://github.com/wordpress/blueprints/blob/trunk/${blueprint.path}`;
-        }
-
-        function buildWpOrgUrl(slug) {
-            return `https://wordpress.org/plugins/${slug}/`;
-        }
-
-        function decodeHtmlEntities(text) {
-            if (!text) return '';
-            return text
-                .replace(/&#8211;/g, '\u2013')
-                .replace(/&#8212;/g, '\u2014')
-                .replace(/&#8217;/g, '\u2019')
-                .replace(/&#8216;/g, '\u2018')
-                .replace(/&#8220;/g, '\u201c')
-                .replace(/&#8221;/g, '\u201d')
-                .replace(/&amp;/g, '&')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&quot;/g, '"')
-                .replace(/&#039;/g, "'");
-        }
-
-        function formatNumber(value) {
-            return value.toLocaleString('en-US');
-        }
-
-        function PluginCard({ blueprint }) {
-            const previewUrl = buildPreviewUrl(blueprint);
-            const sourceUrl = buildSourceUrl(blueprint);
-            const wpOrgUrl = buildWpOrgUrl(blueprint.slug);
-            const title = decodeHtmlEntities(blueprint.title);
-
-            const metaChildren = [];
-
-            if (blueprint.source === 'wporg') {
-                metaChildren.push(h('span', { className: 'source-badge official' }, 'By Author'));
-            } else {
-                metaChildren.push(h('span', { className: 'source-badge community' }, 'By Community'));
-            }
-            metaChildren.push(' ');
-            metaChildren.push(h('span', { className: 'meta-separator' }, '\u00b7'));
-            metaChildren.push(' ');
-            metaChildren.push(h('a', {
-                href: sourceUrl,
-                target: '_blank',
-                rel: 'noreferrer noopener'
-            }, 'View Blueprint'));
-
-            const metaLine = h('p', { className: 'pattern-card-meta' }, metaChildren);
-
-            return h('article', { className: 'pattern-card' },
-                blueprint.screenshot_url
-                    ? h('img', {
-                        className: 'pattern-card-image',
-                        src: blueprint.screenshot_url,
-                        alt: title,
-                        onError: (event) => {
-                            event.target.style.display = 'none';
-                            event.target.nextSibling.style.display = 'flex';
-                        }
-                    })
-                    : null,
-                h('div', {
-                    className: 'pattern-card-image placeholder',
-                    style: { display: blueprint.screenshot_url ? 'none' : 'flex' }
-                }, 'No screenshot'),
-                h('div', { className: 'pattern-card-body' },
-                    h('div', { className: 'pattern-card-header' },
-                        h('h2', { className: 'pattern-card-title' },
-                            h('a', {
-                                href: wpOrgUrl,
-                                target: '_blank',
-                                rel: 'noreferrer noopener'
-                            }, title)
-                        ),
-                        h('a', {
-                            href: previewUrl,
-                            className: 'btn-try-it',
-                            target: '_blank',
-                            rel: 'noreferrer noopener'
-                        },
-                            h('img', {
-                                src: 'playground-icon.png',
-                                className: 'btn-icon',
-                                alt: ''
-                            }),
-                            'Run'
-                        )
-                    ),
-                    metaLine
-                )
-            );
-        }
-
-        function PlaceholderCard() {
-            return h('article', { className: 'placeholder-card' },
-                h('div', { className: 'placeholder-thumb skeleton-animate' }),
-                h('div', { className: 'placeholder-body' },
-                    h('div', { className: 'placeholder-line wide skeleton-animate' }),
-                    h('div', { className: 'placeholder-line medium skeleton-animate' }),
-                    h('div', { className: 'placeholder-line short skeleton-animate' })
+            return h('article', { class: deferred ? 'card deferred' : 'card' },
+                h('div', { class: 'preview', 'aria-hidden': 'true' },
+                    screenshot && !failed
+                        ? h('img', {
+                            src: screenshot, alt: '', width: 1920, height: 1080,
+                            loading: deferred ? 'lazy' : 'eager',
+                            decoding: 'async', fetchpriority: index < 2 ? 'high' : 'auto',
+                            onError: () => setFailed(true),
+                        })
+                        : slug.split('-').slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase()
+                ),
+                h('div', { class: 'details' },
+                    h('h2', null, h('a', { ...external, href: 'https://wordpress.org/plugins/' + slug + '/' }, title)),
+                    h('p', { class: 'source' },
+                        icon(source, 16), sources[source],
+                        author && h('span', { 'aria-hidden': 'true' }, '·'), author
+                    )
+                ),
+                h('div', { class: 'actions' },
+                    h('a', { ...external, class: 'view', href: sourceUrl.href, 'aria-label': 'View Blueprint for ' + context },
+                        icon('code'), 'View Blueprint'),
+                    h('a', { ...external, class: 'action', href: runUrl.href, 'aria-label': 'Run ' + context + ' in Playground' },
+                        icon('run'), 'Run')
                 )
             );
         }
 
         function App() {
-            const [blueprintData, setBlueprintData] = useState(null);
-            const [filteredBlueprints, setFilteredBlueprints] = useState([]);
-            const [searchTerm, setSearchTerm] = useState('');
-            const [sourceFilter, setSourceFilter] = useState('all');
-
-            const isLoaded = Boolean(blueprintData);
-            const blueprints = blueprintData ? blueprintData.entries : [];
-            const stats = blueprintData ? blueprintData.stats : { totalBlueprints: 0, userContributed: 0, wporgOfficial: 0 };
-
-            useEffect(() => {
-                const params = new URLSearchParams(window.location.search);
-                const searchParam = params.get('search');
-                const filterParam = params.get('filter');
-                if (searchParam) setSearchTerm(searchParam);
-                if (filterParam && ['all', 'user-contributed', 'wporg'].includes(filterParam)) {
-                    setSourceFilter(filterParam);
-                }
-            }, []);
+            const [catalog, setCatalog] = useState(null);
+            const [error, setError] = useState(false);
+            const [attempt, setAttempt] = useState(0);
+            const [query, setQuery] = useState(() => readQuery(new URLSearchParams(location.search)));
+            const { search, filter, sort } = query;
+            const input = useRef(null);
+            const timer = useRef(null);
+            const results = useRef(null);
 
             useEffect(() => {
-                fetchPluginData()
-                    .then(data => setBlueprintData(data))
-                    .catch(err => console.error('Failed to load plugin data:', err));
-            }, []);
-
-            useEffect(() => {
-                const params = new URLSearchParams();
-                if (searchTerm) params.set('search', searchTerm);
-                if (sourceFilter !== 'all') params.set('filter', sourceFilter);
-                const newUrl = params.toString()
-                    ? `${window.location.pathname}?${params.toString()}`
-                    : window.location.pathname;
-                window.history.replaceState({}, '', newUrl);
-            }, [searchTerm, sourceFilter]);
-
-            useEffect(() => {
-                const term = searchTerm.trim().toLowerCase();
-
-                const filtered = blueprints.filter(bp => {
-                    const matchesSearch = !term ||
-                        bp.title.toLowerCase().includes(term) ||
-                        bp.slug.toLowerCase().includes(term);
-                    const matchesSource = sourceFilter === 'all' || bp.source === sourceFilter;
-                    return matchesSearch && matchesSource;
-                });
-
-                const sorted = [...filtered].sort((a, b) => {
-                    if (b.active_installs !== a.active_installs) {
-                        return b.active_installs - a.active_installs;
+                const controller = new AbortController();
+                Promise.all([
+                    fetchIndex('user-contributed', controller.signal),
+                    fetchIndex('wporg-official', controller.signal),
+                ]).then(([community, official]) => {
+                    setCatalog(buildCatalog(community, official));
+                }).catch(reason => {
+                    if (!controller.signal.aborted) {
+                        clearTimeout(timer.current);
+                        console.error(reason);
+                        setError(true);
                     }
-                    return a.title.localeCompare(b.title);
                 });
-                setFilteredBlueprints(sorted);
-            }, [searchTerm, sourceFilter, blueprints]);
+                return () => controller.abort();
+            }, [attempt]);
 
-            const filterLabel = sourceFilter === 'all' ? '' :
-                sourceFilter === 'user-contributed' ? 'user-contributed ' : 'official ';
+            const matches = useMemo(() => filterCatalog(catalog?.[sort] || [], search), [catalog, sort, search]);
+            const entries = matches[filter];
+            const pages = Math.ceil(entries.length / pageSize);
+            const page = Math.min(query.page, pages || 1);
+            const start = (page - 1) * pageSize;
+            const visible = entries.slice(start, start + pageSize);
 
-            const resultsMessage = !isLoaded
-                ? 'Loading plugin blueprints...'
-                : `Showing ${formatNumber(filteredBlueprints.length)} ${filterLabel}plugin blueprints`;
+            useEffect(() => {
+                if (!catalog) return;
+                const url = new URL(location.href);
+                writeQuery(url.searchParams, { search, filter, sort, page });
+                if (url.href !== location.href) history.replaceState(history.state, '', url);
+            }, [catalog, search, filter, sort, page]);
 
-            const placeholderCards = Array.from({ length: 6 }).map((_, index) =>
-                h(PlaceholderCard, { key: `placeholder-${index}` })
-            );
+            function update(changes) {
+                clearTimeout(timer.current);
+                const value = input.current.value;
+                setQuery(previous => ({ ...previous, search: value, page: 1, ...changes }));
+            }
 
-            const shouldShowSkeletons = !isLoaded;
-            const showEmptyState = isLoaded && filteredBlueprints.length === 0;
+            function reset() {
+                input.current.value = '';
+                update({ filter: 'all' });
+                input.current.focus();
+            }
 
-            const emptyState = h('div', { className: 'empty-state' },
-                h('h2', null, 'No plugins match your search'),
-                h('p', null, 'Try adjusting your search terms.')
-            );
+            function changePage(next) {
+                update({ page: next });
+                results.current.focus({ preventScroll: true });
+                results.current.scrollIntoView();
+            }
 
-            const galleryContent = shouldShowSkeletons
-                ? h('div', { className: 'gallery-grid skeleton-grid' }, placeholderCards)
-                : showEmptyState
-                    ? emptyState
-                    : h('div', { className: 'gallery-grid' },
-                        filteredBlueprints.map(bp =>
-                            h(PluginCard, {
-                                blueprint: bp,
-                                key: bp.path || bp.slug
-                            })
-                        )
-                    );
-
-            return h('div', { className: 'page' },
-                h('section', { className: 'hero' },
-                    h('div', { className: 'hero-inner' },
-                        h('div', { className: 'hero-header' },
-                            h('img', {
-                                src: 'playground-icon.png',
-                                alt: 'WordPress Playground',
-                                className: 'hero-logo'
-                            }),
-                            h('h1', { className: 'hero-title' }, 'Plugin Blueprints Gallery')
-                        ),
-                        h('p', { className: 'hero-subtitle' },
-                            'Preview WordPress plugins instantly in ',
-                            h('a', {
-                                href: 'https://wordpress.github.io/wordpress-playground/',
-                                target: '_blank',
-                                rel: 'noreferrer noopener',
-                                className: 'hero-link'
-                            }, 'WordPress Playground'),
-                            '. Browse official plugin previews from WordPress.org and user-contributed blueprints. ',
-                            h('a', {
-                                href: 'gallery.html',
-                                className: 'hero-link'
-                            }, 'View all blueprints'),
-                            '.'
-                        )
-                    )
-                ),
-                h('section', { className: 'filters-section' },
-                    h('div', { className: 'filters-inner' },
-                        h('div', { className: 'toolbar' },
-                            h('div', { className: 'search-block' },
-                                h('div', { className: 'search-field' },
-                                    h('span', { className: 'search-icon' }, '⌕'),
-                                    h('input', {
-                                        type: 'search',
-                                        placeholder: 'Search plugins',
-                                        value: searchTerm,
-                                        onInput: (event) => setSearchTerm(event.target.value)
-                                    })
-                                )
-                            ),
-                            h('div', { className: 'filter-chips' },
-                                h('button', {
-                                    className: 'filter-chip' + (sourceFilter === 'all' ? ' active' : ''),
-                                    onClick: () => setSourceFilter('all')
-                                }, 'All', h('span', { className: 'chip-count' }, isLoaded ? formatNumber(stats.totalBlueprints) : '...')),
-                                h('button', {
-                                    className: 'filter-chip' + (sourceFilter === 'wporg' ? ' active' : ''),
-                                    onClick: () => setSourceFilter('wporg')
-                                }, 'By Author', h('span', { className: 'chip-count' }, isLoaded ? formatNumber(stats.wporgOfficial) : '...')),
-                                h('button', {
-                                    className: 'filter-chip' + (sourceFilter === 'user-contributed' ? ' active' : ''),
-                                    onClick: () => setSourceFilter('user-contributed')
-                                }, 'By Community', h('span', { className: 'chip-count' }, isLoaded ? formatNumber(stats.userContributed) : '...'))
-                            )
-                        )
-                    )
-                ),
-                h('main', { className: 'gallery-section' },
-                    h('div', { className: 'gallery-inner' },
-                        h('div', { className: 'results-summary' }, resultsMessage),
-                        galleryContent
-                    )
-                ),
-                h('footer', { className: 'footer' },
-                    h('p', null,
-                        'Want to contribute a plugin blueprint? Check out the ',
-                        h('a', {
-                            href: 'https://github.com/wordpress/blueprints/blob/trunk/README.md',
-                            target: '_blank',
-                            rel: 'noreferrer noopener'
-                        }, 'contribution guidelines')
+            const toolbar = h('search', { 'aria-label': 'Plugin blueprints' },
+                h('div', { class: 'wrap toolbar' },
+                    h('div', { class: 'field' },
+                        h('label', { class: 'sr-only', for: 'plugin-search' }, 'Search plugins'),
+                        icon('search', 22),
+                        h('input', {
+                            ref: input, id: 'plugin-search', type: 'search',
+                            placeholder: 'Search plugins', defaultValue: search,
+                            onInput: () => {
+                                clearTimeout(timer.current);
+                                timer.current = setTimeout(() => update({}), 120);
+                            },
+                        })
                     ),
-                    h('p', { style: { marginTop: '1rem' } },
-                        h('a', { href: 'https://github.com/wordpress/blueprints', target: '_blank' }, 'View on GitHub'),
-                        ' • ',
-                        h('a', { href: 'gallery.html' }, 'All Blueprints')
+                    h('div', { class: 'filters', role: 'group', 'aria-label': 'Blueprint source' },
+                        Object.entries(sources).map(([source, label]) =>
+                            h('button', {
+                                key: source, type: 'button', class: 'filter',
+                                'aria-pressed': filter === source,
+                                onClick: () => update({ filter: source }),
+                            }, label, h('span', { class: 'count' }, catalog ? format(matches[source].length) : '…'))
+                        )
                     )
                 )
             );
+
+            if (error) {
+                return h('main', { class: 'wrap notice', role: 'alert' },
+                    h('h2', null, 'Couldn’t load the plugin blueprints'),
+                    h('p', null, 'Check your connection and try again.'),
+                    h('button', {
+                        type: 'button', class: 'action',
+                        onClick: () => { setError(false); setAttempt(attempt + 1); },
+                    }, 'Try again')
+                );
+            }
+
+            const summary = h('div', { class: 'summary' },
+                h('p', { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
+                    catalog
+                        ? h('strong', null, format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints'))
+                        : 'Loading blueprints…',
+                    pages > 1 && h('span', { class: 'sr-only' }, ' – Page ' + page + ' of ' + pages)
+                ),
+                h('label', null,
+                    h('span', null, 'Sort by '),
+                    h('select', {
+                        value: sort, 'aria-label': 'Sort by',
+                        onChange: event => update({ sort: event.target.value }),
+                    },
+                        h('option', { value: 'popular' }, 'Most installs'),
+                        h('option', { value: 'name' }, 'Name (A–Z)')
+                    )
+                )
+            );
+
+            const galleryClass = filter === 'user-contributed' ? 'gallery-grid' : 'list';
+            let gallery;
+            if (!catalog) {
+                gallery = h('div', { class: galleryClass + ' loading', 'aria-hidden': 'true' },
+                    Array.from({ length: 6 }, (_, index) =>
+                        h('div', { key: index, class: 'card' },
+                            h('div', { class: 'preview' }), h('div', { class: 'details' }))
+                    )
+                );
+            } else if (!entries.length) {
+                gallery = h('div', { class: 'notice' },
+                    h('h2', null, 'No matching blueprints'),
+                    h('p', null, matches.all.length
+                        ? 'Other sources have results for this search.'
+                        : 'Try a different plugin name or slug.'),
+                    matches.all.length
+                        ? h('button', { type: 'button', class: 'action', onClick: () => update({ filter: 'all' }) }, 'Search all sources')
+                        : h('button', { type: 'button', class: 'action', onClick: reset }, 'Clear search and filters')
+                );
+            } else {
+                gallery = h('div', { class: galleryClass },
+                    visible.map((entry, index) => h(PluginCard, { key: entry.path, entry, index }))
+                );
+            }
+
+            const pager = pages > 1 && h('nav', { class: 'pager', 'aria-label': 'Results pages' },
+                page > 1 && h('button', { class: 'action', type: 'button', onClick: () => changePage(page - 1) }, 'Previous'),
+                h('span', null, 'Page ' + page + ' of ' + pages),
+                page < pages && h('button', { class: 'action', type: 'button', onClick: () => changePage(page + 1) }, 'Next')
+            );
+
+            return [toolbar, h('main', { class: 'wrap', ref: results, tabIndex: -1 }, summary, gallery, pager)];
         }
 
-        setTimeout(() => {
-            if (window.h && window.render) {
-                render(h(App), document.getElementById('app'));
+        const app = document.getElementById('app');
+        const localPlugin = isLocal && new URLSearchParams(location.search).get('run');
+        if (localPlugin && /^[a-z0-9_-]+$/i.test(localPlugin)) {
+            // Playground can't fetch a localhost URL. Pass the selected JSON in the fragment instead.
+            app.textContent = 'Opening WordPress Playground…';
+            try {
+                const response = await fetch('plugins-user-contributed/' + localPlugin + '.json');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const blueprint = await response.json();
+                location.replace('https://playground.wordpress.net/#' + encodeURIComponent(JSON.stringify(blueprint)));
+            } catch (error) {
+                console.error(error);
+                app.replaceChildren(document.getElementById('load-error').content);
             }
-        }, 100);
+        } else {
+            render(h(App), app);
+        }
     </script>
 </body>
 </html>

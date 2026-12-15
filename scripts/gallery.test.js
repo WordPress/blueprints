@@ -8,8 +8,22 @@ const base = 'https://gallery.test/blueprints/';
 test('both galleries work with only repository files', async t => {
 	const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 	t.after(() => browser.close());
-	const page = await browser.newPage();
+	const page = await browser.newPage({ reducedMotion: 'no-preference' });
+	const errors = [];
+	page.on('pageerror', error => errors.push(error.message));
 	page.setDefaultTimeout(5000);
+	await page.addInitScript(() => {
+		window.resultTransitions = [];
+		window.addEventListener('pagereveal', event => {
+			window.galleryTransition = !!event.viewTransition;
+		});
+		document.addEventListener('animationstart', event => {
+			if (event.animationName === 'results-in') {
+				window.resultTransitions.push(...(document.activeViewTransition?.types || []));
+			}
+		});
+	});
+	const expectTransition = type => page.waitForFunction(value => window.resultTransitions.includes(value), type);
 
 	// Mirror the GitHub Pages subdirectory without starting a server or using a CDN.
 	const external = [];
@@ -23,7 +37,11 @@ test('both galleries work with only repository files', async t => {
 		return route.fulfill({ path: fileURLToPath(new URL('../' + path, import.meta.url)) });
 	});
 
-	const titles = () => page.locator('article h2').allTextContents();
+	const resultsReady = () => page.locator('#results[aria-busy="false"]').waitFor({ state: 'attached' });
+	const titles = async () => {
+		await resultsReady();
+		return page.locator('article h2').allTextContents();
+	};
 	const button = name => page.getByRole('button', { name });
 	const search = page.getByRole('searchbox');
 	for (const file of ['gallery.html', 'plugins.html']) {
@@ -32,10 +50,12 @@ test('both galleries work with only repository files', async t => {
 		const firstPage = await titles();
 		assert.equal(firstPage.length, 24);
 		await button('Next').click();
+		await expectTransition('next-page');
 		const secondPage = await titles();
 		assert.notDeepEqual(secondPage, firstPage);
 		assert.equal(new URL(page.url()).searchParams.get('page'), '2');
 		await page.goBack();
+		await expectTransition('previous-page');
 		assert.deepEqual(await titles(), firstPage);
 		await page.goForward();
 		assert.deepEqual(await titles(), secondPage);
@@ -43,8 +63,10 @@ test('both galleries work with only repository files', async t => {
 
 	await search.fill('wp-mail-smtp');
 	await page.waitForURL(/search=wp-mail-smtp/);
+	await expectTransition('filter');
 	assert.equal((await titles()).length, 1);
 	await button(/^All/).click();
+	await resultsReady();
 	const sources = await page.locator('article .view').evaluateAll(links => links.map(link => link.href));
 	assert.equal(new Set(sources).size, 2);
 	await page.goBack();
@@ -55,8 +77,38 @@ test('both galleries work with only repository files', async t => {
 	const category = page.getByLabel('Category', { exact: true });
 	assert.equal(await category.inputValue(), 'Website,Store');
 	await category.selectOption('');
+	await resultsReady();
 	await page.goBack();
+	await resultsReady();
 	assert.equal(await category.inputValue(), 'Website,Store');
 	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
+
+	// Rapid filter changes must leave the latest selection on screen.
+	await page.evaluate(() => {
+		const [all, featured] = document.querySelectorAll('.filter');
+		all.click();
+		featured.click();
+		all.click();
+	});
+	await resultsReady();
+	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
+
+	await page.evaluate(() => document.activeViewTransition?.finished);
+	await page.getByRole('link', { name: 'Plugin Blueprints', exact: true }).click();
+	await page.waitForFunction(() => window.galleryTransition);
+	await page.evaluate(() => document.activeViewTransition?.finished);
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.getByRole('link', { name: 'All Blueprints', exact: true }).click();
+	await page.waitForFunction(() => window.galleryTransition === false);
+	await resultsReady();
+	await button(/^Featured/).click();
+	assert.equal(await page.evaluate(() => !!document.activeViewTransition), false);
+	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.evaluate(() => { document.startViewTransition = undefined; });
+	await button(/^All/).click();
+	assert.equal((await titles()).length, 24);
+	assert.deepEqual(errors, []);
 	assert.deepEqual(external, []);
 });

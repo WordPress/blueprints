@@ -2,6 +2,7 @@ import { paginate } from './gallery.js';
 
 const format = new Intl.NumberFormat('en-US').format;
 const app = document.getElementById('app');
+const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 // Only static markup goes into the templates. Catalog and query text use DOM properties.
 const cardTemplate = document.createElement('template');
@@ -141,6 +142,25 @@ function showLoadError(retry) {
 	app.after(message);
 }
 
+function transitionType(currentPage, nextPage) {
+	if (!nextPage || currentPage === nextPage) return 'filter';
+	return nextPage > currentPage ? 'next-page' : 'previous-page';
+}
+
+function transitionResults(type, paint) {
+	if (!type || !allowMotion.matches || !document.startViewTransition) {
+		paint();
+		return;
+	}
+
+	const transition = document.startViewTransition(paint);
+	transition.types?.add(type);
+	// A new search or click can supersede an animation before it starts.
+	transition.ready.catch(error => {
+		if (error.name !== 'AbortError') throw error;
+	});
+}
+
 export function mountGallery({
 	readQuery, writeQuery, loadCatalog, filterCatalog, renderCard,
 	filters, sorts, searchLabel, filterLabel, listFilters = [],
@@ -189,15 +209,17 @@ export function mountGallery({
 	next.addEventListener('click', () => changePage(query.page + 1));
 	window.addEventListener('popstate', () => {
 		clearTimeout(timer);
+		const previousPage = query.page;
 		query = readLocation();
 		input.value = query.search;
-		render();
+		render({ type: transitionType(previousPage, query.page) });
 	});
 
 	function update(changes, replace = false) {
 		clearTimeout(timer);
+		const previousPage = query.page;
 		query = { ...query, search: input.value, page: 1, ...changes };
-		render(replace);
+		render({ replace, type: transitionType(previousPage, changes.page) });
 	}
 
 	function changePage(page) {
@@ -242,11 +264,13 @@ export function mountGallery({
 		};
 	}
 
-	function render(replace = true) {
-		const matches = catalog && filterCatalog(catalog, query);
-		renderControls(matches);
-		if (!matches) return;
+	function render({ replace = true, type } = {}) {
+		if (!catalog) {
+			renderControls();
+			return;
+		}
 
+		const matches = filterCatalog(catalog, query);
 		const entries = matches[query.filter];
 		const { page, pages, visible } = paginate(entries, query.page);
 		query.page = page;
@@ -257,18 +281,25 @@ export function mountGallery({
 			else history.pushState(null, '', url);
 		}
 
-		const total = format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints');
-		const position = 'Page ' + page + ' of ' + pages;
-		main.querySelector('strong').textContent = total;
-		main.querySelector('.sr-only').textContent = pages > 1 ? ' – ' + position : '';
-		results.replaceChildren(...visible.map(renderCard));
-		results.setAttribute('aria-busy', 'false');
-		pager.hidden = pages <= 1;
-		previous.hidden = page === 1;
-		next.hidden = page >= pages;
-		pageLabel.textContent = position;
-		notice.hidden = entries.length > 0;
-		if (!entries.length) showEmptyState(matches.all.length > 0);
+		const state = query;
+		results.setAttribute('aria-busy', 'true');
+		transitionResults(type, () => {
+			// Only the latest query should paint after the browser takes its snapshot.
+			if (state !== query) return;
+			renderControls(matches);
+			const total = format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints');
+			const position = 'Page ' + page + ' of ' + pages;
+			main.querySelector('strong').textContent = total;
+			main.querySelector('.sr-only').textContent = pages > 1 ? ' – ' + position : '';
+			results.replaceChildren(...visible.map(renderCard));
+			results.setAttribute('aria-busy', 'false');
+			pager.hidden = pages <= 1;
+			previous.hidden = page === 1;
+			next.hidden = page >= pages;
+			pageLabel.textContent = position;
+			notice.hidden = entries.length > 0;
+			if (!entries.length) showEmptyState(matches.all.length > 0);
+		});
 	}
 
 	async function load() {

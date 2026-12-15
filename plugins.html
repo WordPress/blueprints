@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <!-- Opt in before the external stylesheet loads so the first frame can crossfade. -->
+    <style>
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
     <title>Plugin Blueprints Gallery – WordPress Playground</title>
     <link rel="preload" href="plugins-data/user-contributed.json" as="fetch" crossorigin>
     <link rel="preload" href="plugins-data/wporg-official.json" as="fetch" crossorigin>

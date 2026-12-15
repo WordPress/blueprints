@@ -268,10 +268,10 @@
   },
   "blueprints/fancy-dashboard_widget/blueprint.json": {
     "title": "Fancy Dashboard Widget",
-    "description": "A blueprint to display statistics about users, posts and comments on a WordPress site.",
+    "description": "Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.",
     "author": "muryamsultana",
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/flight-log/blueprint.json": {

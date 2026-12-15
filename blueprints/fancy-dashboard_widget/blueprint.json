@@ -34,7 +34,7 @@
 			"path": "/wordpress/wp-content/plugins/my_custom_plugin/custom.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fancy-dashboard-ui/blueprints/fancy-dashboard_widget/custom.php"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/custom.php"
 			}
 		},
 		{
@@ -42,7 +42,7 @@
 			"path": "/wordpress/wp-content/plugins/my_custom_plugin/widget.css",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fancy-dashboard-ui/blueprints/fancy-dashboard_widget/widget.css"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/widget.css"
 			}
 		},
 		{
@@ -54,7 +54,7 @@
 			"path": "/tmp/fancy-dashboard-seed.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fancy-dashboard-ui/blueprints/fancy-dashboard_widget/seed.php"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/seed.php"
 			}
 		},
 		{

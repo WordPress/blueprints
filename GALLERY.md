@@ -179,9 +179,9 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 
 <h2>Fancy Dashboard Widget</h2>
-<p>A blueprint to display statistics about users, posts and comments on a WordPress site.</p>
-<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/fancy-dashboard_widget/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/fancy-dashboard_widget/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p>Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.</p>
+<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/fancy-dashboard_widget/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/fancy-dashboard_widget/screenshot.jpg" alt="Fancy Dashboard Widget screenshot" width="400"></p>
 <br clear="all">
 

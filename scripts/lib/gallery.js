@@ -14,3 +14,11 @@ export function writeParams(params, values) {
 		else params.delete(key);
 	}
 }
+
+export function paginate(entries, requestedPage) {
+	const pageSize = 24;
+	const pages = Math.ceil(entries.length / pageSize);
+	const page = Math.min(requestedPage, pages || 1);
+	const start = (page - 1) * pageSize;
+	return { page, pages, visible: entries.slice(start, start + pageSize) };
+}

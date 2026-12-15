@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { paginate } from './gallery.js';
 import { blueprintLinks, buildCatalog, filterCatalog, readQuery, writeQuery } from './blueprint-gallery.js';
 
 const catalog = buildCatalog({
@@ -17,23 +18,26 @@ const catalog = buildCatalog({
 });
 
 function results(query = '') {
-	return filterCatalog(catalog, readQuery(new URLSearchParams(query)));
+	const state = readQuery(new URLSearchParams(query));
+	const matches = filterCatalog(catalog, state);
+	return { ...matches, entries: matches[state.filter] };
 }
 
 test('search combines titles, slugs, descriptions, categories and authors', () => {
 	assert.equal(results('search=JOSE+menu+coffee+store').entries[0].title, 'Coffee Shop');
+	assert.equal(results('search=@jose').entries[0].title, 'Coffee Shop');
 	assert.equal(results('search=fashion-store').entries[0].title, 'Apparel');
-	assert.equal(results('search=missing').all, 0);
+	assert.equal(results('search=missing').all.length, 0);
 });
 
 test('categories ignore case and featured counts use the index flag within the current results', () => {
 	assert.deepEqual(catalog.categories, ['Demo', 'Store', 'WooCommerce']);
 	const matches = results('categories=woocommerce&featured=true');
-	assert.equal(matches.all, 2);
-	assert.equal(matches.featured, 1);
+	assert.equal(matches.all.length, 2);
+	assert.equal(matches.featured.length, 1);
 	assert.deepEqual(matches.entries.map(item => item.title), ['Coffee Shop']);
-	assert.equal(results('categories=Demo,Store').all, 3);
-	assert.equal(results('filter=Demo').all, 2);
+	assert.equal(results('categories=Demo,Store').all.length, 3);
+	assert.equal(results('filter=Demo').all.length, 2);
 	assert.equal(results('filter=featured').entries.length, 1);
 	assert.equal(results('filter=curated').entries.length, 4);
 	assert.equal(results('filter=featured&search=apparel').entries.length, 0);
@@ -49,7 +53,7 @@ test('default order follows the index, with name and author ordering available',
 
 test('legacy filters, sort and pagination round trip while preserving unrelated parameters', () => {
 	const params = new URLSearchParams('utm_source=docs');
-	const query = { search: 'A & B', sort: 'author', categories: ['Store', 'Demo'], featured: true, page: 2 };
+	const query = { search: 'A & B', sort: 'author', categories: ['Store', 'Demo'], filter: 'featured', page: 2 };
 	writeQuery(params, query);
 	assert.deepEqual(readQuery(params), query);
 	writeQuery(params, readQuery(new URLSearchParams('sort=constructor&page=-1')));
@@ -69,4 +73,11 @@ test('View Blueprint, Edit and Run target the same file, including special chara
 	const raw = 'https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/tea%20%26%20coffee/blueprint.json';
 	assert.equal(new URL(editUrl).searchParams.get('blueprint-url'), raw);
 	assert.equal(new URL(runUrl).searchParams.get('blueprint-url'), raw);
+});
+
+test('pagination limits results and bounds shared page numbers after filtering', () => {
+	const entries = Array.from({ length: 49 }, (_, index) => index);
+	assert.deepEqual(paginate(entries, 2), { page: 2, pages: 3, visible: entries.slice(24, 48) });
+	assert.deepEqual(paginate(entries, 99), { page: 3, pages: 3, visible: [48] });
+	assert.deepEqual(paginate([], 2), { page: 1, pages: 0, visible: [] });
 });

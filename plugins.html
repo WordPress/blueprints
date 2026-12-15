@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Plugin Blueprints Gallery – WordPress Playground</title>
-    <link rel="preconnect" href="https://esm.sh" crossorigin>
     <link rel="preload" href="plugins-data/user-contributed.json" as="fetch" crossorigin>
     <link rel="preload" href="plugins-data/wporg-official.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="gallery.css">
+    <link rel="modulepreload" href="scripts/lib/gallery-ui.js">
 </head>
 <body>
     <header>
@@ -36,9 +36,9 @@
     <div id="app"></div>
     <template id="load-error">
         <main class="wrap notice" role="alert">
-            <h2>Couldn’t load the gallery</h2>
-            <p>Check your connection, then reload the page.</p>
-            <a class="action" href="">Reload</a>
+            <h2>Couldn’t load the plugin blueprints</h2>
+            <p>Check your connection and try again.</p>
+            <button class="action" type="button" onclick="location.reload()">Try again</button>
         </main>
     </template>
     <noscript>Enable JavaScript to search and run plugin blueprints.</noscript>
@@ -51,10 +51,8 @@
     </div>
 
     <script type="module" onerror="document.getElementById('app').append(document.getElementById('load-error').content)">
-        import { h, render } from 'https://esm.sh/preact@10.19.3';
-        import { useEffect, useMemo, useState } from 'https://esm.sh/preact@10.19.3/hooks';
+        import { createCard, link, mountGallery } from './scripts/lib/gallery-ui.js';
         import { buildCatalog, filterCatalog, readQuery, sources, writeQuery } from './scripts/lib/plugin-gallery.js';
-        import { external, icon, GalleryCard, Toolbar, Filter, Results, useGalleryQuery } from './scripts/lib/gallery-ui.js';
 
         const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
@@ -68,7 +66,16 @@
             return data;
         }
 
-        function PluginCard({ entry, index }) {
+        async function loadCatalog() {
+            const signal = AbortSignal.timeout?.(15000);
+            const [community, official] = await Promise.all([
+                fetchIndex('user-contributed', signal),
+                fetchIndex('wporg-official', signal),
+            ]);
+            return buildCatalog(community, official);
+        }
+
+        function renderCard(entry, index) {
             const { slug, title, source, path, author } = entry;
             const sourceUrl = new URL(path, location.href);
             const runUrl = isLocal && source === 'user-contributed'
@@ -76,76 +83,17 @@
                 : new URL('https://playground.wordpress.net/');
             if (runUrl.origin !== location.origin) runUrl.searchParams.set('blueprint-url', sourceUrl.href);
             const context = title + ' (' + sources[source] + ')';
-            return h(GalleryCard, { entry, index, context, sourceUrl: sourceUrl.href, runUrl: runUrl.href },
-                h('h2', null, h('a', { ...external, href: 'https://wordpress.org/plugins/' + slug + '/' }, title)),
-                h('p', { class: 'source' },
-                    icon(source, 16), sources[source],
-                    author && h('span', { 'aria-hidden': 'true' }, '·'), author
-                )
-            );
-        }
-
-        function App() {
-            const [catalog, setCatalog] = useState(null);
-            const [error, setError] = useState(false);
-            const [attempt, setAttempt] = useState(0);
-            const { query, update, reset, inputProps } = useGalleryQuery(readQuery);
-            const { search, filter, sort } = query;
-
-            useEffect(() => {
-                const controller = new AbortController();
-                Promise.all([
-                    fetchIndex('user-contributed', controller.signal),
-                    fetchIndex('wporg-official', controller.signal),
-                ]).then(([community, official]) => {
-                    setCatalog(buildCatalog(community, official));
-                }).catch(reason => {
-                    if (!controller.signal.aborted) {
-                        console.error(reason);
-                        setError(true);
-                    }
-                });
-                return () => controller.abort();
-            }, [attempt]);
-
-            const matches = useMemo(() => filterCatalog(catalog?.[sort] || [], search), [catalog, sort, search]);
-            if (error) {
-                return h('main', { class: 'wrap notice', role: 'alert' },
-                    h('h2', null, 'Couldn’t load the plugin blueprints'),
-                    h('p', null, 'Check your connection and try again.'),
-                    h('button', {
-                        type: 'button', class: 'action',
-                        onClick: () => { setError(false); setAttempt(attempt + 1); },
-                    }, 'Try again')
-                );
+            const card = createCard(entry, index, { sourceUrl, runUrl, context, showPencil: source === 'wporg' });
+            card.querySelector('h2').append(link(title, 'https://wordpress.org/plugins/' + slug + '/'));
+            const byline = card.querySelector('.source');
+            byline.append(sources[source]);
+            if (author) {
+                const separator = document.createElement('span');
+                separator.ariaHidden = 'true';
+                separator.textContent = '·';
+                byline.append(separator, author);
             }
-
-            const toolbar = h(Toolbar, { label: 'Search plugins', inputProps },
-                h('div', { class: 'filters', role: 'group', 'aria-label': 'Blueprint source' },
-                    Object.entries(sources).map(([source, label]) =>
-                        h(Filter, {
-                            key: source, label, active: filter === source,
-                            count: catalog && matches[source].length,
-                            onClick: () => update({ filter: source }),
-                        })
-                    )
-                )
-            );
-
-            const results = h(Results, {
-                entries: catalog && matches[filter], query, update, writeQuery,
-                sorts: { popular: 'Most installs', name: 'Name (A–Z)' },
-                layout: filter === 'user-contributed' ? 'gallery-grid' : 'list',
-                card: PluginCard,
-            },
-                h('p', null, matches.all.length
-                    ? 'Other sources have results for this search.'
-                    : 'Try a different plugin name or slug.'),
-                matches.all.length
-                    ? h('button', { type: 'button', class: 'action', onClick: () => update({ filter: 'all' }) }, 'Search all sources')
-                    : h('button', { type: 'button', class: 'action', onClick: () => reset({ filter: 'all' }) }, 'Clear search and filters')
-            );
-            return [toolbar, results];
+            return card;
         }
 
         const app = document.getElementById('app');
@@ -163,7 +111,15 @@
                 app.replaceChildren(document.getElementById('load-error').content);
             }
         } else {
-            render(h(App), app);
+            mountGallery({
+                loadCatalog, readQuery, writeQuery, renderCard,
+                filterCatalog: (catalog, query) => filterCatalog(catalog[query.sort], query.search),
+                searchLabel: 'Search plugins',
+                filterLabel: 'Blueprint source',
+                filters: sources,
+                sorts: { popular: 'Most installs', name: 'Name (A–Z)' },
+                listFilters: ['wporg', 'all'],
+            });
         }
     </script>
 </body>

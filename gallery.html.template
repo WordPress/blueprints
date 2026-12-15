@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>WordPress Blueprints Gallery</title>
-    <link rel="preconnect" href="https://esm.sh" crossorigin>
-    <script id="blueprint-data" type="application/json">{BLUEPRINT_INDEX_JSON}</script>
     <link rel="stylesheet" href="gallery.css">
+    <link rel="modulepreload" href="scripts/lib/gallery-ui.js">
+    <script id="blueprint-data" type="application/json">{BLUEPRINT_INDEX_JSON}</script>
 </head>
 <body>
     <header>
@@ -52,70 +52,37 @@
     </div>
 
     <script type="module" onerror="document.getElementById('app').append(document.getElementById('load-error').content)">
-        import { h, render } from 'https://esm.sh/preact@10.19.3';
-        import { external, icon, GalleryCard, Toolbar, Filter, Results, useGalleryQuery } from './scripts/lib/gallery-ui.js';
+        import { createCard, link, mountGallery } from './scripts/lib/gallery-ui.js';
         import { blueprintLinks, buildCatalog, filterCatalog, readQuery, writeQuery } from './scripts/lib/blueprint-gallery.js';
 
-        function BlueprintCard({ entry, index }) {
+        function renderCard(entry, index) {
             const { path, title, author, description } = entry;
-            const profile = /^[a-z0-9-]+$/i.test(author)
-                ? h('a', { ...external, href: 'https://github.com/' + author }, '@' + author)
-                : author;
-
-            return h(GalleryCard, { entry, index, context: title, ...blueprintLinks(path) },
-                h('h2', null, title),
-                author && h('p', { class: 'source' }, icon('user-contributed', 16), 'By ', profile),
-                description && h('p', { class: 'description' }, description)
-            );
+            const card = createCard(entry, index, blueprintLinks(path));
+            card.querySelector('h2').textContent = title;
+            const byline = card.querySelector('.source');
+            if (author) {
+                const profile = /^[a-z0-9-]+$/i.test(author) ? link('@' + author, 'https://github.com/' + author) : author;
+                byline.append('By ', profile);
+            } else {
+                byline.remove();
+            }
+            if (description) {
+                const text = document.createElement('p');
+                text.className = 'description';
+                text.textContent = description;
+                card.querySelector('.details').append(text);
+            }
+            return card;
         }
 
-        function App({ catalog }) {
-            const { query, update, reset, inputProps } = useGalleryQuery(readQuery);
-            const matches = filterCatalog(catalog, query);
-            const selected = query.categories.join(',');
-            const toolbar = h(Toolbar, { label: 'Search blueprints', inputProps },
-                h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter blueprints' },
-                    h(Filter, {
-                        label: 'All', count: matches.all, active: !query.featured,
-                        onClick: () => update({ featured: false }),
-                    }),
-                    h(Filter, {
-                        label: 'Featured', count: matches.featured, active: query.featured,
-                        onClick: () => update({ featured: true }),
-                    }),
-                    h('select', {
-                        class: 'category', 'aria-label': 'Category', value: selected,
-                        onChange: event => update({ categories: event.target.value.split(',').filter(Boolean) }),
-                    },
-                        h('option', { value: '' }, 'All categories'),
-                        selected && !catalog.categories.includes(selected) &&
-                            h('option', { value: selected }, query.categories.join(', ')),
-                        catalog.categories.map(name => h('option', { key: name, value: name }, name))
-                    )
-                )
-            );
-
-            const results = h(Results, {
-                entries: matches.entries, query, update, writeQuery, card: BlueprintCard,
-                sorts: { gallery: 'Featured first', alphabetical: 'Name (A–Z)', author: 'Author', newest: 'Folder (Z–A)' },
-            },
-                h('p', null, 'Try another search or choose a different category.'),
-                h('button', {
-                    type: 'button', class: 'action',
-                    onClick: () => reset({ categories: [], featured: false }),
-                }, 'Clear search and filters')
-            );
-            return [toolbar, results];
-        }
-
-        const app = document.getElementById('app');
-        try {
-            const index = JSON.parse(document.getElementById('blueprint-data').textContent);
-            render(h(App, { catalog: buildCatalog(index) }), app);
-        } catch (error) {
-            console.error(error);
-            app.replaceChildren(document.getElementById('load-error').content);
-        }
+        mountGallery({
+            loadCatalog: () => buildCatalog(JSON.parse(document.getElementById('blueprint-data').textContent)),
+            readQuery, writeQuery, filterCatalog, renderCard,
+            searchLabel: 'Search blueprints',
+            filterLabel: 'Filter blueprints',
+            filters: { all: 'All', featured: 'Featured' },
+            sorts: { gallery: 'Featured first', alphabetical: 'Name (A–Z)', author: 'Author', newest: 'Folder (Z–A)' },
+        });
     </script>
 </body>
 </html>

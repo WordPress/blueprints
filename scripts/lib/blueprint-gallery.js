@@ -21,7 +21,7 @@ export function buildCatalog(index) {
 			screenshot: screenshot.startsWith(rawPrefix)
 				? screenshot.slice(rawPrefix.length).split('/').slice(1).join('/')
 				: screenshot,
-			searchText: normalize([title, slug, description, author, ...categories].join(' ')),
+			searchText: normalize([title, slug, description, '@' + author, ...categories].join(' ')),
 		};
 	});
 
@@ -36,15 +36,14 @@ export function buildCatalog(index) {
 	};
 }
 
-export function filterCatalog(catalog, { search, categories, featured, sort }) {
+export function filterCatalog(catalog, { search, categories, sort }) {
 	const terms = search.trim().split(/\s+/).map(normalize).filter(Boolean);
 	const selected = categories.map(category => category.toLowerCase());
 	const all = catalog[sort].filter(entry =>
 		(!selected.length || entry.categories.some(category => selected.includes(category))) &&
 		terms.every(term => entry.searchText.includes(term))
 	);
-	const highlights = all.filter(entry => entry.featured);
-	return { entries: featured ? highlights : all, all: all.length, featured: highlights.length };
+	return { all, featured: all.filter(entry => entry.featured) };
 }
 
 export function readQuery(params) {
@@ -57,13 +56,14 @@ export function readQuery(params) {
 	return {
 		search: params.get('search') || '',
 		categories,
-		featured: params.get('featured') === 'true' || filter === 'featured',
+		filter: params.get('featured') === 'true' || filter === 'featured' ? 'featured' : 'all',
 		sort: ['alphabetical', 'author', 'newest'].includes(sort) ? sort : 'gallery',
 		page: readPage(params),
 	};
 }
 
-export function writeQuery(params, { search, categories, featured, sort, page }) {
+export function writeQuery(params, { search, categories, filter, sort, page }) {
+	const featured = filter === 'featured';
 	writeParams(params, {
 		search,
 		categories: categories.join(','),

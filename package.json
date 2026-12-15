@@ -5,6 +5,7 @@
   "scripts": {
     "shots": "tsx scripts/screenshot-blueprints.ts",
     "build-plugins": "tsx scripts/build-plugins-gallery.ts",
+    "test:gallery": "node --test scripts/gallery.test.js",
     "test:plugins": "node --test scripts/lib/plugin-gallery.test.js",
     "shots-plugins": "tsx scripts/screenshot-plugins.ts",
     "shots-plugins:wporg": "tsx scripts/screenshot-plugins.ts --source=wporg",

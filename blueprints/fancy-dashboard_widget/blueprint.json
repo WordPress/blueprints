@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Fancy Dashboard Widget",
-		"description": "A blueprint to display statistics about users, posts and comments on a WordPress site.",
+		"description": "Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.",
 		"author": "muryamsultana"
 	},
 	"login": true,
@@ -26,24 +26,6 @@
 			"userId": 1
 		},
 		{
-			"step": "installTheme",
-			"themeData": {
-				"resource": "wordpress.org/themes",
-				"slug": "adventurer"
-			}
-		},
-		{
-			"step": "activateTheme",
-			"themeFolderName": "twentytwentyfive"
-		},
-		{
-			"step": "installPlugin",
-			"pluginData": {
-				"resource": "wordpress.org/plugins",
-				"slug": "hello-dolly"
-			}
-		},
-		{
 			"step": "mkdir",
 			"path": "/wordpress/wp-content/plugins/my_custom_plugin"
 		},
@@ -52,12 +34,32 @@
 			"path": "/wordpress/wp-content/plugins/my_custom_plugin/custom.php",
 			"data": {
 				"resource": "url",
-				"url": "https://github.com/muryamsultana/playground/blob/main/custom.php"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/custom.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/my_custom_plugin/widget.css",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/widget.css"
 			}
 		},
 		{
 			"step": "activatePlugin",
 			"pluginPath": "my_custom_plugin/custom.php"
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/fancy-dashboard-seed.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/fancy-dashboard_widget/seed.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/tmp/fancy-dashboard-seed.php'; flush_rewrite_rules( false );"
 		}
 	]
 }

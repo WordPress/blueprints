@@ -2,10 +2,13 @@ name: Update Gallery Screenshots
 
 on:
     workflow_dispatch:
-    pull_request_target:
+    pull_request:
         types: [opened, synchronize, reopened]
         paths:
             - "blueprints/**/blueprint.json"
+            - "blueprints/**/demo.json"
+            - "blueprints/**/screenshot.jpg"
+            - "blueprints/**/screenshot-mobile.jpg"
             - ".github/workflows/screenshots.yml"
             - "scripts/screenshot-blueprints.ts"
 
@@ -20,29 +23,49 @@ jobs:
         if: |
             github.event_name == 'workflow_dispatch' ||
             github.event_name == 'schedule' ||
-            github.event_name == 'pull_request' ||
-            (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository)
+            (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         steps:
             - name: Checkout PR branch
-              uses: actions/checkout@v4
+              uses: actions/checkout@v5
               with:
-                  ref: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && github.event.pull_request.head.ref || github.ref }}
+                  ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref }}
                   token: ${{ secrets.GITHUB_TOKEN }}
+                  fetch-depth: 0
 
-            - uses: actions/setup-node@v4
+            - name: Fetch base branch
+              if: github.event_name == 'pull_request'
+              run: |
+                  git fetch origin "${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
+              env:
+                  GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
+
+            - name: Collect changed files
+              if: github.event_name == 'pull_request'
+              run: |
+                  set -euo pipefail
+                  merge_base="$(git merge-base "origin/${GITHUB_BASE_REF}" HEAD)"
+                  git diff --name-only "${merge_base}" HEAD > "${RUNNER_TEMP}/changed-files.txt"
+                  echo "CHANGED_FILES_PATH=${RUNNER_TEMP}/changed-files.txt" >> "${GITHUB_ENV}"
+              env:
+                  GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
+
+            - uses: actions/setup-node@v5
               with:
-                  node-version: 20
+                  node-version: 24
 
-            - run: npm i
-            - run: npx playwright install --with-deps
+            - run: npm ci
+            - run: npx playwright install --with-deps chromium
 
             - name: Take screenshots
+              env:
+                  BLUEPRINTS_RAW_REPO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name || github.repository }}
+                  BLUEPRINTS_RAW_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
               run: npm run shots
 
             - name: Check for changes
               id: check_changes
               run: |
-                  git add blueprints/*/screenshot.jpg
+                  git add blueprints/*/screenshot.jpg blueprints/*/screenshot-mobile.jpg
                   if [ -n "$(git status --porcelain)" ]; then
                     echo "has_changes=true" >> $GITHUB_OUTPUT
                   else
@@ -50,11 +73,11 @@ jobs:
                   fi
 
             - name: Commit and push to PR
-              if: (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && steps.check_changes.outputs.has_changes == 'true'
+              if: github.event_name == 'pull_request' && steps.check_changes.outputs.has_changes == 'true'
               run: |
                   git config --global user.name "github-actions[bot]"
                   git config --global user.email "github-actions[bot]@users.noreply.github.com"
-                  git add blueprints/*/screenshot.jpg
+                  git add blueprints/*/screenshot.jpg blueprints/*/screenshot-mobile.jpg
                   git commit -m "chore: add missing Blueprint screenshots"
                   git push
 

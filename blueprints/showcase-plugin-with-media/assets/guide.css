@@ -1,0 +1,215 @@
+/* The field guide uses the child theme's Ember palette and typefaces. */
+.wp-block-post-content:has(.guide-hero) {
+	--guide-paper: #f9f8f5;
+	--guide-accent: #d73301;
+	--guide-line: 2px solid currentColor;
+	--guide-font: var(--wp--preset--font-family--heading, sans-serif);
+	max-width: 76rem;
+	margin-inline: auto;
+	padding-inline: clamp(1.25rem, 5vw, 5rem);
+	font-size: clamp(1rem, 1.4vw, 1.2rem);
+	line-height: 1.5;
+}
+.guide-nav, .guide-hero, .guide-section, .guide-forest, .guide-credits {
+	margin-block: 0;
+}
+.guide-nav, .guide-home, .guide-titlebar,
+.guide-hero button.guide-primary {
+	display: flex;
+	align-items: center;
+}
+.guide-nav {
+	gap: 2rem;
+	padding-block: 1.25rem;
+	border-bottom: var(--guide-line);
+	font-size: 1rem;
+	font-weight: 600;
+}
+.guide-nav a { color: inherit; text-decoration: none; }
+.guide-nav a:hover { color: var(--guide-accent); }
+.guide-home {
+	margin-right: auto;
+	gap: .65rem;
+	font: 700 1.45rem/1 var(--guide-font);
+	letter-spacing: -.03em;
+}
+.guide-hero, .guide-section {
+	display: grid;
+	grid-template-columns: 41% 1fr;
+	gap: 5%;
+	align-items: center;
+	padding-block: clamp(4rem, 7vw, 7rem);
+}
+.guide-hero h1, .guide-section h2, .guide-forest h2,
+.guide-row h3, .makeiteasy-popup-content-wrapper h3 {
+	font-family: var(--guide-font);
+	font-weight: 750;
+	letter-spacing: -.04em;
+	text-wrap: balance;
+	line-height: 1;
+	margin: 0;
+	scroll-margin-top: 5rem;
+}
+.guide-hero h1 { font-size: clamp(3rem, 7.1vw, 6rem); line-height: 1.09; }
+.guide-hero em { color: var(--guide-accent); }
+.guide-intro p { margin-block: 1.25rem 1.8rem; max-width: 34ch; text-wrap: pretty; }
+.guide-hero button, .guide-section button, .guide-row a {
+	font-family: inherit;
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.2;
+	color: inherit;
+	cursor: pointer;
+	background: transparent;
+	border: var(--guide-line);
+	border-radius: 2rem;
+	padding: .8rem 1.3rem;
+	text-decoration: none;
+	display: inline-block;
+}
+.guide-hero button.guide-primary {
+	padding: 1rem 1.65rem;
+	margin: 0;
+	background: #000;
+	color: var(--guide-paper);
+	border-color: #000;
+	font-size: 1.125rem;
+	gap: 1.25rem;
+}
+.guide-hero button.guide-primary:hover, .guide-section :is(button,a):hover {
+	color: var(--guide-paper);
+	border-color: var(--guide-accent);
+	background: var(--guide-accent);
+}
+.guide-hero button.guide-window {
+	--step: clamp(1rem, 1.65vw, 1.6rem);
+	position: relative;
+	isolation: isolate;
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+	width: calc(100% - 2 * var(--step));
+	padding: 0;
+	margin: calc(2 * var(--step)) 0 0;
+	border-radius: 14px;
+}
+.wp-block-post-content :is(a,button):focus-visible {
+	outline: 3px solid var(--guide-accent);
+	outline-offset: 4px;
+}
+.guide-window::before, .guide-window::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -2px;
+	border: inherit;
+	border-radius: inherit;
+	background: var(--guide-accent);
+	transform: translate(calc(2 * var(--step)), calc(-2 * var(--step)));
+}
+.guide-window::after {
+	background: #f6decd;
+	transform: translate(var(--step), calc(-1 * var(--step)));
+}
+.guide-titlebar {
+	gap: .4rem;
+	padding: .85rem 1rem;
+	background: var(--guide-paper);
+	border-bottom: var(--guide-line);
+	border-radius: 12px 12px 0 0;
+}
+.guide-titlebar i { height: .64rem; width: .64rem; border-radius: 50%; background: currentColor; }
+.guide-window img {
+	width: 100%;
+	display: block;
+	height: auto;
+	border-radius: 0 0 12px 12px;
+}
+.guide-pointer {
+	position: absolute;
+	width: 16%;
+	bottom: -8%;
+	right: 6%;
+	transition: transform .24s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.guide-window:hover .guide-pointer { transform: translate(-12%, -12%) scale(.94); }
+}
+.guide-section {
+	border-top: var(--guide-line);
+	align-items: start;
+	padding-block: clamp(3rem, 5vw, 5rem);
+}
+.guide-section h2, .guide-forest h2 { font-size: clamp(2.4rem, 4.35vw, 4rem); }
+.guide-rows, .guide-copy { margin: 0; min-width: 0; }
+.guide-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	column-gap: 2rem;
+	margin: 0;
+}
+.guide-row + .guide-row {
+	border-top: 1px solid;
+	margin-top: 1.75rem;
+	padding-top: 1.75rem;
+}
+.guide-row h3, .makeiteasy-popup-content-wrapper h3 { font-size: 2rem; }
+.guide-row h3 { grid-column: 1; color: var(--guide-accent); }
+.guide-row p { grid-column: 1; margin: .55rem 0 0; }
+.guide-row button, .guide-row p:has(a) { grid-column: 2; grid-row: 1 / span 2; margin: 0; white-space: nowrap; }
+.guide-copy p:first-child { margin-top: 0; }
+.guide-copy :is(p,button,figure,pre):not(:first-child) { margin-top: 1.5rem; }
+.guide-copy pre {
+	background: #000;
+	color: var(--guide-paper);
+	border-radius: .75rem;
+	padding: 1.5rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font-size: .92rem;
+}
+.guide-copy img { max-width: 100%; }
+.guide-forest { padding-bottom: 4rem; }
+.guide-forest img {
+	width: 100%;
+	height: min(45vw, 55vh);
+	object-fit: cover;
+	border-radius: 12px;
+}
+.guide-credits { border-top: 1px solid; padding-block: 1.5rem; font-size: .9rem; }
+.guide-credits a { text-underline-offset: .2em; }
+.wp-block-makeiteasy-popup .makeiteasy-popup-wrapper {
+	background: var(--guide-paper);
+	border: var(--guide-line);
+	border-radius: 14px;
+	padding: clamp(1rem, 3vw, 2rem);
+	max-width: min(33rem, 90vw);
+	grid-template-columns: minmax(0, 1fr) auto;
+	max-height: 80dvh;
+}
+.wp-block-makeiteasy-popup .makeiteasy-popup-content-wrapper { min-height: 0; padding: 0; }
+.makeiteasy-popup-content-wrapper :is(p,figure):not(:first-child) { margin-top: 1rem; }
+.wp-block-makeiteasy-popup .makeiteasy-popup-close { padding: .5rem; margin: 0; }
+.wp-block-makeiteasy-popup.popup-fixed .makeiteasy-popup-wrapper {
+	border-radius: 0;
+	background: #f6decd;
+	max-width: none;
+	padding: .5rem 1rem;
+}
+.wp-block-makeiteasy-popup.popup-modeless:not(.popup-fixed) .makeiteasy-popup-wrapper {
+	width: min(21rem, 85vw);
+	background: #f6decd;
+}
+@media (max-width: 960px) {
+	.guide-row { grid-template-columns: 1fr; }
+	.guide-row button, .guide-row p:has(a) { grid-area: auto; margin-top: 1rem; justify-self: start; }
+}
+@media (max-width: 760px) {
+	.guide-nav { flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: .9rem; }
+	.guide-home { width: 100%; font-size: 1.25rem; }
+	.guide-hero, .guide-section { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem 2.6rem; }
+	.guide-hero h1 { font-size: clamp(3.2rem, 15vw, 5.5rem); }
+	.guide-intro p { margin-block: .9rem 1.4rem; }
+	.guide-titlebar { padding: .6rem .8rem; }
+	.guide-forest { padding-bottom: 2rem; }
+}

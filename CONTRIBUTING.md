@@ -15,14 +15,14 @@ Submit [a Pull Request (PR)](https://github.com/adamziel/blueprints/pulls) with 
 The PR should contain:
 
 -   A single `blueprint.json` file under the path `blueprints/your-blueprint-name/blueprint.json` (like [the examples here](https://github.com/wordpress/blueprints/tree/trunk/blueprints)).
--   All the static files (WXR, ZIP, JPG, etc.) your Blueprint references. The static files must be loaded via the `https://raw.githubusercontent.com` URL pointing to your branch. `raw.githubusercontent.com` is a service that allows you to serve files directly from your GitHub repository. This is useful for loading static files in Blueprints. The URLs follow the `raw.githubusercontent.com/${user}/${repo}/${branch}/${path}` pattern.
+-   All the static files (WXR, ZIP, JPG, etc.) your Blueprint references. Load each file from the pull request's repository and branch with a URL following the `https://raw.githubusercontent.com/${user}/${repo}/${branch}/${path}` pattern. For a pull request from a fork, `${user}/${repo}` is the fork—not `WordPress/blueprints`—because the branch and file do not exist upstream until the pull request is merged. Use `raw.githubusercontent.com`, not a `github.com/.../blob/...` page, which returns HTML instead of the file.
 
-For example, if you want to load a content-export.xml file, you create a new folder in the blueprints directory, /woocommerce-subscription (the name should correpond to the name of the blueprint). The folder must hold two files:
+For example, to load `content-export.xml`, create a `blueprints/woocommerce-subscriptions` directory containing:
 
 -   A `blueprints/woocommerce-subscriptions/blueprint.json` file
--   A `blueprints/woocommerce-subscription/content-export.xml` file
+-   A `blueprints/woocommerce-subscriptions/content-export.xml` file
 
-Assuming your branch is named `/woo-subscription/`, the Blueprint should reference as follows:
+If the pull request comes from `example-contributor/blueprints` on the `feature/woo-subscription` branch, reference the file as follows:
 
 ```json
 {
@@ -31,12 +31,14 @@ Assuming your branch is named `/woo-subscription/`, the Blueprint should referen
 			"step": "importWxr",
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/woo-subscriptions/blueprints/woocommerce-subscriptions/content-export.xml"
+				"url": "https://raw.githubusercontent.com/example-contributor/blueprints/feature/woo-subscription/blueprints/woocommerce-subscriptions/content-export.xml"
 			}
 		}
 	]
 }
 ```
+
+Pull request validation checks that raw URLs use the exact head repository and branch, or upstream `trunk`, and can be fetched. URLs from the pull request branch must point to files inside the same Blueprint directory. Fetchable GitHub release assets are also allowed, using either `https://github.com/OWNER/REPO/releases/download/TAG/ASSET` or `https://github.com/OWNER/REPO/releases/latest/download/ASSET`, so plugins can install built releases with their runtime dependencies. After a pull request is merged, repository automation rewrites fork and feature-branch attachment URLs to the upstream `trunk` form.
 
 By submitting a Blueprint, you agree to license it under [GPLv2 or later license](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html).
 
@@ -69,13 +71,59 @@ Here's an example:
 }
 ```
 
+Pull request validation also checks that:
+
+-   `meta.title` and `meta.author` are present and not empty.
+-   The Blueprint is not a copy of another one in the gallery: its title must be unique, and its content outside of `meta` must differ.
+-   `meta.author` of a new Blueprint matches the GitHub username of the person who opened the pull request. A mismatch only produces a warning, because you may be submitting on behalf of someone else.
+
+## App icons
+
+A Blueprint in the `Apps` category can declare an icon for the My Apps App Store in an `app-meta.json` file next to `blueprint.json`. The `icon` is either a Dashicon name (`"dashicons-book"`), a short emoji, or a URL.
+
+A Dashicon or emoji on its own sits on a plain white tile. Give it a look of its own with `icon_background` (a CSS colour or gradient), `icon_color` (the glyph colour) and `icon_shadow` (`true` for a soft glyph shadow, or a CSS `text-shadow` value):
+
+```json
+{
+	"icon": "dashicons-food",
+	"icon_background": "linear-gradient(135deg, #f7971e, #ffd200)",
+	"icon_color": "#fff",
+	"icon_shadow": true
+}
+```
+
+Use the same values the plugin passes to the launcher (wp-app's `app_icon_background` / `app_icon_color` / `app_icon_shadow`), so the App Store tile and the installed app's tile match.
+
+When the icon really lives in the plugin's own repository, point `icon` at it there — you don't need to vendor the file yourself:
+
+```json
+{
+	"icon": "https://raw.githubusercontent.com/my-org/my-plugin/main/assets/icon.svg"
+}
+```
+
+When your pull request touches a Blueprint whose `icon` names an upstream repository, a CI job fetches it and commits a local copy to your branch, the same way missing screenshots are filled in. Only the Blueprints your branch touches are synced. The catalog (`apps.json`) always serves that local copy, never the upstream URL directly, so the App Store isn't exposed to an upstream rename or deletion.
+
+After that, a weekly workflow refetches every such `icon` and opens a pull request when the vendored copy has fallen behind, so the plugin repository stays the source of truth while this repository keeps serving the file. Run `npm run sync:app-icons` to do the same locally, or `npm run sync:app-icons -- --check` to report drift without writing.
+
+If the icon has no upstream copy — it was drawn just for this repository — vendor it yourself and point `icon` directly at your own Blueprint directory on this repository's trunk instead:
+
+```json
+{
+	"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/my-app/icon.svg"
+}
+```
+
+Design the icon with its own padding. Both the launcher and the App Store draw it at the full size of a rounded tile, and the App Store crops with `object-fit: cover`, so artwork that reaches the edge of its canvas loses its corners.
+
 ## Blueprint screenshots
 
 To help your Blueprint stand out in the gallery, include a screenshot alongside `blueprint.json`:
 
 -   Add a JPEG named `screenshot.jpg` inside your Blueprint directory (for example, `blueprints/my-blueprint/screenshot.jpg`). JPEG keeps file sizes small and matches the automation that builds the site.
 -   Shoot in a landscape aspect ratio (≈16:9) at about 1600–2000px wide so the preview stays sharp on Retina displays, and try to keep it under ~500 KB.
--   If you don't provide a screenshot, a CI job will generate one for you automatically.
+-   If you don't provide a screenshot, a CI job will generate one for you automatically. A blank install often makes for a poor screenshot; if your Blueprint directory also contains a `demo.json` — a Blueprint that installs the app and seeds it with sample content — the CI job runs that instead of `blueprint.json` so the screenshot shows the app in use.
+-   The same CI job also takes a phone-width screenshot (390px wide, 2× scale) and saves it as `screenshot-mobile.jpg`. It's published in `index.json` as `screenshot_mobile_url`. To supply your own, add a JPEG with that name next to `blueprint.json`.
 
 ## Need help?
 

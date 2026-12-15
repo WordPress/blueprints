@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Soraia Yoga \u2014 Parallax School Landing Page",
+		"description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
+		"author": "fellyph",
+		"categories": ["Website", "Themes", "Starter Content"]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "resetData"
+		},
+		{
+			"step": "login"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Soraia Yoga",
+				"blogdescription": "Neighborhood Yoga Sanctuary & Movement School"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "bundled",
+				"path": "./soraia-yoga.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/seed-yoga-school.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./seed.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php try { require '/wordpress/seed-yoga-school.php'; } finally { unlink( '/wordpress/seed-yoga-school.php' ); }"
+		}
+	]
+}

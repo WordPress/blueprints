@@ -1,0 +1,510 @@
+{
+	"personal-cookbook": {
+		"title": "Build a Personal Cookbook",
+		"tagline": "Keep the recipes you actually cook",
+		"description": "Turn your WordPress into a recipe box for weeknight staples, family favorites, and dishes you want to repeat. Cook App stores ingredients, steps, prep and cook times, and can pull a recipe in from a URL so you can keep the good version on your own site.",
+		"icon": "🍳",
+		"gradient": "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/cook-app.json",
+				"title": "Install Cook App",
+				"description": "Cook App adds a dedicated recipe app to your WordPress with fields for ingredients, instructions, and timing."
+			},
+			{
+				"type": "note",
+				"title": "Add one trusted recipe",
+				"description": "Start with something you already cook from memory. Writing down the ingredients, steps, prep time, and cook time gives the rest of your cookbook a useful template.",
+				"url": "/cook-app/",
+				"url_label": "Open Cook App"
+			},
+			{
+				"type": "note",
+				"title": "Import the recipes you keep searching for",
+				"description": "Paste a recipe URL into Cook App to bring it into your WordPress. Once it's saved, you can adjust the wording, timing, and ingredients to match how you actually make it.",
+				"url": "/cook-app/",
+				"url_label": "Import Recipe"
+			},
+			{
+				"type": "note",
+				"title": "Write kitchen notes after you cook",
+				"description": "After making a recipe, update it with the substitutions, serving notes, or timing changes that worked. The value grows when the recipe reflects your kitchen, not the original page."
+			}
+		]
+	},
+	"customize-with-ai": {
+		"title": "Build Your Dream App",
+		"tagline": "Describe the app you wish existed",
+		"description": "Use the AI Assistant to turn a specific workflow into a small WordPress app: a tracker, directory, checklist, calculator, archive, dashboard, or something entirely custom. It can start from scratch or, when useful, connect to recipes, notes, contacts, saved articles, posts, or other data already on your site.",
+		"icon": "✨",
+		"gradient": "linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/ai-assistant.json",
+				"title": "Install the AI Assistant",
+				"description": "Adds a chat panel where you can ask the model to create custom WordPress features and apps."
+			},
+			{
+				"type": "note",
+				"title": "Connect a model",
+				"description": "Add an API key for Claude, OpenAI, or Gemini, or point it at LM Studio / Ollama running locally. Building custom features needs a model connected before the assistant can make changes."
+			},
+			{
+				"type": "note",
+				"title": "Pick one useful workflow",
+				"description": "Choose a small, concrete app you would actually use: a packing list, gift tracker, habit log, garden planner, invoice helper, research board, or dashboard. It does not need existing site data to be worthwhile."
+			},
+			{
+				"type": "note",
+				"title": "Describe what it should do",
+				"description": "Tell the assistant the screens, fields, and actions you want. If the app should use data already in WordPress, say which data; otherwise ask it to create the structure it needs."
+			},
+			{
+				"type": "note",
+				"title": "Test and refine it",
+				"description": "Use the first version with real entries, then ask the assistant for the missing pieces: a better list view, filters, custom fields, import support, or a dashboard widget. The app gets useful when it fits the way you actually work."
+			},
+			{
+				"type": "note",
+				"title": "Share the app",
+				"description": "When the app feels ready, download it as a ZIP file so someone else can install it on their own WordPress. Keep refining your copy and share a fresh ZIP whenever you make a better version."
+			}
+		]
+	},
+	"research-tool": {
+		"title": "Research Tool",
+		"tagline": "Look up sources, keep the useful parts",
+		"description": "Use your WordPress as a focused research workspace. Search Wikipedia from your own site, save the articles and snippets you want to return to, and clip web sources into your archive so project notes and references stay together.",
+		"icon": "🔎",
+		"gradient": "linear-gradient(135deg, #0f766e 0%, #84cc16 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/wordopedia.json",
+				"title": "Install Wordopedia",
+				"description": "Wordopedia lets you search, browse, and save Wikipedia articles and snippets without leaving your WordPress."
+			},
+			{
+				"type": "note",
+				"title": "Save a starting set of articles",
+				"description": "Search for the people, places, concepts, or events around your research topic and save the articles or snippets you expect to revisit.",
+				"url": "/wordopedia/",
+				"url_label": "Open Wordopedia"
+			},
+			{
+				"type": "app",
+				"path": "apps/post-collection.json",
+				"title": "Collect supporting sources",
+				"description": "Post Collection saves articles from the wider web into your WordPress, so sources outside Wikipedia can sit beside your saved reference material."
+			},
+			{
+				"type": "note",
+				"title": "Write notes around the sources",
+				"description": "Create a post for the research question or project and link to the saved articles and collected sources as you work. The value comes from keeping the source list close to your own notes.",
+				"url": "/wp-admin/post-new.php",
+				"url_label": "Write a Post"
+			}
+		]
+	},
+	"familiar-app-alternatives": {
+		"title": "App Alternatives for WordPress",
+		"tagline": "Find the WordPress app for tools you already know",
+		"description": "WordPress can replace more online services than you might expect. Find an app you already know, then install a WordPress app that keeps the same kind of work on your own site.",
+		"icon": "🧭",
+		"gradient": "linear-gradient(135deg, #0f766e 0%, #f59e0b 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"alternatives": [
+			{
+				"known": ["Obsidian", "Notion", "Roam Research"],
+				"app": "apps/memex.json"
+			},
+			{
+				"known": ["Evernote", "Bear", "Apple Notes", "Simplenote"],
+				"app": "apps/memex.json"
+			},
+			{
+				"known": [
+					"Google Reader",
+					"Feedly",
+					"Inoreader",
+					"NewsBlur",
+					"NetNewsWire",
+					"Reeder",
+					"FreshRSS"
+				],
+				"app": "apps/rss-reader.json"
+			},
+			{
+				"known": ["Pocket", "Instapaper", "Matter", "Readwise"],
+				"app": "apps/post-collection.json"
+			},
+			{
+				"known": ["Raindrop.io", "Pinboard", "Diigo"],
+				"app": "apps/post-collection.json"
+			},
+			{
+				"known": ["Paprika", "Mela", "Recipe Keeper"],
+				"app": "apps/cook-app.json"
+			},
+			{
+				"known": ["TripIt", "TripCase", "Tripsy"],
+				"app": "apps/travel-app.json"
+			},
+			{
+				"known": ["Wanderlog", "Google Travel", "Polarsteps"],
+				"app": "apps/travel-app.json"
+			},
+			{
+				"known": ["Flighty", "MyFlightRadar24", "OpenFlights"],
+				"app": "apps/flight-log.json"
+			},
+			{
+				"known": ["Monica", "Clay/Mesh", "Dex"],
+				"app": "apps/personal-crm.json"
+			},
+			{
+				"known": ["Google Contacts", "Apple Contacts", "People"],
+				"app": "apps/personal-crm.json"
+			},
+			{
+				"known": ["Wikipedia", "Wikiwand", "Kiwix"],
+				"app": "apps/wordopedia.json"
+			},
+			{
+				"known": ["Claude", "ChatGPT/Codex", "Grok"],
+				"app": "apps/ai-assistant.json"
+			}
+		],
+		"steps": [
+			{
+				"type": "note",
+				"title": "Start with the app name you already know",
+				"description": "Scan the left column for a familiar tool, then use the install button beside the matching WordPress app. You can come back and add more apps whenever another workflow is ready to move into WordPress."
+			}
+		]
+	},
+	"travel-planner": {
+		"title": "Plan Personal Travel",
+		"tagline": "Keep trips, bookings, and flight history together",
+		"description": "Turn your WordPress into a private travel desk. Save booking confirmations and itinerary notes as structured trip timelines, then keep a flight log that builds into useful route, airline, aircraft, and travel statistics over time.",
+		"icon": "✈️",
+		"gradient": "linear-gradient(135deg, #0891b2 0%, #f59e0b 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/travel-app.json",
+				"title": "Install Travel App",
+				"description": "Travel App gives each trip its own timeline for flights, lodging, trains, rental cars, activities, and other itinerary details."
+			},
+			{
+				"type": "note",
+				"title": "Import your next trip",
+				"description": "Paste a booking confirmation, upload a calendar export, or add itinerary notes so the trip starts with the details you already have.",
+				"url": "/travel-app/",
+				"url_label": "Open Travel App"
+			},
+			{
+				"type": "note",
+				"title": "Review and edit the timeline",
+				"description": "Check dates, times, places, confirmation numbers, and notes before the trip. The organizer is most useful when the saved timeline matches how you actually travel.",
+				"url": "/travel-app/",
+				"url_label": "Review Trips"
+			},
+			{
+				"type": "app",
+				"path": "apps/flight-log.json",
+				"title": "Log flights after you travel",
+				"description": "Flight Log keeps a private record of routes, airlines, aircraft, seats, and notes so your trip history becomes searchable instead of disappearing into old confirmations."
+			},
+			{
+				"type": "note",
+				"title": "Build your travel statistics",
+				"description": "After a few logged flights, use Flight Log to review summaries by airport, airline, aircraft type, route, year, and other dimensions.",
+				"url": "/flight-log/",
+				"url_label": "Open Flight Log",
+				"optional": true
+			}
+		]
+	},
+	"family-blog": {
+		"title": "Build a Family Blog",
+		"tagline": "Memories worth keeping, kept where they belong",
+		"description": "A private blog for your family — stories, milestones, and photos pulled in from group chats. Anyone in the family can post from their phone, and the whole archive is preserved by the same backups that keep your WordPress alive.",
+		"icon": "👨‍👩‍👧",
+		"gradient": "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "note",
+				"title": "Write the first post",
+				"description": "Don't overthink the setup — write something. Even just \"hello, this is where we'll keep things\" sets the tone. Once one post exists, everything else makes more sense.",
+				"url": "/wp-admin/post-new.php",
+				"url_label": "Open New Post"
+			},
+			{
+				"type": "plugin",
+				"slug": "network-privacy",
+				"title": "Make the site private",
+				"description": "Network Privacy adds a \"visible only to subscribers\" option in Settings → Reading. Invite family members as subscribers and the rest of the internet can't see in.",
+				"optional": true,
+				"context": "self-hosted"
+			},
+			{
+				"type": "plugin",
+				"slug": "enable-mastodon-apps",
+				"title": "Let everyone post from their phone",
+				"description": "Enable Mastodon Apps turns your WordPress into a Mastodon-compatible server. Family members can use any Mastodon app to post photos and short notes — no learning WordPress required.",
+				"optional": true
+			},
+			{
+				"type": "app",
+				"path": "apps/chat-to-blog.json",
+				"title": "Save photos before chats forget them",
+				"description": "Chat to Blog imports photos from your group chats directly into posts — no forwarding, no downloading. The memories outlive the messaging service.",
+				"optional": true
+			},
+			{
+				"type": "github",
+				"repo": "akirk/static-archive",
+				"title": "Make it last with a static archive",
+				"description": "Static Archive writes an HTML copy of every post into your uploads folder, right next to the photos, and regenerates automatically on every change. On my.wordpress.net the platform's automatic site backups already include the uploads folder, so the static archive rides along — even a future restore without a running WordPress is a browsable archive.",
+				"optional": true
+			}
+		]
+	},
+	"family-history": {
+		"title": "Document Family History",
+		"tagline": "A private Wikipedia for your family",
+		"description": "Like Wikipedia, but private and just for your family. Each relative gets their own page for their story and photos, and Familypedia builds the family calendar and birthday reminders automatically. It's also compatible with the family tree apps you may already use — import what you have and spend your time on the stories and photos a tree alone can't hold.",
+		"icon": "🌳",
+		"gradient": "linear-gradient(135deg, #134e5e 0%, #71b280 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/family-wiki.json",
+				"title": "Add a family wiki",
+				"description": "Familypedia adds a private, Wikipedia-style encyclopedia about your family. Each person gets their own page, and pages link to each other automatically — mention a relative by name and it becomes a link to their page."
+			},
+			{
+				"type": "note",
+				"title": "Already have a family tree elsewhere?",
+				"description": "Familypedia reads and writes GEDCOM files, the format used by Ancestry, MyHeritage, Gramps, and most other family tree apps. Import what you already have and everyone shows up with their relationships intact — the tree becomes the starting point, not the project.",
+				"url": "/familypedia/import-export",
+				"url_label": "Open Import / Export",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Write the first profile",
+				"description": "Pick one relative — probably the one with the most stories — and give them a page. Add a photo, write what you know about them, and fill in the basics: born, died, parents, children, where they lived. The next profiles get easier once the pattern is set.",
+				"url": "/familypedia/new/",
+				"url_label": "Add Person"
+			},
+			{
+				"type": "note",
+				"title": "Calendar and birthdays, automatically",
+				"description": "As soon as you've entered a few dates, Familypedia can show a family calendar and a birthday list for living relatives — no extra data entry, it's built from what's already on each person's page.",
+				"url": "/familypedia/birthdays/",
+				"url_label": "Open Birthdays",
+				"optional": true
+			}
+		]
+	},
+	"take-notes": {
+		"title": "Take Notes in WordPress",
+		"tagline": "Capture notes in the shape that fits",
+		"description": "There are many ways to take notes in WordPress: a plain post, a page, or a dedicated note app. On my.wordpress.net, your WordPress is private, so even a regular post can work as a personal note; add Memex when you want linked notes, backlinks, daily notes, tags, or reminders.",
+		"icon": "📝",
+		"gradient": "linear-gradient(135deg, #43cea2 0%, #185a9d 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "note",
+				"title": "Start with a regular post",
+				"description": "Write a post for today's notes, a meeting, a link dump, or a running project log. On my.wordpress.net your WordPress is private, so a normal post can work as a personal note without extra setup.",
+				"url": "/wp-admin/post-new.php",
+				"url_label": "Write a Post"
+			},
+			{
+				"type": "app",
+				"path": "apps/memex.json",
+				"title": "Use Memex for linked notes",
+				"description": "Memex is optional. Install it if you want a dedicated note-taking app with daily notes, tags, reminders, bi-directional links, and automatic backlinks.",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Link related ideas as you write",
+				"description": "In Memex, use [[wiki-links]] for people, projects, topics, and recurring questions. Memex creates backlinks automatically, so each note becomes an entry point into the notes around it.",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Add reminders where follow-up matters",
+				"description": "Turn notes into future prompts when a thought needs action later. Reminders keep follow-up close to the context that created it.",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Import notes from another app",
+				"description": "Bring in existing notes from Obsidian, Notion, Evernote, or Roam Research when you're ready. Start with a small import first so you can review how the notes land before moving everything.",
+				"optional": true
+			},
+			{
+				"type": "github",
+				"repo": "akirk/static-archive",
+				"title": "Preserve notes as a static archive",
+				"description": "Static Archive writes HTML copies of your posts into uploads, so your notes stay browsable from a backup even if WordPress is not running.",
+				"optional": true
+			}
+		]
+	},
+	"reading-hub": {
+		"title": "Personal Reading Hub",
+		"tagline": "Follow friends, save articles, read on your terms",
+		"description": "Subscribe to RSS, Atom, and ActivityPub feeds in one place. Clip articles from around the web to read later, and send the long ones to your e-reader.",
+		"icon": "📚",
+		"gradient": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/rss-reader.json",
+				"title": "Install the reader",
+				"description": "The Friends plugin is your private feed reader. It handles RSS, Atom, and ActivityPub — including following Mastodon accounts."
+			},
+			{
+				"type": "note",
+				"title": "Subscribe to your first feeds",
+				"description": "Paste a few feed URLs, or follow a Mastodon handle like @alex@kirk.at. Your timeline lives on your site, not a third-party app."
+			},
+			{
+				"type": "app",
+				"path": "apps/post-collection.json",
+				"title": "Save articles to read later",
+				"description": "Post Collection clips any web article into your WordPress so you keep a copy, even if the original goes away.",
+				"optional": true
+			},
+			{
+				"type": "github",
+				"repo": "akirk/send-to-e-reader",
+				"title": "Send long reads to your e-reader",
+				"description": "Push posts to your Kindle or Kobo as ePub or by email. Read in peace, away from the browser.",
+				"optional": true
+			}
+		]
+	},
+	"bring-your-data": {
+		"title": "Bring Your Data In",
+		"tagline": "Move existing data onto your WordPress, in the right shape for each app",
+		"description": "Do you already have content elsewhere and managed to get them exported?. WordPress has built-in importers for the standard formats; the AI Assistant handles everything messier by reading what you paste in and writing it as the right kind of record for the right app.",
+		"icon": "📥",
+		"gradient": "linear-gradient(135deg, #b993d6 0%, #8ca6db 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "note",
+				"title": "Try the built-in importers first",
+				"description": "Tools → Import ships with plug-and-play importers for WordPress XML exports, RSS feeds, Blogger, Tumblr, LiveJournal, and a few more. If your old platform exports any of these formats, this is the cleanest path — structure, dates, and authors come across intact.",
+				"url": "/wp-admin/import.php",
+				"url_label": "Open Importers"
+			},
+			{
+				"type": "app",
+				"path": "apps/ai-assistant.json",
+				"title": "Install the AI Assistant for messier sources",
+				"description": "The AI Assistant reads the data shape of every app you've installed and writes records in their native format — CRM contacts, wiki Person pages, feed subscriptions, post clippings — not generic blog posts.",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Connect a model",
+				"description": "Add an API key for Claude, OpenAI, or Gemini, or point the AI Assistant at LM Studio / Ollama running locally. The catch for now: the AI Assistant doesn't ship with a built-in model, so you bring your own. A local LLM is free but slower; cloud APIs cost a few cents per import session.",
+				"optional": true
+			},
+			{
+				"type": "note",
+				"title": "Paste in your stuff and tell it where to land",
+				"description": "Paste a chunk of text, drop a file, or describe what you have — then tell the assistant which app it belongs in. \"Add these to my CRM.\" \"Make wiki pages for these relatives.\" \"Subscribe my reader to these feeds.\" It shows you what it's about to write before saving anything, so you end up with reviewed drafts in the right app rather than a generic pile of blog posts.",
+				"optional": true
+			}
+		]
+	},
+	"move-to-hosting": {
+		"title": "Make this a hosted WordPress",
+		"tagline": "Take what you built here anywhere",
+		"description": "Your my.wordpress.net site lives in this browser's storage — private, but bound to one device. When you want to reach it from your phone, share it publicly, or invite others, download a full backup and restore it on a WordPress host. Because this site is built on WordPress Playground, the backup is the whole site: database, media, plugins, themes and settings, not just an export of your posts. Along the way you'll pick the web address your site will live at.",
+		"icon": "🚀",
+		"gradient": "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
+		"context": "my-wordpress-net",
+		"steps": [
+			{
+				"type": "note",
+				"title": "Download a full backup of this site",
+				"description": "Start the download right here. The backup is a Playground site ZIP containing every file and the database, so nothing needs to be re-exported or reinstalled on the other side. Building it takes a moment on a large site, and the file then lands in your browser's downloads. Keep it somewhere safe — it is also the right thing to do before trying anything risky here. The same download is always available from the Site Tools icon in the bottom-left corner.",
+				"action": "backup-site"
+			},
+			{
+				"type": "note",
+				"title": "Restore it on a host that accepts site backups",
+				"description": "WordPress.com imports Playground ZIP files directly: start a new site through its migration flow, upload the backup, and it restores content, media, plugins and themes (a full-site import needs a paid plan; content-only import works on free sites). Other hosts often have a similar \"migrate\" or \"restore from backup\" option in their control panel.",
+				"url": "https://wordpress.com/setup/migration-signup",
+				"url_label": "Migrate to WordPress.com"
+			},
+			{
+				"type": "note",
+				"title": "Decide on a web address",
+				"description": "Here your site only has the address in this browser; a hosted site needs one everyone can use. The host offers a free address on its own domain (like yoursite.wordpress.com) that works immediately, or you can register a domain of your own (like yourname.com) — usually the choice you keep for years, so it is worth a moment's thought. Pick a name that fits what the site is about, and be aware that a custom domain costs a small yearly fee and can be changed later; links people already saved will need updating if you do."
+			},
+			{
+				"type": "note",
+				"title": "Check the new site, then let this one go",
+				"description": "Open a few posts on the new host, confirm images load and that Settings → General shows the new address. Once everything is there, the hosted site is the one to keep updating — this browser copy won't sync with it.",
+				"url": "/wp-admin/options-general.php",
+				"url_label": "Open Settings"
+			},
+			{
+				"type": "note",
+				"title": "Prefer a content-only move?",
+				"description": "If your host can't take a full site backup, Tools → Export still gives you a WordPress export file (WXR) with all posts and pages that any WordPress can import. Media and plugins then need to be carried over separately, so use the backup route whenever you can.",
+				"url": "/wp-admin/export.php",
+				"url_label": "Open Export",
+				"optional": true
+			}
+		],
+		"learn_more": "https://wordpress.com/support/import/#import-from-wordpress-playground"
+	},
+	"stay-in-touch": {
+		"title": "Stay in Touch",
+		"tagline": "A private contact directory with reminders",
+		"description": "Track the people who matter to you and get nudges to reach out before too much time passes. Your relationships, your data — never sold, never mined.",
+		"icon": "🤝",
+		"gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+		"learn_more": "https://alex.kirk.at/2026/04/14/why-my-wordpress/",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/personal-crm.json",
+				"title": "Install Personal CRM",
+				"description": "Adds a contacts directory inside your WordPress. Name, notes, last contact date, custom fields — all yours."
+			},
+			{
+				"type": "note",
+				"title": "Add the people who matter",
+				"description": "Start with the ten or twenty you actually want to keep up with. The point isn't a complete address book — it's the ones you'd hate to drift away from."
+			},
+			{
+				"type": "note",
+				"title": "Set a check-in cadence",
+				"description": "Pick a reminder interval per contact (a month, a quarter, a year). When the date comes around, you'll see them on the dashboard with a nudge to reach out."
+			}
+		]
+	}
+}

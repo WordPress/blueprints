@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="60" fill="#eeefdc"/>
+  <defs>
+    <path id="top" d="M 16,60 A 44,44 0 0,1 104,60"/>
+    <path id="bottom" d="M 9,60 A 51,51 0 0,0 111,60"/>
+  </defs>
+  <g fill="#434a2c" font-family="Arial, sans-serif" font-size="10.6" font-weight="500" letter-spacing="2.1" text-anchor="middle">
+    <text><textPath href="#top" startOffset="50%">GOODSKIN</textPath></text>
+    <text font-size="9.5" letter-spacing="1.7"><textPath href="#bottom" startOffset="50%">SKINCARE JOURNAL</textPath></text>
+    <circle cx="13" cy="53" r="1.6"/><circle cx="107" cy="53" r="1.6"/>
+  </g>
+  <g fill="none" stroke="#424c2d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+    <path d="M45 91Q52 66 66 48M51 74Q45 57 42 46M58 62Q69 53 79 53M51 74Q63 71 74 68"/>
+    <path d="M49 70Q33 60 41 36Q53 49 49 70ZM59 59Q58 39 74 27Q75 43 59 59ZM61 59Q73 45 93 51Q76 63 61 59ZM53 74Q63 61 86 66Q68 79 53 74Z"/>
+  </g>
+</svg>

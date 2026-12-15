@@ -4,15 +4,21 @@
   "type": "module",
   "scripts": {
     "shots": "tsx scripts/screenshot-blueprints.ts",
-    "inject": "tsx scripts/inject-screenshots.ts",
     "build-plugins": "tsx scripts/build-plugins-gallery.ts",
     "shots-plugins": "tsx scripts/screenshot-plugins.ts",
     "shots-plugins:wporg": "tsx scripts/screenshot-plugins.ts --source=wporg",
     "shots-plugins:user": "tsx scripts/screenshot-plugins.ts --source=user-contributed",
-    "sync-wporg": "./scripts/sync-wporg-data.sh"
+    "sync-wporg": "./scripts/sync-wporg-data.sh",
+    "sync:app-icons": "node scripts/sync-app-icons.js",
+    "build:apps-json": "node scripts/build-apps-json.js",
+    "test:pr-blueprint-urls": "node --test scripts/lib/raw-github-url.test.js scripts/lib/blueprint-conventions.test.js scripts/lib/json-validation.test.js && python3 reindex_postprocess.py --test",
+    "validate:pr-blueprints": "node scripts/validate-pr-blueprints.js",
+    "validate:my-wordpress-json": "node scripts/validate-my-wordpress-json.js"
   },
   "devDependencies": {
-    "playwright": "^1.48.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "playwright": "^1.65.1",
     "tsx": "^4.19.0"
   }
 }

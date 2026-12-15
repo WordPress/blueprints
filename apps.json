@@ -1,0 +1,178 @@
+{
+	"blueprints/ai-assistant/blueprint.json": {
+		"title": "AI Assistant",
+		"description": "AI-powered chat interface to modify your WordPress to your liking. Bring your own key or use a local LLM",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "AI"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/ai-assistant/ai-assistant.svg"
+	},
+	"blueprints/apiary-press/blueprint.json": {
+		"title": "Apiary Press",
+		"description": "Track beehives and record hive visits.",
+		"author": "Francesco Bigiarini",
+		"categories": ["Apps", "Productivity"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/apiary-press/icon.svg"
+	},
+	"blueprints/chat-to-blog/blueprint.json": {
+		"title": "Chat to Blog",
+		"description": "Import media from Beeper chats and create blog posts. Requires Beeper Desktop running.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Media"],
+		"icon": "dashicons-format-status",
+		"icon_background": "linear-gradient(135deg, #00b09b, #96c93d)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/post-collection/blueprint.json": {
+		"title": "Collect Posts from the Web",
+		"description": "Use the Post Collection Plugin to save articles from around the web",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "dashicons-book",
+		"icon_background": "linear-gradient(135deg, #614385, #516395)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/collectibles/blueprint.json": {
+		"title": "Collectibles",
+		"description": "Catalog your collections — coins, stamps, banknotes, trading cards, records, books, comics, watches, or whatever else you keep in a drawer. Each kind of collection asks for the fields and the grading scale that kind actually uses, and every collection has photos, tags, wishlists and totals.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/collectibles/icon.svg"
+	},
+	"blueprints/cook-app/blueprint.json": {
+		"title": "Cook App",
+		"description": "Store your recipes in your WordPress. All the basics like ingredients, step, portion calculator. Paste a URL to pull a recipe in from the web. AI enabled so that you can get help with adapting and creating new recipes.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"source_url": "https://github.com/akirk/cook-app",
+		"icon": "dashicons-food",
+		"replaces": ["cookbook"],
+		"icon_background": "linear-gradient(135deg, #f7971e, #ffd200)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/family-wiki/blueprint.json": {
+		"title": "Familypedia",
+		"description": "Like Wikipedia, but private and just for your family. Each relative gets a page for their story and photos, with calendar and birthdays generated automatically. Compatible with other family tree apps via GEDCOM import/export.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"source_url": "https://github.com/akirk/family-wiki",
+		"icon": "dashicons-groups",
+		"icon_background": "linear-gradient(135deg, #11998e, #38ef7d)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/flight-log/blueprint.json": {
+		"title": "Flight Log",
+		"description": "A private flight log and statistics app for WordPress.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Travel"],
+		"icon": "dashicons-airplane",
+		"icon_background": "linear-gradient(135deg, #2980b9, #6dd5fa)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/households/blueprint.json": {
+		"title": "Households",
+		"description": "A WordPress app for running a household, or several. A home is a place with its own address: its people, the facts the house needs you to know, the things kept there and what needs doing.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "dashicons-admin-home",
+		"icon_background": "linear-gradient(135deg, #9b5d2f, #d29561)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/learn-app/blueprint.json": {
+		"title": "Learn WordPress",
+		"description": "A personal study helper for Learn WordPress courses with course plans, lesson checklists, dates, and progress tracking.",
+		"author": "WordPress",
+		"categories": ["Apps", "Education"],
+		"icon": "dashicons-welcome-learn-more",
+		"icon_background": "linear-gradient(135deg, #1e3c72, #2a5298)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/memex/blueprint.json": {
+		"title": "Memex",
+		"description": "Turn WordPress into a note-taking app with bi-directional links, automatic backlinks, daily notes, tags, and reminders. Import notes from Obsidian, Notion, Evernote, or Roam Research with one click.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/memex/icon.svg"
+	},
+	"blueprints/personal-crm/blueprint.json": {
+		"title": "Personal CRM",
+		"description": "Manage your contacts and relationships directly from WordPress",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "dashicons-id-alt",
+		"icon_background": "linear-gradient(135deg, #4776e6, #8e54e9)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/playground-builder/blueprint.json": {
+		"title": "Playground Builder",
+		"description": "Compose WordPress Playground blueprints from plugins, themes, versions, language settings, and launch URLs.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Development"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/playground-builder/icon.png"
+	},
+	"blueprints/postsforge/blueprint.json": {
+		"title": "PostsForge",
+		"description": "An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.",
+		"author": "muryamsultana",
+		"categories": ["Apps", "Productivity"],
+		"icon": "dashicons-calendar-alt",
+		"icon_background": "linear-gradient(135deg, #0284c7, #38bdf8)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/rss-reader/blueprint.json": {
+		"title": "RSS Reader",
+		"description": "Follow friends and consume their content in your WordPress",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Social"],
+		"source_url": "https://github.com/akirk/friends",
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/rss-reader/icon.png"
+	},
+	"blueprints/session-planner-for-wordcamps/blueprint.json": {
+		"title": "Session Planner for WordCamps",
+		"description": "Plan the WordCamp you are attending: save sessions from the schedule, follow a live timeline through your day, and export your notes.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "WordPress"],
+		"icon": "dashicons-schedule",
+		"replaces": ["wordcamp-companion"],
+		"icon_background": "linear-gradient(135deg, #0073aa, #00a0d2)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/travel-app/blueprint.json": {
+		"title": "Travel App",
+		"description": "A private travel organizer for WordPress: turn booking confirmations into itineraries, follow them on a day-by-day timeline, and keep a travel journal.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Travel"],
+		"source_url": "https://github.com/akirk/travel-app",
+		"icon": "dashicons-location-alt",
+		"replaces": ["traveler"],
+		"icon_background": "linear-gradient(135deg, #38bdf8, #0369a1)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
+	"blueprints/travel-steps/blueprint.json": {
+		"title": "Travel Steps",
+		"description": "Create a travel journal with photos, maps, and daily stories. Upload photos directly or connect Immich, with optional routes from Dawarich. Maps use OpenStreetMap tiles.",
+		"author": "Donncha O Caoimh",
+		"categories": ["Apps", "Travel"],
+		"source_url": "https://github.com/donnchawp/travel-steps",
+		"icon": "dashicons-location-alt",
+		"icon_background": "linear-gradient(135deg, #11998e, #38ef7d)",
+		"icon_color": "#fff"
+	},
+	"blueprints/wordopedia/blueprint.json": {
+		"title": "Wordopedia",
+		"description": "Search, browse, and save Wikipedia articles and snippets.",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "Productivity"],
+		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/wordopedia/icon.svg"
+	}
+}

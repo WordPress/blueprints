@@ -1,0 +1,25 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "AI Assistant",
+		"description": "AI-powered chat interface to modify your WordPress to your liking. Bring your own key or use a local LLM",
+		"author": "Alex Kirk",
+		"categories": ["Apps", "AI"]
+	},
+	"landingPage": "/ai-assistant/conversations/",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/akirk/ai-assistant",
+				"ref": "dist/main",
+				"refType": "branch"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "ai-assistant"
+			}
+		}
+	]
+}

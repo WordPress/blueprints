@@ -14,17 +14,16 @@
 	"steps": [
 		{
 			"step": "login",
-			"username": "admin",
-			"password": "password"
+			"username": "admin"
 		},
 		{
 			"step": "installTheme",
-			"themeZipFile": {
+			"themeData": {
 				"resource": "bundled",
 				"path": "./theme.zip"
 			},
 			"options": {
-				"activate": true
+				"activate": false
 			}
 		},
 		{
@@ -67,8 +66,74 @@
 			"options": {
 				"blog_public": "1",
 				"woocommerce_coming_soon": "no",
-				"woocommerce_coming_soon_enabled": "no"
+				"woocommerce_coming_soon_enabled": "no",
+				"blogname": "BrewCommerce",
+				"blogdescription": "The Testing Coffee Shop"
 			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/brewcommerce/parts"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/style.css"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/style.css"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/theme.json"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/theme.json"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/functions.php"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/functions.php"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/parts/header.html"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/parts/header.html"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/parts/checkout-header.html"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/parts/checkout-header.html"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./brewcommerce/parts/footer.html"
+			},
+			"path": "/wordpress/wp-content/themes/brewcommerce/parts/footer.html"
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "brewcommerce"
+		},
+		{
+			"step": "writeFile",
+			"data": {
+				"resource": "bundled",
+				"path": "./storefront.php"
+			},
+			"path": "/tmp/storefront.php"
 		},
 		{
 			"step": "writeFile",
@@ -76,11 +141,11 @@
 				"resource": "bundled",
 				"path": "./ensure-media.php"
 			},
-			"path": "/wordpress/ensure-media.php"
+			"path": "/tmp/ensure-media.php"
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/ensure-media.php'; ?>"
+			"code": "<?php require '/tmp/ensure-media.php'; ?>"
 		}
 	]
 }

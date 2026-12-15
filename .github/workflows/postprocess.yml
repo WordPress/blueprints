@@ -10,19 +10,26 @@ jobs:
         if: ${{ github.actor != 'deployment_bot' }}
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-            - name: Set up Python 3.8
-              uses: actions/setup-python@v2
+            - name: Set up Python 3.11
+              uses: actions/setup-python@v7
               with:
-                  python-version: 3.8
+                  python-version: "3.11"
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 20
+            - name: Install dependencies
+              run: npm ci
             - name: Install Prettier
               run: npm install -g prettier
             - name: Run reindex_postprocess.py
               run: python reindex_postprocess.py
+            - name: Rebuild apps.json
+              run: node scripts/build-apps-json.js
             - name: Run Prettier
-              run: prettier --write blueprints/**/*.json
+              run: prettier --write blueprints/**/*.json apps.json
             - name: Check for uncommitted changes
               id: changes
               run: |
@@ -34,7 +41,7 @@ jobs:
                       echo 'CHANGES=1' >> $GITHUB_OUTPUT
                   fi
             - name: Setup SSH Keys
-              uses: webfactory/ssh-agent@v0.5.3
+              uses: webfactory/ssh-agent@v0.10.0
               with:
                   ssh-private-key: ${{ secrets.GH_DEPLOY_KEY }}
             - name: Push rebuilt WordPress to GitHub

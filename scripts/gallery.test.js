@@ -83,13 +83,19 @@ test('both galleries work with only repository files', async t => {
 	assert.equal(await category.inputValue(), 'Website,Store');
 	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
 
-	// Rapid filter changes must leave the latest selection on screen.
-	await page.evaluate(() => {
+	// Rapid filter changes must leave the latest selection on screen and controls clickable.
+	const blockedControls = await page.evaluate(async () => {
 		const [all, featured] = document.querySelectorAll('.filter');
 		all.click();
 		featured.click();
 		all.click();
+		await document.activeViewTransition.ready;
+		return [...document.querySelectorAll('input, select')].filter(control => {
+			const { x, y, width, height } = control.getBoundingClientRect();
+			return document.elementFromPoint(x + width / 2, y + height / 2) !== control;
+		}).map(control => control.ariaLabel || control.type);
 	});
+	assert.deepEqual(blockedControls, []);
 	await resultsReady();
 	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
 

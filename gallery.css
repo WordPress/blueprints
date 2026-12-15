@@ -228,6 +228,9 @@ footer a { color: var(--blue); }
         --enter-x: 0px;
         --enter-y: .45rem;
     }
+    :root:active-view-transition-type(filter, next-page, previous-page)::view-transition {
+        pointer-events: none;
+    }
     :root:active-view-transition-type(next-page) { --enter-x: 1.25rem; --enter-y: 0px; }
     :root:active-view-transition-type(previous-page) { --enter-x: -1.25rem; --enter-y: 0px; }
     :root:active-view-transition-type(filter, next-page, previous-page) :is(#results:not(:empty), #app .notice:not([hidden])) {

@@ -68,7 +68,7 @@ export function writeQuery(params, { search, categories, filter, sort, page }) {
 		search,
 		categories: categories.join(','),
 		featured: featured ? 'true' : '',
-		filter: featured ? 'featured' : categories[0],
+		filter: featured ? 'featured' : '',
 		sort: sort === 'gallery' ? '' : sort,
 		page: page === 1 ? '' : page,
 	});

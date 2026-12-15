@@ -51,10 +51,21 @@ test('default order follows the index, with name and author ordering available',
 	assert.deepEqual(titles('sort=newest'), ['Coffee Shop', 'Cookbook', 'Apparel', 'Blog']);
 });
 
+test('category links keep the All tab on reload, even for a category named featured', () => {
+	for (const link of ['categories=featured', 'filter=Store']) {
+		const params = new URLSearchParams(link);
+		const query = readQuery(params);
+		writeQuery(params, query);
+		assert.equal(params.has('filter'), false);
+		assert.deepEqual(readQuery(params), query);
+	}
+});
+
 test('legacy filters, sort and pagination round trip while preserving unrelated parameters', () => {
 	const params = new URLSearchParams('utm_source=docs');
 	const query = { search: 'A & B', sort: 'author', categories: ['Store', 'Demo'], filter: 'featured', page: 2 };
 	writeQuery(params, query);
+	assert.equal(params.get('filter'), 'featured');
 	assert.deepEqual(readQuery(params), query);
 	writeQuery(params, readQuery(new URLSearchParams('sort=constructor&page=-1')));
 	assert.equal(params.toString(), 'utm_source=docs');

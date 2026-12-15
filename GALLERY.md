@@ -356,8 +356,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>PostsForge</h2>
 <p>An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.</p>
-<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/postsforge/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/postsforge/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/bef49cf49da14987ebe264e0d29662b3ca337aaf/blueprints/postsforge/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/bef49cf49da14987ebe264e0d29662b3ca337aaf/blueprints/postsforge/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/postsforge/screenshot.jpg" alt="PostsForge screenshot" width="400"></p>
 <br clear="all">
 

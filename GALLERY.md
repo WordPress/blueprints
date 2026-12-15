@@ -498,14 +498,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
-<h2>Weather Shortcode Plugin</h2>
-<p>A blueprint to connect weather API and show data as shortcode on a WordPress site. Requires your own OpenWeatherMap API key.</p>
-<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/pwa-weather-app/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1086afa83c533916d03192357658b9a85a3700c1/blueprints/pwa-weather-app/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1086afa83c533916d03192357658b9a85a3700c1/blueprints/pwa-weather-app/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/pwa-weather-app/screenshot.jpg" alt="Weather Shortcode Plugin screenshot" width="400"></p>
-<br clear="all">
-
-
 <h2>WooCommerce Store (Hello Elementor)</h2>
 <p>Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.</p>
 <p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>

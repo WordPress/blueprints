@@ -509,6 +509,20 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/6136d0c14d4f5fbce54f226188839f5fe2c525ab/blueprints/welcome/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/showcase-plugin-with-media/blueprint.json": {
+    "title": "Popup field guide",
+    "description": "Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.",
+    "author": "Lovor01",
+    "categories": [
+      "plugin",
+      "demo",
+      "media",
+      "images"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/screenshot-mobile.jpg",
+    "featured": false
+  },
   "blueprints/use-pretty-permalinks/blueprint.json": {
     "title": "Pretty permalinks",
     "description": "Set the permalink structure to use pretty permalinks.",
@@ -593,20 +607,6 @@
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/set-admin-color-scheme/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/set-admin-color-scheme/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/showcase-plugin-with-media/blueprint.json": {
-    "title": "Showcase plugin",
-    "description": "Showcase custom plugin from own server with media files and content imported as WXR. There is a readme file in github repository (https://github.com/Lovor01/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/readme.md) which explains all steps.",
-    "author": "Lovor01",
-    "categories": [
-      "plugin",
-      "demo",
-      "media",
-      "images"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/showcase-plugin-with-media/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/showcase-plugin-with-media/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/student-cv-studio/blueprint.json": {

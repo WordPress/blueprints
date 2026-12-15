@@ -97,7 +97,7 @@
 			"path": "/tmp/guide.css",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fix-showcase-media/blueprints/showcase-plugin-with-media/assets/guide.css"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/showcase-plugin-with-media/assets/guide.css"
 			}
 		},
 		{
@@ -105,7 +105,7 @@
 			"path": "/tmp/guide.xml",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fix-showcase-media/blueprints/showcase-plugin-with-media/assets/makeiteasypopupblock.WordPress.2024-06-20.xml"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/showcase-plugin-with-media/assets/makeiteasypopupblock.WordPress.2024-06-20.xml"
 			}
 		},
 		{

@@ -117,6 +117,16 @@
 		"categories": ["Apps", "Development"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/playground-builder/icon.png"
 	},
+	"blueprints/postsforge/blueprint.json": {
+		"title": "PostsForge",
+		"description": "An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.",
+		"author": "muryamsultana",
+		"categories": ["Apps", "Productivity"],
+		"icon": "dashicons-calendar-alt",
+		"icon_background": "linear-gradient(135deg, #0284c7, #38bdf8)",
+		"icon_color": "#fff",
+		"icon_shadow": true
+	},
 	"blueprints/rss-reader/blueprint.json": {
 		"title": "RSS Reader",
 		"description": "Follow friends and consume their content in your WordPress",

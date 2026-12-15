@@ -523,6 +523,18 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/6dc410c98d2e7634b53376a94aad3bc9a63513d0/blueprints/showcase-plugin-with-media/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/postsforge/blueprint.json": {
+    "title": "PostsForge",
+    "description": "An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.",
+    "author": "muryamsultana",
+    "categories": [
+      "Apps",
+      "Productivity"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/45834167a1e698889ba4404a5866b71c21a3f6e2/blueprints/postsforge/screenshot-mobile.jpg",
+    "featured": false
+  },
   "blueprints/use-pretty-permalinks/blueprint.json": {
     "title": "Pretty permalinks",
     "description": "Set the permalink structure to use pretty permalinks.",

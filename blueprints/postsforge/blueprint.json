@@ -4,10 +4,7 @@
 		"title": "PostsForge",
 		"description": "An editorial calendar for your posts. See your publishing month at a glance, quick-add draft ideas on any day, and drag posts between days to reschedule.",
 		"author": "muryamsultana",
-		"categories": [
-			"Apps",
-			"Productivity"
-		]
+		"categories": ["Apps", "Productivity"]
 	},
 	"landingPage": "/wp-admin/admin.php?page=postsforge",
 	"preferredVersions": {
@@ -25,7 +22,7 @@
 			"path": "/wordpress/wp-content/plugins/postsforge/postsforge.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/muryamsultana/blueprints/PostsForge/blueprints/postsforge/plugin/postsforge.php"
+				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/postsforge/plugin/postsforge.php"
 			}
 		},
 		{

@@ -1,14 +1,14 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Showcase plugin",
-		"description": "Showcase custom plugin from own server with media files and content imported as WXR. There is a readme file in github repository (https://github.com/Lovor01/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/readme.md) which explains all steps.",
+		"title": "Popup field guide",
+		"description": "Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.",
 		"author": "Lovor01",
 		"categories": ["plugin", "demo", "media", "images"]
 	},
 	"preferredVersions": {
 		"php": "8.3",
-		"wp": "6.7"
+		"wp": "latest"
 	},
 	"landingPage": "/",
 	"steps": [
@@ -56,9 +56,8 @@
 		{
 			"step": "setSiteOptions",
 			"options": {
-				"blogname": "MakeITeasy popup demo",
-				"blogdescription": "Popup demo",
-				"page_on_front": "4",
+				"blogname": "Popup field guide",
+				"blogdescription": "Interactive WordPress block workshop",
 				"users_can_register": "0",
 				"posts_per_page": "10",
 				"default_role": "subscriber",
@@ -89,11 +88,40 @@
 			"extractToPath": "/wordpress/wp-content/uploads"
 		},
 		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/twentytwentyfour-child/templates/front-page.html",
+			"data": "<!-- wp:group {\"tagName\":\"main\"} -->\n<main class=\"wp-block-group\">\n\t<!-- wp:post-content /-->\n</main>\n<!-- /wp:group -->\n<!-- wp:template-part {\"slug\":\"footer\",\"area\":\"footer\",\"tagName\":\"footer\"} /-->"
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/guide.css",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fix-showcase-media/blueprints/showcase-plugin-with-media/assets/guide.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/guide.xml",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/WordPress/blueprints/codex/fix-showcase-media/blueprints/showcase-plugin-with-media/assets/makeiteasypopupblock.WordPress.2024-06-20.xml"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\nwp_update_custom_css_post( file_get_contents( '/tmp/guide.css' ) );\n$uploads = wp_get_upload_dir();\n$xml = file_get_contents( '/tmp/guide.xml' );\nfile_put_contents( '/tmp/guide.xml', str_replace( 'src=\"/wp-content/uploads/', 'src=\"' . $uploads['baseurl'] . '/', $xml ) );"
+		},
+		{
 			"step": "importWxr",
 			"file": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/showcase-plugin-with-media/assets/makeiteasypopupblock.WordPress.2024-06-20.xml"
+				"resource": "vfs",
+				"path": "/tmp/guide.xml"
 			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n$page = get_page_by_path( 'popup-field-guide' );\nif ( ! $page ) {\n    throw new Exception( 'The popup field guide was not imported.' );\n}\nupdate_option( 'page_on_front', $page->ID );"
 		}
 	]
 }

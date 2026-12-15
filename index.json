@@ -254,18 +254,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/admin-notice/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/gb-more-experiments/blueprint.json": {
-    "title": "Enable all three Dataview Experiments in Gutenberg",
-    "author": "bph",
-    "description": "Blueprint example to enable multiple Experiments within the Gutenberg plugin ",
-    "categories": [
-      "Gutenberg",
-      "Experiments"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/gb-more-experiments/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/gb-more-experiments/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/family-wiki/blueprint.json": {
     "title": "Familypedia",
     "description": "Like Wikipedia, but private and just for your family. Each relative gets a page for their story and photos, with calendar and birthdays generated automatically. Compatible with other family tree apps via GEDCOM import/export.",

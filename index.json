@@ -446,8 +446,8 @@
       "Apps",
       "Productivity"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/personal-crm/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-crm/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/playground-builder/blueprint.json": {

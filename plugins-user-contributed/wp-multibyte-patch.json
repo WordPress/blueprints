@@ -1,6 +1,16 @@
 {
   "steps": [
     {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wp-multibyte-patch"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
       "step": "setSiteLanguage",
       "language": "ja"
     },

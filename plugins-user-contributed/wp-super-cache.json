@@ -13,7 +13,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php\nchmod(\"/wordpress/wp-content\", 755);"
+      "code": "<?php\nchmod(\"/wordpress/wp-content\", 0755);"
     }
   ],
   "meta": {

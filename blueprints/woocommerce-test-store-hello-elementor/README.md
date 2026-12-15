@@ -1,46 +1,90 @@
 ## WooCommerce Store (Hello Elementor)
 
-A WooCommerce store set up with a **common, real-world configuration** — a
-lifelike environment for testing plugins, themes, and WooCommerce itself against
-something closer to a production store than a bare install.
+Flipside is a Berlin record shop you can edit in Elementor and shop in
+WooCommerce. It runs on Hello Elementor with just those two plugins. The
+store opens on its homepage with the WordPress administrator signed in.
+No Elementor account, Pro license or external audio service is required.
 
-It pairs with [WooCommerce Store (Astra)](../woocommerce-test-store-astra/), which
-uses a different theme and locale. Between the two they cover the most common
-theme families and two locale profiles (comma-decimal EUR and period-decimal
-USD).
+### Start editing
 
-### What it sets up
+Select **Edit with Elementor** in the blue area of the WordPress toolbar.
+On narrow screens, look for the Elementor icon. Open **Structure** to
+find the three sections by name.
 
-- **Theme:** Hello Elementor + Elementor (the most common page-builder stack on
-  WooCommerce stores).
-- **WooCommerce:** latest stable, plus a set of the most widely-used extensions:
-  Yoast SEO, Contact Form 7, WP Mail SMTP, Site Kit by Google, Google Listings &
-  Ads, Jetpack, WooCommerce PayPal Payments, WooCommerce Stripe Gateway,
-  WooPayments, Code Snippets, Loco Translate, LiteSpeed Cache, WPForms Lite,
-  Classic Editor.
-- **Locale:** EUR currency with German formatting (`1.234,56 €`), store based in
-  Germany — exercises comma-decimal formatting and a non-ASCII currency symbol.
-- **Content:** three sample products (a simple product, a product on sale, and a
-  virtual/downloadable product), plus the standard WooCommerce pages.
-- Guest checkout enabled, pretty permalinks, onboarding wizard skipped.
+- **Featured record** — Select **Record details → Release title** to try
+  changing the heading. Select the outer container and open **Style →
+  Background** to change the orange. The sleeve links to the product.
+- **Listening station** — Play the eight-second preview on the homepage.
+  To switch tracks, upload an MP3 in **Media**, copy its file URL into the
+  **Audio preview** shortcode and change the artwork, title and button link.
+  Insert **Flipside listening station** from **My Templates** to reuse the
+  section on another page in this store. Each copy can be edited separately.
+- **Record catalog** — The WooCommerce Shortcode widget lists the first
+  three products. Change prices and stock under **Products**. To feature
+  a different record, also update the hero copy, sleeve, product link and
+  product ID in **Live price and cart button**.
 
-### Notes
+Select **Publish** in Elementor to save your edits, then preview the page.
 
-- **All extensions are active by default.** On a resource-constrained host the
-  admin can feel slow with this many plugins active; deactivate a few for a
-  snappier experience, e.g. `wp plugin deactivate litespeed-cache wpforms-lite
-  classic-editor`, or from **Plugins** in wp-admin. Nothing depends on all of
-  them being active.
-- **Landing page is the shop** (`/shop/`), a server-rendered page that loads
-  quickly. The WooCommerce Analytics dashboard is heavier and may take a moment.
-- Plugins are installed first and activated at the end, so the sample content is
-  created on a clean WooCommerce-only stack before the other extensions load.
+### Try the store
 
-### Changing the WooCommerce version
+- Select the sleeve to open **Phase Shift**, or add the LP to your cart
+  directly from the homepage. Visit **Shop** to compare its regular price
+  with the sale price on **After Hours**.
+- Proceed to checkout using fictional details. Free shipping applies to
+  physical records. **Test order** uses WooCommerce's offline bank transfer
+  method. No payment is collected. Sign out to try guest checkout.
+- **Loop Form** is a virtual product with a one-bar WAV loop. To test its
+  download, order it while signed in, then mark the order **Completed** in
+  **WooCommerce → Orders**. Open **My account → Downloads**.
 
-WooCommerce installs from the wordpress.org plugin directory, so it's always the
-**latest stable** release. To target something else, replace the WooCommerce
-step's `pluginData` with a `url` resource:
+### Run locally
 
-- **Pin a version:** `https://downloads.wordpress.org/plugin/woocommerce.<x.y.z>.zip`
-- **Nightly / trunk:** `https://github.com/woocommerce/woocommerce/releases/download/nightly/woocommerce-trunk-nightly.zip`
+From the repository root, run the following command on a fresh Playground.
+Keep the PHP, CSS and assets alongside the JSON so Playground can resolve
+the bundled files.
+
+```sh
+npx @wp-playground/cli server \
+  --blueprint=blueprints/woocommerce-test-store-hello-elementor/blueprint.json \
+  --blueprint-may-read-adjacent-files
+```
+
+The Blueprint configures the site title before activating Elementor, then
+runs [setup.php](setup.php) once. It creates the products, pages, menu and
+Elementor document, and installs [store.css](store.css) as the theme's
+Additional CSS. The artwork and loop are original demo assets. Headings
+use local Impact when available, with [Anton](https://github.com/google/fonts/tree/main/ofl/anton)
+as the bundled [OFL-licensed fallback](assets/OFL.txt).
+
+### Change the test configuration
+
+Edit a copy of [blueprint.json](blueprint.json) and launch it in a fresh
+Playground. The former Astra and US store can be tested independently or
+together with these changes.
+
+- **Theme** — Change `installTheme.themeData.slug` from `hello-elementor` to
+  `astra`. Keep Elementor active. The theme controls the header, navigation
+  and footer, so their appearance will differ.
+- **Store locale** — In `setSiteOptions.options`, replace the values below
+  for US dollars and US units. These options control store formatting and
+  location. The WordPress interface remains in English.
+
+| Option | Germany | United States |
+| --- | --- | --- |
+| `woocommerce_currency` | `EUR` | `USD` |
+| `woocommerce_currency_pos` | `right_space` | `left` |
+| `woocommerce_price_thousand_sep` | `.` | `,` |
+| `woocommerce_price_decimal_sep` | `,` | `.` |
+| `woocommerce_default_country` | `DE:BE` | `US:CA` |
+| `woocommerce_store_address` | Torstrasse 1 | 660 4th Street |
+| `woocommerce_store_city` | Berlin | San Francisco |
+| `woocommerce_store_postcode` | `10119` | `94107` |
+| `woocommerce_weight_unit` | `kg` | `lbs` |
+| `woocommerce_dimension_unit` | `cm` | `in` |
+
+WooCommerce installs from WordPress.org by default. To test a specific
+release, replace its `pluginData` with a `url` resource pointing to
+`https://downloads.wordpress.org/plugin/woocommerce.<version>.zip`.
+For a nightly build, use
+`https://github.com/woocommerce/woocommerce/releases/download/nightly/woocommerce-trunk-nightly.zip`.

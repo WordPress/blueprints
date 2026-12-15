@@ -230,18 +230,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/custom-post/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/tt5-demo/blueprint.json": {
-    "title": "Demo of Twenty-Twenty-Five theme",
-    "description": "Blueprint with demo content for the Twenty-Twenty-Five default theme",
-    "author": "bph",
-    "categories": [
-      "Themes",
-      "default"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/tt5-demo/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/tt5-demo/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/admin-notice/blueprint.json": {
     "title": "Display Admin Notice",
     "description": "Blueprint to add a tiny mu-plugin and display an admin notice",

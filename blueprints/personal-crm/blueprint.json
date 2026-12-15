@@ -6,7 +6,7 @@
 		"author": "Alex Kirk",
 		"categories": ["Apps", "Productivity"]
 	},
-	"landingPage": "/crm/welcome",
+	"landingPage": "/personal-crm/welcome/",
 	"steps": [
 		{
 			"step": "installPlugin",

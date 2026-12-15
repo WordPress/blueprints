@@ -1,0 +1,50 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Fluffy Tails - Animal Shelter & Pet Adoption",
+		"description": "A complete non-profit pet adoption and animal shelter website built with WordPress, Astra theme, and Contact Form 7.",
+		"author": "NicolaeMilca",
+		"categories": ["non-profit", "pets", "showcase"]
+	},
+	"landingPage": "/",
+	"login": true,
+	"siteOptions": {
+		"blogname": "Fluffy Tails",
+		"blogdescription": "Adăpost de animale"
+	},
+	"plugins": [
+		"contact-form-7"
+	],
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "astra"
+			}
+		},
+		{
+			"step": "unzip",
+			"zipFile": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/NicolaeMilca/blueprints/add-fluffy-tails/blueprints/fluffy-tails/uploads.zip"
+			},
+			"extractToPath": "/wordpress/wp-content"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$posts = get_posts(array(\n    'numberposts' => -1,\n    'post_type' => array('post', 'page'),\n    'post_status' => 'any'\n));\n\nforeach ($posts as $post) {\n    wp_delete_post($post->ID, true);\n}"
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/NicolaeMilca/blueprints/add-fluffy-tails/blueprints/fluffy-tails/content.xml"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\nrequire_once ABSPATH . 'wp-admin/includes/image.php';\nglobal $wpdb;\n\n$new_url = site_url();\n$posts = $wpdb->get_results(\"SELECT ID, post_content FROM {$wpdb->posts} WHERE post_content LIKE '%playground.wordpress.net/scope:%'\");\nforeach ($posts as $p) {\n    $updated = preg_replace('#https?://playground\\.wordpress\\.net/scope:[^/\\x22\\x27]+#', $new_url, $p->post_content);\n    $wpdb->update($wpdb->posts, array('post_content' => $updated), array('ID' => $p->ID));\n}\n\n$upload_dir = '/wordpress/wp-content/uploads/2026/12/';\n$logo_filename = 'cropped-3-1.jpg';\nif (is_dir($upload_dir)) {\n    foreach (scandir($upload_dir) as $f) {\n        if (strcasecmp($f, 'cropped-3-1.jpg') === 0) {\n            $logo_filename = $f;\n            break;\n        }\n    }\n}\n\n$logo_path = $upload_dir . $logo_filename;\nif (file_exists($logo_path)) {\n    $attachment_id = $wpdb->get_var($wpdb->prepare(\"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s\", '2026/12/' . $logo_filename));\n    if (!$attachment_id) {\n        $filetype = wp_check_filetype($logo_filename, null);\n        $attachment = array(\n            'guid' => $new_url . '/wp-content/uploads/2026/12/' . $logo_filename,\n            'post_mime_type' => $filetype['type'],\n            'post_title' => preg_replace('/\\.[^.]+$/', '', $logo_filename),\n            'post_content' => '',\n            'post_status' => 'inherit'\n        );\n        $attachment_id = wp_insert_attachment($attachment, $logo_path);\n        $attach_data = wp_generate_attachment_metadata($attachment_id, $logo_path);\n        wp_update_attachment_metadata($attachment_id, $attach_data);\n    }\n    set_theme_mod('custom_logo', (int)$attachment_id);\n}\n\n$astra_settings = get_option('astra-settings', array());\n$astra_settings['different-retina-logo'] = false;\n$astra_settings['ast-header-retina-logo'] = '';\n$astra_settings['ast-header-responsive-logo-width'] = array('desktop' => 150, 'tablet' => 120, 'mobile' => 100);\n$astra_settings['display-site-title'] = false;\n$astra_settings['display-site-tagline'] = false;\n$astra_settings['display-site-title-responsive'] = array('desktop' => false, 'tablet' => false, 'mobile' => false);\n$astra_settings['display-site-tagline-responsive'] = array('desktop' => false, 'tablet' => false, 'mobile' => false);\n$astra_settings['theme-color'] = '#8B5A2B';\n$astra_settings['link-color'] = '#8B5A2B';\n$astra_settings['link-h-color'] = '#5C3A18';\n$astra_settings['text-color'] = '#3A2E25';\n$astra_settings['heading-base-color'] = '#5C3A18';\n$astra_settings['header-menu-color-responsive'] = array('desktop' => '#5C3A18', 'tablet' => '#5C3A18', 'mobile' => '#5C3A18');\n$astra_settings['header-menu-h-color-responsive'] = array('desktop' => '#8B5A2B', 'tablet' => '#8B5A2B', 'mobile' => '#8B5A2B');\nupdate_option('astra-settings', $astra_settings);\n\n$front = get_page_by_path('home');\nif (!$front) {\n    $front = get_page_by_path('acasa');\n}\nif (!$front) {\n    $pages = get_pages(array('sort_column' => 'ID', 'sort_order' => 'ASC'));\n    if (!empty($pages)) {\n        $front = $pages[0];\n    }\n}\nif ($front) {\n    update_option('show_on_front', 'page');\n    update_option('page_on_front', $front->ID);\n}"
+		}
+	]
+}

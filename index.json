@@ -286,18 +286,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/flight-log/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/grid-variations/blueprint.json": {
-    "title": "Grid Variations Experiments enabled",
-    "author": "bph",
-    "description": "Blueprint example to toggle on enable a feature from the Experiments page in Gutenberg plugin",
-    "categories": [
-      "Gutenberg",
-      "Experiments"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/grid-variations/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/grid-variations/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/gutenberg-guidelines/blueprint.json": {
     "title": "Gutenberg Guidelines Experiment enabled",
     "author": "smithjw1",
@@ -776,28 +764,16 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/pwa-weather-app/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/woocommerce-test-store-astra/blueprint.json": {
-    "title": "WooCommerce Store (Astra)",
-    "description": "A WooCommerce store with a common configuration: the Astra theme, a set of widely-used extensions, USD / US locale, and sample products. A lifelike environment for testing against WooCommerce.",
-    "author": "alopezari",
-    "categories": [
-      "WooCommerce",
-      "Store"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/8d0b3bc20cf5d919aeff927f5dd6856d357f5058/blueprints/woocommerce-test-store-astra/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woocommerce-test-store-astra/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/woocommerce-test-store-hello-elementor/blueprint.json": {
     "title": "WooCommerce Store (Hello Elementor)",
-    "description": "A WooCommerce store with a common configuration: the Hello Elementor theme with Elementor, a set of widely-used extensions, EUR / German locale, and sample products. A lifelike environment for testing against WooCommerce.",
+    "description": "Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.",
     "author": "alopezari",
     "categories": [
       "WooCommerce",
       "Store"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/8d0b3bc20cf5d919aeff927f5dd6856d357f5058/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/woocommerce-product-feed/blueprint.json": {

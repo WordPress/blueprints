@@ -505,6 +505,7 @@ input { display: block; width: 100%; min-width: 0; padding: 10px; margin-top: 6p
 	.pf-addbtn, .pf-off { height: 45px; text-align: center; padding: 4px 0; }
 	.pf-addbtn { position: relative; flex-direction: column; justify-content: start; gap: 3px; }
 	.pf-addbtn:hover { background: var(--wash); }
+	.pf-over .pf-addbtn { background: var(--wash); box-shadow: inherit; }
 	.pf-dots { display: flex; gap: 3px; }
 	.pf-dots i { width: 5px; height: 5px; }
 	.pf-agenda { display: block; }
@@ -690,7 +691,8 @@ input { display: block; width: 100%; min-width: 0; padding: 10px; margin-top: 6p
 	const submit = form.querySelector('[type=submit]');
 	const error = form.querySelector('.pf-error');
 	const cancel = form.querySelector('[type=button]');
-	const grid = document.querySelector('.pf-grid');
+	const main = document.querySelector('main');
+	const grid = main.querySelector('.pf-grid');
 	let moving = null;
 
 	// Keep keyboard and screen reader order aligned with the narrow layout.
@@ -730,12 +732,16 @@ input { display: block; width: 100%; min-width: 0; padding: 10px; margin-top: 6p
 		(chip ? date : title).focus();
 	}
 
+	function postDate(chip) {
+		return chip.closest('.pf-posts').querySelector('time').dateTime;
+	}
+
 	document.querySelector('.pf-new').addEventListener('click', e => openForm(e.currentTarget.dataset.date));
-	document.querySelector('main').addEventListener('click', e => {
+	main.addEventListener('click', e => {
 		const button = e.target.closest('.pf-addbtn, .pf-move');
 		if (!button) return;
 		const chip = button.closest('.pf-chip');
-		const day = chip ? chip.closest('.pf-posts').querySelector('time').dateTime : button.parentElement.dataset.date;
+		const day = chip ? postDate(chip) : button.parentElement.dataset.date;
 		openForm(day, chip);
 	});
 	cancel.addEventListener('click', () => dialog.close());
@@ -777,19 +783,19 @@ input { display: block; width: 100%; min-width: 0; padding: 10px; margin-top: 6p
 
 	// Dragging a live or scheduled post requires explicit confirmation.
 	let dragged = null;
-	grid.addEventListener('dragstart', e => {
+	main.addEventListener('dragstart', e => {
 		dragged = e.target.closest('.pf-chip[draggable=true]');
 		if (!dragged) return;
 		e.dataTransfer.effectAllowed = 'move';
 		e.dataTransfer.setData('text/plain', dragged.dataset.post);
 	});
-	grid.addEventListener('dragend', () => {
+	main.addEventListener('dragend', () => {
 		dragged = null;
 		grid.querySelectorAll('.pf-over').forEach(day => day.classList.remove('pf-over'));
 	});
 	grid.addEventListener('dragover', e => {
 		const day = e.target.closest('.pf-day');
-		if (!day || !dragged || day.contains(dragged)) return;
+		if (!day || !dragged || day.dataset.date === postDate(dragged)) return;
 		e.preventDefault();
 		day.classList.add('pf-over');
 	});
@@ -799,7 +805,7 @@ input { display: block; width: 100%; min-width: 0; padding: 10px; margin-top: 6p
 	});
 	grid.addEventListener('drop', e => {
 		const day = e.target.closest('.pf-day');
-		if (!day || !dragged || day.contains(dragged)) return;
+		if (!day || !dragged || day.dataset.date === postDate(dragged)) return;
 		e.preventDefault();
 		if (dragged.matches('.s-publish, .s-future')) {
 			openForm(day.dataset.date, dragged);

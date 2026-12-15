@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Soraia Yoga — Parallax School Landing Page",
+		"title": "Soraia Yoga \u2014 Parallax School Landing Page",
 		"description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
 		"author": "fellyph",
 		"categories": ["Website", "Themes", "Starter Content"]

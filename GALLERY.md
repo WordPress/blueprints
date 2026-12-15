@@ -418,6 +418,14 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
+<h2>Soraia Yoga — Parallax School Landing Page</h2>
+<p>A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/yoga-school/screenshot.jpg" alt="Soraia Yoga — Parallax School Landing Page screenshot" width="400"></p>
+<br clear="all">
+
+
 <h2>Student CV — Dark Studio</h2>
 <p>A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.</p>
 <p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>

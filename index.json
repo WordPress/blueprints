@@ -621,6 +621,19 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/set-admin-color-scheme/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/yoga-school/blueprint.json": {
+    "title": "Soraia Yoga \u2014 Parallax School Landing Page",
+    "description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
+    "author": "fellyph",
+    "categories": [
+      "Website",
+      "Themes",
+      "Starter Content"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot-mobile.jpg",
+    "featured": false
+  },
   "blueprints/student-cv-studio/blueprint.json": {
     "title": "Student CV \u2014 Dark Studio",
     "description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",

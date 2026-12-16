@@ -13,6 +13,19 @@
 	},
 	"steps": [
 		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			},
+			"options": {
+				"activate": false
+			},
+			"progress": {
+				"caption": "Loading botanical photos from Twenty Twenty-Five"
+			}
+		},
+		{
 			"step": "wp-cli",
 			"command": "wp term create category Workshops"
 		},

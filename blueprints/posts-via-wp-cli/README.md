@@ -11,8 +11,10 @@ Then preview **When to water basil** for a Cover block and two columns of
 instructions that stack on a phone.
 
 Open either post in the block editor and use **List View** to explore the
-blocks. The photos come from the bundled Twenty Twenty-Five theme. You can
-replace them in the editor without changing the layout.
+blocks. The Blueprint installs Twenty Twenty-Five for its botanical photos
+and keeps the current theme active. You can replace the photos in the editor
+without changing the layout. Keep Twenty Twenty-Five installed while using
+its images.
 
 ## Publish the workshops
 

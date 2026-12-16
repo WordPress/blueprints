@@ -72,23 +72,23 @@ function ipsum_starter_import_theme_image( $filename, $title, $alt ) {
 $media = array(
 	'essays'    => ipsum_starter_import_theme_image(
 		'ipsum-cover-essays.webp',
-		'Open notebook on a sunlit wooden desk',
-		'An open notebook resting on a wooden desk in soft daylight.'
+		'Branching channels through dark green moss',
+		'Pale branching channels running through dark green moss, seen from above.'
 	),
 	'facade'    => ipsum_starter_import_theme_image(
 		'ipsum-facade.webp',
-		'Minimalist architectural facade in morning light',
-		'Sunlit concrete and plaster facade casting crisp architectural shadows.'
+		'Blurred figure passing an orange facade',
+		'A blurred figure walking past an orange facade.'
 	),
 	'letter'    => ipsum_starter_import_theme_image(
 		'ipsum-lead-letter.webp',
-		'Metal letterpress type blocks',
-		'Close-up of traditional metal letterpress type blocks arranged in rows.'
+		'Number 27 in blue and pink light',
+		'The number 27 fading into blue and pink light.'
 	),
 	'studio'    => ipsum_starter_import_theme_image(
 		'ipsum-studio-closeup.webp',
-		'Quiet studio workspace detail',
-		'A quiet design studio desk with paper and everyday tools.'
+		'Metal cylinders on a gray surface',
+		'Metal cylinders standing on a gray surface.'
 	),
 );
 
@@ -158,15 +158,15 @@ $starter_posts = array(
 HTML
 	),
 	array(
-		'post_title'    => 'Morning light across concrete and plaster',
-		'post_name'     => 'morning-light-concrete-plaster',
+		'post_title'    => 'Morning light across an orange facade',
+		'post_name'     => 'morning-light-orange-facade',
 		'post_date'     => '2026-12-09 08:15:00',
 		'post_category' => array( $category_ids['pictures'] ),
 		'thumbnail'     => $media['facade'],
-		'post_excerpt'  => 'Three minutes after sunrise the corner facade turns from flat slate into a crisp geometric grid.',
+		'post_excerpt'  => 'Three minutes after sunrise the corner facade catches warm light and turns every passerby into a soft silhouette.',
 		'post_content'  => <<<'HTML'
 <!-- wp:paragraph -->
-<p>Three minutes after sunrise the corner facade turns from flat slate into a crisp geometric grid. Walking the same street every morning is mostly an exercise in noticing how shadow edges migrate by half a centimeter each week.</p>
+<p>Three minutes after sunrise the corner facade catches warm light and turns every passerby into a soft silhouette. Walking the same street every morning is mostly an exercise in noticing how color and shadow migrate week by week.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

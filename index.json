@@ -745,18 +745,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/woocommerce-product-feed/blueprint.json": {
-    "title": "WooCommerce product feed",
-    "description": "Blueprint to create a WooCommerce product and export an XML/CSV product feed",
-    "author": "mujuonly",
-    "categories": [
-      "WooCommerce",
-      "Content"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/woocommerce-product-feed/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woocommerce-product-feed/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/beta-rc/blueprint.json": {
     "title": "WordPress Beta",
     "description": "Test the latest WordPress Beta or RC release with theme test data and debugging plugins. Only loads the Beta version during the Beta period.",

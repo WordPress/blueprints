@@ -3,6 +3,17 @@
 You edit *The Garden Bulletin*. Two workshop announcements are ready to go
 live. The growing guides still need review.
 
+## Explore the post layouts
+
+Preview **Workshop: Save tomato seeds** to see a Media & Text block pair
+the photo with the time and place. A List block tells visitors what to bring.
+Then preview **When to water basil** for a Cover block and two columns of
+instructions that stack on a phone.
+
+Open either post in the block editor and use **List View** to explore the
+blocks. The photos come from the bundled Twenty Twenty-Five theme. You can
+replace them in the editor without changing the layout.
+
 ## Publish the workshops
 
 1. In the **Pending** list, choose **Workshops** from **All Categories** and click **Filter**. On a phone, skip this step.
@@ -21,8 +32,9 @@ WordPress also keeps its default sample post.
 Each post command is an array so titles and block markup can contain spaces
 without shell quoting. Copy a post step and edit its arguments to add another
 example. Use `--post_status=draft`, `pending` or `publish`, and set
-`--post_category` to the category slug. Each body contains two editable
-paragraph blocks.
+`--post_category` to the category slug. To adapt a layout, edit the blocks
+in WordPress and copy the markup from the code editor into `--post_content`.
+Escape the markup as a JSON string.
 
 The final `writeFile` step adds the tip on the Pending screen. Omit it if
 you only need sample content. Run the Blueprint in a fresh Playground each time.

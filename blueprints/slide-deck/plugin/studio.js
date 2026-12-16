@@ -17,45 +17,68 @@
 		output.replaceChildren( number + ' / ' + total, title );
 	}
 
+	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	const picker = find( '.pg-picker' );
 	if ( picker ) {
-		const choices = picker.querySelectorAll( '[name="starter"]' );
-		const previews = picker.querySelectorAll( '[data-starter]' );
+		const form = picker.closest( 'form' );
+		const starter = find( '#pg-starter' );
+		const stage = find( '.pg-stage' );
+		const strip = find( '.pg-strip' );
 		const pager = find( '.pg-pager' );
 		const [ back, forward ] = pager.querySelectorAll( 'button' );
-		let selected;
+		let slides;
 		let current = 0;
 
-		function show( index ) {
-			const slides = selected.children;
+		function show( index, animate = true ) {
+			const direction = index < current ? -1 : 1;
 			current = ( index + slides.length ) % slides.length;
-			Array.from( slides ).forEach( ( slide, i ) => {
-				slide.hidden = i !== current;
-			} );
-			announce( pager.querySelector( 'output' ), slides[ current ], current + 1, slides.length );
+			const slide = slides[ current ].cloneNode( true );
+			slide.dataset.design = form.elements.design.value;
+			stage.replaceChildren( slide );
+			if ( animate && ! reducedMotion.matches && slide.animate ) {
+				slide.animate( [ { opacity: .6, transform: 'translateX(' + direction * 4 + '%)' }, { opacity: 1, transform: 'none' } ], {
+					duration: 190, easing: 'ease-out',
+				} );
+			}
+			strip.querySelector( '[aria-current]' )?.removeAttribute( 'aria-current' );
+			const frame = strip.children[ current ];
+			const button = frame.querySelector( 'button' );
+			button.setAttribute( 'aria-current', 'true' );
+			strip.scrollLeft = frame.offsetLeft - ( strip.clientWidth - button.clientWidth ) / 2;
+			announce( pager.querySelector( 'output' ), slide, current + 1, slides.length );
 		}
 
 		function selectTemplate() {
-			const choice = picker.querySelector( ':checked' );
-			previews.forEach( ( preview ) => {
-				preview.hidden = preview.dataset.starter !== choice.value;
-				if ( ! preview.hidden ) {
-					selected = preview;
-				}
+			slides = document.getElementById( 'pg-example-' + starter.value ).content.children;
+			strip.replaceChildren();
+			Array.from( slides ).forEach( ( slide, index ) => {
+				const frame = document.createElement( 'div' );
+				const thumbnail = slide.cloneNode( true );
+				thumbnail.dataset.design = form.elements.design.value;
+				thumbnail.inert = true;
+				const button = document.createElement( 'button' );
+				button.type = 'button';
+				button.setAttribute( 'aria-label', ( index + 1 ) + '. ' + slide.querySelector( 'h2' ).textContent );
+				button.onclick = () => show( index );
+				frame.append( thumbnail, button );
+				strip.append( frame );
 			} );
-			show( 0 );
+			show( 0, false );
 		}
 
-		choices.forEach( ( choice ) => choice.addEventListener( 'change', selectTemplate ) );
+		starter.addEventListener( 'change', selectTemplate );
+		find( '.pg-choices' ).addEventListener( 'change', () => {
+			picker.querySelectorAll( '.pg-slide' ).forEach( ( slide ) => {
+				slide.dataset.design = form.elements.design.value;
+			} );
+		} );
 		back.onclick = () => show( current - 1 );
 		forward.onclick = () => show( current + 1 );
 		selectTemplate();
-		pager.hidden = false;
 
-		const form = picker.closest( 'form' );
 		// The separate blank deck button comes first in the form.
 		picker.addEventListener( 'keydown', ( event ) => {
-			if ( event.key === 'Enter' && event.target.matches( '[name="starter"]' ) ) {
+			if ( event.key === 'Enter' && event.target.matches( '[name="design"]' ) ) {
 				event.preventDefault();
 				form.requestSubmit( picker.querySelector( '[value="starter"]' ) );
 			}
@@ -67,9 +90,9 @@
 			}
 			form.setAttribute( 'aria-busy', 'true' );
 		} );
-		window.addEventListener( 'pageshow', () => {
+		window.addEventListener( 'pageshow', ( event ) => {
 			form.removeAttribute( 'aria-busy' );
-			if ( selected.dataset.starter !== picker.querySelector( ':checked' ).value ) {
+			if ( event.persisted ) {
 				selectTemplate();
 			}
 		} );
@@ -86,9 +109,9 @@
 	const previous = find( '#pg-prev' );
 	const next = find( '#pg-next' );
 	const full = find( '#pg-full' );
+	const jump = find( '#pg-jump' );
 	const effect = find( '#pg-transition' );
 	const pickerLabel = effect.closest( 'label' );
-	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	let current = 0;
 	let animation;
 	let touch;
@@ -108,7 +131,14 @@
 	present.disabled = ! slides.length;
 	full.hidden = ! document.fullscreenEnabled;
 
+	slides.forEach( ( slide, index ) => {
+		const title = slide.querySelector( 'h1,h2,h3,h4,h5,h6' )?.textContent || '';
+		jump.add( new Option( ( index + 1 ) + '. ' + title, index ) );
+	} );
+	jump.onchange = () => go( jump.selectedIndex );
+
 	function showSlide() {
+		jump.selectedIndex = current;
 		deck.querySelector( '.pg-active' )?.classList.remove( 'pg-active' );
 		slides[ current ].classList.add( 'pg-active' );
 		previous.setAttribute( 'aria-disabled', String( current === 0 ) );
@@ -188,7 +218,8 @@
 
 	document.addEventListener( 'keydown', ( event ) => {
 		if ( controls.hidden || event.altKey || event.ctrlKey || event.metaKey ||
-			event.target.closest( 'input, textarea, select, [contenteditable]' ) ) {
+			event.target.closest( 'input, textarea, [contenteditable]' ) ||
+			( event.target === jump && event.key !== 'Escape' ) ) {
 			return;
 		}
 		switch ( event.key ) {

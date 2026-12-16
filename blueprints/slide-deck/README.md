@@ -1,6 +1,8 @@
 # Slide Deck Studio
 
-Build a presentation with the WordPress block editor in Playground. Select **Community Talk**, **Speaker Spotlight**, **Workshop**, **Developer Talk** or **Minimal**. Use the previous and next buttons to browse the slides. Choose **Use template** when you’re ready to create an independent draft, or choose **New blank deck** to start with a single title slide. You can switch templates with the arrow keys while the picker has focus.
+Pick an **Example deck** and click a thumbnail. Try different **Deck styles** on that slide. For example, open Developer Talk, select the code slide and switch between Terminal and Minimal. The text, image and slide order stay the same.
+
+Choose **Use template** to edit a copy in WordPress. **New blank deck** starts with a single title slide. Both use the selected style.
 
 The **Quick guide** link jumps to the instructions below the gallery. Open **How to save locally** there for Playground storage and backup steps.
 
@@ -12,7 +14,28 @@ The **Quick guide** link jumps to the instructions below the gallery. Open **How
 2. Open **List View**. Each named Group is a slide. Duplicate, reorder or remove whole groups here.
 3. In the block inserter, open **Patterns → Slides**. Insert a layout beside the other top-level groups. Keep text, images and other blocks inside a slide. A nested group belongs to the slide that contains it.
 4. Save the draft. In the editor’s options menu, choose **Slide Deck Studio** to return to the gallery. You can also use **Presentations → Template gallery** in the dashboard.
-5. The gallery shows your ten most recently edited decks. Use **View all presentations** for older work. Choose **Preview** to scroll through a deck. Select **Present** for one slide at a time. Use the arrow buttons, swipe left or right, or use the keyboard.
+5. The gallery shows your ten most recently edited decks. Use **View all presentations** for older work. Choose **Preview** to scroll through a deck. Select **Present** for one slide at a time. Select the slide counter to jump to a heading, use the arrow buttons, swipe left or right, or use the keyboard.
+
+### Reuse a layout or an entire talk
+
+Insert **Patterns → Slides → Five-slide talk** to add five independent Groups. Each layout is also available on its own.
+
+| Pattern | What to edit |
+| --- | --- |
+| Opening slide | Event, title and speaker name |
+| Speaker introduction | Photo, name and short bio |
+| Title and text | One idea and a short explanation |
+| Questions and discussion | A question to get the audience talking |
+| Closing and contact | Name, sign-off, email and a link to a resource or social profile |
+
+For two more layouts, open **Minimal** in the gallery and try slides 5 and 7, or insert either pattern from **Patterns → Slides**.
+
+- **Text and photo** pairs a heading and short paragraph with a replaceable Image block. Choose **Replace** on the photo and update its alternative text. The sample photo comes from Twenty Twenty-Four.
+- **Bullet points** uses a WordPress List block. Press Enter to add a point or use List View to move individual items.
+
+Select each sample link and edit both its text and destination. The example email addresses are placeholders. Keep the `mailto:` prefix for email links.
+
+In the editor’s presentation settings, expand **Slide Deck Studio** and change **Deck style**. Existing slides and newly inserted patterns share the design. Save the draft to keep it. **Original slide styles** removes the deck-wide setting and shows any styling saved in the Groups themselves.
 
 ### Slide transitions
 
@@ -41,7 +64,7 @@ Select the portrait, choose **Replace** in the image toolbar and upload your pho
 
 Select a slide group in List View, open its three-dot menu, choose **Create pattern**, give it a name and turn off **Synced**. Insert your saved layout from the pattern inserter. Editing an inserted copy leaves the original intact.
 
-Select two or more adjacent slide groups together to save a deck. Your published, unsynced patterns made entirely of top-level slide groups appear under **My templates** on the homepage. Pick one to create a fresh draft. A single slide stays available in the inserter.
+Select two or more adjacent slide groups together to save a deck. Your published, unsynced patterns made entirely of top-level slide groups appear under **My templates** on the homepage. Pick one to create a fresh draft with the gallery’s selected style. The pattern stores your blocks and the draft stores its own design. A single slide stays available in the inserter.
 
 To share a layout, open the pattern manager in **Appearance → Editor → Patterns** and use the pattern’s **Export as JSON** action. Import that JSON in another Slide Deck Studio Playground using the pattern manager. Include any media separately. The pattern file holds the blocks, while the plugin supplies the presentation styles and controls.
 
@@ -67,9 +90,10 @@ The CLI serves a disposable WordPress site. Test the Dock and storage options on
 
 ## Contribute a design
 
-- Add a starter to `starters()` in `plugin/patterns.php`. Each slide lists its layout identifier followed by its fields in the order shown in `layouts()`. The gallery renders the first slide as the cover. Give a new design a unique slug and style its `pg-<slug>` class in `plugin/slides.css`.
-- For a new layout, add the label and example fields in `layouts()`. The shared `slide()` function generates the named Group and inner core blocks. Keep the `pg-slide` class and make sure the markup round-trips through the block editor.
+- Add a starter to `starters()` in `plugin/patterns.php`. Each slide lists its layout identifier followed by its fields in the order shown in `layouts()`. The gallery renders the first slide as the cover.
+- Add a style to `designs()` and group its rules in `plugin/slides.css`. The editor and presentation use `data-design` on each Group. The gallery swatch uses `pg-<slug>`. Styles work with every starter.
+- For a new layout, add the label and example fields in `layouts()`. The shared `slide()` function generates the named Group and inner core blocks. Keep the `pg-slide` class and make sure the markup round-trips through the block editor. The gallery reuses the static HTML without block delimiters. Use the same HTML for the gallery and editor.
 - Keep the gallery, preview and editor changes scoped to the studio. If you add a runtime file, include its bundled resource in the Blueprint.
-- Check every starter and the blank deck in a fresh Playground. Verify the block editor shows no invalid blocks, create an unsynced multi-slide pattern, reuse it and confirm the source stays unchanged. Test keyboard and touch navigation, print page counts, and reopening a saved site.
+- Check every starter and the blank deck in a fresh Playground. Change the style on a middle slide, save and reopen the deck. Check that the selected design persists and the slide content stays intact. Verify the block editor shows no invalid blocks, create an unsynced multi-slide pattern, reuse it and confirm the source stays unchanged. Test keyboard and touch navigation, print page counts, and reopening a saved site.
 
 Inspired by [WordPress/blueprints issue #46](https://github.com/WordPress/blueprints/issues/46) and the [Playground for Site Builders presentation](https://github.com/adamziel/playground-sites) by Anne McCarthy and Adam Zieliński. This Blueprint uses original sample decks, Twenty Twenty-Four and native WordPress blocks. Licensed under GPL-2.0-or-later.

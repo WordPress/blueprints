@@ -25,32 +25,37 @@ function icon( $name ) {
 function starter_picker( $decks ) {
 	?>
 	<div class="pg-picker">
-		<fieldset class="pg-choices">
-			<legend class="screen-reader-text"><?php esc_html_e( 'Choose a template', 'slide-deck' ); ?></legend>
-			<?php foreach ( $decks as $key => $deck ) : ?>
-				<label class="pg-choice">
-					<input type="radio" name="starter" value="<?php echo esc_attr( $key ); ?>" <?php checked( $key, array_key_first( $decks ) ); ?>>
-					<span class="pg-swatch pg-<?php echo esc_attr( $key ); ?>" aria-hidden="true"></span>
-					<span>
-						<strong><?php echo esc_html( $deck['name'] ); ?></strong>
-						<small><?php printf( esc_html__( '%d slides', 'slide-deck' ), count( $deck['slides'] ) ); ?></small>
-					</span>
-					<?php icon( 'check' ); ?>
-				</label>
-			<?php endforeach; ?>
-		</fieldset>
-		<div class="pg-preview">
-			<div class="pg-stage" role="group" aria-label="<?php esc_attr_e( 'Template preview', 'slide-deck' ); ?>">
+		<div class="pg-settings">
+			<label for="pg-starter"><?php esc_html_e( 'Example deck', 'slide-deck' ); ?></label>
+			<select id="pg-starter" name="starter">
 				<?php foreach ( $decks as $key => $deck ) : ?>
-					<div data-starter="<?php echo esc_attr( $key ); ?>" <?php echo array_key_first( $decks ) !== $key ? 'hidden' : ''; ?>>
-						<?php foreach ( $deck['slides'] as $index => $markup ) : ?>
-							<div <?php echo $index ? 'hidden' : ''; ?>><?php echo do_blocks( $markup ); // Only the built-in starter blocks. ?></div>
-						<?php endforeach; ?>
-					</div>
+					<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $deck['name'] ); ?></option>
 				<?php endforeach; ?>
-			</div>
+			</select>
+			<fieldset class="pg-choices">
+				<legend><?php esc_html_e( 'Deck style', 'slide-deck' ); ?></legend>
+				<?php foreach ( designs() as $key => $name ) : ?>
+					<label class="pg-choice">
+						<input type="radio" name="design" value="<?php echo esc_attr( $key ); ?>" <?php checked( $key, 'community' ); ?>>
+						<span class="pg-swatch pg-<?php echo esc_attr( $key ); ?>" aria-hidden="true"></span>
+						<strong><?php echo esc_html( $name ); ?></strong>
+						<?php icon( 'check' ); ?>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
+		</div>
+		<div class="pg-preview">
+			<?php foreach ( $decks as $key => $deck ) : ?>
+				<template id="pg-example-<?php echo esc_attr( $key ); ?>">
+					<?php foreach ( $deck['slides'] as $fields ) : ?>
+						<?php echo starter_slide( $fields, true ); // Only the built-in starter blocks. ?>
+					<?php endforeach; ?>
+				</template>
+			<?php endforeach; ?>
+			<div class="pg-stage" role="group" aria-label="<?php esc_attr_e( 'Template preview', 'slide-deck' ); ?>"></div>
+			<div class="pg-strip" role="group" aria-label="<?php esc_attr_e( 'Jump to slide', 'slide-deck' ); ?>"></div>
 			<div class="pg-actions">
-				<div class="pg-pager" hidden>
+				<div class="pg-pager">
 					<button type="button" aria-label="<?php esc_attr_e( 'Previous slide', 'slide-deck' ); ?>"><?php icon( 'previous' ); ?></button>
 					<output aria-live="polite" aria-atomic="true"></output>
 					<button type="button" aria-label="<?php esc_attr_e( 'Next slide', 'slide-deck' ); ?>"><?php icon( 'next' ); ?></button>
@@ -116,8 +121,8 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 			<?php wp_nonce_field( 'pg_create_deck' ); ?>
 			<div class="pg-intro">
 				<div>
-					<h1><?php esc_html_e( 'Choose a template', 'slide-deck' ); ?></h1>
-					<p><?php esc_html_e( 'Preview slides with the arrows. Select “Use template” to edit a copy in WordPress.', 'slide-deck' ); ?></p>
+					<h1><?php esc_html_e( 'Design your deck', 'slide-deck' ); ?></h1>
+					<p><?php esc_html_e( 'Choose an example and try different styles on the same slides.', 'slide-deck' ); ?></p>
 				</div>
 				<button name="template" value="blank" class="pg-border"><?php icon( 'plus' ); ?><?php esc_html_e( 'New blank deck', 'slide-deck' ); ?></button>
 			</div>
@@ -125,6 +130,7 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 			<?php $custom = my_templates(); ?>
 			<?php if ( $custom ) : ?>
 				<h2><?php esc_html_e( 'My templates', 'slide-deck' ); ?></h2>
+				<p><?php esc_html_e( 'Create a copy with the deck style selected above.', 'slide-deck' ); ?></p>
 				<div class="pg-custom">
 					<?php foreach ( $custom as $key => $item ) : ?>
 						<button class="pg-border" name="template" value="<?php echo esc_attr( $key ); ?>">
@@ -141,11 +147,11 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 			<ol role="list">
 				<li>
 					<h3><?php esc_html_e( 'Edit your slides', 'slide-deck' ); ?></h3>
-					<p><?php esc_html_e( 'Click text to edit it. Select the speaker photo, choose “Replace” and update its alternative text.', 'slide-deck' ); ?></p>
+					<p><?php esc_html_e( 'Choose “Use template” to edit a copy. Replace the speaker photo, update its alternative text and edit the contact links.', 'slide-deck' ); ?></p>
 				</li>
 				<li>
 					<h3><?php esc_html_e( 'Arrange your deck', 'slide-deck' ); ?></h3>
-					<p><?php esc_html_e( 'In List View, each top-level Group is a slide. Drag or duplicate groups, or insert a layout from Patterns → Slides alongside them.', 'slide-deck' ); ?></p>
+					<p><?php esc_html_e( 'In List View, each top-level Group is a slide. Drag or duplicate groups. Open Patterns → Slides to add one layout or the entire Five-slide talk.', 'slide-deck' ); ?></p>
 				</li>
 				<li>
 					<h3><?php esc_html_e( 'Present or print', 'slide-deck' ); ?></h3>
@@ -158,8 +164,8 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 				</li>
 			</ol>
 			<details>
-				<summary><?php esc_html_e( 'How do I add a slide transition?', 'slide-deck' ); ?></summary>
-				<p><?php esc_html_e( 'In Preview, try Fade, Slide or Zoom beside “Present”. To keep an effect, open the editor’s presentation settings, expand Slide Deck Studio, choose a slide transition and save the deck. The preview picker is hidden for single slides, reduced motion and browsers without View Transitions support.', 'slide-deck' ); ?></p>
+				<summary><?php esc_html_e( 'How do I change the style or transition?', 'slide-deck' ); ?></summary>
+				<p><?php esc_html_e( 'Open the editor’s presentation settings and expand Slide Deck Studio. Choose a deck style and transition, then save. In Preview, try Fade, Slide or Zoom beside “Present”. The preview picker is hidden for single slides, reduced motion and browsers without View Transitions support.', 'slide-deck' ); ?></p>
 			</details>
 			<details>
 				<summary><?php esc_html_e( 'How do I reuse my own slides as a template?', 'slide-deck' ); ?></summary>
@@ -180,7 +186,7 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 			<?php if ( ! $presentations ) : ?>
 				<div class="pg-empty">
 					<span aria-hidden="true"><?php icon( 'deck' ); ?></span>
-					<p><?php esc_html_e( 'Choose a template or start a blank deck. Your drafts will appear here.', 'slide-deck' ); ?></p>
+					<p><?php esc_html_e( 'Design your deck or start a blank deck. Your drafts will appear here.', 'slide-deck' ); ?></p>
 				</div>
 			<?php endif; ?>
 			<?php foreach ( array_slice( $presentations, 0, 10 ) as $deck ) : ?>
@@ -207,7 +213,10 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 	</main>
 	<nav class="pg-controls" hidden aria-label="<?php esc_attr_e( 'Slide controls', 'slide-deck' ); ?>">
 		<button id="pg-prev" aria-label="<?php esc_attr_e( 'Previous slide', 'slide-deck' ); ?>"><?php icon( 'previous' ); ?></button>
-		<output aria-live="polite" aria-atomic="true"></output>
+		<div class="pg-jump">
+			<output aria-live="polite" aria-atomic="true"></output>
+			<select id="pg-jump" aria-label="<?php esc_attr_e( 'Jump to slide', 'slide-deck' ); ?>"></select>
+		</div>
 		<button id="pg-next" aria-label="<?php esc_attr_e( 'Next slide', 'slide-deck' ); ?>"><?php icon( 'next' ); ?></button>
 		<button id="pg-full" aria-label="<?php esc_attr_e( 'Toggle fullscreen', 'slide-deck' ); ?>"><?php icon( 'full' ); ?></button>
 		<button id="pg-exit"><?php icon( 'exit' ); ?><?php esc_html_e( 'Exit', 'slide-deck' ); ?></button>

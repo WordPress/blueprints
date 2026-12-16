@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Slide Deck Studio",
-		"description": "Build and present slides with WordPress blocks. Start with one of five decks, save your own templates, and print to PDF.",
+		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
 		"author": "fellyph",
 		"categories": ["Education", "Content", "Block Editor"]
 	},

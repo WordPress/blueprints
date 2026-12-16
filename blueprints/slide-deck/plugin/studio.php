@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Slide Deck Studio
  * Description: Block-based presentations and reusable slide layouts for Playground.
- * Version: 1.5.0
+ * Version: 1.6.0
  * License: GPL-2.0-or-later
  * Text Domain: slide-deck
  */
@@ -53,7 +53,7 @@ add_action( 'init', function () {
 		'menu_icon'    => 'dashicons-slides',
 		'template'     => array(
 			array( 'core/group', array(
-				'className' => 'pg-slide pg-title pg-plain',
+				'className' => 'pg-slide pg-title',
 				'metadata'  => array( 'name' => __( 'Title', 'slide-deck' ) ),
 			), array( array( 'core/heading', array( 'placeholder' => __( 'Your title', 'slide-deck' ) ) ) ) ),
 		),
@@ -61,27 +61,40 @@ add_action( 'init', function () {
 		'supports'     => array( 'title', 'editor', 'author', 'revisions', 'custom-fields' ),
 	) );
 
-	register_post_meta( 'pg_deck', 'pg_transition', array(
-		'type'              => 'string',
-		'single'            => true,
-		'default'           => 'none',
-		'revisions_enabled' => true,
-		'show_in_rest'      => array( 'schema' => array( 'enum' => array_keys( transitions() ) ) ),
-		'sanitize_callback' => static function ( $value ) {
-			return is_string( $value ) && isset( transitions()[ $value ] ) ? $value : 'none';
-		},
-	) );
-
-	register_block_pattern_category( 'pg-slides', array( 'label' => __( 'Slides', 'slide-deck' ) ) );
-	foreach ( layouts() as $slug => $layout ) {
-		register_block_pattern( 'slide-deck/' . $slug, array(
-			'title'         => $layout[0],
-			'content'       => slide( $slug ),
-			'categories'    => array( 'pg-slides' ),
-			'postTypes'     => array( 'pg_deck' ),
-			'viewportWidth' => 800,
+	foreach ( array( 'pg_design' => designs(), 'pg_transition' => transitions() ) as $key => $options ) {
+		$default = 'pg_design' === $key ? '' : 'none';
+		$values  = array_keys( $options + array( $default => '' ) );
+		register_post_meta( 'pg_deck', $key, array(
+			'type'              => 'string',
+			'single'            => true,
+			'default'           => $default,
+			'revisions_enabled' => true,
+			'show_in_rest'      => array( 'schema' => array( 'enum' => $values ) ),
+			'sanitize_callback' => static function ( $value ) use ( $values, $default ) {
+				return in_array( $value, $values, true ) ? $value : $default;
+			},
 		) );
 	}
+
+	register_block_pattern_category( 'pg-slides', array( 'label' => __( 'Slides', 'slide-deck' ) ) );
+	$settings = array(
+		'categories'    => array( 'pg-slides' ),
+		'postTypes'     => array( 'pg_deck' ),
+		'viewportWidth' => 800,
+	);
+	$patterns = array();
+	foreach ( layouts() as $slug => $layout ) {
+		$patterns[ $slug ] = slide( $slug );
+		register_block_pattern( 'slide-deck/' . $slug, $settings + array(
+			'title'   => $layout[0],
+			'content' => $patterns[ $slug ],
+		) );
+	}
+	$outline = array( 'title', 'portrait', 'content', 'question', 'closing' );
+	register_block_pattern( 'slide-deck/talk', $settings + array(
+		'title'   => __( 'Five-slide talk', 'slide-deck' ),
+		'content' => implode( "\n\n", array_map( static fn( $slug ) => $patterns[ $slug ], $outline ) ),
+	) );
 } );
 
 add_action( 'admin_menu', function () {
@@ -138,28 +151,35 @@ add_action( 'admin_post_pg_create_deck', function () {
 		wp_die( esc_html__( 'You cannot create presentations.', 'slide-deck' ), '', 403 );
 	}
 	check_admin_referer( 'pg_create_deck' );
-	$key = sanitize_key( wp_unslash( $_POST['template'] ?? '' ) );
+	$key    = sanitize_key( wp_unslash( $_POST['template'] ?? '' ) );
+	$design = sanitize_key( wp_unslash( $_POST['design'] ?? '' ) );
+	if ( ! isset( designs()[ $design ] ) ) {
+		wp_die( esc_html__( 'Choose a deck style and try again.', 'slide-deck' ), '', 400 );
+	}
 	if ( 'starter' === $key ) {
-		$key = sanitize_key( wp_unslash( $_POST['starter'] ?? '' ) );
+		$starter = sanitize_key( wp_unslash( $_POST['starter'] ?? '' ) );
+		$deck    = starters()[ $starter ] ?? null;
+		if ( $deck ) {
+			$name    = $deck['name'];
+			$content = implode( "\n\n", array_map( __NAMESPACE__ . '\starter_slide', $deck['slides'] ) );
+		}
+	} elseif ( 'blank' === $key ) {
+		$name    = __( 'Untitled presentation', 'slide-deck' );
+		$content = slide( 'title', array( '', __( 'Your title', 'slide-deck' ), __( 'Your name', 'slide-deck' ) ) );
+	} elseif ( preg_match( '/^pattern-([1-9][0-9]*)$/', $key, $matches ) ) {
+		$deck    = my_templates( (int) $matches[1] )[ $key ] ?? null;
+		$name    = $deck['name'] ?? '';
+		$content = $deck['content'] ?? null;
 	}
-	$decks = array();
-	if ( preg_match( '/^pattern-([1-9][0-9]*)$/', $key, $matches ) ) {
-		$decks = my_templates( (int) $matches[1] );
-	} elseif ( 'blank' !== $key ) {
-		$decks = starters();
-	}
-	$decks['blank'] = array(
-		'name'   => __( 'Untitled presentation', 'slide-deck' ),
-		'slides' => array( slide( 'title', array( '', __( 'Your title', 'slide-deck' ), __( 'Your name', 'slide-deck' ) ) ) ),
-	);
-	if ( ! isset( $decks[ $key ] ) ) {
+	if ( ! isset( $content ) ) {
 		wp_die( esc_html__( 'Template unavailable. Return to the gallery and try again.', 'slide-deck' ), '', 400 );
 	}
 	$id = wp_insert_post( wp_slash( array(
 		'post_type'    => 'pg_deck',
 		'post_status'  => 'draft',
-		'post_title'   => $decks[ $key ]['name'],
-		'post_content' => $decks[ $key ]['content'] ?? implode( "\n\n", $decks[ $key ]['slides'] ),
+		'post_title'   => $name,
+		'post_content' => $content,
+		'meta_input'   => array( 'pg_design' => $design ),
 	) ), true );
 	if ( is_wp_error( $id ) ) {
 		wp_die( esc_html( $id->get_error_message() ) );
@@ -191,10 +211,24 @@ add_filter( 'template_include', function ( $template ) {
 			wp_die( esc_html__( 'Sign in as an editor to use the studio.', 'slide-deck' ), '', 403 );
 		}
 	}
-	wp_enqueue_style( 'pg-studio', plugins_url( 'studio.css', __FILE__ ), array(), '1.5' );
-	wp_enqueue_script( 'pg-studio', plugins_url( 'studio.js', __FILE__ ), array(), '1.4', true );
+	wp_enqueue_style( 'pg-studio', plugins_url( 'studio.css', __FILE__ ), array(), '1.6' );
+	wp_enqueue_script( 'pg-studio', plugins_url( 'studio.js', __FILE__ ), array(), '1.6', true );
 	return __DIR__ . '/view.php';
 } );
+
+// Apply the design at render time. A copied Group keeps only its layout.
+add_filter( 'render_block_core/group', function ( $html, $block ) {
+	if ( ! is_singular( 'pg_deck' ) || ! str_contains( $block['attrs']['className'] ?? '', 'pg-slide' ) ) {
+		return $html;
+	}
+	$design = get_post_meta( get_queried_object_id(), 'pg_design', true );
+	$tags   = new \WP_HTML_Tag_Processor( $html );
+	if ( $design && $tags->next_tag( array( 'class_name' => 'pg-slide' ) ) ) {
+		$tags->set_attribute( 'data-design', $design );
+		return $tags->get_updated_html();
+	}
+	return $html;
+}, 10, 2 );
 
 function deck_editor() {
 	return is_admin() && get_current_screen() && 'pg_deck' === get_current_screen()->post_type;
@@ -202,7 +236,7 @@ function deck_editor() {
 
 add_action( 'enqueue_block_assets', function () {
 	if ( deck_editor() || ( ! is_admin() && ( is_gallery() || is_singular( 'pg_deck' ) ) ) ) {
-		wp_enqueue_style( 'pg-slides', plugins_url( 'slides.css', __FILE__ ), array(), '1.3' );
+		wp_enqueue_style( 'pg-slides', plugins_url( 'slides.css', __FILE__ ), array(), '1.6' );
 	}
 } );
 
@@ -210,10 +244,11 @@ add_action( 'enqueue_block_editor_assets', function () {
 	if ( ! deck_editor() ) {
 		return;
 	}
-	wp_enqueue_script( 'pg-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-plugins', 'wp-element', 'wp-editor', 'wp-components', 'wp-data', 'wp-i18n' ), '1.4', true );
+	wp_enqueue_script( 'pg-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-hooks', 'wp-plugins', 'wp-element', 'wp-editor', 'wp-components', 'wp-data', 'wp-i18n' ), '1.6', true );
 	wp_set_script_translations( 'pg-editor', 'slide-deck' );
 	wp_localize_script( 'pg-editor', 'pgStudio', array(
 		'gallery'     => home_url( '/' ),
+		'designs'     => array( '' => __( 'Original slide styles', 'slide-deck' ) ) + designs(),
 		'transitions' => transitions(),
 	) );
 } );

@@ -207,17 +207,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/create-block-theme/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/user-meta/blueprint.json": {
-    "title": "Creating a new user for the blog",
-    "description": "This is a simple example to update user meta data",
-    "author": "fellyph",
-    "categories": [
-      "meta"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/user-meta/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/user-meta/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/custom-post/blueprint.json": {
     "title": "Custom Post Type: Books",
     "description": "Blueprint that added a custom post type to playground",

@@ -1,17 +1,209 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Use wp-cli command to add posts",
-		"description": "Blueprint example to add posts via a wp-cli command.",
+		"title": "Practice bulk editing with WP-CLI sample posts",
+		"description": "WP-CLI creates 12 community garden posts across three statuses. Filter the review queue by category and publish two workshop announcements together.",
 		"author": "bph",
 		"categories": ["Content", "wpcli"]
 	},
-	"landingPage": "/wp-admin/edit.php",
+	"landingPage": "/wp-admin/edit.php?post_status=pending",
 	"login": true,
+	"siteOptions": {
+		"blogname": "The Garden Bulletin"
+	},
 	"steps": [
 		{
 			"step": "wp-cli",
-			"command": "wp post generate --count=12 --post_type=post --post_date=1999-01-04"
+			"command": "wp term create category Workshops"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp term create category 'Growing Guides'"
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-01 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=seeds,planning",
+				"--post_title=How to read a seed packet",
+				"--post_content=<!-- wp:paragraph --><p>Start with the sowing depth and the space each plant needs. A row of tiny lettuce seeds can fill a whole bed once the leaves spread out.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Write the variety and sowing date on a label before you open the packet. Keep the empty packet with your garden notes.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-08 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=seeds,community",
+				"--post_title=Workshop: Build a seed library",
+				"--post_content=<!-- wp:paragraph --><p>Bring a few seeds to share at the potting shed on Saturday. We will fold paper envelopes and sort the first donations for the library.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Please label each batch with the plant name, the harvest year and the garden it came from.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-15 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=herbs,containers",
+				"--post_title=A windowsill pot for mint",
+				"--post_content=<!-- wp:paragraph --><p>Give mint a pot of its own. Its runners can take over a shared planter before the other herbs have a chance to settle in.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Choose a pot with drainage holes and place it on a saucer. Pinch off the tips just above a pair of leaves to encourage new shoots.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-22 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=soil,community",
+				"--post_title=Workshop: Meet the compost crew",
+				"--post_content=<!-- wp:paragraph --><p>Join the compost crew by the wheelbarrows at ten on Sunday. We will open all three bins to compare fresh scraps with finished compost.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Bring a handful of dry leaves for the new pile. We have spare gloves in the shed.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-03 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=water,containers",
+				"--post_title=Which pots dry out first?",
+				"--post_content=<!-- wp:paragraph --><p>The clay pots on the south wall needed water twice this week. The glazed pots beside them still felt damp below the surface.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Next week we will swap their positions and record how long each pot holds moisture.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-10 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=herbs,community",
+				"--post_title=Workshop: Swap herb cuttings",
+				"--post_content=<!-- wp:paragraph --><p>Bring a cutting from a favorite herb and take home a new variety. The swap will take place at the long table under the pear tree.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Wrap the cut end in damp paper and write the name of the herb on a small label.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-17 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=soil,water",
+				"--post_title=A mulch trial in the bean beds",
+				"--post_content=<!-- wp:paragraph --><p>We covered one bean bed with straw and left the bed beside it bare. Both rows get the same amount of water each morning.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Check the soil under the straw before the next watering. Record what you notice on the clipboard by the gate.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-24 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=containers,community",
+				"--post_title=Workshop: Plant a balcony box",
+				"--post_content=<!-- wp:paragraph --><p>Bring the measurements of your balcony ledge to the next garden session. We will sketch planting plans for sunny and shady spots.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The nursery has donated a tray of young strawberries for everyone to share.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-02 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=herbs,water",
+				"--post_title=When to water basil",
+				"--post_content=<!-- wp:paragraph --><p>Check the soil with a finger before reaching for the watering can. If the top inch feels dry, water slowly at the base of the plant.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Let the extra water drain away. Empty the saucer before returning the pot to the windowsill.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-09 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=seeds,community",
+				"--post_title=Workshop: Save tomato seeds",
+				"--post_content=<!-- wp:paragraph --><p>Meet at the potting bench on Saturday at ten with one ripe tomato. We will separate the seeds from the pulp and start a jar for each variety.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Bring a small jar and a pencil. We will provide labels and a drying rack to take home.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-16 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=seeds,planning",
+				"--post_title=Make room for a second sowing",
+				"--post_content=<!-- wp:paragraph --><p>Mark the gaps left by the first radish harvest with short sticks. A few small spaces can hold another round of salad leaves.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Sow one gap each week and date each label. The staggered rows will give you a longer harvest.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-23 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=soil,containers",
+				"--post_title=Workshop: Mix your own potting soil",
+				"--post_content=<!-- wp:paragraph --><p>Join us at the shed on Sunday at eleven to compare three potting mixes. We will pour the same amount of water through each one and time how quickly it drains.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Bring an empty flowerpot to take home a sample. The garden will supply compost, coir and grit.</p><!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/bulk-edit-practice.php",
+			"data": "<?php\nadd_action( 'admin_notices', function () {\n\tglobal $wp_query;\n\n\tif ( 'edit-post' !== get_current_screen()->id || 'pending' !== ( $_GET['post_status'] ?? '' ) ) {\n\t\treturn;\n\t}\n\n\tforeach ( $wp_query->posts as $post ) {\n\t\tif ( has_category( 'workshops', $post ) ) {\n\t\t\twp_admin_notice(\n\t\t\t\t'<strong>Publish the workshops together.</strong> Select the workshop posts. Choose <strong>Bulk edit</strong> under Bulk actions and click <strong>Apply</strong>. Set Status to <strong>Published</strong> and click <strong>Update</strong>.',\n\t\t\t\t[ 'type' => 'info', 'dismissible' => true ]\n\t\t\t);\n\t\t\tbreak;\n\t\t}\n\t}\n} );\n"
 		}
 	]
 }

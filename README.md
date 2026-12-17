@@ -1,17 +1,17 @@
 # WordPress Blueprints Community Gallery
 
-> [!IMPORTANT]  
-> Explore WordPress sites, apps, and setup examples in the Blueprints Gallery, or try individual plugins in the Community Plugin Library.
+> [!IMPORTANT]
+> Search the Blueprints Gallery by keyword or category to find a WordPress setup to try in Playground. For individual plugin demos, visit the Community Plugin Library. You can also [browse the gallery in Markdown](./GALLERY.md).
 >
-> [<kbd> <br> Browse the Blueprints Gallery <br> </kbd>](https://wordpress.github.io/blueprints/) [<kbd> <br> Browse the Community Plugin Library <br> </kbd>](https://wordpress.github.io/blueprints/plugins.html)
+> [<kbd> <br> Browse the Blueprints Gallery <br> </kbd>](https://wordpress.github.io/blueprints/gallery.html) [<kbd> <br> Browse the Community Plugin Library <br> </kbd>](https://wordpress.github.io/blueprints/plugins.html)
 
 [![Blueprints Gallery](./gallery-screenshot.jpg)](https://wordpress.github.io/blueprints/gallery.html)
 
 ## What are Blueprints?
 
-Blueprints are WordPress setup scripts that you can preview live in [WordPress Playground](https://w.org/playground). Blueprints contain all the installation instructions needed to setup WordPress, including plugins, themes, site options, starter content to import, and more.
+A Blueprint is a JSON file that tells [WordPress Playground](https://wordpress.org/playground/) how to set up a WordPress site. It can install plugins and themes, configure site settings, and import starter content.
 
-The basic example below will load a Playground instance with the Hello Dolly plugin preinstalled and that opens in wp-admin plugins screen after it automattically logs in.
+This Blueprint installs the Hello Dolly and Gutenberg plugins, logs you in automatically, and opens the **Plugins** screen in the WordPress dashboard.
 
 ```json
 {
@@ -23,32 +23,18 @@ The basic example below will load a Playground instance with the Hello Dolly plu
 
 <a href="https://playground.wordpress.net/#%7B%22plugins%22:%5B%22hello-dolly%22,%22gutenberg%22%5D,%20%22login%22:%20true,%20%22landingPage%22:%20%22/wp-admin/plugins.php%22%20%7D"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a>
 
-Check out [Blueprints 101](./docs/index.md) to get started creating blueprints.
+Follow [Blueprints 101](https://developer.wordpress.org/playground/blueprints/tutorial/) to learn how to build and run your first Blueprint.
 
 ## Why use Blueprints?
 
-Blueprints can help you
-
--   **Explore different setups:** try out different themes and plugins without the risk of breaking your site. It's a safe environment to see what works best for your needs.
--   **Save time**: instead of manually setting up your site, choosing themes, and installing plugins one by one, Blueprints do all of the work for you.
--   **Learn WordPress:** Blueprints are a fantastic way to play with a variety of WordPress configurations.
-
-## Ready to jump in?
-
-This community space allows you to
-
--   [Browse the Interactive Gallery](https://wordpress.github.io/blueprints/gallery.html) with search and filtering, or view the [Markdown Gallery](./GALLERY.md) to explore diverse WordPress sites and different configurations.
--   [Browse the Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) to try plugin demos from community contributors and plugin authors.
--   [Submit your own Blueprint](./CONTRIBUTING.md) and share your WordPress setup with the community.
+-   **Try new themes and plugins** in Playground without changing your live site.
+-   **Save time** by reusing a Blueprint to set up a new site with your favorite themes and plugins.
+-   **Learn WordPress** by running a community Blueprint, editing its settings, and comparing the results.
 
 ## How to contribute your Blueprint
 
-We encourage you to contribute your Blueprints to this repository! We accepet new submissions as Pull Requests. Read the [Contributing Guidelines](./CONTRIBUTING.md) for more details.
+To share your setup with the community, submit a pull request with your `blueprint.json` file and any assets it uses. The [contribution guidelines](./CONTRIBUTING.md) explain where to put your files and what metadata to include.
 
 ## Need help?
 
-If you have questions or comments, [open a new issue](https://github.com/wordpress/blueprints/issues) in this repository.
-
-## Let's build the Blueprint Community together!
-
-This is a minimal version 1 (v1) to get the community space up and running. We plan to build upon this foundation, expand, and improve it—with your feedback. So, explore, create, and share your Blueprints!
+[Open an issue](https://github.com/wordpress/blueprints/issues) to ask a question, report a problem, or suggest an improvement to the gallery.

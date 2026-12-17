@@ -1,23 +1,52 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Import Theme Starter Content",
+		"title": "Ipsum Theme Starter Content",
 		"author": "bph",
-		"description": "Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)",
+		"description": "Showcases WordPress 7.2's default Ipsum block theme pre-populated with starter essays, bundled photography, pages, and native Ipsum block patterns.",
 		"categories": ["WordPress Setup", "Themes", "Starter Content"]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
 	},
 	"landingPage": "/",
 	"steps": [
 		{
+			"step": "resetData"
+		},
+		{
+			"step": "login"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Field Notes",
+				"blogdescription": "Essays, pictures, and quiet observations",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
 			"step": "installTheme",
 			"themeData": {
 				"resource": "wordpress.org/themes",
-				"slug": "twentytwentyone"
+				"slug": "ipsum"
 			},
 			"options": {
-				"activate": true,
-				"importStarterContent": true
+				"activate": true
 			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/seed-ipsum-starter.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./seed.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php try { require '/wordpress/seed-ipsum-starter.php'; } finally { unlink( '/wordpress/seed-ipsum-starter.php' ); }"
 		}
 	]
 }

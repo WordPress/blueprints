@@ -1,93 +1,131 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
-	"version": 2,
+	"version": 3,
 	"settings": {
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1520px"
+		},
 		"color": {
 			"palette": [
-				{ "slug": "st-primary", "color": "#1E1E1E", "name": "Primary" },
 				{
-					"slug": "st-secondary",
-					"color": "#FF6E40",
-					"name": "Secondary"
-				},
-				{
-					"slug": "background",
+					"slug": "base",
 					"color": "#121212",
-					"name": "Background"
+					"name": "Ink"
 				},
-				{ "slug": "text", "color": "#E0E0E0", "name": "Text" },
 				{
-					"slug": "heading-text",
-					"color": "#FFFFFF",
-					"name": "Heading Text"
+					"slug": "base-2",
+					"color": "#212121",
+					"name": "Charcoal"
 				},
-				{ "slug": "link", "color": "#FF6E40", "name": "Link" }
-			],
-			"background": "#121212",
-			"text": "#E0E0E0",
-			"link": "#FF6E40"
+				{
+					"slug": "contrast",
+					"color": "#FAF7F1",
+					"name": "Paper"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#C4C1BD",
+					"name": "Silver"
+				},
+				{
+					"slug": "contrast-3",
+					"color": "#494845",
+					"name": "Graphite"
+				},
+				{
+					"slug": "accent",
+					"color": "#FF6E40",
+					"name": "Coral"
+				}
+			]
 		},
-		"fontFamilies": [
-			{
-				"fontFamily": "'Montserrat', sans-serif",
-				"slug": "montserrat",
-				"name": "Montserrat"
-			},
-			{
-				"fontFamily": "'Open Sans', sans-serif",
-				"slug": "open-sans",
-				"name": "Open Sans"
-			}
-		],
-		"custom": { "components": { "buttons": { "borderRadius": "4px" } } }
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "Anton, Impact, sans-serif",
+					"slug": "display",
+					"name": "Anton",
+					"fontFace": [
+						{
+							"fontFamily": "Anton",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": ["file:./assets/anton.woff2"]
+						}
+					]
+				},
+				{
+					"fontFamily": "Inter, Arial, sans-serif",
+					"name": "Inter",
+					"slug": "body",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "300 900",
+							"src": [
+								"file:./assets/fonts/inter/Inter-VariableFont_slnt,wght.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
 	},
 	"styles": {
 		"color": {
-			"background": "#121212",
-			"text": "#E0E0E0",
-			"link": "#FF6E40"
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
 		},
-		"typography": { "fontFamily": "Open Sans, sans-serif" },
+		"spacing": {
+			"padding": {
+				"left": "clamp(1rem, 4.5vw, 5rem)",
+				"right": "clamp(1rem, 4.5vw, 5rem)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body"
+		},
 		"elements": {
-			"h1": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|contrast"
+				},
 				"typography": {
-					"fontFamily": "Montserrat, sans-serif",
+					"fontFamily": "var:preset|font-family|body",
 					"fontWeight": "700",
-					"color": "#FFFFFF"
+					"letterSpacing": "-0.04em",
+					"lineHeight": "1.1"
 				}
 			},
-			"h2": {
-				"typography": {
-					"fontFamily": "Montserrat, sans-serif",
-					"fontWeight": "700",
-					"color": "#FFFFFF"
-				}
-			},
-			"h3": {
-				"typography": {
-					"fontFamily": "Montserrat, sans-serif",
-					"fontWeight": "700",
-					"color": "#FFFFFF"
+			"link": {
+				"color": {
+					"text": "inherit"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|accent"
+					}
 				}
 			},
 			"button": {
-				"color": { "background": "#FF6E40", "text": "#FFFFFF" },
-				"border": { "radius": "4px" }
-			}
-		},
-		"blocks": {
-			"core/paragraph": {
+				"color": {
+					"background": "var:preset|color|accent",
+					"text": "var:preset|color|base"
+				},
+				"border": {
+					"radius": "2px"
+				},
 				"typography": {
-					"fontFamily": "Open Sans, sans-serif",
-					"fontSize": "16px"
+					"fontWeight": "650"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|base"
+					}
 				}
-			},
-			"core/heading": {
-				"typography": { "fontFamily": "Montserrat, sans-serif" }
-			},
-			"core/button": {
-				"color": { "background": "#FF6E40", "text": "#FFFFFF" },
-				"border": { "radius": "4px" }
 			}
 		}
 	}

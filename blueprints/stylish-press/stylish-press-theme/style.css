@@ -1,9 +1,265 @@
-/**
- * Theme Name: Stylish Press Child Theme
- * Theme URI: http://example.com/stylish-press-child
- * Description: Child theme for Twenty Twenty-Four.
- * Author: Your Name
- * Author URI: http://example.com
- * Template: twentytwentyfour
- * Version: 1.0.0
+/*
+Theme Name: Stylish Press
+Description: An illustrated WooCommerce store for Twenty Twenty-Four.
+Author: adamziel
+Template: twentytwentyfour
+Version: 2.0.0
+License: GNU General Public License v2 or later
 */
+
+/* Store navigation */
+.sp-header, .sp-footer, .sp-tools {
+	font-size: 0.96rem;
+	font-weight: 550;
+	letter-spacing: -0.02em;
+}
+
+.sp-header {
+	min-height: 76px;
+	gap: 2rem;
+	border-bottom: 1px solid var(--wp--preset--color--contrast-3);
+}
+
+.sp-header .sp-monogram {
+	font: 400 2.25rem/1 var(--wp--preset--font-family--display);
+	letter-spacing: -0.04em;
+	transform: skew(-12deg);
+}
+
+.sp-header nav { flex: 1; }
+.sp-header .wp-block-navigation__container { width: 100%; }
+.sp-header .wp-block-navigation-item:last-child { margin-left: auto; }
+
+.sp-header .wp-block-navigation, .sp-categories.wp-block-navigation {
+	font: inherit;
+	gap: clamp(1.2rem, 2.2vw, 2.5rem);
+}
+
+.sp-header a, .sp-tools a, .sp-details h2 a { text-decoration: none; }
+.sp-header a:hover, .sp-tools a:hover, .sp-details h2 a:hover,
+.sp-header .current-menu-item, .sp-categories .current-menu-item,
+.woocommerce-shop .sp-categories li:first-child {
+	color: var(--wp--preset--color--accent);
+}
+
+.sp-header .wc-block-mini-cart__button { padding: 0.3rem; min-width: 44px; min-height: 44px; }
+.sp-header .wc-block-mini-cart__icon { width: 34px; height: 34px; }
+.sp-footer {
+	border-top: 1px solid var(--wp--preset--color--contrast-3);
+	padding-block: 2rem;
+	margin-block-start: 4rem;
+}
+
+/* Size the lettering against the catalog width, including inside Playground. */
+.wp-site-blocks .sp-shop { margin-block-start: 0; }
+.sp-poster {
+	container-type: inline-size;
+	border-bottom: 1px solid var(--wp--preset--color--contrast-3);
+}
+
+.sp-poster .wp-block-site-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font: 400 15.25cqw/1 var(--wp--preset--font-family--display);
+	letter-spacing: 0.002em;
+	text-transform: uppercase;
+	padding-block: max(1.2rem, 2cqw);
+	white-space: nowrap;
+}
+
+.sp-poster .wp-block-site-title::after {
+	content: "";
+	width: 14cqw;
+	aspect-ratio: 1;
+	background: url(assets/sun.svg) center / contain no-repeat;
+	flex: none;
+}
+
+.sp-shop .sp-tools {
+	margin-block: 0;
+	padding-block: 1rem;
+	gap: 0.5rem;
+}
+
+.sp-categories { color: var(--wp--preset--color--contrast-2); }
+.sp-categories a { padding-block: 0.5rem; }
+.sp-categories .current-menu-item a,
+.woocommerce-shop .sp-categories li:first-child a {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.45em;
+}
+
+.sp-tools .wc-block-product-results-count { display: none; }
+.sp-tools .woocommerce-ordering { margin: 0; position: relative; }
+.sp-tools select.orderby {
+	appearance: none;
+	background: transparent;
+	color: inherit;
+	border: 0;
+	padding: 0.5rem 1.5rem 0.5rem 0;
+	font: 550 0.95rem/1.3 var(--wp--preset--font-family--body);
+	field-sizing: content;
+	cursor: pointer;
+	color-scheme: dark;
+}
+.sp-tools .woocommerce-ordering::after {
+	content: "";
+	position: absolute;
+	top: 32%;
+	right: 3px;
+	width: 8px;
+	height: 8px;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	pointer-events: none;
+}
+
+/* Product cards */
+.sp-shop .wp-block-woocommerce-product-collection { margin-block-start: 0; }
+.wp-block-woocommerce-product-collection ul.wc-block-product-template.columns-4 {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 2.5rem clamp(0.75rem, 1.25vw, 1.5rem);
+}
+
+.wc-block-product-template .wc-block-components-product-image {
+	margin: 0;
+	overflow: hidden;
+}
+
+.woocommerce.single-product span.onsale,
+.wc-block-product-template .wc-block-components-product-sale-badge {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	border: 0;
+	border-radius: 0;
+	font: 750 0.75rem/1.2 var(--wp--preset--font-family--body);
+	letter-spacing: 0.03em;
+	padding: 0.35rem 0.65rem;
+	margin: clamp(0.2rem, 0.6vw, 0.65rem);
+}
+
+.woocommerce.single-product span.onsale {
+	inset: 0.25rem auto auto 0.25rem;
+	min-height: 0;
+	text-transform: uppercase;
+}
+
+.wc-block-product .sp-details {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 0.25rem;
+	margin-block-start: 0.85rem;
+}
+.sp-details > * { margin: 0; }
+.sp-details h2.wp-block-post-title {
+	font-size: clamp(1.05rem, 1.45vw, 1.4rem);
+	line-height: 1.2;
+}
+.sp-details .wc-block-components-product-price {
+	font-size: 0.94rem;
+	font-weight: 500;
+	text-align: left;
+	color: var(--wp--preset--color--contrast-2);
+}
+.sp-details ins {
+	color: var(--wp--preset--color--accent);
+	text-decoration: none;
+}
+.sp-details .wp-block-woocommerce-product-button {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	position: relative;
+	overflow: visible;
+}
+.sp-details .wp-block-button .wp-block-button__link {
+	display: grid;
+	place-items: center;
+	background: transparent;
+	color: inherit;
+	border: 1px solid #676662;
+	border-radius: 50%;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	font-size: 0;
+}
+.sp-details .wp-block-button__link::before { content: "↗"; font: 1.4rem/1 Arial, sans-serif; }
+.sp-details .product_type_simple::before { content: "+"; font-size: 1.65rem; }
+.sp-details .wp-block-button .wp-block-button__link:hover {
+	background: var(--wp--preset--color--accent);
+	border-color: transparent;
+	color: var(--wp--preset--color--base);
+}
+
+.sp-details .wp-block-woocommerce-product-button:has(> span:not([hidden])) button {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+}
+.sp-details .wp-block-woocommerce-product-button > span:not([hidden]) {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	font-size: 0.8rem;
+	white-space: nowrap;
+}
+.sp-details .wp-block-woocommerce-product-button a.added_to_cart { padding: 0; margin: 0; }
+
+/* The WooCommerce form controls mix light fields with transparent selects. */
+.single-product .variations select {
+	color-scheme: dark;
+	color: inherit;
+	background-color: var(--wp--preset--color--base-2);
+}
+.wc-block-components-form .wc-block-components-text-input input ~ label,
+.wc-block-components-form .wc-blocks-components-select .wc-blocks-components-select__label {
+	color: #494845;
+}
+
+.page main h1.wp-block-post-title {
+	font: 400 clamp(3rem, 7vw, 7rem)/1.05 var(--wp--preset--font-family--display);
+	letter-spacing: normal;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wc-block-product-template .wc-block-components-product-image img { transition: transform 240ms ease-out; }
+	.wc-block-product-template .wc-block-components-product-image a:hover img { transform: scale(1.05); }
+}
+@media (max-width: 980px) {
+	.wp-block-woocommerce-product-collection ul.wc-block-product-template.columns-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 1.75rem;
+	}
+	.sp-header { gap: 1rem; }
+}
+@media (max-width: 700px) {
+	.sp-header { min-height: 60px; }
+	.sp-header nav { order: 1; flex: none; }
+	.sp-header .sp-monogram { margin-right: auto; }
+	.sp-header .wp-block-navigation-item:last-child { margin-left: 0; }
+	.sp-header .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
+	.sp-header .wp-block-navigation__responsive-container-open { display: flex; padding: 0.5rem; }
+	.sp-header .is-menu-open .wp-block-navigation__container {
+		font: 400 2.5rem/1.2 var(--wp--preset--font-family--display);
+		text-transform: uppercase;
+	}
+	.sp-tools .sp-categories { width: 100%; font-size: clamp(0.75rem, 3.65vw, 0.9rem); gap: 0.5rem; }
+	.sp-categories .wp-block-navigation__container { width: 100%; justify-content: space-between; }
+	.sp-tools .wc-block-product-results-count {
+		display: block;
+		font-size: 0.8rem;
+		font-weight: 400;
+		color: var(--wp--preset--color--contrast-2);
+	}
+	.sp-tools .woocommerce-result-count { margin: 0; }
+	.sp-tools select.orderby { font-size: 0.82rem; }
+	.sp-shop .sp-tools { padding-block: 0.5rem; gap: 0; }
+	.sp-details h2.wp-block-post-title { font-size: 0.95rem; }
+	.sp-details .wc-block-components-product-price { font-size: 0.82rem; }
+	.sp-details .wp-block-button .wp-block-button__link { width: 38px; height: 38px; }
+}

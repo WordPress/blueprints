@@ -9,7 +9,7 @@
 <channel>
     <title>Stylish Press</title>
     <link>http://www.stylishpress.wordpress.org</link>
-    <description>Fashion-forward apparel for everyone!</description>
+    <description>Hand-drawn clothing and accessories in Wrocław.</description>
     <pubDate>Tue, 05 Jun 2024 12:00:00 +0000</pubDate>
     <language>en-US</language>
     <wp:wxr_version>1.2</wp:wxr_version>
@@ -25,63 +25,41 @@
         <wp:author_last_name><![CDATA[Doe]]></wp:author_last_name>
     </wp:author>
 
-    <!-- Page 1: Home - Welcome to Stylish Press -->
+    <!-- Page 1: Lookbook -->
     <item>
-        <title>Homepage</title>
+        <title>Lookbook</title>
         <link>http://www.stylishpress.wordpress.org/home</link>
         <pubDate>Tue, 05 Jun 2024 12:00:00 +0000</pubDate>
         <dc:creator><![CDATA[admin]]></dc:creator>
         <category domain="category" nicename="pages"><![CDATA[Pages]]></category>
         <guid isPermaLink="false">http://www.stylishpress.wordpress.org/?p=1</guid>
         <description></description>
-        <content:encoded><![CDATA[
-            <!-- wp:cover {"url":"https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg","dimRatio":50,"overlayColor":"black"} -->
-            <div class="wp-block-cover" style="background-image:url(https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg);background-size:cover;height:600px;">
-                <span aria-hidden="true" class="wp-block-cover__background has-black-background-color has-background-dim"></span>
-                <div class="wp-block-cover__inner-container">
-                    <!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontSize":"48px"}}} -->
-                    <h1 class="has-text-align-center" style="font-size:48px;color:#fff">Welcome to Stylish Press</h1>
-                    <!-- /wp:heading -->
-                    <!-- wp:paragraph {"align":"center"} -->
-                    <p class="has-text-align-center" style="color:#fff">Discover the latest in fashion and style.</p>
-                    <!-- /wp:paragraph -->
-                </div>
-            </div>
-            <!-- /wp:cover -->
+        <content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Pair the Wink Hoodie with a coral beanie. On warmer days, swap the hoodie for a mint raglan and add the lilac headphones.</p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:columns -->
-            <div class="wp-block-columns">
-                <!-- wp:column -->
-                <div class="wp-block-column">
-                    <!-- wp:image {"id":1,"sizeSlug":"large"} -->
-                    <figure class="wp-block-image size-large"><img src="https://pd.w.org/2024/06/463665c9cc5d4a598.44930142-768x576.jpeg" alt="Trendy Outfit"/></figure>
-                    <!-- /wp:image -->
-                </div>
-                <!-- /wp:column -->
-                <!-- wp:column -->
-                <div class="wp-block-column">
-                    <!-- wp:paragraph -->
-                    <p>At Stylish Press, we're dedicated to bringing you the latest trends in fashion. Our collection is carefully curated to ensure you look your best, whether you're hitting the streets or the runway. Explore our site to find out more about our latest collections, fashion tips, and exclusive offers.</p>
-                    <!-- /wp:paragraph -->
-                    <!-- wp:paragraph -->
-                    <p>Browse through our diverse range of apparel, featuring everything from chic tops to stylish bottoms, and accessories that complete your look. Our pieces are designed to make you feel confident and fashionable, day or night.</p>
-                    <!-- /wp:paragraph -->
-                </div>
-                <!-- /wp:column -->
-            </div>
-            <!-- /wp:columns -->
+<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"isProductCollectionBlock":true,"perPage":4,"postType":"product","order":"asc","orderBy":"menu_order","inherit":false},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"align":"wide"} -->
+<div class="wp-block-woocommerce-product-collection alignwide">
+<!-- wp:woocommerce/product-template -->
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail"} -->
+<!-- wp:woocommerce/product-sale-badge {"align":"left"} /-->
+<!-- /wp:woocommerce/product-image -->
+<!-- wp:group {"className":"sp-details","layout":{"type":"default"}} -->
+<div class="wp-block-group sp-details">
+<!-- wp:post-title {"level":2,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:woocommerce/product-price /-->
+<!-- wp:woocommerce/product-button /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:woocommerce/product-template -->
+</div>
+<!-- /wp:woocommerce/product-collection -->
 
-            <!-- wp:spacer {"height":40} -->
-            <div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
-            <!-- /wp:spacer -->
-
-            <!-- wp:heading {"style":{"typography":{"fontSize":"36px"}}} -->
-            <h2 style="font-size:36px;color:#ff6e40">Our Mission</h2>
-            <!-- /wp:heading -->
-            <!-- wp:paragraph -->
-            <p>Stylish Press was founded with a firm belief that fashion should be accessible, inclusive, and always evolving. We aim to empower our customers to express themselves through bold and contemporary designs that speak volumes about their unique style.</p>
-            <!-- /wp:paragraph -->
-        ]]></content:encoded>
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="http://www.stylishpress.wordpress.org/shop/">Shop all</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
         <excerpt:encoded><![CDATA[]]></excerpt:encoded>
         <wp:post_id>1</wp:post_id>
         <wp:post_date>2024-06-05 12:00:00</wp:post_date>
@@ -99,77 +77,40 @@
         </wp:postmeta>
     </item>
 
-    <!-- Page 2: The Stylish Story -->
+    <!-- Page 2: Our story -->
     <item>
-        <title>The Stylish Story</title>
+        <title>Our story</title>
         <link>http://www.stylishpress.wordpress.org/the-stylish-story</link>
         <pubDate>Tue, 05 Jun 2024 12:00:00 +0000</pubDate>
         <dc:creator><![CDATA[admin]]></dc:creator>
         <category domain="category" nicename="pages"><![CDATA[Pages]]></category>
         <guid isPermaLink="false">http://www.stylishpress.wordpress.org/?p=2</guid>
         <description></description>
-        <content:encoded><![CDATA[
-            <!-- wp:cover {"url":"https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg","dimRatio":50,"overlayColor":"black"} -->
-            <div class="wp-block-cover" style="background-image:url(https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg);background-size:cover;height:400px;">
-                <span aria-hidden="true" class="wp-block-cover__background has-black-background-color has-background-dim"></span>
-                <div class="wp-block-cover__inner-container">
-                    <!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontSize":"48px"}}} -->
-                    <h1 class="has-text-align-center" style="font-size:48px;color:#fff">The Stylish Story</h1>
-                    <!-- /wp:heading -->
-                </div>
-            </div>
-            <!-- /wp:cover -->
+        <content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Stylish Press started in Wrocław in 2020 with a sketch of a face. One eye closed, tongue out. We put it on a blue hoodie.</p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:heading {"style":{"typography":{"fontSize":"36px"}}} -->
-            <h2 style="font-size:36px;color:#ff6e40">Our Beginnings</h2>
-            <!-- /wp:heading -->
-            <!-- wp:paragraph -->
-            <p>Stylish Press was founded in 2020 by a group of fashion enthusiasts who wanted to bring a fresh perspective to the fashion industry. We began as a small online store, focusing on minimalist designs with a bold twist. Our unique approach quickly gained a loyal following, and we have been expanding our collection ever since.</p>
-            <!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where the wink went next</h2>
+<!-- /wp:heading -->
 
-            <!-- wp:gallery {"ids":[1,2,3,4,5],"columns":3} -->
-            <figure class="wp-block-gallery columns-3 is-cropped">
-                <ul class="blocks-gallery-grid">
-                    <li class="blocks-gallery-item">
-                        <figure>
-                            <img src="https://pd.w.org/2024/06/463665c9cc5d4a598.44930142-768x576.jpeg" alt="Founders"/>
-                        </figure>
-                    </li>
-                    <li class="blocks-gallery-item">
-                        <figure>
-                            <img src="https://pd.w.org/2024/06/463665c9cc5d4a598.44930142-768x576.jpeg" alt="Fashion Show"/>
-                        </figure>
-                    </li>
-                    <li class="blocks-gallery-item">
-                        <figure>
-                            <img src="https://pd.w.org/2024/06/463665c9cc5d4a598.44930142-768x576.jpeg" alt="Design Process"/>
-                        </figure>
-                    </li>
-                </ul>
-            </figure>
-            <!-- /wp:gallery -->
+<!-- wp:paragraph -->
+<p>We tried the same face on a mint tee. Then we shrank it to fit the cuff of a beanie. You can wear the whole set, but we usually stick to one wink at a time.</p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:spacer {"height":40} -->
-            <div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
-            <!-- /wp:spacer -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">On the rack</h2>
+<!-- /wp:heading -->
 
-            <!-- wp:heading {"style":{"typography":{"fontSize":"36px"}}} -->
-            <h2 style="font-size:36px;color:#ff6e40">Our Commitment</h2>
-            <!-- /wp:heading -->
-            <!-- wp:paragraph -->
-            <p>We believe in sustainable fashion practices and ethical sourcing. Every piece in our collection is made with care, ensuring minimal impact on the environment. Our commitment to quality craftsmanship means that each item is built to last, keeping you stylish and sustainable.</p>
-            <!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>We draw each piece by hand. Look closely at the seams on the raglan or the laces on a hoodie and you’ll see where the pen went round twice.</p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:quote -->
-            <blockquote class="wp-block-quote">
-                <p>"Fashion is not just about looking good, it's about feeling good and doing good." - Founders of Stylish Press</p>
-            </blockquote>
-            <!-- /wp:quote -->
-
-            <!-- wp:paragraph -->
-            <p>Join us on our journey to revolutionize the fashion industry, one stylish piece at a time. Together, we can make fashion more inclusive, innovative, and inspiring.</p>
-            <!-- /wp:paragraph -->
-        ]]></content:encoded>
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="http://www.stylishpress.wordpress.org/shop/">Shop all</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
         <excerpt:encoded><![CDATA[]]></excerpt:encoded>
         <wp:post_id>2</wp:post_id>
         <wp:post_date>2024-06-05 12:00:00</wp:post_date>
@@ -187,77 +128,34 @@
         </wp:postmeta>
     </item>
 
-    <!-- Page 4: Connect with Us -->
+    <!-- Page 3: Contact -->
     <item>
-        <title>Connect</title>
+        <title>Contact</title>
         <link>http://www.stylishpress.wordpress.org/contact-us</link>
         <pubDate>Tue, 05 Jun 2024 12:00:00 +0000</pubDate>
         <dc:creator><![CDATA[admin]]></dc:creator>
         <category domain="category" nicename="pages"><![CDATA[Pages]]></category>
         <guid isPermaLink="false">http://www.stylishpress.wordpress.org/?p=5</guid>
         <description></description>
-        <content:encoded><![CDATA[
-            <!-- wp:cover {"url":"https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg","dimRatio":50,"overlayColor":"black"} -->
-            <div class="wp-block-cover" style="background-image:url(https://pd.w.org/2024/06/398665facdd5a0ea5.69441088-1536x1370.jpeg);background-size:cover;height:400px;">
-                <span aria-hidden="true" class="wp-block-cover__background has-black-background-color has-background-dim"></span>
-                <div class="wp-block-cover__inner-container">
-                    <!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontSize":"48px"}}} -->
-                    <h1 class="has-text-align-center" style="font-size:48px;color:#fff">Connect with Us</h1>
-                    <!-- /wp:heading -->
-                </div>
-            </div>
-            <!-- /wp:cover -->
+        <content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Have a question about a size or a color? Send us the name of the piece and tell us what you’d like to know.</p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:paragraph -->
-            <p>We love hearing from our customers! Whether you have questions about our products, need styling advice, or just want to share your own fashion journey, we're here for you. Reach out to us through our various contact points listed below, and let’s stay connected.</p>
-            <!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Email the shop</h2>
+<!-- /wp:heading -->
 
-            <!-- wp:columns -->
-            <div class="wp-block-columns">
-                <!-- wp:column -->
-                <div class="wp-block-column">
-                    <!-- wp:contact-form-7/contact-form-selector {"id":1} /-->
-                </div>
-                <!-- /wp:column -->
-                <!-- wp:column -->
-                <div class="wp-block-column">
-                    <!-- wp:heading {"style":{"typography":{"fontSize":"24px"}}} -->
-                    <h3 style="font-size:24px;color:#ff6e40">Find Us Here</h3>
-                    <!-- /wp:heading -->
-                    <!-- wp:paragraph -->
-                    <p><strong>Email:</strong> <a href="mailto:support@stylishpress.wordpress.org">support@stylishpress.wordpress.org</a></p>
-                    <!-- /wp:paragraph -->
-                    <!-- wp:paragraph -->
-                    <p><strong>Phone:</strong> +1 (234) 567-890</p>
-                    <!-- /wp:paragraph -->
-                    <!-- wp:paragraph -->
-                    <p><strong>Address:</strong> 123 Fashion Street, Trend City, ST 56789</p>
-                    <!-- /wp:paragraph -->
-                    <!-- wp:heading {"style":{"typography":{"fontSize":"24px"}}} -->
-                    <h3 style="font-size:24px;color:#ff6e40">Follow Us</h3>
-                    <!-- /wp:heading -->
-                    <!-- wp:social-links {"className":"is-style-default"} -->
-                    <ul class="wp-block-social-links is-style-default">
-                        <li class="wp-social-link wp-social-link-facebook"><a href="https://stylishpress.wordpress.org" target="_blank" aria-label="Facebook"></a></li>
-                        <li class="wp-social-link wp-social-link-instagram"><a href="https://stylishpress.wordpress.org" target="_blank" aria-label="Instagram"></a></li>
-                        <li class="wp-social-link wp-social-link-twitter"><a href="https://stylishpress.wordpress.org" target="_blank" aria-label="Twitter"></a></li>
-                    </ul>
-                    <!-- /wp:social-links -->
-                </div>
-                <!-- /wp:column -->
-            </div>
-            <!-- /wp:columns -->
+<!-- wp:paragraph -->
+<p><a href="mailto:support@stylishpress.wordpress.org">support@stylishpress.wordpress.org</a></p>
+<!-- /wp:paragraph -->
 
-            <!-- wp:quote -->
-            <blockquote class="wp-block-quote">
-                <p>"Fashion is instant language." - Miuccia Prada</p>
-            </blockquote>
-            <!-- /wp:quote -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Order questions</h2>
+<!-- /wp:heading -->
 
-            <!-- wp:paragraph -->
-            <p>Connect with Stylish Press today and become a part of our vibrant community where fashion meets passion.</p>
-            <!-- /wp:paragraph -->
-        ]]></content:encoded>
+<!-- wp:paragraph -->
+<p>Include your order number in the subject line so we can find it. You can check your order history in <a href="http://www.stylishpress.wordpress.org/my-account/">your account</a>.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
         <excerpt:encoded><![CDATA[]]></excerpt:encoded>
         <wp:post_id>5</wp:post_id>
         <wp:post_date>2024-06-05 12:00:00</wp:post_date>

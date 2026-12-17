@@ -38,14 +38,14 @@
 </wp:author>
 <generator>https://wordpress.org/?v=5.0.3</generator>
 <item>
-  <title>V-Neck T-Shirt</title>
+  <title>V-Neck Tee</title>
   <link>https://stylish-press.wordpress.org/product/v-neck-t-shirt/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/v-neck-t-shirt/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a variable product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[A narrow band follows the V at the collar. Wear this plain tee under an open shirt.]]></content:encoded>
+  <excerpt:encoded><![CDATA[Choose coral red, mint green or sky blue.]]></excerpt:encoded>
   <wp:post_id>6</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -54,7 +54,7 @@
   <wp:post_name>v-neck-t-shirt</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>12</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -66,7 +66,7 @@
   <category domain="pa_color" nicename="red"><![CDATA[Red]]></category>
   <category domain="pa_size" nicename="small"><![CDATA[Small]]></category>
   <category domain="product_type" nicename="variable"><![CDATA[variable]]></category>
-  <category domain="product_cat" nicename="tshirts"><![CDATA[Tshirts]]></category>
+  <category domain="product_cat" nicename="tshirts"><![CDATA[Tees]]></category>
   <wp:postmeta>
     <wp:meta_key>_sku</wp:meta_key>
     <wp:meta_value><![CDATA[woo-vneck-tee]]></wp:meta_value>
@@ -213,14 +213,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie</title>
+  <title>Pullover Hoodie</title>
   <link>https://stylish-press.wordpress.org/product/hoodie/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/hoodie/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a variable product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Every color comes with a plain front. Pick blue if you want to add the Wink logo.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A drawstring pullover in coral red, mint green or sky blue.]]></excerpt:encoded>
   <wp:post_id>7</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -229,7 +229,7 @@
   <wp:post_name>hoodie</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>7</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -384,14 +384,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie with Logo</title>
+  <title>Wink Hoodie</title>
   <link>https://stylish-press.wordpress.org/product/hoodie-with-logo/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/hoodie-with-logo/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Two drawstrings hang just above the grin. The cuffs and hem match the pale blue hood.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A yellow wink on a sky blue pullover.]]></excerpt:encoded>
   <wp:post_id>8</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -400,7 +400,7 @@
   <wp:post_name>hoodie-with-logo</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>1</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -549,14 +549,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>T-Shirt</title>
+  <title>Chalk Tee</title>
   <link>https://stylish-press.wordpress.org/product/t-shirt/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/t-shirt/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Short sleeves and a straight hem keep the shape simple. Try it over the Mint Raglan Tee for a flash of green at the wrists.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A plain, pale gray tee with a round neck.]]></excerpt:encoded>
   <wp:post_id>9</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -565,13 +565,13 @@
   <wp:post_name>t-shirt</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>15</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
   <category domain="pa_color" nicename="gray"><![CDATA[Gray]]></category>
   <category domain="product_type" nicename="simple"><![CDATA[simple]]></category>
-  <category domain="product_cat" nicename="tshirts"><![CDATA[Tshirts]]></category>
+  <category domain="product_cat" nicename="tshirts"><![CDATA[Tees]]></category>
   <wp:postmeta>
     <wp:meta_key>_sku</wp:meta_key>
     <wp:meta_value><![CDATA[woo-tshirt]]></wp:meta_value>
@@ -714,14 +714,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Beanie</title>
+  <title>Coral Beanie</title>
   <link>https://stylish-press.wordpress.org/product/beanie/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/beanie/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[A small square patch marks the front. Pull the cuff down over your ears or roll it up for a shorter fit.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A bright coral beanie with a deep fold at the brim.]]></excerpt:encoded>
   <wp:post_id>10</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -730,7 +730,7 @@
   <wp:post_name>beanie</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>2</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -879,14 +879,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Belt</title>
+  <title>Sand Belt</title>
   <link>https://stylish-press.wordpress.org/product/belt/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:52 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/belt/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The strap narrows to a rounded tip. Slip it through the matching loop beside the buckle.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A tan belt with a rectangular buckle.]]></excerpt:encoded>
   <wp:post_id>11</wp:post_id>
   <wp:post_date>2019-01-16 13:01:52</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:52</wp:post_date_gmt>
@@ -895,7 +895,7 @@
   <wp:post_name>belt</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>10</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -1043,14 +1043,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Cap</title>
+  <title>Butter Cap</title>
   <link>https://stylish-press.wordpress.org/product/cap/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/cap/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Rows of stitching trace the curve of the brim. A matching button tops the crown.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A pale yellow baseball cap with a curved bill.]]></excerpt:encoded>
   <wp:post_id>12</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1059,7 +1059,7 @@
   <wp:post_name>cap</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>5</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -1209,14 +1209,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Sunglasses</title>
+  <title>Ink Sunglasses</title>
   <link>https://stylish-press.wordpress.org/product/sunglasses/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/sunglasses/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The square frames have rounded corners and wide arms. Try them under the curved brim of the Butter Cap.]]></content:encoded>
+  <excerpt:encoded><![CDATA[Dark lenses in chunky charcoal frames.]]></excerpt:encoded>
   <wp:post_id>13</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1225,7 +1225,7 @@
   <wp:post_name>sunglasses</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>8</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -1374,14 +1374,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie with Pocket</title>
+  <title>Pocket Hoodie</title>
   <link>https://stylish-press.wordpress.org/product/hoodie-with-pocket/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/hoodie-with-pocket/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The pocket stretches across the front with an opening on each side. Tuck both hands in when the wind picks up.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A gray pullover with a big kangaroo pocket.]]></excerpt:encoded>
   <wp:post_id>14</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1390,7 +1390,7 @@
   <wp:post_name>hoodie-with-pocket</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>20</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -1542,14 +1542,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie with Zipper</title>
+  <title>Mint Zip Hoodie</title>
   <link>https://stylish-press.wordpress.org/product/hoodie-with-zipper/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/hoodie-with-zipper/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The zipper runs all the way up to the hood. Leave it open over a tee or zip it to the neck and pull the drawstrings tight.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A green zip-up with a pocket on each side.]]></excerpt:encoded>
   <wp:post_id>15</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1558,7 +1558,7 @@
   <wp:post_name>hoodie-with-zipper</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>13</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -1707,14 +1707,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Long Sleeve Tee</title>
+  <title>Mint Raglan Tee</title>
   <link>https://stylish-press.wordpress.org/product/long-sleeve-tee/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/long-sleeve-tee/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The seams run diagonally from the collar to the underarms. Layer it under a short-sleeved tee to show off the green.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A mint green crew neck with long raglan sleeves.]]></excerpt:encoded>
   <wp:post_id>16</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1723,13 +1723,13 @@
   <wp:post_name>long-sleeve-tee</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>4</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
   <category domain="pa_color" nicename="green"><![CDATA[Green]]></category>
   <category domain="product_type" nicename="simple"><![CDATA[simple]]></category>
-  <category domain="product_cat" nicename="tshirts"><![CDATA[Tshirts]]></category>
+  <category domain="product_cat" nicename="tshirts"><![CDATA[Tees]]></category>
   <wp:postmeta>
     <wp:meta_key>_sku</wp:meta_key>
     <wp:meta_value><![CDATA[woo-long-sleeve-tee]]></wp:meta_value>
@@ -1872,14 +1872,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Polo</title>
+  <title>Sky Polo</title>
   <link>https://stylish-press.wordpress.org/product/polo/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:53 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/polo/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[A darker blue edge picks out the sleeves and collar. Leave the top button open for a little more room at the neck.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A light blue polo with a two-button collar.]]></excerpt:encoded>
   <wp:post_id>17</wp:post_id>
   <wp:post_date>2019-01-16 13:01:53</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:53</wp:post_date_gmt>
@@ -1888,13 +1888,13 @@
   <wp:post_name>polo</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>14</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
   <category domain="pa_color" nicename="blue"><![CDATA[Blue]]></category>
   <category domain="product_type" nicename="simple"><![CDATA[simple]]></category>
-  <category domain="product_cat" nicename="tshirts"><![CDATA[Tshirts]]></category>
+  <category domain="product_cat" nicename="tshirts"><![CDATA[Tees]]></category>
   <wp:postmeta>
     <wp:meta_key>_sku</wp:meta_key>
     <wp:meta_value><![CDATA[woo-polo]]></wp:meta_value>
@@ -2037,14 +2037,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Album</title>
+  <title>Woo Album Art</title>
   <link>https://stylish-press.wordpress.org/product/album/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/album/</guid>
   <description/>
-  <content:encoded><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple, virtual product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The album and single share a purple speech bubble and hand-drawn lettering. You get two JPEG files.]]></content:encoded>
+  <excerpt:encoded><![CDATA[Get both Woo covers as digital artwork.]]></excerpt:encoded>
   <wp:post_id>18</wp:post_id>
   <wp:post_date>2019-01-16 13:01:54</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:54</wp:post_date_gmt>
@@ -2053,7 +2053,7 @@
   <wp:post_name>album</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>17</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -2181,7 +2181,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_downloadable_files</wp:meta_key>
-    <wp:meta_value><![CDATA[a:2:{s:36:"356506a5-cc15-41b9-801b-9104dda1702c";a:3:{s:2:"id";s:36:"356506a5-cc15-41b9-801b-9104dda1702c";s:4:"name";s:8:"Single 1";s:4:"file";s:85:"https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/single.jpg";}s:36:"18e70c59-59f3-43a3-8525-ce1ea0c12943";a:3:{s:2:"id";s:36:"18e70c59-59f3-43a3-8525-ce1ea0c12943";s:4:"name";s:8:"Single 2";s:4:"file";s:84:"https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/album.jpg";}}]]></wp:meta_value>
+    <wp:meta_value><![CDATA[a:2:{s:36:"356506a5-cc15-41b9-801b-9104dda1702c";a:3:{s:2:"id";s:36:"356506a5-cc15-41b9-801b-9104dda1702c";s:4:"name";s:10:"Single art";s:4:"file";s:117:"https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/single-1.jpg";}s:36:"18e70c59-59f3-43a3-8525-ce1ea0c12943";a:3:{s:2:"id";s:36:"18e70c59-59f3-43a3-8525-ce1ea0c12943";s:4:"name";s:9:"Album art";s:4:"file";s:116:"https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/album-1.jpg";}}]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_product_attributes</wp:meta_key>
@@ -2201,14 +2201,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Single</title>
+  <title>Woo Single Art</title>
   <link>https://stylish-press.wordpress.org/product/single/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/single/</guid>
   <description/>
-  <content:encoded><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple, virtual product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The purple Woo logo sits above a handwritten title. Download the square artwork as a JPEG.]]></content:encoded>
+  <excerpt:encoded><![CDATA[The Woo single cover as a digital print.]]></excerpt:encoded>
   <wp:post_id>19</wp:post_id>
   <wp:post_date>2019-01-16 13:01:54</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:54</wp:post_date_gmt>
@@ -2217,7 +2217,7 @@
   <wp:post_name>single</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>19</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -2345,7 +2345,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_downloadable_files</wp:meta_key>
-    <wp:meta_value><![CDATA[a:1:{s:36:"a0fdda89-5f0e-440d-93f5-188e12c910d1";a:3:{s:2:"id";s:36:"a0fdda89-5f0e-440d-93f5-188e12c910d1";s:4:"name";s:6:"Single";s:4:"file";s:85:"https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/single.jpg";}}]]></wp:meta_value>
+    <wp:meta_value><![CDATA[a:1:{s:36:"a0fdda89-5f0e-440d-93f5-188e12c910d1";a:3:{s:2:"id";s:36:"a0fdda89-5f0e-440d-93f5-188e12c910d1";s:4:"name";s:10:"Single art";s:4:"file";s:117:"https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/single-1.jpg";}}]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_product_attributes</wp:meta_key>
@@ -2365,7 +2365,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>V-Neck T-Shirt - Red</title>
+  <title>V-Neck Tee - Red</title>
   <link>https://stylish-press.wordpress.org/product/v-neck-t-shirt/?attribute_pa_color=red</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -2523,7 +2523,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The red tee has a warm coral tone.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -2539,7 +2539,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>V-Neck T-Shirt - Green</title>
+  <title>V-Neck Tee - Green</title>
   <link>https://stylish-press.wordpress.org/product/v-neck-t-shirt/?attribute_pa_color=green</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -2697,7 +2697,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The green tee comes in pale mint.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -2713,7 +2713,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>V-Neck T-Shirt - Blue</title>
+  <title>V-Neck Tee - Blue</title>
   <link>https://stylish-press.wordpress.org/product/v-neck-t-shirt/?attribute_pa_color=blue</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -2879,7 +2879,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The blue tee has a darker blue edge around the V.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -2895,7 +2895,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie - Red, No</title>
+  <title>Pullover Hoodie - Red, No</title>
   <link>https://stylish-press.wordpress.org/product/hoodie/?attribute_pa_color=red&amp;attribute_logo=no</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -3053,7 +3053,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The coral red hoodie has a plain front.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -3069,7 +3069,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie - Green, No</title>
+  <title>Pullover Hoodie - Green, No</title>
   <link>https://stylish-press.wordpress.org/product/hoodie/?attribute_pa_color=green&amp;attribute_logo=No</link>
   <pubDate>Wed, 16 Jan 2019 13:01:54 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -3227,7 +3227,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The mint green hoodie has a plain front.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -3243,7 +3243,7 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie - Blue, No</title>
+  <title>Pullover Hoodie - Blue, No</title>
   <link>https://stylish-press.wordpress.org/product/hoodie/?attribute_pa_color=blue&amp;attribute_logo=No</link>
   <pubDate>Wed, 16 Jan 2019 13:01:55 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -3401,7 +3401,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[The sky blue hoodie has a plain front.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -3417,14 +3417,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>T-Shirt with Logo</title>
+  <title>Wink Tee</title>
   <link>https://stylish-press.wordpress.org/product/t-shirt-with-logo/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:55 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/t-shirt-with-logo/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[The face sits right below the V. Wear it under an open zip hoodie so the wink peeks through.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A mint V-neck with a yellow grin across the chest.]]></excerpt:encoded>
   <wp:post_id>26</wp:post_id>
   <wp:post_date>2019-01-16 13:01:55</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:55</wp:post_date_gmt>
@@ -3433,13 +3433,13 @@
   <wp:post_name>t-shirt-with-logo</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>9</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <category domain="pa_color" nicename="gray"><![CDATA[Gray]]></category>
+  <category domain="pa_color" nicename="green"><![CDATA[Green]]></category>
   <category domain="product_type" nicename="simple"><![CDATA[simple]]></category>
-  <category domain="product_cat" nicename="tshirts"><![CDATA[Tshirts]]></category>
+  <category domain="product_cat" nicename="tshirts"><![CDATA[Tees]]></category>
   <wp:postmeta>
     <wp:meta_key>_sku</wp:meta_key>
     <wp:meta_value><![CDATA[Woo-tshirt-logo]]></wp:meta_value>
@@ -3582,14 +3582,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Beanie with Logo</title>
+  <title>Wink Beanie</title>
   <link>https://stylish-press.wordpress.org/product/beanie-with-logo/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:55 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/beanie-with-logo/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a simple product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Fold the brim just above your eyebrows to give the little yellow face a good view.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A sky blue beanie with a winking face on the cuff.]]></excerpt:encoded>
   <wp:post_id>27</wp:post_id>
   <wp:post_date>2019-01-16 13:01:55</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:55</wp:post_date_gmt>
@@ -3598,11 +3598,11 @@
   <wp:post_name>beanie-with-logo</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>11</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <category domain="pa_color" nicename="red"><![CDATA[Red]]></category>
+  <category domain="pa_color" nicename="blue"><![CDATA[Blue]]></category>
   <category domain="product_type" nicename="simple"><![CDATA[simple]]></category>
   <category domain="product_cat" nicename="accessories"><![CDATA[Accessories]]></category>
   <wp:postmeta>
@@ -3747,14 +3747,14 @@
   </wp:postmeta>
 </item>
 <item>
-  <title>Logo Collection</title>
+  <title>Wink Set</title>
   <link>https://stylish-press.wordpress.org/product/logo-collection/</link>
   <pubDate>Wed, 16 Jan 2019 13:01:55 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/logo-collection/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is a grouped product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Set a quantity for each piece you want. Leave the others at zero.]]></content:encoded>
+  <excerpt:encoded><![CDATA[Pick a hoodie, a tee or a beanie. You can buy each piece separately.]]></excerpt:encoded>
   <wp:post_id>28</wp:post_id>
   <wp:post_date>2019-01-16 13:01:55</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:55</wp:post_date_gmt>
@@ -3763,7 +3763,7 @@
   <wp:post_name>logo-collection</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>16</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -3895,7 +3895,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_children</wp:meta_key>
-    <wp:meta_value><![CDATA[a:3:{i:0;i:8;i:1;i:9;i:2;i:10;}]]></wp:meta_value>
+    <wp:meta_value><![CDATA[a:3:{i:0;i:8;i:1;i:26;i:2;i:27;}]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -3917,8 +3917,8 @@
   <dc:creator>shopmanager</dc:creator>
   <guid isPermaLink="false">https://stylish-press.wordpress.org/product/wordpress-pennant/</guid>
   <description/>
-  <content:encoded><![CDATA[Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.]]></content:encoded>
-  <excerpt:encoded><![CDATA[This is an external product.]]></excerpt:encoded>
+  <content:encoded><![CDATA[Tie it to a shelf or hang it above your desk. The WordPress store handles the order.]]></content:encoded>
+  <excerpt:encoded><![CDATA[A blue pennant with the WordPress name in white.]]></excerpt:encoded>
   <wp:post_id>29</wp:post_id>
   <wp:post_date>2019-01-16 13:01:55</wp:post_date>
   <wp:post_date_gmt>2019-01-16 13:01:55</wp:post_date_gmt>
@@ -3927,7 +3927,7 @@
   <wp:post_name>wordpress-pennant</wp:post_name>
   <wp:status>publish</wp:status>
   <wp:post_parent>0</wp:post_parent>
-  <wp:menu_order>0</wp:menu_order>
+  <wp:menu_order>18</wp:menu_order>
   <wp:post_type>product</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
@@ -4079,11 +4079,11 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_button_text</wp:meta_key>
-    <wp:meta_value><![CDATA[Buy on the WordPress swag store!]]></wp:meta_value>
+    <wp:meta_value><![CDATA[Shop at WordPress]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
-  <title>Hoodie - Blue, Yes</title>
+  <title>Pullover Hoodie - Blue, Yes</title>
   <link>https://stylish-press.wordpress.org/product/hoodie/?attribute_pa_color=blue&amp;attribute_logo=Yes</link>
   <pubDate>Wed, 16 Jan 2019 13:01:55 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
@@ -4241,7 +4241,7 @@
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_variation_description</wp:meta_key>
-    <wp:meta_value><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.]]></wp:meta_value>
+    <wp:meta_value><![CDATA[A yellow face winks from the front of the sky blue hoodie.]]></wp:meta_value>
   </wp:postmeta>
   <wp:postmeta>
     <wp:meta_key>_thumbnail_id</wp:meta_key>
@@ -4261,7 +4261,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=31</link>
   <pubDate>Wed, 16 Jan 2019 13:01:56 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4277,10 +4277,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vneck-tee-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Coral red V-neck tee]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4288,7 +4292,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=32</link>
   <pubDate>Wed, 16 Jan 2019 13:01:57 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4304,10 +4308,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-green-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Mint green V-neck tee]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4315,7 +4323,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=33</link>
   <pubDate>Wed, 16 Jan 2019 13:01:58 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4331,10 +4339,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/vnech-tee-blue-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Sky blue V-neck tee]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4342,7 +4354,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=34</link>
   <pubDate>Wed, 16 Jan 2019 13:01:58 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4358,10 +4370,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Coral pullover with a drawstring hood]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4369,7 +4385,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=35</link>
   <pubDate>Wed, 16 Jan 2019 13:01:59 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4385,10 +4401,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-blue-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Sky blue pullover with a drawstring hood]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4396,7 +4416,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=36</link>
   <pubDate>Wed, 16 Jan 2019 13:02:00 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4412,10 +4432,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-green-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Mint green pullover with a drawstring hood]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4423,7 +4447,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=37</link>
   <pubDate>Wed, 16 Jan 2019 13:02:01 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4439,10 +4463,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-logo-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Sky blue hoodie with a winking yellow face on the chest]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4450,7 +4478,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=38</link>
   <pubDate>Wed, 16 Jan 2019 13:02:02 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/tshirt-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/tshirt-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4466,10 +4494,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/tshirt-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/tshirt-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/tshirt-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/tshirt-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Light gray crew neck tee]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4477,7 +4509,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=39</link>
   <pubDate>Wed, 16 Jan 2019 13:02:02 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4493,10 +4525,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Coral beanie with a square patch on the cuff]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4504,7 +4540,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=40</link>
   <pubDate>Wed, 16 Jan 2019 13:02:03 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/belt-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/belt-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4520,10 +4556,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/belt-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/belt-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/belt-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/belt-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Tan belt with a rectangular buckle]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4531,7 +4571,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=41</link>
   <pubDate>Wed, 16 Jan 2019 13:02:04 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/cap-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/cap-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4547,10 +4587,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/cap-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/cap-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/cap-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/cap-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Pale yellow baseball cap with a curved brim]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4558,7 +4602,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=42</link>
   <pubDate>Wed, 16 Jan 2019 13:02:05 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4574,10 +4618,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/sunglasses-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Charcoal sunglasses with dark square lenses]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4585,7 +4633,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=43</link>
   <pubDate>Wed, 16 Jan 2019 13:02:06 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4601,10 +4649,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-pocket-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Gray hoodie with a kangaroo pocket]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4612,7 +4664,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=44</link>
   <pubDate>Wed, 16 Jan 2019 13:02:06 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4628,10 +4680,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/hoodie-with-zipper-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Mint green zip hoodie with split front pockets]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4639,7 +4695,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=45</link>
   <pubDate>Wed, 16 Jan 2019 13:02:07 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4655,10 +4711,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/long-sleeve-tee-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Mint green crew neck tee with long raglan sleeves]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4666,7 +4726,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=46</link>
   <pubDate>Wed, 16 Jan 2019 13:02:08 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/polo-2.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/polo-2.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4682,10 +4742,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/polo-2.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/polo-2.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/polo-2.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/polo-2.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Sky blue polo with a two-button collar]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4693,7 +4757,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=47</link>
   <pubDate>Wed, 16 Jan 2019 13:02:09 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/album-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/album-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4709,10 +4773,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/album-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/album-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/album-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/album-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Purple Woo logo above the words "the album"]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4720,7 +4788,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=48</link>
   <pubDate>Wed, 16 Jan 2019 13:02:10 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/single-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/single-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4736,10 +4804,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/single-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/single-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/single-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/single-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Purple Woo logo above the words "the single"]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4747,7 +4819,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=49</link>
   <pubDate>Wed, 16 Jan 2019 13:02:11 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4763,10 +4835,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/t-shirt-with-logo-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Mint V-neck tee with a winking yellow face]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4774,7 +4850,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=50</link>
   <pubDate>Wed, 16 Jan 2019 13:02:12 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4790,10 +4866,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/beanie-with-logo-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Sky blue beanie with a winking yellow face on the cuff]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4801,7 +4881,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=51</link>
   <pubDate>Wed, 16 Jan 2019 13:02:13 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/logo-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/logo-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4817,10 +4897,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/logo-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/logo-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/logo-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/logo-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[A blue hoodie, blue beanie and green tee with matching winks]]></wp:meta_value>
   </wp:postmeta>
 </item>
 <item>
@@ -4828,7 +4912,7 @@
   <link>https://stylish-press.wordpress.org/?attachment_id=52</link>
   <pubDate>Wed, 16 Jan 2019 13:02:13 +0000</pubDate>
   <dc:creator>shopmanager</dc:creator>
-  <guid isPermaLink="false">https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/pennant-1.jpg</guid>
+  <guid isPermaLink="false">https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/pennant-1.jpg</guid>
   <description/>
   <content:encoded><![CDATA[]]></content:encoded>
   <excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -4844,10 +4928,14 @@
   <wp:post_type>attachment</wp:post_type>
   <wp:post_password/>
   <wp:is_sticky>0</wp:is_sticky>
-  <wp:attachment_url>https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/pennant-1.jpg</wp:attachment_url>
+  <wp:attachment_url>https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/pennant-1.jpg</wp:attachment_url>
   <wp:postmeta>
     <wp:meta_key>_wc_attachment_source</wp:meta_key>
-    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/wordpress/blueprints/stylish-press/blueprints/stylish-press/woo-product-images/pennant-1.jpg]]></wp:meta_value>
+    <wp:meta_value><![CDATA[https://raw.githubusercontent.com/WordPress/blueprints/trunk/blueprints/stylish-press/woo-product-images/pennant-1.jpg]]></wp:meta_value>
+  </wp:postmeta>
+  <wp:postmeta>
+    <wp:meta_key>_wp_attachment_image_alt</wp:meta_key>
+    <wp:meta_value><![CDATA[Blue pennant with white WordPress lettering]]></wp:meta_value>
   </wp:postmeta>
 </item>
   </channel>

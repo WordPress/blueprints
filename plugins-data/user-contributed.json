@@ -39,6 +39,11 @@
 		"author": "Adam Zielinski",
 		"screenshot_url": "plugins-user-contributed/cookie-notice.jpg"
 	},
+	"plugins-user-contributed/create-block-theme.json": {
+		"title": "Create Block Theme",
+		"author": "jonathanbossenger",
+		"screenshot_url": "plugins-user-contributed/create-block-theme.jpg"
+	},
 	"plugins-user-contributed/disable-comments.json": {
 		"title": "Disable Comments",
 		"author": "Adam Zielinski",
@@ -88,6 +93,11 @@
 		"title": "Imagify Image Optimization",
 		"author": "Berislav Grgicak",
 		"screenshot_url": "plugins-user-contributed/imagify.jpg"
+	},
+	"plugins-user-contributed/gutenberg.json": {
+		"title": "Latest Gutenberg plugin",
+		"author": "zieladam",
+		"screenshot_url": "plugins-user-contributed/gutenberg.jpg"
 	},
 	"plugins-user-contributed/limit-login-attempts-reloaded.json": {
 		"title": "Limit Login Attempts Reloaded",

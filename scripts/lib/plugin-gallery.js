@@ -1,10 +1,13 @@
+import { normalize, readPage, writeParams } from './gallery.js';
+
+// Cached versions of plugins.html import pageSize from this module.
+export { pageSize } from './gallery.js';
+
 export const sources = {
 	'user-contributed': 'By Community',
 	wporg: 'By Author',
 	all: 'All',
 };
-
-export const pageSize = 24;
 
 function decodeTitle(title) {
 	const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -13,11 +16,6 @@ function decodeTitle(title) {
 		const value = Number(code.slice(1));
 		return value <= 0x10ffff ? String.fromCodePoint(value) : match;
 	});
-}
-
-function normalize(text) {
-	return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-		.replace(/[-_\s]+/g, ' ').trim();
 }
 
 export function buildCatalog(community, official) {
@@ -65,13 +63,12 @@ export function filterCatalog(entries, search) {
 export function readQuery(params) {
 	const filter = params.get('filter');
 	const search = params.get('search') || '';
-	const page = Number(params.get('page'));
 	return {
 		search,
 		// Old shared searches omitted the filter when searching all plugins.
 		filter: Object.hasOwn(sources, filter) ? filter : search ? 'all' : 'user-contributed',
 		sort: params.get('sort') === 'name' ? 'name' : 'popular',
-		page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+		page: readPage(params),
 	};
 }
 
@@ -82,8 +79,5 @@ export function writeQuery(params, { search, filter, sort, page }) {
 		sort: sort === 'popular' ? '' : sort,
 		page: page === 1 ? '' : page,
 	};
-	for (const [key, value] of Object.entries(values)) {
-		if (value) params.set(key, value);
-		else params.delete(key);
-	}
+	writeParams(params, values);
 }

@@ -506,5 +506,46 @@
 				"description": "Pick a reminder interval per contact (a month, a quarter, a year). When the date comes around, you'll see them on the dashboard with a nudge to reach out."
 			}
 		]
+	},
+	"job-search": {
+		"title": "Track job applications",
+		"tagline": "See who to follow up with this week.",
+		"description": "Use a private WordPress site for your job search. Keep a copy of each listing and a record of what you agreed to do next.",
+		"icon": "✓",
+		"gradient": "linear-gradient(225deg, #f6d365 22%, #1e3a8a 22%)",
+		"steps": [
+			{
+				"type": "app",
+				"path": "apps/post-collection.json",
+				"title": "Save the job listing",
+				"description": "Create a collection called Jobs. Paste the listing URL and choose Save. Check the copy for details you'll need later, like the pay range."
+			},
+			{
+				"type": "app",
+				"path": "apps/personal-crm.json",
+				"title": "Set a follow-up reminder",
+				"description": "Add the recruiter or the person who referred you to a Jobs group in Personal CRM. On their profile, choose a schedule under Keeping Contact."
+			},
+			{
+				"type": "app",
+				"path": "apps/memex.json",
+				"title": "Keep interview notes",
+				"description": "Use Memex for company research and interview questions. Keep one note per company so you can review past conversations before the next round."
+			},
+			{
+				"type": "note",
+				"title": "Keep an application log",
+				"description": "Link to the saved listing and add a dated entry, like \"I applied on June 3. Jo promised a reply by June 10.\" Update the note after each interview.",
+				"url": "/memex/new/",
+				"url_label": "Create a Memex note"
+			},
+			{
+				"type": "note",
+				"title": "Review follow-ups each week",
+				"description": "Check your application log in Memex for promised reply dates. Follow up if a reply is late. In Outreach, review Overdue and Due Soon. After you reach out to someone on either list, choose Log Contact.",
+				"url": "/personal-crm/outreach/",
+				"url_label": "Open Outreach"
+			}
+		]
 	}
 }

@@ -44,6 +44,7 @@ jobs:
               run: |
                   set -euo pipefail
                   merge_base="$(git merge-base "origin/${GITHUB_BASE_REF}" HEAD)"
+                  echo "SCREENSHOT_MERGE_BASE=${merge_base}" >> "${GITHUB_ENV}"
                   git diff --name-only "${merge_base}" HEAD > "${RUNNER_TEMP}/changed-files.txt"
                   echo "CHANGED_FILES_PATH=${RUNNER_TEMP}/changed-files.txt" >> "${GITHUB_ENV}"
               env:

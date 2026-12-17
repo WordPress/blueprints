@@ -2,9 +2,9 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Stylish Press",
-		"description": "A Woo store with custom theme, content, and products.",
+		"description": "Browse an illustrated WooCommerce shop with a custom block theme, product variations and a working cart.",
 		"author": "adamziel",
-		"categories": ["Woocommerce", "Site"]
+		"categories": ["Websites & Stores", "WooCommerce", "Site"]
 	},
 	"landingPage": "/shop/",
 	"preferredVersions": {
@@ -12,7 +12,8 @@
 		"wp": "latest"
 	},
 	"features": {
-		"intl": true
+		"intl": true,
+		"networking": true
 	},
 	"login": true,
 	"steps": [
@@ -30,83 +31,11 @@
 			}
 		},
 		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/mu-plugins/rewrite.php",
-			"data": "<?php /* Use pretty permalinks */ add_action( 'after_setup_theme', function() { global $wp_rewrite; $wp_rewrite->set_permalink_structure('/%postname%/'); $wp_rewrite->flush_rules(); } );"
-		},
-		{
-			"step": "importWxr",
-			"file": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/woo-products.wxr"
-			}
-		},
-		{
-			"step": "importWxr",
-			"file": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/site-content.wxr"
-			}
-		},
-		{
-			"step": "mkdir",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme"
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme/style.css",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/stylish-press-theme/style.css"
-			}
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme/theme.json",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/stylish-press-theme/theme.json"
-			}
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme/functions.php",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/stylish-press-theme/functions.php"
-			}
-		},
-		{
-			"step": "mkdir",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme/parts"
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/themes/stylish-press-theme/parts/header.html",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/stylish-press/stylish-press-theme/parts/header.html"
-			}
-		},
-		{
-			"step": "installTheme",
-			"themeData": {
-				"resource": "wordpress.org/themes",
-				"slug": "twentytwentyfour"
-			}
-		},
-		{
-			"step": "activateTheme",
-			"themeFolderName": "stylish-press-theme"
-		},
-		{
 			"step": "setSiteOptions",
 			"options": {
 				"blogname": "Stylish Press",
 				"woocommerce_store_city": "Wroc\u0142aw",
-				"woocommerce_store_address": "Aleje Jerozolimskie 14",
-				"woocommerce_store_postcode": "00-153",
-				"woocommerce_default_country": "Poland",
+				"woocommerce_default_country": "PL",
 				"woocommerce_onboarding_profile": {
 					"skipped": true
 				},
@@ -116,8 +45,178 @@
 				"woocommerce_allow_tracking": "no",
 				"woocommerce_cheque_settings": {
 					"enabled": "yes"
-				}
+				},
+				"woocommerce_coming_soon": "no",
+				"permalink_structure": "/%postname%/"
 			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; foreach ( array( 'Color', 'Size' ) as $attribute ) { if ( ! wc_attribute_taxonomy_id_by_name( $attribute ) ) { wc_create_attribute( array( 'name' => $attribute ) ); } }"
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "bundled",
+				"path": "./woo-products.wxr"
+			}
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "bundled",
+				"path": "./site-content.wxr"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfour"
+			},
+			"options": {
+				"activate": false
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/assets"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/parts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/patterns"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/templates"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/style.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/style.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/theme.json",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/theme.json"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/functions.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/functions.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/assets/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/assets/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/assets/sun.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/assets/sun.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/assets/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/assets/OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/parts/header.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/parts/header.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/parts/footer.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/parts/footer.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/patterns/navigation.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/patterns/navigation.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/patterns/categories.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/patterns/categories.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/stylish-press-theme/templates/archive-product.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./stylish-press-theme/templates/archive-product.html"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "stylish-press-theme"
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/lilac-headphones.jpg",
+			"data": {
+				"resource": "bundled",
+				"path": "./woo-product-images/lilac-headphones.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/crescent-bag.jpg",
+			"data": {
+				"resource": "bundled",
+				"path": "./woo-product-images/crescent-bag.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/setup.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./setup.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/tmp/setup.php';"
 		}
 	]
 }

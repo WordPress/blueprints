@@ -4,7 +4,7 @@
 		"title": "Symfony Package Radar",
 		"description": "A PHP-only Symfony app that demonstrates attribute routing, autowiring, Twig, and HttpClient without downloading WordPress, Node.js, Sass, or an asset build step.",
 		"author": "adamziel",
-		"categories": ["Development", "Demo"]
+		"categories": ["Developer Examples", "Development", "Demo"]
 	},
 	"landingPage": "/symfony-package-radar/public/index.php",
 	"preferredVersions": {

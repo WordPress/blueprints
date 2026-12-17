@@ -1,6 +1,8 @@
 # WordPress Blueprints Gallery
 
-Here's the list of all the community Blueprints submitted to this repository. See the [contribution guidelines](./README.md#contributing-your-blueprint) to submit your Blueprint and share your WordPress setup with the world!
+Try a Blueprint in WordPress Playground or view its source to see how it works. For individual plugin demos, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+
+[How to contribute a Blueprint](./CONTRIBUTING.md)
 
 {BLUEPRINTS_TABLE}
 

@@ -4,7 +4,7 @@
 		"title": "Ipsum Theme Starter Content",
 		"author": "bph",
 		"description": "Showcases WordPress 7.2's default Ipsum block theme pre-populated with starter essays, bundled photography, pages, and native Ipsum block patterns.",
-		"categories": ["Themes", "Starter Content"]
+		"categories": ["WordPress Setup", "Themes", "Starter Content"]
 	},
 	"preferredVersions": {
 		"php": "8.3",

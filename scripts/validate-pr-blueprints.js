@@ -9,6 +9,7 @@ import {
 } from './lib/blueprint-conventions.js';
 import {
 	getAddedFiles,
+	getChangedFiles,
 	getTouchedBlueprintDirectories,
 } from './lib/changed-files.js';
 import {
@@ -92,9 +93,15 @@ function findUrlsRequiringBranchPrefix(value) {
 }
 
 async function main() {
-	const blueprintDirs = getTouchedBlueprintDirectories();
-	if (blueprintDirs.length === 0) {
-		console.log('No changed blueprint directories found.');
+	const changedFiles = getChangedFiles();
+	const galleryFiles = getTouchedBlueprintDirectories(changedFiles).map(
+		(dir) => path.posix.join(dir, 'blueprint.json')
+	);
+	const pluginFiles = changedFiles.filter(
+		(file) => /^plugins-user-contributed\/[^/]+\.json$/.test(file) && fs.existsSync(file)
+	);
+	if (!galleryFiles.length && !pluginFiles.length) {
+		console.log('No changed Blueprints found.');
 		return;
 	}
 
@@ -113,8 +120,8 @@ async function main() {
 	let validateBlueprint;
 	let failed = false;
 
-	for (const blueprintDir of blueprintDirs) {
-		const blueprintJsonPath = path.join(blueprintDir, 'blueprint.json');
+	for (const blueprintJsonPath of [...galleryFiles, ...pluginFiles]) {
+		const blueprintDir = path.posix.dirname(blueprintJsonPath);
 
 		if (!fs.existsSync(blueprintJsonPath)) {
 			failed = true;
@@ -131,14 +138,10 @@ async function main() {
 			continue;
 		}
 
-		const conventionErrors = [
-			...findMetadataErrors(blueprint),
-			...findDuplicateErrors(
-				path.posix.join(blueprintDir, 'blueprint.json'),
-				blueprint,
-				galleryBlueprints
-			),
-		];
+		const conventionErrors = findMetadataErrors(blueprint);
+		if (blueprintDir !== 'plugins-user-contributed') {
+			conventionErrors.push(...findDuplicateErrors(blueprintJsonPath, blueprint, galleryBlueprints));
+		}
 		for (const error of conventionErrors) {
 			failed = true;
 			reportError(blueprintJsonPath, error);
@@ -148,7 +151,7 @@ async function main() {
 		// other than the original author.
 		if (
 			pullRequestAuthor &&
-			addedFiles.has(path.posix.join(blueprintDir, 'blueprint.json'))
+			addedFiles.has(blueprintJsonPath)
 		) {
 			const mismatch = findAuthorMismatch(blueprint, pullRequestAuthor);
 			if (mismatch) {

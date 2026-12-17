@@ -30,10 +30,10 @@ export function getAddedFiles() {
 	return readFileList('ADDED_FILES') ?? [];
 }
 
-export function getTouchedBlueprintDirectories() {
+export function getTouchedBlueprintDirectories(changedFiles = getChangedFiles()) {
 	const blueprintDirs = new Set();
 
-	for (const changedFile of getChangedFiles()) {
+	for (const changedFile of changedFiles) {
 		const match = changedFile.match(/^(blueprints\/[^/]+)(?:\/|$)/);
 		// A directory that was deleted or renamed away has nothing left to validate.
 		if (match && fs.existsSync(match[1])) {

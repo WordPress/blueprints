@@ -117,7 +117,7 @@ function getForceRegenSlugs(): Set<string> {
   for (const file of changedFiles) {
     const m = file.match(/^blueprints\/([^/]+)\/(blueprint\.json|demo\.json)$/);
     if (!m) continue;
-    if (m[2] === 'blueprint.json' && onlyCategoriesChanged(file, process.env.GITHUB_BASE_REF)) continue;
+    if (m[2] === 'blueprint.json' && onlyCategoriesChanged(file, process.env.SCREENSHOT_MERGE_BASE)) continue;
     slugs.add(m[1]);
   }
   return slugs;

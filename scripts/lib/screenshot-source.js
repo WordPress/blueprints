@@ -21,10 +21,10 @@ export function screenshotSource(env = process.env) {
 }
 
 // Changing gallery labels doesn't change the site rendered in Playground.
-export function onlyCategoriesChanged(file, baseRef) {
-	if (!baseRef) return false;
+export function onlyCategoriesChanged(file, mergeBase) {
+	if (!mergeBase) return false;
 	try {
-		const before = JSON.parse(execFileSync('git', ['show', `origin/${baseRef}:${file}`], {
+		const before = JSON.parse(execFileSync('git', ['show', `${mergeBase}:${file}`], {
 			encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
 		}));
 		const after = JSON.parse(readFileSync(file, 'utf8'));

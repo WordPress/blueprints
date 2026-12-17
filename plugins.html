@@ -15,11 +15,29 @@
     <link rel="stylesheet" href="gallery.css">
     <link rel="expect" href="#app" blocking="render">
     <link rel="modulepreload" href="scripts/lib/gallery-ui.js">
-    <script type="module" blocking="render" onerror="const show=()=>document.getElementById('app')?.append(document.getElementById('load-error').content);document.readyState==='loading'?addEventListener('DOMContentLoaded',show,{once:true}):show()">
+    <script>
+        const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+        const localPlugin = isLocal && new URLSearchParams(location.search).get('run');
+        const isLocalRun = localPlugin && /^[a-z0-9_-]+$/i.test(localPlugin);
+    </script>
+    <script type="module">
+        if (isLocalRun) {
+            const app = document.getElementById('app');
+            app.textContent = 'Opening WordPress Playground…';
+            try {
+                const response = await fetch('plugins-user-contributed/' + localPlugin + '.json');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const blueprint = await response.json();
+                location.replace('https://playground.wordpress.net/#' + encodeURIComponent(JSON.stringify(blueprint)));
+            } catch (error) {
+                console.error(error);
+                app.replaceChildren(document.getElementById('load-error').content);
+            }
+        }
+    </script>
+    <script type="module" blocking="render" onerror="if (isLocalRun) return; const show=()=>document.getElementById('app')?.append(document.getElementById('load-error').content);document.readyState==='loading'?addEventListener('DOMContentLoaded',show,{once:true}):show()">
         import { createCard, link, mountGallery } from './scripts/lib/gallery-ui.js';
         import { buildCatalog, filterCatalog, readQuery, sources, writeQuery } from './scripts/lib/plugin-gallery.js';
-
-        const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
         async function fetchIndex(name, signal) {
             const response = await fetch('plugins-data/' + name + '.json', { signal });
@@ -61,20 +79,7 @@
             return card;
         }
 
-        const app = document.getElementById('app');
-        const localPlugin = isLocal && new URLSearchParams(location.search).get('run');
-        if (localPlugin && /^[a-z0-9_-]+$/i.test(localPlugin)) {
-            app.textContent = 'Opening WordPress Playground…';
-            try {
-                const response = await fetch('plugins-user-contributed/' + localPlugin + '.json');
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const blueprint = await response.json();
-                location.replace('https://playground.wordpress.net/#' + encodeURIComponent(JSON.stringify(blueprint)));
-            } catch (error) {
-                console.error(error);
-                app.replaceChildren(document.getElementById('load-error').content);
-            }
-        } else {
+        if (!isLocalRun) {
             mountGallery({
                 loadCatalog, readQuery, writeQuery, renderCard,
                 filterCatalog: (catalog, query) => filterCatalog(catalog[query.sort], query.search),

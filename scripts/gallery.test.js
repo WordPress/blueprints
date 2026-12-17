@@ -33,7 +33,14 @@ test('both galleries work with only repository files', async t => {
 			};
 		}
 	});
-	const expectTransition = type => page.waitForFunction(value => window.resultTransitions.includes(value), type);
+	async function expectTransition(type, action) {
+		const before = await page.evaluate(() => window.resultTransitions.length);
+		await action();
+		await page.waitForFunction(
+			({ before, type }) => window.resultTransitions.slice(before).includes(type),
+			{ before, type }
+		);
+	}
 
 	const external = [];
 	await page.route('**/*', route => {
@@ -58,21 +65,18 @@ test('both galleries work with only repository files', async t => {
 		await page.locator('article h2').first().waitFor();
 		const firstPage = await titles();
 		assert.equal(firstPage.length, 24);
-		await button('Next').click();
-		await expectTransition('next-page');
+		await expectTransition('next-page', () => button('Next').click());
 		const secondPage = await titles();
 		assert.notDeepEqual(secondPage, firstPage);
 		assert.equal(new URL(page.url()).searchParams.get('page'), '2');
-		await page.goBack();
-		await expectTransition('previous-page');
+		await expectTransition('previous-page', () => page.goBack());
 		assert.deepEqual(await titles(), firstPage);
-		await page.goForward();
+		await expectTransition('next-page', () => page.goForward());
 		assert.deepEqual(await titles(), secondPage);
 	}
 
-	await search.fill('wp-mail-smtp');
+	await expectTransition('filter', () => search.fill('wp-mail-smtp'));
 	await page.waitForURL(/search=wp-mail-smtp/);
-	await expectTransition('filter');
 	assert.equal((await titles()).length, 1);
 	await button(/^All/).click();
 	await resultsReady();
@@ -183,15 +187,20 @@ test('both galleries work with only repository files', async t => {
 	await resultsReady();
 	assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('status')), true);
 
-	await page.evaluate(() => {
+	const skipReason = await page.evaluate(async () => {
+		await document.activeViewTransition?.finished;
 		const duplicate = document.createElement('div');
-		duplicate.id = 'duplicate-vt';
 		duplicate.style.viewTransitionName = 'gallery-results';
 		document.body.append(duplicate);
+		document.querySelectorAll('.filter')[1].click();
+		const transition = document.activeViewTransition;
+		const reason = await transition.ready.then(() => null, error => error.name);
+		duplicate.remove();
+		return reason;
 	});
-	await button(/^Featured/).click();
-	await resultsReady();
-	await page.evaluate(() => document.getElementById('duplicate-vt')?.remove());
+	assert.equal(skipReason, 'InvalidStateError');
+	assert.deepEqual(await titles(), picks);
+	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
 
 	await page.evaluate(() => document.activeViewTransition?.finished);
 	const communityLibrary = page.getByRole('link', { name: 'Community Plugin Library', exact: true });
@@ -216,15 +225,56 @@ test('both galleries work with only repository files', async t => {
 	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.evaluate(() => {
-		const supports = CSS.supports.bind(CSS);
-		CSS.supports = (...args) => args.join(' ').includes('active-view-transition-type') ? false : supports(...args);
+		window.originalSupports = CSS.supports;
+		CSS.supports = (...args) => args.join(' ').includes('active-view-transition-type') ? false : window.originalSupports.call(CSS, ...args);
 	});
 	await button(/^By Author/).click();
 	assert.equal(await page.evaluate(() => !!document.activeViewTransition), false);
 	await resultsReady();
-	await page.evaluate(() => { document.startViewTransition = undefined; });
+	await page.evaluate(() => {
+		CSS.supports = window.originalSupports;
+		document.startViewTransition = undefined;
+	});
 	await button(/^All/).click();
+	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
 	assert.equal((await titles()).length, 24);
+	const communityIndex = base + 'plugins-data/user-contributed.json';
+	await page.route(communityIndex, route => route.fulfill({ status: 503 }));
+	await page.goto(base + 'plugins.html');
+	const retry = button('Try again');
+	await retry.waitFor();
+	await page.unroute(communityIndex);
+	await retry.press('Space');
+	await resultsReady();
+	assert.equal((await titles()).length, 24);
+	assert.equal(await search.evaluate(input => input === document.activeElement), true);
 	assert.deepEqual(errors, []);
 	assert.deepEqual(external, []);
+});
+
+test('local Run works without the gallery modules and failures keep a reload link', async t => {
+	const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+	t.after(() => browser.close());
+	const page = await browser.newPage();
+	page.setDefaultTimeout(5000);
+	const local = 'http://localhost:8000/';
+	const demo = 'plugins-user-contributed/gutenberg.json';
+	await page.route('**/*', route => {
+		const url = new URL(route.request().url());
+		if (url.origin === 'https://playground.wordpress.net') return route.fulfill({ body: '' });
+		if (url.pathname === '/plugins.html' || url.pathname === '/' + demo) {
+			return route.fulfill({ path: fileURLToPath(new URL('..' + url.pathname, import.meta.url)) });
+		}
+		return route.abort();
+	});
+	for (const query of ['', '?run=missing']) {
+		await page.goto(local + 'plugins.html' + query);
+		const reload = page.getByRole('link', { name: 'Try again' });
+		await reload.waitFor();
+		assert.equal(await reload.evaluate(link => link.href), page.url());
+	}
+	await page.goto(local + 'plugins.html?run=gutenberg', { waitUntil: 'commit' });
+	await page.waitForURL('https://playground.wordpress.net/**');
+	const blueprint = JSON.parse(readFileSync(new URL('../' + demo, import.meta.url), 'utf8'));
+	assert.deepEqual(JSON.parse(decodeURIComponent(new URL(page.url()).hash.slice(1))), blueprint);
 });

@@ -129,10 +129,14 @@ function createLayout() {
 
 function showLoadError(retry) {
 	const message = document.getElementById('load-error').content.firstElementChild.cloneNode(true);
-	const action = message.querySelector('[data-retry]');
-	if (action) {
-		action.addEventListener('click', event => {
-			event.preventDefault();
+	const link = message.querySelector('[data-retry]');
+	if (link) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = link.className;
+		button.textContent = link.textContent;
+		link.replaceWith(button);
+		button.addEventListener('click', () => {
 			message.remove();
 			app.hidden = false;
 			retry();

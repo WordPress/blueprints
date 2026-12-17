@@ -4,7 +4,7 @@
 		"title": "WooCommerce Store (Hello Elementor)",
 		"description": "Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.",
 		"author": "alopezari",
-		"categories": ["WooCommerce", "Store"]
+		"categories": ["Websites & Stores", "WooCommerce", "Store"]
 	},
 	"landingPage": "/",
 	"login": true,

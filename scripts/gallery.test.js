@@ -94,11 +94,53 @@ test('both galleries work with only repository files', async t => {
 
 	await page.goto(base + 'gallery.html?categories=website');
 	await resultsReady();
-	assert.equal(await category.inputValue(), 'Website');
-	const websiteOptions = await category.locator('option').evaluateAll(options =>
-		options.filter(option => option.value.toLowerCase() === 'website').length
-	);
-	assert.equal(websiteOptions, 1);
+	assert.ok((await titles()).includes('Photography Portfolio'));
+	await category.selectOption('');
+	await resultsReady();
+	const sections = ['Websites & Stores', 'Apps', 'Getting Started', 'WordPress Setup', 'Developer Examples', 'Testing & Debugging'];
+	assert.deepEqual(await category.locator('option').allTextContents(), ['All categories', ...sections]);
+	const seen = new Set();
+	for (const section of sections) {
+		await category.selectOption(section);
+		await resultsReady();
+		assert.equal(new URL(page.url()).searchParams.get('categories'), section);
+		const cards = [];
+		while (true) {
+			const visible = await titles();
+			assert.ok(visible.length > 0);
+			assert.deepEqual(await page.locator('.card-category').allTextContents(), visible.map(() => section));
+			cards.push(...visible);
+			if (!await button('Next').isVisible() || await button('Next').isDisabled()) break;
+			await button('Next').click();
+			await resultsReady();
+		}
+		for (const title of cards) {
+			assert.ok(!seen.has(title), title);
+			seen.add(title);
+		}
+		if (section === 'Developer Examples') {
+			assert.ok(cards.includes('Popup field guide'));
+			assert.ok(cards.includes('Markdown and Trac Syntax Editor'));
+			assert.ok(cards.includes('Use wp-cli command to add posts'));
+		}
+		if (section === 'Testing & Debugging') assert.ok(cards.includes('Gutenberg Guidelines Experiment enabled'));
+	}
+	await category.selectOption('');
+	await resultsReady();
+	assert.equal(await page.locator('.filter[aria-pressed=true] .count').textContent(), String(seen.size));
+	for (const [slug, title] of [['gutenberg', 'Latest Gutenberg plugin'], ['create-block-theme', 'Create Block Theme']]) {
+		assert.ok(!seen.has(title));
+		await page.goto(base + 'plugins.html?filter=user-contributed&search=' + slug);
+		await resultsReady();
+		const card = page.getByRole('article').filter({ hasText: title });
+		const source = base + 'plugins-user-contributed/' + slug + '.json';
+		assert.equal(await card.locator('.view').getAttribute('href'), source);
+		assert.equal(new URL(await card.locator('.action').getAttribute('href')).searchParams.get('blueprint-url'), source);
+	}
+
+	await page.goto(base + 'gallery.html?categories=websites+%26+stores');
+	await resultsReady();
+	assert.equal(await category.inputValue(), 'Websites & Stores');
 
 	await page.evaluate(() => {
 		const field = document.getElementById('gallery-search');

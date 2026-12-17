@@ -240,13 +240,13 @@ export function mountGallery({
 
 	function renderControls(matches) {
 		sort.value = query.sort;
-		if (catalog?.categories) {
+		if (catalog?.categoryGroups) {
 			if (legacyOption) {
 				legacyOption.remove();
 				legacyOption = undefined;
 			}
 			const canonical = query.categories.length === 1
-				? catalog.categories.find(name => name.toLowerCase() === query.categories[0].toLowerCase())
+				? [...category.options].find(option => option.value.toLowerCase() === query.categories[0].toLowerCase())?.value
 				: undefined;
 			const selected = canonical || query.categories.join(',');
 			category.value = selected;
@@ -269,7 +269,7 @@ export function mountGallery({
 		const hint = notice.querySelector('p');
 		if (hasOtherMatches) {
 			hint.textContent = 'Other blueprints match your search.';
-			reset.textContent = catalog.categories ? 'Show all matches' : 'Search all sources';
+			reset.textContent = catalog.categoryGroups ? 'Show all matches' : 'Search all sources';
 		} else {
 			hint.textContent = 'Try a different search or change your filters.';
 			reset.textContent = 'Clear search and filters';
@@ -334,9 +334,16 @@ export function mountGallery({
 			});
 			return;
 		}
-		if (catalog.categories) {
+		if (catalog.categoryGroups) {
 			category.add(new Option('All categories', ''));
-			for (const name of catalog.categories) category.add(new Option(name, name));
+			for (const { label, names } of catalog.categoryGroups) {
+				const parent = label ? document.createElement('optgroup') : category;
+				if (label) {
+					parent.label = label;
+					category.append(parent);
+				}
+				for (const name of names) parent.append(new Option(name, name));
+			}
 			group.append(categoryLabel, category);
 		}
 		render();

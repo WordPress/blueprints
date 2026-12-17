@@ -4,7 +4,13 @@
 		"title": "Popup field guide",
 		"description": "Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.",
 		"author": "Lovor01",
-		"categories": ["plugin", "demo", "media", "images"]
+		"categories": [
+			"Developer Examples",
+			"plugin",
+			"demo",
+			"media",
+			"images"
+		]
 	},
 	"preferredVersions": {
 		"php": "8.3",

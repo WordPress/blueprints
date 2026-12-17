@@ -317,6 +317,12 @@ footer a { color: var(--blue); }
     background: var(--surface);
     font-size: .96rem;
 }
+.card-category {
+    margin-bottom: .35rem;
+    color: var(--blue);
+    font-size: .85rem;
+    font-weight: 600;
+}
 .description {
     margin-top: .65rem;
     font-size: .94rem;
@@ -324,10 +330,7 @@ footer a { color: var(--blue); }
 }
 .edit { margin-inline-end: auto; }
 @media (max-width: 43rem) {
-    .category { max-width: 42%; font-size: .875rem; }
-}
-@media (max-width: 27rem) {
-    .category { max-width: 48%; }
+    .category { font-size: .875rem; }
 }
 .card:has(.edit) { container-type: inline-size; }
 @container (max-width: 22rem) {

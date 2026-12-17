@@ -56,7 +56,20 @@ Here's what's required:
 Optionally, you can add:
 
 -   **Description:** a brief explanation of what the Blueprint offers.
--   **Categories:** specify relevant categories to help users find your Blueprint in the future Blueprints section on WordPress.org.
+-   **Categories:** put the primary gallery category first in `meta.categories`. Add topics such as `WooCommerce`, `Education` or `WP-CLI` after it. Visitors can search for these topics and follow existing topic links.
+
+Choose the primary category based on what a visitor can do with the Blueprint.
+
+| Category | Use it for |
+| --- | --- |
+| Websites & Stores | Explore a finished site, portfolio, blog or shop. |
+| Apps | Use WordPress for a task such as planning a trip or reading feeds. |
+| Getting Started | Learn to use Playground or build a first Blueprint. |
+| WordPress Setup | Reuse a site configuration, such as a language, user role or shipping method. |
+| Developer Examples | Study and adapt code, commands or individual Blueprint steps. |
+| Testing & Debugging | Test a release, review a theme or diagnose a problem. |
+
+If the main purpose is to preview one plugin, submit `plugins-user-contributed/<plugin-slug>.json` and a matching `<plugin-slug>.jpg` for the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html). Run `npm run build-plugins` to update its index. Examples that teach a technique using a plugin belong in the main gallery. For example, a Gutenberg preview goes in the plugin library, while a Blueprint that enables a Gutenberg experiment belongs in Testing & Debugging.
 
 Here's an example:
 
@@ -66,7 +79,7 @@ Here's an example:
 		"title": "WooCommerce Developer Environment",
 		"description": "A local development environment for WooCommerce that includes WP-CLI.",
 		"author": "zieladam",
-		"categories": ["woocommerce", "developer environment"]
+		"categories": ["WordPress Setup", "WooCommerce", "developer environment"]
 	}
 }
 ```
@@ -79,7 +92,7 @@ Pull request validation also checks that:
 
 ## App icons
 
-A Blueprint in the `Apps` category can declare an icon for the My Apps App Store in an `app-meta.json` file next to `blueprint.json`. The `icon` is either a Dashicon name (`"dashicons-book"`), a short emoji, or a URL.
+The My Apps catalog includes any Blueprint with `Apps` anywhere in `meta.categories`. It can declare an icon for the My Apps App Store in an `app-meta.json` file next to `blueprint.json`. The `icon` is either a Dashicon name (`"dashicons-book"`), a short emoji, or a URL.
 
 A Dashicon or emoji on its own sits on a plain white tile. Give it a look of its own with `icon_background` (a CSS colour or gradient), `icon_color` (the glyph colour) and `icon_shadow` (`true` for a soft glyph shadow, or a CSS `text-shadow` value):
 

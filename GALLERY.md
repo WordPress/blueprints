@@ -1,6 +1,6 @@
 # WordPress Blueprints Gallery
 
-Here's the list of all the community Blueprints submitted to this repository. See the [contribution guidelines](./README.md#contributing-your-blueprint) to submit your Blueprint and share your WordPress setup with the world!
+Browse sites, apps, WordPress setups and learning examples here. For individual plugin previews, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html). See the [contribution guidelines](./README.md#contributing-your-blueprint) to submit your Blueprint and share your WordPress setup with the world!
 
 <h2><strong>Art Gallery</strong></h2>
 <p>An art gallery created with the Vueo theme.</p>
@@ -130,14 +130,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
-<h2>Create Block Theme</h2>
-<p>Blueprint to install Create Block Theme and start editing right away</p>
-<p><small>By <a href="https://github.com/jonathanbossenger">@jonathanbossenger</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/create-block-theme/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/create-block-theme/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/create-block-theme/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/create-block-theme/screenshot.jpg" alt="Create Block Theme screenshot" width="400"></p>
-<br clear="all">
-
-
 <h2>Custom Post Type: Books</h2>
 <p>Blueprint that added a custom post type to playground</p>
 <p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/custom-post/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/blueprint.json">Edit</a></small></p>
@@ -223,14 +215,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-plugin-from-gist/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/install-plugin-from-gist/screenshot.jpg" alt="Install plugin from a PHP file screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Latest Gutenberg plugin</h2>
-<p>A preview of the latest version of the Gutenberg plugin.</p>
-<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/latest-gutenberg/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/latest-gutenberg/screenshot.jpg" alt="Latest Gutenberg plugin screenshot" width="400"></p>
 <br clear="all">
 
 

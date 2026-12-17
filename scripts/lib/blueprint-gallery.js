@@ -3,31 +3,38 @@ import { normalize, readPage, writeParams } from './gallery.js';
 const byName = new Intl.Collator('en', { sensitivity: 'base' });
 const rawPrefix = 'https://raw.githubusercontent.com/wordpress/blueprints/';
 
+const categoryGroups = [
+	{ label: 'Try WordPress', names: ['Websites & Stores', 'Apps'] },
+	{ label: 'Learn Blueprints', names: ['Getting Started', 'WordPress Setup', 'Developer Examples'] },
+	{ names: ['Testing & Debugging'] },
+];
+const categoryNames = new Map(categoryGroups.flatMap(group =>
+	group.names.map(name => [name.toLowerCase(), name])
+));
+
 export function buildCatalog(index) {
-	const categoryNames = new Map();
 	const gallery = Object.entries(index).map(([path, meta]) => {
 		const title = meta.title || 'Untitled Blueprint';
 		const { author = '', description = '', featured = false } = meta;
 		const slug = path.split('/').at(-2);
-		const categories = (meta.categories || []).map(category => {
-			const key = category.toLowerCase();
-			if (!categoryNames.has(key)) categoryNames.set(key, category);
-			return key;
-		});
+		// The first label places the card in one section. Topics still match legacy links.
+		const labels = (meta.categories || []).map(label => label.toLowerCase());
+		const category = categoryNames.get(labels[0]);
+		const categories = labels.filter((label, i) => i === 0 || !categoryNames.has(label));
 		// Serve repository screenshots alongside the page, including on localhost.
 		const screenshot = meta.screenshot_url || path.replace(/blueprint\.json$/, 'screenshot.jpg');
 		return {
-			path, slug, title, description, author, categories, featured,
+			path, slug, title, description, author, category, categories, featured,
 			screenshot: screenshot.startsWith(rawPrefix)
 				? screenshot.slice(rawPrefix.length).split('/').slice(1).join('/')
 				: screenshot,
-			searchText: normalize([title, slug, description, '@' + author, ...categories].join(' ')),
+			searchText: normalize([title, slug, description, '@' + author, ...labels].join(' ')),
 		};
 	});
 
 	const alphabetical = [...gallery].sort((a, b) => byName.compare(a.title, b.title));
 	return {
-		categories: [...categoryNames.values()].sort(byName.compare),
+		categoryGroups,
 		gallery,
 		alphabetical,
 		author: [...alphabetical].sort((a, b) => byName.compare(a.author, b.author)),

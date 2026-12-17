@@ -4,6 +4,7 @@
     "description": "An art gallery created with the Vueo theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal"
     ],
@@ -16,6 +17,7 @@
     "description": "A stylish WooCommerce coffee shop storefront with custom theme, products, and content.",
     "author": "adamziel",
     "categories": [
+      "Websites & Stores",
       "WooCommerce",
       "Store"
     ],
@@ -28,6 +30,7 @@
     "description": "By using the Friends plugin, you can read feeds from the web in Playground, and even via ActivityPub",
     "author": "akirk",
     "categories": [
+      "Apps",
       "rss",
       "social web"
     ],
@@ -40,6 +43,7 @@
     "description": "A gaming news site created with the Spiel theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "News"
     ],
@@ -52,6 +56,7 @@
     "description": "A non-profit organization site created with the Koinonia theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Organization"
     ],
@@ -64,6 +69,7 @@
     "description": "A personal blog site created with the Substrata theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal",
       "Blog"
@@ -77,6 +83,7 @@
     "description": "A resume site created with the Readymade theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal"
     ],
@@ -89,6 +96,7 @@
     "description": "A photography portfolio created with the Grammer theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal",
       "Photography"
@@ -102,6 +110,7 @@
     "description": "A skincare blog created with the Piel theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "News",
       "Blog"
@@ -115,6 +124,7 @@
     "description": "A university website created with the Kentwood theme.",
     "author": "WordPress.com",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Organization",
       "Education"
@@ -195,23 +205,12 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/767364cab04ce006ed1d5e754783a9cc09b083ed/blueprints/cook-app/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/create-block-theme/blueprint.json": {
-    "title": "Create Block Theme",
-    "description": "Blueprint to install Create Block Theme and start editing right away",
-    "author": "jonathanbossenger",
-    "categories": [
-      "Editor",
-      "theme"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/create-block-theme/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/create-block-theme/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/custom-post/blueprint.json": {
     "title": "Custom Post Type: Books",
     "description": "Blueprint that added a custom post type to playground",
     "author": "bph",
     "categories": [
+      "Developer Examples",
       "Content",
       "CPT"
     ],
@@ -224,6 +223,7 @@
     "description": "Blueprint to add a tiny mu-plugin and display an admin notice",
     "author": "bph",
     "categories": [
+      "Developer Examples",
       "Admin",
       "notices"
     ],
@@ -247,6 +247,9 @@
     "title": "Fancy Dashboard Widget",
     "description": "Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.",
     "author": "muryamsultana",
+    "categories": [
+      "Developer Examples"
+    ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/4258e50539c2ee60f6a1d27d41d3039c3cd204a4/blueprints/fancy-dashboard_widget/screenshot-mobile.jpg",
     "featured": false
@@ -268,6 +271,7 @@
     "author": "smithjw1",
     "description": "Enables the Gutenberg Guidelines experiment from the Gutenberg Experiments page",
     "categories": [
+      "Testing & Debugging",
       "Gutenberg",
       "Experiments"
     ],
@@ -292,6 +296,7 @@
     "author": "bph",
     "description": "Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)",
     "categories": [
+      "WordPress Setup",
       "Themes",
       "Starter Content"
     ],
@@ -304,6 +309,7 @@
     "author": "bph",
     "description": "Blueprint to use a stand-alone starter content file and then to import it. Click on 'Subscriptions'",
     "categories": [
+      "Developer Examples",
       "Themes",
       "Starter Content"
     ],
@@ -316,6 +322,7 @@
     "author": "adamziel",
     "description": "Installs and activates the latest WordPress Japanese translation pack from https://translate.wordpress.org/ \u2013 both for WordPress core and for the friends plugin.",
     "categories": [
+      "WordPress Setup",
       "core"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/translations/screenshot.jpg",
@@ -327,21 +334,11 @@
     "author": "zieladam",
     "description": "Install and activate a WordPress plugin from a single .php file downloaded over the network.",
     "categories": [
+      "Developer Examples",
       "plugins"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/latest-gutenberg/blueprint.json": {
-    "title": "Latest Gutenberg plugin",
-    "author": "zieladam",
-    "description": "A preview of the latest version of the Gutenberg plugin.",
-    "categories": [
-      "plugins"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/latest-gutenberg/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/latest-gutenberg/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/learn-app/blueprint.json": {
@@ -361,6 +358,7 @@
     "description": "This is a good example of typical steps used on a theme's loading, activation and configuration",
     "author": "richtabor",
     "categories": [
+      "WordPress Setup",
       "theme"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/install-activate-setup-theme-from-gh-repo/screenshot.jpg",
@@ -372,6 +370,7 @@
     "description": "Test WordPress functionality as an editor rather than an administrator.",
     "author": "bacoords",
     "categories": [
+      "WordPress Setup",
       "User",
       "Role"
     ],
@@ -384,6 +383,7 @@
     "description": "Edit Markdown and Trac formatting in the block editor thanks to the blocky-formats plugin!",
     "author": "adamziel",
     "categories": [
+      "Developer Examples",
       "block-editor"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/blocky-formats/screenshot.jpg",
@@ -407,6 +407,7 @@
     "description": "To create a WordPress Playground instance that installs WooCommerce, adds a custom flat rate shipping method via a plugin, imports WooCommerce sample products XML to demonstrate the shipping method on the cart/checkout pages, and enables the Direct Bank Transfer payment method.",
     "author": "calvinrodrigues500",
     "categories": [
+      "WordPress Setup",
       "woocommerce",
       "shipping",
       "flat_rate"
@@ -420,6 +421,7 @@
     "description": "A welcome experience for persistent WordPress Playground instances. Lets you personalize your site name and optionally import content from an RSS feed.",
     "author": "Alex Kirk",
     "categories": [
+      "Getting Started",
       "Playground",
       "Onboarding"
     ],
@@ -444,6 +446,7 @@
     "description": "Compose WordPress Playground blueprints from plugins, themes, versions, language settings, and launch URLs.",
     "author": "Alex Kirk",
     "categories": [
+      "Getting Started",
       "Apps",
       "Development"
     ],
@@ -456,6 +459,7 @@
     "description": "Landing page for the WordPress Playground giving a quick overview of the features and capabilities of the platform.",
     "author": "fellyph",
     "categories": [
+      "Getting Started",
       "meta"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/6136d0c14d4f5fbce54f226188839f5fe2c525ab/blueprints/welcome/screenshot.jpg",
@@ -467,6 +471,7 @@
     "description": "Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.",
     "author": "Lovor01",
     "categories": [
+      "Developer Examples",
       "plugin",
       "demo",
       "media",
@@ -493,6 +498,7 @@
     "description": "Set the permalink structure to use pretty permalinks.",
     "author": "bgrgicak",
     "categories": [
+      "WordPress Setup",
       "Settings"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/use-pretty-permalinks/screenshot.jpg",
@@ -516,6 +522,7 @@
     "description": "A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.",
     "author": "softglazee",
     "categories": [
+      "Testing & Debugging",
       "Themes",
       "Testing",
       "Content"
@@ -529,9 +536,9 @@
     "description": "It resets default data before importing custom content. It also logs the state of the content after each step.",
     "author": "juanmaguitar",
     "categories": [
+      "Developer Examples",
       "reset",
       "log",
-      "debug",
       "debug",
       "import",
       "content"
@@ -545,6 +552,7 @@
     "description": "Redirect any requests to files within the uploads directory to an external host. This is useful when you have a lot of image attachments in your playground but don\u2019t want to include them all in the blueprint.",
     "author": "ivanblagdan",
     "categories": [
+      "WordPress Setup",
       "Settings"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/redirect-upload-requests/screenshot.jpg",
@@ -568,6 +576,7 @@
     "description": "Set the admin color scheme to Modern using the updateUserMeta step.",
     "author": "ndiego",
     "categories": [
+      "WordPress Setup",
       "user meta"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/set-admin-color-scheme/screenshot.jpg",
@@ -579,6 +588,7 @@
     "description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
     "author": "fellyph",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Themes",
       "Starter Content"
@@ -592,6 +602,7 @@
     "description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
     "author": "fellyph",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal",
       "Education"
@@ -605,6 +616,7 @@
     "description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.",
     "author": "fellyph",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal",
       "Education"
@@ -618,6 +630,7 @@
     "description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
     "author": "fellyph",
     "categories": [
+      "Websites & Stores",
       "Website",
       "Personal",
       "Education"
@@ -631,6 +644,7 @@
     "description": "A Woo store with custom theme, content, and products.",
     "author": "adamziel",
     "categories": [
+      "Websites & Stores",
       "Woocommerce",
       "Site"
     ],
@@ -643,6 +657,7 @@
     "description": "A PHP-only Symfony app that demonstrates attribute routing, autowiring, Twig, and HttpClient without downloading WordPress, Node.js, Sass, or an asset build step.",
     "author": "adamziel",
     "categories": [
+      "Developer Examples",
       "Development",
       "Demo"
     ],
@@ -655,6 +670,7 @@
     "author": "supernovia",
     "description": "Helps new theme reviewers get started faster by installing Theme Check and other recommended plugins, enabling WP-CLI, and turning on debug logging.",
     "categories": [
+      "Testing & Debugging",
       "Contributor",
       "Test Environment"
     ],
@@ -667,6 +683,7 @@
     "description": "Blueprint example to add content and plugins to explore a theme",
     "author": "bph",
     "categories": [
+      "Testing & Debugging",
       "themes",
       "content"
     ],
@@ -702,6 +719,7 @@
     "description": "Example that loads WordPress with WPGraphQL active and defaults to the WPGraphQL IDE page to allow users to test GraphQL queries and explore the GraphQL Schema.",
     "author": "jasonbahl",
     "categories": [
+      "Developer Examples",
       "API",
       "wpgraphql"
     ],
@@ -714,6 +732,7 @@
     "description": "Blueprint example to add posts via a wp-cli command.",
     "author": "bph",
     "categories": [
+      "Developer Examples",
       "Content",
       "wpcli"
     ],
@@ -726,6 +745,7 @@
     "description": "Use wp-cli to create a post from text file with block markup and a featured image",
     "author": "bph",
     "categories": [
+      "Developer Examples",
       "Content",
       "wpcli"
     ],
@@ -738,6 +758,7 @@
     "description": "Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.",
     "author": "alopezari",
     "categories": [
+      "Websites & Stores",
       "WooCommerce",
       "Store"
     ],
@@ -750,6 +771,7 @@
     "description": "Test the latest WordPress Beta or RC release with theme test data and debugging plugins. Only loads the Beta version during the Beta period.",
     "author": "courtneyr-dev",
     "categories": [
+      "Testing & Debugging",
       "Testing"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/beta-rc/screenshot.jpg",
@@ -761,6 +783,7 @@
     "description": "Custom sandbox blueprint for real-time PHP diagnostics, database stress testing, hooks inspection, and memory limit analysis.",
     "author": "Damianponte",
     "categories": [
+      "Testing & Debugging",
       "debugging",
       "performance",
       "developer environment"

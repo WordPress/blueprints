@@ -3,7 +3,8 @@
 	"meta": {
 		"title": "Fancy Dashboard Widget",
 		"description": "Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.",
-		"author": "muryamsultana"
+		"author": "muryamsultana",
+		"categories": ["Developer Examples"]
 	},
 	"login": true,
 	"preferredVersions": {

@@ -6,15 +6,15 @@ import { blueprintLinks, buildCatalog, filterCatalog, readQuery, writeQuery } fr
 const catalog = buildCatalog({
 	'blueprints/shop/blueprint.json': {
 		title: 'Coffee Shop', author: 'José', description: 'Try our custom menu.',
-		categories: ['WooCommerce', 'Store'], featured: true,
+		categories: ['Websites & Stores', 'WooCommerce', 'Store'], featured: true,
 		screenshot_url: 'https://raw.githubusercontent.com/wordpress/blueprints/abc/blueprints/shop/coffee.jpg',
 	},
 	'blueprints/fashion-store/blueprint.json': {
-		title: 'Apparel', author: 'Ana', categories: ['woocommerce', 'Demo'],
+		title: 'Apparel', author: 'Ana', categories: ['WordPress Setup', 'woocommerce', 'Demo'],
 		screenshot_url: 'https://example.org/store.jpg',
 	},
 	'blueprints/recipe/blueprint.json': { title: 'Cookbook', author: 'Ana' },
-	'blueprints/blog/blueprint.json': { title: 'Blog', author: 'Zoe', categories: ['Demo'] },
+	'blueprints/blog/blueprint.json': { title: 'Blog', author: 'Zoe', categories: ['Getting Started', 'Apps', 'Demo'] },
 });
 
 function results(query = '') {
@@ -31,7 +31,8 @@ test('search combines titles, slugs, descriptions, categories and authors', () =
 });
 
 test('categories ignore case and featured counts use the index flag within the current results', () => {
-	assert.deepEqual(catalog.categories, ['Demo', 'Store', 'WooCommerce']);
+	assert.equal(results('categories=websites+%26+stores').entries[0].title, 'Coffee Shop');
+	assert.equal(results('categories=WordPress+Setup').entries[0].title, 'Apparel');
 	const matches = results('categories=woocommerce&featured=true');
 	assert.equal(matches.all.length, 2);
 	assert.equal(matches.featured.length, 1);
@@ -41,6 +42,13 @@ test('categories ignore case and featured counts use the index flag within the c
 	assert.equal(results('filter=featured').entries.length, 1);
 	assert.equal(results('filter=curated').entries.length, 4);
 	assert.equal(results('filter=featured&search=apparel').entries.length, 0);
+});
+
+test('secondary topics stay searchable without assigning a second primary category', () => {
+	assert.equal(results('categories=Getting+Started').entries[0].title, 'Blog');
+	assert.equal(results('categories=Apps').entries.length, 0);
+	assert.equal(results('search=apps').entries[0].title, 'Blog');
+	assert.equal(results('search=cookbook').entries.length, 1);
 });
 
 test('default order follows the index, with name and author ordering available', () => {

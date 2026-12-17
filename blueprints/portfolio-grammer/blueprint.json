@@ -4,7 +4,12 @@
 		"title": "Photography Portfolio",
 		"description": "A photography portfolio created with the Grammer theme.",
 		"author": "WordPress.com",
-		"categories": ["Website", "Personal", "Photography"]
+		"categories": [
+			"Websites & Stores",
+			"Website",
+			"Personal",
+			"Photography"
+		]
 	},
 	"login": true,
 	"siteOptions": {

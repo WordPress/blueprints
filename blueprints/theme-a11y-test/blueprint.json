@@ -4,7 +4,7 @@
 		"title": "Theme Tester",
 		"description": "Blueprint example to add content and plugins to explore a theme",
 		"author": "bph",
-		"categories": ["themes", "content"]
+		"categories": ["Testing & Debugging", "themes", "content"]
 	},
 	"preferredVersions": {
 		"php": "8.3",

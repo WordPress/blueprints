@@ -22,6 +22,12 @@
             const { path, title, author, description } = entry;
             const card = createCard(entry, index, blueprintLinks(path));
             card.querySelector('h2').textContent = title;
+            if (entry.category) {
+                const category = document.createElement('p');
+                category.className = 'card-category';
+                category.textContent = entry.category;
+                card.querySelector('.details').prepend(category);
+            }
             const byline = card.querySelector('.source');
             if (author) {
                 const profile = /^[a-z0-9-]+$/i.test(author) ? link('@' + author, 'https://github.com/' + author) : author;

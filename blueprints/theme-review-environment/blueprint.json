@@ -4,7 +4,7 @@
 		"title": "Theme Review Environment",
 		"author": "supernovia",
 		"description": "Helps new theme reviewers get started faster by installing Theme Check and other recommended plugins, enabling WP-CLI, and turning on debug logging.",
-		"categories": ["Contributor", "Test Environment"]
+		"categories": ["Testing & Debugging", "Contributor", "Test Environment"]
 	},
 	"login": true,
 	"landingPage": "wp-admin/theme-install.php",

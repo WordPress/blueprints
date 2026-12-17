@@ -4,7 +4,7 @@
 		"title": "RTL Testing Site",
 		"description": "A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.",
 		"author": "softglazee",
-		"categories": ["Themes", "Testing", "Content"]
+		"categories": ["Testing & Debugging", "Themes", "Testing", "Content"]
 	},
 	"preferredVersions": {
 		"php": "8.3",

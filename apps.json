@@ -63,6 +63,12 @@
 		"icon_color": "#fff",
 		"icon_shadow": true
 	},
+	"blueprints/friends-cors/blueprint.json": {
+		"title": "Feed Reader with the Friends Plugin",
+		"description": "By using the Friends plugin, you can read feeds from the web in Playground, and even via ActivityPub",
+		"author": "akirk",
+		"categories": ["Apps", "rss", "social web"]
+	},
 	"blueprints/flight-log/blueprint.json": {
 		"title": "Flight Log",
 		"description": "A private flight log and statistics app for WordPress.",
@@ -114,7 +120,7 @@
 		"title": "Playground Builder",
 		"description": "Compose WordPress Playground blueprints from plugins, themes, versions, language settings, and launch URLs.",
 		"author": "Alex Kirk",
-		"categories": ["Apps", "Development"],
+		"categories": ["Getting Started", "Apps", "Development"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/playground-builder/icon.png"
 	},
 	"blueprints/postsforge/blueprint.json": {

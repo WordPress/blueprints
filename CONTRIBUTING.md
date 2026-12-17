@@ -42,33 +42,32 @@ Indent JSON with tabs. The repository includes a [Prettier](https://prettier.io/
 
 Gallery submissions require a title in `meta.title` and your GitHub username in `meta.author`. Use `meta.description` to explain what someone can try.
 
-If you include `meta.categories`, put the primary gallery category first. Add topics such as `WooCommerce`, `Education` or `WP-CLI` after it. Visitors can search for those topics and use existing topic links.
+Each Blueprint needs a unique title and must differ from existing Blueprints outside `meta`. If you submit a new Blueprint on behalf of someone else, use their GitHub username in `meta.author`. The username mismatch triggers a warning but does not block the pull request.
 
-Choose the primary category based on what a visitor can do with the Blueprint.
+## Choose a gallery category
 
-| Category | Use it for |
-| --- | --- |
-| Websites & Stores | Explore a finished site, portfolio, blog or shop. |
-| Apps | Use WordPress for a task such as planning a trip or reading feeds. |
-| Getting Started | Learn to use Playground or build a first Blueprint. |
-| WordPress Setup | Reuse a site configuration, such as a language, user role or shipping method. |
-| Developer Examples | Study and adapt code, commands or individual Blueprint steps. |
-| Testing & Debugging | Test a release, review a theme or diagnose a problem. |
+If you include `meta.categories`, put the category that best describes the visitor's main activity first. The gallery uses it for the card label and category filter. Add searchable topics after it.
 
-For example, this Blueprint sets up a development site and also appears in searches for WooCommerce.
+| Category | Main activity | Example |
+| --- | --- | --- |
+| Websites & Stores | Explore a finished site, its design or its content. | [Coffee Shop](./blueprints/brewcommerce/blueprint.json) |
+| Apps | Use WordPress to do a task, such as editing slides or reading feeds. | [Slide Deck Studio](./blueprints/slide-deck/blueprint.json) |
+| Getting Started | Learn to use Playground or build a first Blueprint. | [Playground Builder](./blueprints/playground-builder/blueprint.json) |
+| WordPress Setup | Start with specific settings, sample data or a user role already in place. | [Login as an editor](./blueprints/login-as-editor/blueprint.json) |
+| Developer Examples | Inspect and adapt code, commands or individual Blueprint steps. | [Create posts with WP-CLI](./blueprints/posts-via-wp-cli/blueprint.json) |
+| Testing & Debugging | Test a release or experiment, review a theme or reproduce an issue. | [Theme Review Environment](./blueprints/theme-review-environment/blueprint.json) |
+
+Slide Deck Studio belongs in Apps because visitors create and present slides. Someone searching for `Education` or `Block Editor` can still find it through its topics.
 
 ```json
 {
 	"meta": {
-		"title": "WooCommerce Developer Environment",
-		"description": "A local development environment for WooCommerce that includes WP-CLI.",
-		"author": "zieladam",
-		"categories": ["WordPress Setup", "WooCommerce", "developer environment"]
+		"title": "Slide Deck Studio",
+		"author": "fellyph",
+		"categories": ["Apps", "Education", "Content", "Block Editor"]
 	}
 }
 ```
-
-Each Blueprint needs a unique title and must differ from existing Blueprints outside `meta`. If you submit a new Blueprint on behalf of someone else, use their GitHub username in `meta.author`. The username mismatch triggers a warning but does not block the pull request.
 
 ## Featured Blueprints
 

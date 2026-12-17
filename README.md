@@ -31,6 +31,21 @@ Follow [Blueprints 101](https://developer.wordpress.org/playground/blueprints/tu
 -   **Save time** by reusing a Blueprint to set up a new site with your favorite themes and plugins.
 -   **Learn WordPress** by running a community Blueprint, editing its settings, and comparing the results.
 
+## Gallery categories
+
+Choose a category in the [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html) based on what you want to do.
+
+| Category | What you can do |
+| --- | --- |
+| [Websites & Stores](https://wordpress.github.io/blueprints/gallery.html?categories=Websites%20%26%20Stores) | Explore a finished site, portfolio, blog or online store. |
+| [Apps](https://wordpress.github.io/blueprints/gallery.html?categories=Apps) | Use WordPress as a tool. For example, create and present slides with [Slide Deck Studio](./blueprints/slide-deck/). |
+| [Getting Started](https://wordpress.github.io/blueprints/gallery.html?categories=Getting%20Started) | Learn how Playground works or build your first Blueprint. |
+| [WordPress Setup](https://wordpress.github.io/blueprints/gallery.html?categories=WordPress%20Setup) | Start with WordPress configured for a language, user role or other setting. |
+| [Developer Examples](https://wordpress.github.io/blueprints/gallery.html?categories=Developer%20Examples) | Study and reuse a technique, such as creating posts with WP-CLI. |
+| [Testing & Debugging](https://wordpress.github.io/blueprints/gallery.html?categories=Testing%20%26%20Debugging) | Try a beta release, review a theme or diagnose a problem. |
+
+[Featured](https://wordpress.github.io/blueprints/gallery.html?filter=featured) shows the maintainers' picks across all six categories. To try a single plugin, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+
 ## How to contribute your Blueprint
 
 To share your setup with the community, submit a pull request with your `blueprint.json` file and any assets it uses. The [contribution guidelines](./CONTRIBUTING.md) explain where to put your files and what metadata to include.

@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"sp-shop","layout":{"type":"constrained"}} -->
+<main class="wp-block-group sp-shop">
+	<!-- wp:group {"align":"wide","className":"sp-poster","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide sp-poster">
+		<!-- wp:site-title {"level":1,"isLink":false} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:woocommerce/store-notices /-->
+	<!-- wp:group {"align":"wide","className":"sp-tools","layout":{"type":"flex","justifyContent":"space-between"}} -->
+	<div class="wp-block-group alignwide sp-tools">
+		<!-- wp:pattern {"slug":"stylish-press/categories"} /-->
+		<!-- wp:woocommerce/product-results-count /-->
+		<!-- wp:woocommerce/catalog-sorting /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"isProductCollectionBlock":true,"perPage":16,"postType":"product","order":"asc","orderBy":"menu_order","inherit":true},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"align":"wide"} -->
+	<div class="wp-block-woocommerce-product-collection alignwide">
+		<!-- wp:woocommerce/product-template -->
+			<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail"} -->
+				<!-- wp:woocommerce/product-sale-badge {"align":"left"} /-->
+			<!-- /wp:woocommerce/product-image -->
+			<!-- wp:group {"className":"sp-details","layout":{"type":"default"}} -->
+			<div class="wp-block-group sp-details">
+				<!-- wp:post-title {"level":2,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+				<!-- wp:woocommerce/product-price /-->
+				<!-- wp:woocommerce/product-button /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:woocommerce/product-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+		<!-- wp:woocommerce/product-collection-no-results -->
+			<!-- wp:pattern {"slug":"woocommerce/no-products-found-clear-filters"} /-->
+		<!-- /wp:woocommerce/product-collection-no-results -->
+	</div>
+	<!-- /wp:woocommerce/product-collection -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

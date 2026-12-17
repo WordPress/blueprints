@@ -1,6 +1,11 @@
 <?php
-function stylish_press_enqueue_styles() {
-    wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;700&display=swap', false);
-}
+/**
+ * Load the child theme styles on the storefront and in the block editor.
+ */
+add_action( 'after_setup_theme', function () {
+	add_editor_style( 'style.css' );
+} );
 
-add_action('wp_enqueue_scripts', 'stylish_press_enqueue_styles');
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'stylish-press', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+} );

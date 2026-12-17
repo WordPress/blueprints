@@ -422,8 +422,8 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Stylish Press</h2>
 <p>Browse an illustrated WooCommerce shop with a custom block theme, product variations and a working cart.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/stylish-press/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/ba900bea06f642ebb5e1d975f180261fcdab6580/blueprints/stylish-press/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/ba900bea06f642ebb5e1d975f180261fcdab6580/blueprints/stylish-press/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/stylish-press/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/f213f94dc71f65d2ee8cd4743016d1ac56d21383/blueprints/stylish-press/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/f213f94dc71f65d2ee8cd4743016d1ac56d21383/blueprints/stylish-press/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/stylish-press/screenshot.jpg" alt="Stylish Press screenshot" width="400"></p>
 <br clear="all">
 

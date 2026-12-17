@@ -390,19 +390,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/households/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/theme-starter-content/blueprint.json": {
-    "title": "Import Theme Starter Content",
-    "author": "bph",
-    "description": "Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)",
-    "categories": [
-      "WordPress Setup",
-      "Themes",
-      "Starter Content"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/theme-starter-content/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/theme-starter-content/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/file-starter-content/blueprint.json": {
     "title": "Import a standalone starter content via a blueprint step",
     "author": "bph",
@@ -438,6 +425,19 @@
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/install-plugin-from-gist/screenshot-mobile.jpg",
+    "featured": false
+  },
+  "blueprints/theme-starter-content/blueprint.json": {
+    "title": "Ipsum Theme Starter Content",
+    "author": "bph",
+    "description": "Showcases WordPress 7.2's default Ipsum block theme pre-populated with starter essays, bundled photography, pages, and native Ipsum block patterns.",
+    "categories": [
+      "WordPress Setup",
+      "Themes",
+      "Starter Content"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/9006430a7d3aa52632f0766a563ce34f14e1359e/blueprints/theme-starter-content/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/9006430a7d3aa52632f0766a563ce34f14e1359e/blueprints/theme-starter-content/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/learn-app/blueprint.json": {

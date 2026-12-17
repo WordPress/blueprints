@@ -236,14 +236,6 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 <br clear="all">
 
 
-<h2>Import Theme Starter Content</h2>
-<p>Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-starter-content/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/theme-starter-content/screenshot.jpg" alt="Import Theme Starter Content screenshot" width="400"></p>
-<br clear="all">
-
-
 <h2>Import a standalone starter content via a blueprint step</h2>
 <p>Blueprint to use a stand-alone starter content file and then to import it. Click on 'Subscriptions'</p>
 <p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/file-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/file-starter-content/blueprint.json">Edit</a></small></p>
@@ -265,6 +257,14 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 <p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-plugin-from-gist/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-plugin-from-gist/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-plugin-from-gist/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/install-plugin-from-gist/screenshot.jpg" alt="Install plugin from a PHP file screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2>Ipsum Theme Starter Content</h2>
+<p>Showcases WordPress 7.2's default Ipsum block theme pre-populated with starter essays, bundled photography, pages, and native Ipsum block patterns.</p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/9006430a7d3aa52632f0766a563ce34f14e1359e/blueprints/theme-starter-content/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/9006430a7d3aa52632f0766a563ce34f14e1359e/blueprints/theme-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/theme-starter-content/screenshot.jpg" alt="Ipsum Theme Starter Content screenshot" width="400"></p>
 <br clear="all">
 
 

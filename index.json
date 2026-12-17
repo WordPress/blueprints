@@ -128,6 +128,66 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot-mobile.jpg",
     "featured": true
   },
+  "blueprints/yoga-school/blueprint.json": {
+    "title": "Soraia Yoga \u2014 Parallax School Landing Page",
+    "description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
+    "author": "fellyph",
+    "categories": [
+      "Websites & Stores",
+      "Website",
+      "Themes",
+      "Starter Content",
+      "Featured"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot-mobile.jpg",
+    "featured": true
+  },
+  "blueprints/student-cv-studio/blueprint.json": {
+    "title": "Student CV \u2014 Dark Studio",
+    "description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
+    "author": "fellyph",
+    "categories": [
+      "Websites & Stores",
+      "Website",
+      "Personal",
+      "Education",
+      "Featured"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot-mobile.jpg",
+    "featured": true
+  },
+  "blueprints/student-cv-editorial/blueprint.json": {
+    "title": "Student CV \u2014 Editorial Paper",
+    "description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.",
+    "author": "fellyph",
+    "categories": [
+      "Websites & Stores",
+      "Website",
+      "Personal",
+      "Education",
+      "Featured"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot-mobile.jpg",
+    "featured": true
+  },
+  "blueprints/student-cv-swiss/blueprint.json": {
+    "title": "Student CV \u2014 Swiss Grid",
+    "description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
+    "author": "fellyph",
+    "categories": [
+      "Websites & Stores",
+      "Website",
+      "Personal",
+      "Education",
+      "Featured"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot-mobile.jpg",
+    "featured": true
+  },
   "blueprints/organization-kentwood/blueprint.json": {
     "title": "University Website",
     "description": "A university website created with the Kentwood theme.",
@@ -141,6 +201,20 @@
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/organization-kentwood/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/organization-kentwood/screenshot-mobile.jpg",
+    "featured": true
+  },
+  "blueprints/woocommerce-test-store-hello-elementor/blueprint.json": {
+    "title": "WooCommerce Store (Hello Elementor)",
+    "description": "Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.",
+    "author": "alopezari",
+    "categories": [
+      "Websites & Stores",
+      "WooCommerce",
+      "Store",
+      "Featured"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
     "featured": true
   },
   "blueprints/ai-assistant/blueprint.json": {
@@ -593,62 +667,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/set-admin-color-scheme/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/yoga-school/blueprint.json": {
-    "title": "Soraia Yoga \u2014 Parallax School Landing Page",
-    "description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",
-    "author": "fellyph",
-    "categories": [
-      "Websites & Stores",
-      "Website",
-      "Themes",
-      "Starter Content"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/b201e891961a6eec35347a30f4eda1bcf9a34d0d/blueprints/yoga-school/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/student-cv-studio/blueprint.json": {
-    "title": "Student CV \u2014 Dark Studio",
-    "description": "A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.",
-    "author": "fellyph",
-    "categories": [
-      "Websites & Stores",
-      "Website",
-      "Personal",
-      "Education"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-studio/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/student-cv-editorial/blueprint.json": {
-    "title": "Student CV \u2014 Editorial Paper",
-    "description": "A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.",
-    "author": "fellyph",
-    "categories": [
-      "Websites & Stores",
-      "Website",
-      "Personal",
-      "Education"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-editorial/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/student-cv-swiss/blueprint.json": {
-    "title": "Student CV \u2014 Swiss Grid",
-    "description": "A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.",
-    "author": "fellyph",
-    "categories": [
-      "Websites & Stores",
-      "Website",
-      "Personal",
-      "Education"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/a2d870b2aed87e11bbb960e552e5eae2bf142cec/blueprints/student-cv-swiss/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/stylish-press/blueprint.json": {
     "title": "Stylish Press",
     "description": "A Woo store with custom theme, content, and products.",
@@ -761,19 +779,6 @@
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/wpcli-post-with-image/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/wpcli-post-with-image/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/woocommerce-test-store-hello-elementor/blueprint.json": {
-    "title": "WooCommerce Store (Hello Elementor)",
-    "description": "Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.",
-    "author": "alopezari",
-    "categories": [
-      "Websites & Stores",
-      "WooCommerce",
-      "Store"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/beta-rc/blueprint.json": {

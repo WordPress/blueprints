@@ -19,6 +19,11 @@ FEATURED_BLUEPRINTS = {
     'personal-substrata',
     'portfolio-grammer',
     'portfolio-vueo',
+    'student-cv-editorial',
+    'student-cv-studio',
+    'student-cv-swiss',
+    'woocommerce-test-store-hello-elementor',
+    'yoga-school',
 }
 
 

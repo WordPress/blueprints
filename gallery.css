@@ -88,7 +88,7 @@ header .wrap { position: relative; }
 }
 .brand { font-size: 1.125rem; letter-spacing: -.025em; }
 .brand img { width: 2rem; height: auto; }
-.back { font-size: .94rem; }
+.back { font-size: .94rem; text-align: end; }
 .intro { padding: 1.4rem 0 2.85rem; position: relative; }
 h1 {
     font-size: clamp(2.5rem, 5.2vw, 4.75rem);
@@ -280,7 +280,7 @@ footer a { color: var(--blue); }
     .brand img { width: 1.7rem; }
     .intro { padding-block: 1rem 1.8rem; }
     .intro p { max-width: 35ch; font-size: 1rem; }
-    .drawing { width: 42vw; bottom: 23%; right: -7%; }
+    .drawing { width: 42vw; height: auto; bottom: 33%; right: -7%; }
     h1 { max-width: 9ch; font-size: clamp(2.25rem, 10.4vw, 3.25rem); }
     .filter { font-size: .875rem; gap: .3rem; }
     .filters { gap: .4rem; }
@@ -292,7 +292,7 @@ footer a { color: var(--blue); }
 }
 @media (max-width: 27rem) {
     .filter { flex-direction: column; padding-block: .5rem; }
-    .masthead, .summary, .actions, .pager { flex-wrap: wrap; }
+    .summary, .actions, .pager { flex-wrap: wrap; }
     .summary label span {
         position: absolute;
         width: 1px;
@@ -304,7 +304,6 @@ footer a { color: var(--blue); }
     .brand span { display: none; }
     .view, .action { font-size: .86rem; }
     .action { padding-inline: .8rem; }
-    .drawing { bottom: 33%; }
 }
 @media (forced-colors: active) {
     .filter[aria-pressed=true] { text-decoration: underline; }

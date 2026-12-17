@@ -146,11 +146,13 @@ test('both galleries work with only repository files', async t => {
 	await page.evaluate(() => document.getElementById('duplicate-vt')?.remove());
 
 	await page.evaluate(() => document.activeViewTransition?.finished);
-	await page.getByRole('link', { name: 'Plugin Blueprints', exact: true }).click();
+	const communityLibrary = page.getByRole('link', { name: 'Community Plugin Library', exact: true });
+	await communityLibrary.click();
 	await page.waitForFunction(() => window.galleryTransition);
 	assert.ok(await page.evaluate(() => window.revealSnapshot.appChildren > 0));
 	await page.evaluate(() => document.activeViewTransition?.finished);
 	await resultsReady();
+	assert.equal(await button(/^By Community/).getAttribute('aria-pressed'), 'true');
 	await page.getByRole('link', { name: 'All Blueprints', exact: true }).click();
 	await page.waitForFunction(() => window.galleryTransition);
 	assert.equal(await page.evaluate(() => window.revealSnapshot.articles), 24);
@@ -158,7 +160,7 @@ test('both galleries work with only repository files', async t => {
 	await resultsReady();
 
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.getByRole('link', { name: 'Plugin Blueprints', exact: true }).click();
+	await communityLibrary.click();
 	await page.waitForFunction(() => window.galleryTransition === false);
 	await resultsReady();
 	await button(/^All/).click();

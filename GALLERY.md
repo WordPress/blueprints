@@ -6,128 +6,128 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2><strong>Art Gallery</strong></h2>
 <p>An art gallery created with the Vueo theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/portfolio-vueo/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/portfolio-vueo/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/portfolio-vueo/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/portfolio-vueo/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/portfolio-vueo/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/portfolio-vueo/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/portfolio-vueo/screenshot.jpg" alt="Art Gallery screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Coffee Shop</strong></h2>
 <p>A stylish WooCommerce coffee shop storefront with custom theme, products, and content.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/brewcommerce/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/brewcommerce/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/brewcommerce/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/brewcommerce/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/brewcommerce/screenshot.jpg" alt="Coffee Shop screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Feed Reader with the Friends Plugin</strong></h2>
 <p>By using the Friends plugin, you can read feeds from the web in Playground, and even via ActivityPub</p>
-<p><small>By <a href="https://github.com/akirk">@akirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/friends-cors/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/friends-cors/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/friends-cors/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/akirk">@akirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/friends-cors/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/friends-cors/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/friends-cors/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/friends-cors/screenshot.jpg" alt="Feed Reader with the Friends Plugin screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Gaming News</strong></h2>
 <p>A gaming news site created with the Spiel theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/news-spiel/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/news-spiel/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/news-spiel/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/news-spiel/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/news-spiel/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/news-spiel/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/news-spiel/screenshot.jpg" alt="Gaming News screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Non-profit Organization</strong></h2>
 <p>A non-profit organization site created with the Koinonia theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/organization-koinonia/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-koinonia/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-koinonia/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/organization-koinonia/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/organization-koinonia/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/organization-koinonia/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/organization-koinonia/screenshot.jpg" alt="Non-profit Organization screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Personal Blog</strong></h2>
 <p>A personal blog site created with the Substrata theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-substrata/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/personal-substrata/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/personal-substrata/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-substrata/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/personal-substrata/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/personal-substrata/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/personal-substrata/screenshot.jpg" alt="Personal Blog screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Personal Resume</strong></h2>
 <p>A resume site created with the Readymade theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-readymade/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/personal-readymade/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/personal-readymade/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-readymade/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/personal-readymade/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/personal-readymade/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/personal-readymade/screenshot.jpg" alt="Personal Resume screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Photography Portfolio</strong></h2>
 <p>A photography portfolio created with the Grammer theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/portfolio-grammer/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/portfolio-grammer/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/portfolio-grammer/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/portfolio-grammer/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/portfolio-grammer/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/portfolio-grammer/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/portfolio-grammer/screenshot.jpg" alt="Photography Portfolio screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Skincare Blog</strong></h2>
 <p>A skincare blog created with the Piel theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/news-piel/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/news-piel/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/news-piel/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/news-piel/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/news-piel/screenshot.jpg" alt="Skincare Blog screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Slide Deck Studio</strong></h2>
 <p>Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/slide-deck/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/slide-deck/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/slide-deck/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/slide-deck/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/slide-deck/screenshot.jpg" alt="Slide Deck Studio screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Soraia Yoga — Parallax School Landing Page</strong></h2>
 <p>A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/yoga-school/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/yoga-school/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/yoga-school/screenshot.jpg" alt="Soraia Yoga — Parallax School Landing Page screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Student CV — Dark Studio</strong></h2>
 <p>A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-studio/screenshot.jpg" alt="Student CV — Dark Studio screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Student CV — Editorial Paper</strong></h2>
 <p>A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-editorial/screenshot.jpg" alt="Student CV — Editorial Paper screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>Student CV — Swiss Grid</strong></h2>
 <p>A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/student-cv-swiss/screenshot.jpg" alt="Student CV — Swiss Grid screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>University Website</strong></h2>
 <p>A university website created with the Kentwood theme.</p>
-<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/organization-kentwood/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-kentwood/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-kentwood/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/organization-kentwood/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/organization-kentwood/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/organization-kentwood/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/organization-kentwood/screenshot.jpg" alt="University Website screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2><strong>WooCommerce Store (Hello Elementor)</strong></h2>
 <p>Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.</p>
-<p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/woocommerce-test-store-hello-elementor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg" alt="WooCommerce Store (Hello Elementor) screenshot" width="400"></p>
 <br clear="all">
 
@@ -182,16 +182,16 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Custom Post Type: Books</h2>
 <p>Blueprint that added a custom post type to playground</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/custom-post/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/custom-post/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/custom-post/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/custom-post/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/custom-post/screenshot.jpg" alt="Custom Post Type: Books screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Display Admin Notice</h2>
 <p>Blueprint to add a tiny mu-plugin and display an admin notice</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/admin-notice/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/admin-notice/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/admin-notice/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/admin-notice/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/admin-notice/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/admin-notice/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/admin-notice/screenshot.jpg" alt="Display Admin Notice screenshot" width="400"></p>
 <br clear="all">
 
@@ -206,8 +206,8 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Fancy Dashboard Widget</h2>
 <p>Explore a responsive WordPress dashboard widget with site statistics, recent posts, and a shortcut to write a new post.</p>
-<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/fancy-dashboard_widget/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/03ce2e312d388386831ed8a144a856e88dc1fd95/blueprints/fancy-dashboard_widget/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/03ce2e312d388386831ed8a144a856e88dc1fd95/blueprints/fancy-dashboard_widget/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/muryamsultana">@muryamsultana</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/fancy-dashboard_widget/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/fancy-dashboard_widget/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/fancy-dashboard_widget/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/fancy-dashboard_widget/screenshot.jpg" alt="Fancy Dashboard Widget screenshot" width="400"></p>
 <br clear="all">
 
@@ -222,8 +222,8 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Gutenberg Guidelines Experiment enabled</h2>
 <p>Enables the Gutenberg Guidelines experiment from the Gutenberg Experiments page</p>
-<p><small>By <a href="https://github.com/smithjw1">@smithjw1</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/gutenberg-guidelines/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/7edc4beec9a05bd41b13bc377aa6f6be6fed1552/blueprints/gutenberg-guidelines/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/7edc4beec9a05bd41b13bc377aa6f6be6fed1552/blueprints/gutenberg-guidelines/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/smithjw1">@smithjw1</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/gutenberg-guidelines/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/gutenberg-guidelines/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/gutenberg-guidelines/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/gutenberg-guidelines/screenshot.jpg" alt="Gutenberg Guidelines Experiment enabled screenshot" width="400"></p>
 <br clear="all">
 
@@ -238,32 +238,32 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Import Theme Starter Content</h2>
 <p>Blueprint to install a theme with starter content, (here: Twenty-Twenty-One)</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/theme-starter-content/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/theme-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-starter-content/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/theme-starter-content/screenshot.jpg" alt="Import Theme Starter Content screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Import a standalone starter content via a blueprint step</h2>
 <p>Blueprint to use a stand-alone starter content file and then to import it. Click on 'Subscriptions'</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/file-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/file-starter-content/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/file-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/file-starter-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/file-starter-content/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/file-starter-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/file-starter-content/screenshot.jpg" alt="Import a standalone starter content via a blueprint step screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Install WordPress language packs</h2>
 <p>Installs and activates the latest WordPress Japanese translation pack from https://translate.wordpress.org/ – both for WordPress core and for the friends plugin.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/translations/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/translations/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/translations/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/translations/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/translations/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/translations/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/translations/screenshot.jpg" alt="Install WordPress language packs screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Install plugin from a PHP file</h2>
 <p>Install and activate a WordPress plugin from a single .php file downloaded over the network.</p>
-<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-plugin-from-gist/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-plugin-from-gist/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-plugin-from-gist/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-plugin-from-gist/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/install-plugin-from-gist/screenshot.jpg" alt="Install plugin from a PHP file screenshot" width="400"></p>
 <br clear="all">
 
@@ -278,24 +278,24 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Loading, activating, and configuring a theme from a GitHub repository.</h2>
 <p>This is a good example of typical steps used on a theme's loading, activation and configuration</p>
-<p><small>By <a href="https://github.com/richtabor">@richtabor</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6697215b708d80382aa04fef6598f217a6db8bee/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6697215b708d80382aa04fef6598f217a6db8bee/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/richtabor">@richtabor</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/install-activate-setup-theme-from-gh-repo/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/install-activate-setup-theme-from-gh-repo/screenshot.jpg" alt="Loading, activating, and configuring a theme from a GitHub repository. screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Login as an editor</h2>
 <p>Test WordPress functionality as an editor rather than an administrator.</p>
-<p><small>By <a href="https://github.com/bacoords">@bacoords</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/login-as-editor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/login-as-editor/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/login-as-editor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bacoords">@bacoords</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/login-as-editor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/login-as-editor/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/login-as-editor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/login-as-editor/screenshot.jpg" alt="Login as an editor screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Markdown and Trac Syntax Editor</h2>
 <p>Edit Markdown and Trac formatting in the block editor thanks to the blocky-formats plugin!</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/blocky-formats/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/blocky-formats/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/blocky-formats/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/blocky-formats/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/blocky-formats/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/blocky-formats/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/blocky-formats/screenshot.jpg" alt="Markdown and Trac Syntax Editor screenshot" width="400"></p>
 <br clear="all">
 
@@ -310,16 +310,16 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Minimal WooCommerce Setup with Sample Products, Shipping, and Payment Method</h2>
 <p>To create a WordPress Playground instance that installs WooCommerce, adds a custom flat rate shipping method via a plugin, imports WooCommerce sample products XML to demonstrate the shipping method on the cart/checkout pages, and enables the Direct Bank Transfer payment method.</p>
-<p><small>By <a href="https://github.com/calvinrodrigues500">@calvinrodrigues500</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woo-shipping/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/woo-shipping/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/woo-shipping/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/calvinrodrigues500">@calvinrodrigues500</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woo-shipping/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/woo-shipping/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/woo-shipping/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/woo-shipping/screenshot.jpg" alt="Minimal WooCommerce Setup with Sample Products, Shipping, and Payment Method screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>My WordPress</h2>
 <p>A welcome experience for persistent WordPress Playground instances. Lets you personalize your site name and optionally import content from an RSS feed.</p>
-<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/my-wordpress/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a46112c154bb204f52ffe5873bcc41d0dadf69fa/blueprints/my-wordpress/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a46112c154bb204f52ffe5873bcc41d0dadf69fa/blueprints/my-wordpress/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/my-wordpress/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/my-wordpress/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/my-wordpress/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/my-wordpress/screenshot.jpg" alt="My WordPress screenshot" width="400"></p>
 <br clear="all">
 
@@ -334,24 +334,24 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Playground Builder</h2>
 <p>Compose WordPress Playground blueprints from plugins, themes, versions, language settings, and launch URLs.</p>
-<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/playground-builder/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1357ad4e63bc52487d3a70ad4a13d4a07420d8b8/blueprints/playground-builder/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1357ad4e63bc52487d3a70ad4a13d4a07420d8b8/blueprints/playground-builder/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/playground-builder/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/playground-builder/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/playground-builder/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/playground-builder/screenshot.jpg" alt="Playground Builder screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Playground Welcome Landing Page</h2>
 <p>Landing page for the WordPress Playground giving a quick overview of the features and capabilities of the platform.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/welcome/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/ce74491d07c8ab5b4fff139444372cbad60463d1/blueprints/welcome/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/ce74491d07c8ab5b4fff139444372cbad60463d1/blueprints/welcome/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/welcome/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/welcome/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/welcome/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/welcome/screenshot.jpg" alt="Playground Welcome Landing Page screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Popup field guide</h2>
 <p>Try click, hover, scroll and timer triggers in WordPress. Compare modal and modeless popups, then edit the blocks in a child theme with imported media.</p>
-<p><small>By <a href="https://github.com/Lovor01">@Lovor01</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/32dc460d31f0e02d55bcd8395a710d918262ede8/blueprints/showcase-plugin-with-media/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/32dc460d31f0e02d55bcd8395a710d918262ede8/blueprints/showcase-plugin-with-media/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Lovor01">@Lovor01</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/showcase-plugin-with-media/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/showcase-plugin-with-media/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/showcase-plugin-with-media/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/showcase-plugin-with-media/screenshot.jpg" alt="Popup field guide screenshot" width="400"></p>
 <br clear="all">
 
@@ -366,8 +366,8 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Pretty permalinks</h2>
 <p>Set the permalink structure to use pretty permalinks.</p>
-<p><small>By <a href="https://github.com/bgrgicak">@bgrgicak</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/use-pretty-permalinks/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/use-pretty-permalinks/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/use-pretty-permalinks/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bgrgicak">@bgrgicak</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/use-pretty-permalinks/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/use-pretty-permalinks/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/use-pretty-permalinks/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/use-pretty-permalinks/screenshot.jpg" alt="Pretty permalinks screenshot" width="400"></p>
 <br clear="all">
 
@@ -382,24 +382,24 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>RTL Testing Site</h2>
 <p>A right-to-left test site: WordPress in Arabic with a mixed-direction post (Arabic, Urdu and English with numbers, a link, a quote, a list and code) and debug logging turned on, for checking RTL layouts, mixed-direction text and translated admin screens.</p>
-<p><small>By <a href="https://github.com/softglazee">@softglazee</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/rtl-testing-site/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6b858f55810ab017a5ccffb289a0cc7f68719843/blueprints/rtl-testing-site/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6b858f55810ab017a5ccffb289a0cc7f68719843/blueprints/rtl-testing-site/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/softglazee">@softglazee</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/rtl-testing-site/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/rtl-testing-site/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/rtl-testing-site/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/rtl-testing-site/screenshot.jpg" alt="RTL Testing Site screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Reset data and import content (with logs)</h2>
 <p>It resets default data before importing custom content. It also logs the state of the content after each step.</p>
-<p><small>By <a href="https://github.com/juanmaguitar">@juanmaguitar</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/reset-data-and-import-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/reset-data-and-import-content/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/reset-data-and-import-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/juanmaguitar">@juanmaguitar</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/reset-data-and-import-content/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/reset-data-and-import-content/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/reset-data-and-import-content/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/reset-data-and-import-content/screenshot.jpg" alt="Reset data and import content (with logs) screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Serve media files from another host</h2>
 <p>Redirect any requests to files within the uploads directory to an external host. This is useful when you have a lot of image attachments in your playground but don’t want to include them all in the blueprint.</p>
-<p><small>By <a href="https://github.com/ivanblagdan">@ivanblagdan</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/redirect-upload-requests/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/redirect-upload-requests/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/redirect-upload-requests/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/ivanblagdan">@ivanblagdan</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/redirect-upload-requests/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/redirect-upload-requests/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/redirect-upload-requests/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/redirect-upload-requests/screenshot.jpg" alt="Serve media files from another host screenshot" width="400"></p>
 <br clear="all">
 
@@ -414,40 +414,40 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Set the admin color scheme</h2>
 <p>Set the admin color scheme to Modern using the updateUserMeta step.</p>
-<p><small>By <a href="https://github.com/ndiego">@ndiego</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/set-admin-color-scheme/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/set-admin-color-scheme/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/set-admin-color-scheme/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/ndiego">@ndiego</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/set-admin-color-scheme/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/set-admin-color-scheme/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/set-admin-color-scheme/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/set-admin-color-scheme/screenshot.jpg" alt="Set the admin color scheme screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Stylish Press</h2>
 <p>A Woo store with custom theme, content, and products.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/stylish-press/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/stylish-press/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/stylish-press/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/stylish-press/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/stylish-press/screenshot.jpg" alt="Stylish Press screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Symfony Package Radar</h2>
 <p>A PHP-only Symfony app that demonstrates attribute routing, autowiring, Twig, and HttpClient without downloading WordPress, Node.js, Sass, or an asset build step.</p>
-<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/symfony-package-radar/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/eac8ac5407ca1762921c6b6ffa1bff9a1fda1d18/blueprints/symfony-package-radar/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/eac8ac5407ca1762921c6b6ffa1bff9a1fda1d18/blueprints/symfony-package-radar/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/symfony-package-radar/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/symfony-package-radar/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/symfony-package-radar/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/symfony-package-radar/screenshot.jpg" alt="Symfony Package Radar screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Theme Review Environment</h2>
 <p>Helps new theme reviewers get started faster by installing Theme Check and other recommended plugins, enabling WP-CLI, and turning on debug logging.</p>
-<p><small>By <a href="https://github.com/supernovia">@supernovia</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-review-environment/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3dfa5dbbbe050863c9e97fe3d39668eeac2b8228/blueprints/theme-review-environment/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3dfa5dbbbe050863c9e97fe3d39668eeac2b8228/blueprints/theme-review-environment/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/supernovia">@supernovia</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-review-environment/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-review-environment/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-review-environment/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/theme-review-environment/screenshot.jpg" alt="Theme Review Environment screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Theme Tester</h2>
 <p>Blueprint example to add content and plugins to explore a theme</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-a11y-test/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/theme-a11y-test/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/theme-a11y-test/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/theme-a11y-test/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-a11y-test/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/theme-a11y-test/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/theme-a11y-test/screenshot.jpg" alt="Theme Tester screenshot" width="400"></p>
 <br clear="all">
 
@@ -470,40 +470,40 @@ Try a Blueprint in WordPress Playground or view its source to see how it works. 
 
 <h2>Use WPGraphQL to query WordPress</h2>
 <p>Example that loads WordPress with WPGraphQL active and defaults to the WPGraphQL IDE page to allow users to test GraphQL queries and explore the GraphQL Schema.</p>
-<p><small>By <a href="https://github.com/jasonbahl">@jasonbahl</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wpgraphql/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpgraphql/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpgraphql/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/jasonbahl">@jasonbahl</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wpgraphql/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wpgraphql/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wpgraphql/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/wpgraphql/screenshot.jpg" alt="Use WPGraphQL to query WordPress screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Use wp-cli command to add posts</h2>
 <p>Blueprint example to add posts via a wp-cli command.</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/posts-via-wp-cli/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/posts-via-wp-cli/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/posts-via-wp-cli/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/posts-via-wp-cli/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/posts-via-wp-cli/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/posts-via-wp-cli/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/posts-via-wp-cli/screenshot.jpg" alt="Use wp-cli command to add posts screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>Use wp-cli to add a post with image</h2>
 <p>Use wp-cli to create a post from text file with block markup and a featured image</p>
-<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wpcli-post-with-image/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpcli-post-with-image/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpcli-post-with-image/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wpcli-post-with-image/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wpcli-post-with-image/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wpcli-post-with-image/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/wpcli-post-with-image/screenshot.jpg" alt="Use wp-cli to add a post with image screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>WordPress Beta</h2>
 <p>Test the latest WordPress Beta or RC release with theme test data and debugging plugins. Only loads the Beta version during the Beta period.</p>
-<p><small>By <a href="https://github.com/courtneyr-dev">@courtneyr-dev</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/beta-rc/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/beta-rc/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/beta-rc/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/courtneyr-dev">@courtneyr-dev</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/beta-rc/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/beta-rc/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/beta-rc/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/beta-rc/screenshot.jpg" alt="WordPress Beta screenshot" width="400"></p>
 <br clear="all">
 
 
 <h2>WordPress Debug & Performance Lab</h2>
 <p>Custom sandbox blueprint for real-time PHP diagnostics, database stress testing, hooks inspection, and memory limit analysis.</p>
-<p><small>By <a href="https://github.com/Damianponte">@Damianponte</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wp-debug-lab/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/0f11812f72a6c20c5937c7b77412543c7eb1d194/blueprints/wp-debug-lab/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/0f11812f72a6c20c5937c7b77412543c7eb1d194/blueprints/wp-debug-lab/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Damianponte">@Damianponte</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wp-debug-lab/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wp-debug-lab/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/75d9ad54c65f95a12fca29e166d933e7da36f089/blueprints/wp-debug-lab/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/wp-debug-lab/screenshot.jpg" alt="WordPress Debug & Performance Lab screenshot" width="400"></p>
 <br clear="all">
 

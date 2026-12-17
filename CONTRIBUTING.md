@@ -1,28 +1,17 @@
-# Contribution Guidelines
+# Contribute a Blueprint
 
-We encourage you to contribute your own Blueprints to this repository!
+[Blueprints 101](./docs/index.md) explains how to build your first Blueprint. To share it, [open a pull request](https://github.com/WordPress/blueprints/compare).
 
-## Build your first Blueprint
+## Where to submit your Blueprint
 
-Not sure how? Check out the [Blueprints 101](./docs/index.md).
+-   The [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html) includes sites, apps, WordPress setups and examples that teach a technique, such as enabling a Gutenberg experiment. Add `blueprints/<folder-name>/blueprint.json` and its assets. See the [existing Blueprints](./blueprints/) for examples.
+-   The [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) lets visitors try a single plugin, such as Gutenberg. Put `<plugin-slug>.json` and `<plugin-slug>.jpg` in [plugins-user-contributed/](./plugins-user-contributed/). Run `npm ci` and `npm run build-plugins` to update the library index.
 
-## Submit your Blueprint to this repository
+## Include your Blueprint's files
 
-To keep the submission process smooth, please follow these guidelines:
+Keep the files your Blueprint uses in the same folder as `blueprint.json`. Reference them with raw URLs in the form `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`. If you submit from a fork, use the fork's owner, repository and branch so reviewers can load the files before merge. GitHub's `/blob/` links return HTML.
 
-Submit [a Pull Request (PR)](https://github.com/adamziel/blueprints/pulls) with your Blueprint. Consult this page [Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) if you need a refresher on the process.
-
-The PR should contain:
-
--   A single `blueprint.json` file under the path `blueprints/your-blueprint-name/blueprint.json` (like [the examples here](https://github.com/wordpress/blueprints/tree/trunk/blueprints)).
--   All the static files (WXR, ZIP, JPG, etc.) your Blueprint references. Load each file from the pull request's repository and branch with a URL following the `https://raw.githubusercontent.com/${user}/${repo}/${branch}/${path}` pattern. For a pull request from a fork, `${user}/${repo}` is the fork—not `WordPress/blueprints`—because the branch and file do not exist upstream until the pull request is merged. Use `raw.githubusercontent.com`, not a `github.com/.../blob/...` page, which returns HTML instead of the file.
-
-For example, to load `content-export.xml`, create a `blueprints/woocommerce-subscriptions` directory containing:
-
--   A `blueprints/woocommerce-subscriptions/blueprint.json` file
--   A `blueprints/woocommerce-subscriptions/content-export.xml` file
-
-If the pull request comes from `example-contributor/blueprints` on the `feature/woo-subscription` branch, reference the file as follows:
+For example, put `content-export.xml` next to `blueprint.json` in `blueprints/woocommerce-subscriptions/`. This step loads the file from the `feature/woo-subscription` branch of `example-contributor/blueprints`.
 
 ```json
 {
@@ -38,25 +27,22 @@ If the pull request comes from `example-contributor/blueprints` on the `feature/
 }
 ```
 
-Pull request validation checks that raw URLs use the exact head repository and branch, or upstream `trunk`, and can be fetched. URLs from the pull request branch must point to files inside the same Blueprint directory. Fetchable GitHub release assets are also allowed, using either `https://github.com/OWNER/REPO/releases/download/TAG/ASSET` or `https://github.com/OWNER/REPO/releases/latest/download/ASSET`, so plugins can install built releases with their runtime dependencies. After a pull request is merged, repository automation rewrites fork and feature-branch attachment URLs to the upstream `trunk` form.
+Validation checks that each file loads from the pull request's repository and branch or from upstream `trunk`. Files on the pull request branch must be in the same folder as the Blueprint. After merge, automation updates those URLs to point to upstream `trunk`.
 
-By submitting a Blueprint, you agree to license it under [GPLv2 or later license](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html).
+To install a plugin with its runtime dependencies, you can also link to a GitHub release asset. Validation accepts both of these formats.
 
-Make sure to correctly indent your Blueprints using tabs using a code formatter like [Prettier](https://prettier.io/). This repository ships a `.prettierrc` file you could use. This is mostly to help the reviewers understand your Blueprint better. Every accepted and merged Blueprint will automatically be re-formatted using the `.prettierrc` file.
+-   `https://github.com/OWNER/REPO/releases/download/TAG/ASSET`
+-   `https://github.com/OWNER/REPO/releases/latest/download/ASSET`
+
+By submitting a Blueprint, you agree to license it under [GPLv2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html).
+
+Indent JSON with tabs. The repository includes a [Prettier](https://prettier.io/) configuration and formats Blueprints after merge.
 
 ## Blueprint metadata
 
-Each Blueprint should include metadata within the top-level "meta" key of the `blueprint.json` file. Note that metadata is not required for all Blueprints, only for Blueprints submitted to this gallery.
+Gallery submissions require a title in `meta.title` and your GitHub username in `meta.author`. Use `meta.description` to explain what someone can try.
 
-Here's what's required:
-
--   **Title:** a clear and concise name for your Blueprint.
--   **Author:** your GitHub username, to let others know who created the Blueprint.
-
-Optionally, you can add:
-
--   **Description:** a brief explanation of what the Blueprint offers.
--   **Categories:** put the primary gallery category first in `meta.categories`. Add topics such as `WooCommerce`, `Education` or `WP-CLI` after it. Visitors can search for these topics and follow existing topic links.
+If you include `meta.categories`, put the primary gallery category first. Add topics such as `WooCommerce`, `Education` or `WP-CLI` after it. Visitors can search for those topics and use existing topic links.
 
 Choose the primary category based on what a visitor can do with the Blueprint.
 
@@ -69,9 +55,7 @@ Choose the primary category based on what a visitor can do with the Blueprint.
 | Developer Examples | Study and adapt code, commands or individual Blueprint steps. |
 | Testing & Debugging | Test a release, review a theme or diagnose a problem. |
 
-If the main purpose is to preview one plugin, submit `plugins-user-contributed/<plugin-slug>.json` and a matching `<plugin-slug>.jpg` for the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html). Run `npm run build-plugins` to update its index. Examples that teach a technique using a plugin belong in the main gallery. For example, a Gutenberg preview goes in the plugin library, while a Blueprint that enables a Gutenberg experiment belongs in Testing & Debugging.
-
-Here's an example:
+For example, this Blueprint sets up a development site and also appears in searches for WooCommerce.
 
 ```json
 {
@@ -84,17 +68,13 @@ Here's an example:
 }
 ```
 
-Pull request validation also checks that:
-
--   `meta.title` and `meta.author` are present and not empty.
--   The Blueprint is not a copy of another one in the gallery: its title must be unique, and its content outside of `meta` must differ.
--   `meta.author` of a new Blueprint matches the GitHub username of the person who opened the pull request. A mismatch only produces a warning, because you may be submitting on behalf of someone else.
+Each Blueprint needs a unique title and must differ from existing Blueprints outside `meta`. If you submit a new Blueprint on behalf of someone else, use their GitHub username in `meta.author`. The username mismatch triggers a warning but does not block the pull request.
 
 ## Featured Blueprints
 
-Maintainers choose which Blueprints to highlight by editing the folder names in `FEATURED_BLUEPRINTS` in [reindex_postprocess.py](./reindex_postprocess.py). The index builder puts those entries first in [index.json](./index.json), sets `featured` to `true`, and appends `Featured` to their categories. The [Featured tab](https://wordpress.github.io/blueprints/gallery.html?filter=featured) uses the same selection.
+Maintainers add or remove folder names in [`FEATURED_BLUEPRINTS` in reindex_postprocess.py](./reindex_postprocess.py). For example, the entry for Soraia Yoga is `yoga-school`.
 
-Choose a primary category for your Blueprint as usual. The index builder manages the `Featured` label, so adding it to a submission has no effect.
+The index builder lists these Blueprints first in [index.json](./index.json), sets `featured` to `true` and adds the `Featured` label after the existing categories. The [Featured tab](https://wordpress.github.io/blueprints/gallery.html?filter=featured) uses this selection. Adding `Featured` to `blueprint.json` has no effect.
 
 ## App icons
 

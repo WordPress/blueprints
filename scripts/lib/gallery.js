@@ -15,8 +15,9 @@ export function writeParams(params, values) {
 	}
 }
 
+export const pageSize = 24;
+
 export function paginate(entries, requestedPage) {
-	const pageSize = 24;
 	const pages = Math.ceil(entries.length / pageSize);
 	const page = Math.min(requestedPage, pages || 1);
 	const start = (page - 1) * pageSize;

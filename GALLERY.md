@@ -1,6 +1,8 @@
 # WordPress Blueprints Gallery
 
-Browse sites, apps, WordPress setups and learning examples here. For individual plugin previews, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html). See the [contribution guidelines](./README.md#contributing-your-blueprint) to submit your Blueprint and share your WordPress setup with the world!
+Try a Blueprint in WordPress Playground or view its source to see how it works. For individual plugin demos, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+
+[How to contribute a Blueprint](./CONTRIBUTING.md)
 
 <h2><strong>Art Gallery</strong></h2>
 <p>An art gallery created with the Vueo theme.</p>

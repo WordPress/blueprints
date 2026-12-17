@@ -1,5 +1,8 @@
 import { normalize, readPage, writeParams } from './gallery.js';
 
+// Cached versions of plugins.html import pageSize from this module.
+export { pageSize } from './gallery.js';
+
 export const sources = {
 	'user-contributed': 'By Community',
 	wporg: 'By Author',

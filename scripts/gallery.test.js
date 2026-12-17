@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -105,7 +106,8 @@ test('both galleries work with only repository files', async t => {
 	await resultsReady();
 	const sections = ['Websites & Stores', 'Apps', 'Getting Started', 'WordPress Setup', 'Developer Examples', 'Testing & Debugging'];
 	assert.deepEqual(await category.locator('option').allTextContents(), ['All categories', ...sections]);
-	const seen = new Set();
+	const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'));
+	const blueprints = Object.values(index);
 	for (const section of sections) {
 		await category.selectOption(section);
 		await resultsReady();
@@ -120,10 +122,8 @@ test('both galleries work with only repository files', async t => {
 			await button('Next').click();
 			await resultsReady();
 		}
-		for (const title of cards) {
-			assert.ok(!seen.has(title), title);
-			seen.add(title);
-		}
+		const expected = blueprints.filter(entry => entry.categories?.[0]?.toLowerCase() === section.toLowerCase());
+		assert.deepEqual(cards, expected.map(entry => entry.title));
 		if (section === 'Developer Examples') {
 			assert.ok(cards.includes('Popup field guide'));
 			assert.ok(cards.includes('Markdown and Trac Syntax Editor'));
@@ -133,9 +133,9 @@ test('both galleries work with only repository files', async t => {
 	}
 	await category.selectOption('');
 	await resultsReady();
-	assert.equal(await page.locator('.filter[aria-pressed=true] .count').textContent(), String(seen.size));
+	assert.equal(await page.locator('.filter[aria-pressed=true] .count').textContent(), String(blueprints.length));
 	for (const [slug, title] of [['gutenberg', 'Latest Gutenberg plugin'], ['create-block-theme', 'Create Block Theme']]) {
-		assert.ok(!seen.has(title));
+		assert.ok(!blueprints.some(entry => entry.title === title));
 		await page.goto(base + 'plugins.html?filter=user-contributed&search=' + slug);
 		await resultsReady();
 		const card = page.getByRole('article').filter({ hasText: title });

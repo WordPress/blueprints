@@ -1,7 +1,7 @@
 # WordPress Blueprints Community Gallery
 
 > [!IMPORTANT]
-> Search the Blueprints Gallery by keyword or category to find a WordPress setup to try in Playground. For individual plugin demos, visit the Community Plugin Library. You can also [browse the gallery in Markdown](./GALLERY.md).
+> Search the gallery by keyword or category, browse individual plugin demos, or [view the gallery in Markdown](./GALLERY.md).
 >
 > [<kbd> <br> Browse the Blueprints Gallery <br> </kbd>](https://wordpress.github.io/blueprints/gallery.html) [<kbd> <br> Browse the Community Plugin Library <br> </kbd>](https://wordpress.github.io/blueprints/plugins.html)
 

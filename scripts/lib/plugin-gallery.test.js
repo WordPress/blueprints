@@ -5,8 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { buildCatalog, filterCatalog, readQuery, writeQuery } from './plugin-gallery.js';
+import { buildCatalog, filterCatalog, pageSize, readQuery, writeQuery } from './plugin-gallery.js';
 import { screenshotSource } from './screenshot-source.js';
+
+test('cached plugin pages can still import the gallery page size', () => {
+	assert.equal(pageSize, 24);
+});
 
 const community = {
 	'plugins-user-contributed/example-mail.json': {

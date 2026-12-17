@@ -1,9 +1,9 @@
 # WordPress Blueprints Community Gallery
 
 > [!IMPORTANT]  
-> Skip to the Blueprints Gallery to explore a variety of WordPress sites. Keep reading to learn more about Blueprints and how to contribute your own:
+> Explore WordPress sites, apps, and setup examples in the Blueprints Gallery, or try individual plugins in the Community Plugin Library.
 >
-> [<kbd> <br> Browse the Blueprints Gallery <br> </kbd>](https://wordpress.github.io/blueprints/)
+> [<kbd> <br> Browse the Blueprints Gallery <br> </kbd>](https://wordpress.github.io/blueprints/) [<kbd> <br> Browse the Community Plugin Library <br> </kbd>](https://wordpress.github.io/blueprints/plugins.html)
 
 [![Blueprints Gallery](./gallery-screenshot.jpg)](https://wordpress.github.io/blueprints/gallery.html)
 
@@ -38,6 +38,7 @@ Blueprints can help you
 This community space allows you to
 
 -   [Browse the Interactive Gallery](https://wordpress.github.io/blueprints/gallery.html) with search and filtering, or view the [Markdown Gallery](./GALLERY.md) to explore diverse WordPress sites and different configurations.
+-   [Browse the Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) to try plugin demos from community contributors and plugin authors.
 -   [Submit your own Blueprint](./CONTRIBUTING.md) and share your WordPress setup with the community.
 
 ## How to contribute your Blueprint

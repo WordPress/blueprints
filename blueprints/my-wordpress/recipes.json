@@ -359,7 +359,7 @@
 	"job-search": {
 		"title": "Track job applications",
 		"tagline": "See who to follow up with this week.",
-		"description": "Use a private WordPress site for your job search. Save each listing so you can review it after the employer takes it down.",
+		"description": "Use a private WordPress site for your job search. Keep a copy of each listing and a record of what you agreed to do next.",
 		"icon": "✓",
 		"gradient": "linear-gradient(225deg, #f6d365 22%, #1e3a8a 22%)",
 		"steps": [
@@ -370,17 +370,23 @@
 				"description": "Create a collection called Jobs. Paste the listing URL and choose Save. Check the copy for details you'll need later, like the pay range."
 			},
 			{
-				"type": "note",
-				"title": "Log your application",
-				"description": "Add a note to the saved listing, such as \"I applied on June 3. Email Jo on June 10.\" After each interview, add what you learned and what to ask next.",
-				"url": "/post-collection/",
-				"url_label": "Open Post Collection"
-			},
-			{
 				"type": "app",
 				"path": "apps/personal-crm.json",
 				"title": "Set a follow-up reminder",
 				"description": "Add the recruiter or the person who referred you to a Jobs group in Personal CRM. On their profile, choose a schedule under Keeping Contact."
+			},
+			{
+				"type": "app",
+				"path": "apps/memex.json",
+				"title": "Keep interview notes",
+				"description": "Use Memex for company research and interview questions. Keep one note per company so you can review past conversations before the next round."
+			},
+			{
+				"type": "note",
+				"title": "Keep an application log",
+				"description": "Link to the saved listing and add a dated entry, like \"I applied on June 3. Email Jo on June 10.\" Update the note after each interview.",
+				"url": "/memex/new/",
+				"url_label": "Create a Memex note"
 			},
 			{
 				"type": "note",

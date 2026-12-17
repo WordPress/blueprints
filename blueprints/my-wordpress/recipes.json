@@ -357,39 +357,37 @@
 		]
 	},
 	"job-search": {
-		"title": "Run Your Job Search",
-		"tagline": "Every application, contact, and interview in one private place",
-		"description": "A job search generates dozens of postings, recruiters, follow-ups, and interview notes — usually scattered across tabs, spreadsheets, and someone else's cloud. This workflow keeps the whole hunt on your own WordPress: postings that can't vanish when the listing closes, contacts with follow-up nudges, and research notes you control.",
-		"icon": "💼",
-		"gradient": "linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%)",
+		"title": "Track job applications",
+		"tagline": "See who to follow up with this week.",
+		"description": "Use a private WordPress site for your job search. Save each listing so you can review it after the employer takes it down.",
+		"icon": "✓",
+		"gradient": "linear-gradient(225deg, #f6d365 22%, #1e3a8a 22%)",
 		"steps": [
 			{
 				"type": "app",
 				"path": "apps/post-collection.json",
-				"title": "Save job postings as you find them",
-				"description": "Collect Posts clips listings from job boards into your WordPress. Postings close and disappear — your saved copy keeps the requirements and salary range you'll want before the interview."
+				"title": "Save the job listing",
+				"description": "Create a collection called Jobs. Paste the listing URL and choose Save. Check the copy for details you'll need later, like the pay range."
+			},
+			{
+				"type": "note",
+				"title": "Log your application",
+				"description": "Add a note to the saved listing, such as \"I applied on June 3. Email Jo on June 10.\" After each interview, add what you learned and what to ask next.",
+				"url": "/post-collection/",
+				"url_label": "Open Post Collection"
 			},
 			{
 				"type": "app",
 				"path": "apps/personal-crm.json",
-				"title": "Track recruiters and referrals",
-				"description": "Add every recruiter, hiring manager, and referral as a contact with notes and a last-contact date. Set a short check-in interval so applications never go quiet on your side."
-			},
-			{
-				"type": "app",
-				"path": "apps/memex.json",
-				"title": "Keep company research and interview notes",
-				"description": "One note per company: what they do, who you spoke to, questions to ask, and how each round went. Bi-directional links tie companies, contacts, and postings together."
+				"title": "Set a follow-up reminder",
+				"description": "Add the recruiter or the person who referred you to a Jobs group in Personal CRM. On their profile, choose a schedule under Keeping Contact."
 			},
 			{
 				"type": "note",
-				"title": "Log every application the same day",
-				"description": "When you apply, record the date, the role, and where it stands (applied, interview, offer) in the company's note. The log is what turns a scattered hunt into a pipeline you can reason about."
-			},
-			{
-				"type": "note",
-				"title": "Do a weekly review",
-				"description": "Once a week, scan for applications with no reply in over a week (follow up), contacts whose check-in date passed (reach out), and upcoming interviews (open the company note and prepare). Fifteen minutes keeps the whole search moving."
+				"title": "Review follow-ups each week",
+				"description": "Check Overdue and Due Soon in Outreach. If a recruiter missed a promised reply date, send a follow-up and choose Log Contact.",
+				"url": "/personal-crm/outreach/",
+				"url_label": "Open Outreach"
 			}
 		]
 	}

@@ -386,6 +386,14 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
+<h2>Slide Deck Studio</h2>
+<p>Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/slide-deck/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/slide-deck/screenshot.jpg" alt="Slide Deck Studio screenshot" width="400"></p>
+<br clear="all">
+
+
 <h2>Soraia Yoga — Parallax School Landing Page</h2>
 <p>A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.</p>
 <p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json">Edit</a></small></p>

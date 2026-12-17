@@ -574,6 +574,19 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/set-admin-color-scheme/screenshot-mobile.jpg",
     "featured": false
   },
+  "blueprints/slide-deck/blueprint.json": {
+    "title": "Slide Deck Studio",
+    "description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
+    "author": "fellyph",
+    "categories": [
+      "Education",
+      "Content",
+      "Block Editor"
+    ],
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/screenshot-mobile.jpg",
+    "featured": false
+  },
   "blueprints/yoga-school/blueprint.json": {
     "title": "Soraia Yoga \u2014 Parallax School Landing Page",
     "description": "A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.",

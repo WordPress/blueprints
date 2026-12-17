@@ -7,18 +7,38 @@ import sys
 from functools import lru_cache
 from urllib.parse import quote, unquote, urlsplit
 
-highlighted_blueprints = {
-    'Feed Reader with the Friends Plugin',
-    'Gaming News',
-    'Skincare Blog',
-    'Non-profit Organization',
-    'Personal Resume',
-    'Coffee Shop',
-    'Personal Blog',
-    'University Website',
-    'Photography Portfolio',
-    'Art Gallery',
+# Maintainers curate Featured by folder name so title edits do not change the selection.
+FEATURED_BLUEPRINTS = {
+    'brewcommerce',
+    'friends-cors',
+    'news-piel',
+    'news-spiel',
+    'organization-kentwood',
+    'organization-koinonia',
+    'personal-readymade',
+    'personal-substrata',
+    'portfolio-grammer',
+    'portfolio-vueo',
 }
+
+
+def gallery_metadata(meta, slug):
+    """
+    Publish one selection for the gallery tab and Playground's category search.
+
+    >>> gallery_metadata({'categories': ['Apps', 'featured']}, 'example')
+    {'categories': ['Apps'], 'featured': False}
+    >>> pick = next(iter(FEATURED_BLUEPRINTS))
+    >>> gallery_metadata({'categories': ['Apps', 'Featured']}, pick)
+    {'categories': ['Apps', 'Featured'], 'featured': True}
+    >>> gallery_metadata({'categories': ['Apps', 'Travel']}, pick)
+    {'categories': ['Apps', 'Travel', 'Featured'], 'featured': True}
+    """
+    featured = slug in FEATURED_BLUEPRINTS
+    categories = [name for name in meta.get('categories', []) if name.lower() != 'featured']
+    if featured:
+        categories.append('Featured')
+    return {**meta, 'categories': categories, 'featured': featured}
 
 
 @lru_cache(maxsize=512)
@@ -115,12 +135,10 @@ def build_json_index():
                     mobile_path = os.path.join(os.path.dirname(path), 'screenshot-mobile.jpg').replace('\\', '/')
                     if os.path.exists(mobile_path):
                         meta_with_media['screenshot_mobile_url'] = build_raw_repo_url(mobile_path)
-                    # Add featured flag based on whether the title is in highlighted_blueprints
-                    meta_with_media['featured'] = meta.get('title', '') in highlighted_blueprints
-                    index[path] = meta_with_media
-    # Sort index alphabetically by title
+                    index[path] = gallery_metadata(meta_with_media, os.path.basename(root))
+    # Playground displays the index in order. Sort each group by title.
     index = dict(sorted(index.items(), key=lambda item: (
-        item[1].get('title', '') not in highlighted_blueprints, 
+        not item[1]['featured'],
         item[1].get('title', '')
     )))
     with open('index.json', 'w') as f:
@@ -174,7 +192,7 @@ def build_markdown_table():
     for path, meta in index.items():
         title = meta.get('title', '')
         display_title = title or 'Untitled Blueprint'
-        if display_title in highlighted_blueprints:
+        if meta.get('featured'):
             display_title = f"<strong>{display_title}</strong>"
 
         preview = build_preview_url(path)

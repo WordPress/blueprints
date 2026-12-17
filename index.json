@@ -6,7 +6,8 @@
     "categories": [
       "Websites & Stores",
       "Website",
-      "Personal"
+      "Personal",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/portfolio-vueo/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/portfolio-vueo/screenshot-mobile.jpg",
@@ -19,7 +20,8 @@
     "categories": [
       "Websites & Stores",
       "WooCommerce",
-      "Store"
+      "Store",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/b47190d718cb15bfe05b8bf4b29db76a896add44/blueprints/brewcommerce/screenshot-mobile.jpg",
@@ -32,7 +34,8 @@
     "categories": [
       "Apps",
       "rss",
-      "social web"
+      "social web",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/friends-cors/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/friends-cors/screenshot-mobile.jpg",
@@ -45,7 +48,8 @@
     "categories": [
       "Websites & Stores",
       "Website",
-      "News"
+      "News",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/news-spiel/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/news-spiel/screenshot-mobile.jpg",
@@ -58,7 +62,8 @@
     "categories": [
       "Websites & Stores",
       "Website",
-      "Organization"
+      "Organization",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/organization-koinonia/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/organization-koinonia/screenshot-mobile.jpg",
@@ -72,7 +77,8 @@
       "Websites & Stores",
       "Website",
       "Personal",
-      "Blog"
+      "Blog",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/personal-substrata/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-substrata/screenshot-mobile.jpg",
@@ -85,7 +91,8 @@
     "categories": [
       "Websites & Stores",
       "Website",
-      "Personal"
+      "Personal",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/personal-readymade/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-readymade/screenshot-mobile.jpg",
@@ -99,7 +106,8 @@
       "Websites & Stores",
       "Website",
       "Personal",
-      "Photography"
+      "Photography",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/portfolio-grammer/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/portfolio-grammer/screenshot-mobile.jpg",
@@ -113,7 +121,8 @@
       "Websites & Stores",
       "Website",
       "News",
-      "Blog"
+      "Blog",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/d2234078a2d123f9422eec45aaa6bfd6493a30bd/blueprints/news-piel/screenshot-mobile.jpg",
@@ -127,7 +136,8 @@
       "Websites & Stores",
       "Website",
       "Organization",
-      "Education"
+      "Education",
+      "Featured"
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/organization-kentwood/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/organization-kentwood/screenshot-mobile.jpg",

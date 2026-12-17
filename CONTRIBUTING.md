@@ -90,6 +90,12 @@ Pull request validation also checks that:
 -   The Blueprint is not a copy of another one in the gallery: its title must be unique, and its content outside of `meta` must differ.
 -   `meta.author` of a new Blueprint matches the GitHub username of the person who opened the pull request. A mismatch only produces a warning, because you may be submitting on behalf of someone else.
 
+## Featured Blueprints
+
+Maintainers choose which Blueprints to highlight by editing the folder names in `FEATURED_BLUEPRINTS` in [reindex_postprocess.py](./reindex_postprocess.py). The index builder puts those entries first in [index.json](./index.json), sets `featured` to `true`, and appends `Featured` to their categories. The [Featured tab](https://wordpress.github.io/blueprints/gallery.html?filter=featured) uses the same selection.
+
+Choose a primary category for your Blueprint as usual. The index builder manages the `Featured` label, so adding it to a submission has no effect.
+
 ## App icons
 
 The My Apps catalog includes any Blueprint with `Apps` anywhere in `meta.categories`. It can declare an icon for the My Apps App Store in an `app-meta.json` file next to `blueprint.json`. The `icon` is either a Dashicon name (`"dashicons-book"`), a short emoji, or a URL.

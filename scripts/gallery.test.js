@@ -81,6 +81,12 @@ test('both galleries work with only repository files', async t => {
 	assert.equal((await titles()).length, 1);
 	assert.equal(await search.inputValue(), 'wp-mail-smtp');
 
+	await page.goto(base + 'gallery.html?filter=featured');
+	const picks = await titles();
+	assert.ok(picks.length > 0);
+	await page.goto(base + 'gallery.html?categories=Featured');
+	assert.deepEqual(await titles(), picks);
+
 	await page.goto(base + 'gallery.html?categories=Website,Store&featured=true');
 	const category = page.getByLabel('Category', { exact: true });
 	assert.equal(await category.inputValue(), 'Website,Store');

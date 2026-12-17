@@ -4,7 +4,7 @@
 		"title": "Slide Deck Studio",
 		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
 		"author": "fellyph",
-		"categories": ["Education", "Content", "Block Editor"]
+		"categories": ["Apps", "Education", "Content", "Block Editor"]
 	},
 	"preferredVersions": {
 		"php": "8.3",

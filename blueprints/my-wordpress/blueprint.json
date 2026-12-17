@@ -4,7 +4,7 @@
 		"title": "My WordPress",
 		"description": "A welcome experience for persistent WordPress Playground instances. Lets you personalize your site name and optionally import content from an RSS feed.",
 		"author": "Alex Kirk",
-		"categories": ["Playground", "Onboarding"]
+		"categories": ["Getting Started", "Playground", "Onboarding"]
 	},
 	"login": true,
 	"landingPage": "/my-apps/",

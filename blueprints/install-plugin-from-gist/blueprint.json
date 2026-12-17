@@ -3,7 +3,7 @@
 		"title": "Install plugin from a PHP file",
 		"author": "zieladam",
 		"description": "Install and activate a WordPress plugin from a single .php file downloaded over the network.",
-		"categories": ["plugins"]
+		"categories": ["Developer Examples", "plugins"]
 	},
 	"landingPage": "/wp-admin/plugins.php",
 	"preferredVersions": {

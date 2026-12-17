@@ -4,7 +4,12 @@
 		"title": "WordPress Debug & Performance Lab",
 		"description": "Custom sandbox blueprint for real-time PHP diagnostics, database stress testing, hooks inspection, and memory limit analysis.",
 		"author": "Damianponte",
-		"categories": ["debugging", "performance", "developer environment"]
+		"categories": [
+			"Testing & Debugging",
+			"debugging",
+			"performance",
+			"developer environment"
+		]
 	},
 	"login": true,
 	"landingPage": "/wp-debug-lab",

@@ -3,7 +3,7 @@ import { chromium, devices } from 'playwright';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { getChangedFiles } from './lib/changed-files.js';
-import { screenshotSource } from './lib/screenshot-source.js';
+import { onlyCategoriesChanged, screenshotSource } from './lib/screenshot-source.js';
 
 const { repo: RAW_REPO, ref: RAW_REF } = screenshotSource();
 const ROOT = path.resolve(process.cwd());
@@ -102,7 +102,7 @@ async function hasDemoJson(slug: string): Promise<boolean> {
 }
 
 // In CI, force a re-shoot for any Blueprint whose blueprint.json or demo.json
-// was touched by the current pull request, even if it already has a
+// changed beyond category labels, even if it already has a
 // screenshot.jpg. Outside CI (no CHANGED_FILES/CHANGED_FILES_PATH set), only
 // Blueprints missing a screenshot get shot.
 function getForceRegenSlugs(): Set<string> {
@@ -116,7 +116,9 @@ function getForceRegenSlugs(): Set<string> {
   const slugs = new Set<string>();
   for (const file of changedFiles) {
     const m = file.match(/^blueprints\/([^/]+)\/(blueprint\.json|demo\.json)$/);
-    if (m) slugs.add(m[1]);
+    if (!m) continue;
+    if (m[2] === 'blueprint.json' && onlyCategoriesChanged(file, process.env.SCREENSHOT_MERGE_BASE)) continue;
+    slugs.add(m[1]);
   }
   return slugs;
 }

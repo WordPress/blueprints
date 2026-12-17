@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none" stroke="#90c5ff">
+    <style>
+        :root { --banner: #203dc2; }
+        @media (prefers-color-scheme: dark) {
+            :root { --banner: #172f9e; }
+        }
+    </style>
+    <defs>
+        <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+            <path d="m0 0 72 36M0 36 72 0" opacity=".32"/>
+        </pattern>
+        <linearGradient id="fade">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".42" stop-color="white"/>
+            <stop offset=".8" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="edges"><path fill="url(#fade)" stroke="none" d="M0 0h480v240H0z"/></mask>
+        <path id="layer" d="m252 78 126 63-126 63-126-63z"/>
+        <path id="cross" d="M-5 0H5M0-5V5"/>
+    </defs>
+    <g mask="url(#edges)">
+        <path fill="url(#grid)" stroke="none" d="M0 0h480v240H0z"/>
+        <path stroke-dasharray="4 5" d="M126 40v150m252-150v150M252 0v236M36 60l418 209M34 267 450 59"/>
+        <use href="#layer" y="21" fill="var(--banner)" fill-opacity=".72"/>
+        <use href="#layer" fill="var(--banner)" fill-opacity=".88" stroke-width="1.5"/>
+        <use href="#layer" y="-21" fill="#365ee9" stroke="#c1eaff" stroke-width="1.5"/>
+        <path d="M126 120v42m252-42v42m-126 21v42" stroke-dasharray="3 4"/>
+        <g stroke="white" stroke-width="2" stroke-linejoin="round">
+            <path fill="#5987ff" d="m164 97 88 44 88-44v10l-88 44-88-44z"/>
+            <path fill="#d2f3ff" d="m164 97 34-17c-32-14 3-32 19-10l35-17 33 16c-24 8 7 26 19 10l36 18-34 17c30 13-4 30-20 10l-34 17-34-17c25-9-6-25-20-10z"/>
+        </g>
+        <path d="M252 141v10M184 79V36m123 27V21m12 93v19" stroke-dasharray="3 4"/>
+        <g stroke="#cdefff" stroke-width="2">
+            <use href="#cross" x="90" y="81"/><use href="#cross" x="396" y="180"/>
+            <use href="#cross" x="180" y="198"/><use href="#cross" x="306" y="27"/>
+        </g>
+    </g>
+</svg>

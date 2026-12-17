@@ -1,6 +1,8 @@
 # WordPress Blueprints Gallery
 
-Here's the list of all the community Blueprints submitted to this repository. See the [contribution guidelines](./README.md#contributing-your-blueprint) to submit your Blueprint and share your WordPress setup with the world!
+Try a Blueprint in WordPress Playground or view its source to see how it works. For individual plugin demos, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+
+[How to contribute a Blueprint](./CONTRIBUTING.md)
 
 <h2><strong>Art Gallery</strong></h2>
 <p>An art gallery created with the Vueo theme.</p>
@@ -74,11 +76,59 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
+<h2><strong>Slide Deck Studio</strong></h2>
+<p>Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/slide-deck/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/slide-deck/screenshot.jpg" alt="Slide Deck Studio screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2><strong>Soraia Yoga — Parallax School Landing Page</strong></h2>
+<p>A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/yoga-school/screenshot.jpg" alt="Soraia Yoga — Parallax School Landing Page screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2><strong>Student CV — Dark Studio</strong></h2>
+<p>A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/student-cv-studio/screenshot.jpg" alt="Student CV — Dark Studio screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2><strong>Student CV — Editorial Paper</strong></h2>
+<p>A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/student-cv-editorial/screenshot.jpg" alt="Student CV — Editorial Paper screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2><strong>Student CV — Swiss Grid</strong></h2>
+<p>A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.</p>
+<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/student-cv-swiss/screenshot.jpg" alt="Student CV — Swiss Grid screenshot" width="400"></p>
+<br clear="all">
+
+
 <h2><strong>University Website</strong></h2>
 <p>A university website created with the Kentwood theme.</p>
 <p><small>By <a href="https://github.com/WordPress.com">@WordPress.com</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/organization-kentwood/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-kentwood/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/organization-kentwood/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/organization-kentwood/screenshot.jpg" alt="University Website screenshot" width="400"></p>
+<br clear="all">
+
+
+<h2><strong>WooCommerce Store (Hello Elementor)</strong></h2>
+<p>Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.</p>
+<p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p align="left"><img src="blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg" alt="WooCommerce Store (Hello Elementor) screenshot" width="400"></p>
 <br clear="all">
 
 
@@ -127,14 +177,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/cook-app/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a1ee70103fbdb00db170dccbcda39a0b0419b10d/blueprints/cook-app/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/a1ee70103fbdb00db170dccbcda39a0b0419b10d/blueprints/cook-app/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/cook-app/screenshot.jpg" alt="Cook App screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Create Block Theme</h2>
-<p>Blueprint to install Create Block Theme and start editing right away</p>
-<p><small>By <a href="https://github.com/jonathanbossenger">@jonathanbossenger</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/create-block-theme/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/create-block-theme/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/create-block-theme/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/create-block-theme/screenshot.jpg" alt="Create Block Theme screenshot" width="400"></p>
 <br clear="all">
 
 
@@ -223,14 +265,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/install-plugin-from-gist/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c04033cd8c9c8b0fccf1468dc79baa22a94556d0/blueprints/install-plugin-from-gist/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/install-plugin-from-gist/screenshot.jpg" alt="Install plugin from a PHP file screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Latest Gutenberg plugin</h2>
-<p>A preview of the latest version of the Gutenberg plugin.</p>
-<p><small>By <a href="https://github.com/zieladam">@zieladam</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/latest-gutenberg/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/6e5290930206a5e7c6d89c439dd9b952e9e92b4e/blueprints/latest-gutenberg/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/latest-gutenberg/screenshot.jpg" alt="Latest Gutenberg plugin screenshot" width="400"></p>
 <br clear="all">
 
 
@@ -386,46 +420,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
-<h2>Slide Deck Studio</h2>
-<p>Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/slide-deck/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/be2cba7c56f0faf315bd3da62df12eb07cbad387/blueprints/slide-deck/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/slide-deck/screenshot.jpg" alt="Slide Deck Studio screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Soraia Yoga — Parallax School Landing Page</h2>
-<p>A serene, easily customizable yoga school landing page featuring Nano Banana studio photography, deep native CSS scroll-driven parallax across hero, courtyard, and counter-moving editorial columns, four studio palettes, modular block patterns, and a live Studio Customizer UI.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/yoga-school/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/403fc515bcd850f82979957070cb46bb6e7f1930/blueprints/yoga-school/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/yoga-school/screenshot.jpg" alt="Soraia Yoga — Parallax School Landing Page screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Student CV — Dark Studio</h2>
-<p>A dark editorial studio student CV with slab-serif typography, asymmetric project panels, side-by-side experience and education, and automatic light-paper print-to-PDF support.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-studio/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-studio/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/student-cv-studio/screenshot.jpg" alt="Student CV — Dark Studio screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Student CV — Editorial Paper</h2>
-<p>A warm editorial student CV and portfolio with serif display typography, asymmetric two-column layout, print-to-PDF styling, and three color palettes including the default.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-editorial/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-editorial/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/student-cv-editorial/screenshot.jpg" alt="Student CV — Editorial Paper screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>Student CV — Swiss Grid</h2>
-<p>A Swiss-grid student CV with crisp geometric sans typography, horizontal fact strip, three-column timeline, print-to-PDF support, and switchable color palettes.</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/student-cv-swiss/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/1946941914e7ef97305a19cb2ce65db24e6406a0/blueprints/student-cv-swiss/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/student-cv-swiss/screenshot.jpg" alt="Student CV — Swiss Grid screenshot" width="400"></p>
-<br clear="all">
-
-
 <h2>Stylish Press</h2>
 <p>A Woo store with custom theme, content, and products.</p>
 <p><small>By <a href="https://github.com/adamziel">@adamziel</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/stylish-press/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/blueprint.json">Edit</a></small></p>
@@ -495,14 +489,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/wpcli-post-with-image/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpcli-post-with-image/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/wpcli-post-with-image/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/wpcli-post-with-image/screenshot.jpg" alt="Use wp-cli to add a post with image screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>WooCommerce Store (Hello Elementor)</h2>
-<p>Open a Berlin record shop signed in as admin. Play a sample, edit the homepage in Elementor, reuse the listening station template and try WooCommerce checkout.</p>
-<p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg" alt="WooCommerce Store (Hello Elementor) screenshot" width="400"></p>
 <br clear="all">
 
 

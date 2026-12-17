@@ -19,6 +19,7 @@ FEATURED_BLUEPRINTS = {
     'personal-substrata',
     'portfolio-grammer',
     'portfolio-vueo',
+    'slide-deck',
     'student-cv-editorial',
     'student-cv-studio',
     'student-cv-swiss',

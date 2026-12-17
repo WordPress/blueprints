@@ -152,6 +152,12 @@
 		"icon_color": "#fff",
 		"icon_shadow": true
 	},
+	"blueprints/slide-deck/blueprint.json": {
+		"title": "Slide Deck Studio",
+		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
+		"author": "fellyph",
+		"categories": ["Apps", "Education", "Content", "Block Editor"]
+	},
 	"blueprints/travel-app/blueprint.json": {
 		"title": "Travel App",
 		"description": "A private travel organizer for WordPress: turn booking confirmations into itineraries, follow them on a day-by-day timeline, and keep a travel journal.",

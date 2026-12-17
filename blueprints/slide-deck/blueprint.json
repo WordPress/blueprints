@@ -1,0 +1,111 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Slide Deck Studio",
+		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
+		"author": "fellyph",
+		"categories": ["Education", "Content", "Block Editor"]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfour"
+			},
+			"ifAlreadyInstalled": "skip",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Slide Deck Studio",
+				"blogdescription": ""
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/slide-deck"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/studio.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/patterns.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/patterns.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/view.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/view.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/slides.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/slides.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/studio.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/studio.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/editor.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/editor.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/speaker.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/speaker.webp"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "slide-deck/studio.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; \\Playground\\Slides\\setup_gallery();"
+		}
+	]
+}

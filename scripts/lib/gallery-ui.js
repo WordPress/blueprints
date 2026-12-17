@@ -105,9 +105,13 @@ function createLayout() {
 		</search>
 		<main class="wrap">
 			<div class="summary">
-				<p class="status" role="status" aria-atomic="true" tabindex="-1"><strong>Loading blueprints…</strong><span class="sr-only"></span></p>
+				<p class="status" role="status" aria-atomic="true" tabindex="-1">
+					<strong>Loading blueprints…</strong><span class="scope"></span>
+					<span class="position"></span>
+				</p>
 				<label for="gallery-sort"><span>Sort by </span><select id="gallery-sort"></select></label>
 			</div>
+			<button class="skip-pages action" type="button" hidden>Skip to pagination</button>
 			<div id="results" aria-busy="true">
 				<div class="card" aria-hidden="true"><div class="preview"></div><div class="details"></div></div>
 			</div>
@@ -167,7 +171,7 @@ function transitionResults(type, paint) {
 
 export function mountGallery({
 	readQuery, writeQuery, loadCatalog, filterCatalog, renderCard,
-	filters, sorts, searchLabel, filterLabel, listFilters = [],
+	filters, sorts, searchLabel, filterLabel, filterScopes = {}, listFilters = [],
 }) {
 	createLayout();
 	const input = app.querySelector('input');
@@ -175,6 +179,7 @@ export function mountGallery({
 	const sort = app.querySelector('select');
 	const main = app.querySelector('main');
 	const status = app.querySelector('.status');
+	const skipPages = app.querySelector('.skip-pages');
 	const results = app.querySelector('#results');
 	const notice = app.querySelector('.notice');
 	const pager = app.querySelector('.pager');
@@ -194,11 +199,16 @@ export function mountGallery({
 		button.type = 'button';
 		button.className = 'filter';
 		button.value = value;
+		const badge = document.createElement('span');
+		badge.className = 'badge';
 		const count = document.createElement('span');
 		count.className = 'count';
 		count.textContent = '…';
-		button.append(label, count);
-		button.addEventListener('click', () => update({ filter: value }));
+		const unit = document.createElement('span');
+		unit.className = 'count-unit';
+		badge.append(count, unit);
+		button.append(label, badge);
+		button.addEventListener('click', () => update({ filter: value, categories: [] }));
 		group.append(button);
 	}
 	for (const [value, label] of Object.entries(sorts)) sort.add(new Option(label, value));
@@ -210,7 +220,10 @@ export function mountGallery({
 	const category = document.createElement('select');
 	category.id = 'gallery-category';
 	category.className = 'category';
-	category.addEventListener('change', () => update({ categories: category.value.split(',').filter(Boolean) }));
+	category.addEventListener('change', () => update({
+		filter: category.value ? 'category' : 'all',
+		categories: category.value.split(',').filter(Boolean),
+	}));
 	sort.addEventListener('change', () => update({ sort: sort.value }));
 	function scheduleSearch() {
 		clearTimeout(timer);
@@ -221,6 +234,10 @@ export function mountGallery({
 		if (!event.isComposing) scheduleSearch();
 	});
 	input.addEventListener('compositionend', scheduleSearch);
+	skipPages.addEventListener('click', () => {
+		const target = next.hidden ? previous : next;
+		target.focus();
+	});
 	previous.addEventListener('click', () => changePage(query.page - 1));
 	next.addEventListener('click', () => changePage(query.page + 1));
 	window.addEventListener('popstate', () => {
@@ -254,6 +271,10 @@ export function mountGallery({
 				: undefined;
 			const selected = canonical || query.categories.join(',');
 			category.value = selected;
+			const active = query.filter === 'category';
+			category.classList.toggle('active', active);
+			category.options[0].text = active ? 'All categories' : 'Choose category';
+			category.options[0].disabled = !active;
 			if (selected && !category.value) {
 				legacyOption = new Option(query.categories.join(', '), selected, false, true);
 				category.add(legacyOption);
@@ -262,25 +283,44 @@ export function mountGallery({
 
 		for (const button of group.querySelectorAll('button')) {
 			button.ariaPressed = String(query.filter === button.value);
-			if (matches) button.lastElementChild.textContent = format(matches[button.value].length);
+			if (matches) {
+				const total = catalog.counts?.[button.value];
+				const count = total ?? matches[button.value].length;
+				button.querySelector('.count').textContent = format(count);
+				const unit = total !== undefined ? ' total' : (count === 1 ? ' match' : ' matches');
+				button.querySelector('.count-unit').textContent = query.search.trim() ? unit : '';
+			}
 		}
 		results.className = listFilters.includes(query.filter) ? 'list' : 'gallery-grid';
 		results.classList.toggle('loading', !matches);
 	}
 
-	function showEmptyState(hasOtherMatches) {
+	function renderStatus(count, position) {
+		const searching = query.search.trim();
+		const unit = searching ? (count === 1 ? 'match' : 'matches') : (count === 1 ? 'blueprint' : 'blueprints');
+		const scope = query.filter === 'category'
+			? 'in ' + category.selectedOptions[0].text
+			: filterScopes[query.filter];
+		status.querySelector('strong').textContent = format(count) + ' ' + unit;
+		status.querySelector('.scope').textContent = scope && (searching || query.filter !== 'all') ? ' ' + scope : '';
+		status.querySelector('.position').textContent = position;
+	}
+
+	function showEmptyState(otherMatches) {
 		const reset = notice.querySelector('button');
 		const hint = notice.querySelector('p');
-		if (hasOtherMatches) {
-			hint.textContent = 'Other blueprints match your search.';
+		if (otherMatches) {
+			hint.textContent = otherMatches === 1
+				? '1 match outside this filter.'
+				: format(otherMatches) + ' matches outside this filter.';
 			reset.textContent = catalog.categoryGroups ? 'Show all matches' : 'Search all sources';
 		} else {
 			hint.textContent = 'Try a different search or change your filters.';
 			reset.textContent = 'Clear search and filters';
 		}
 		reset.onclick = () => {
-			if (!hasOtherMatches) input.value = '';
-			update(hasOtherMatches ? { filter: 'all' } : { filter: 'all', categories: [] });
+			if (!otherMatches) input.value = '';
+			update({ filter: 'all', categories: [] });
 			input.focus();
 		};
 	}
@@ -307,18 +347,17 @@ export function mountGallery({
 		transitionResults(type, () => {
 			if (state !== query) return;
 			renderControls(matches);
-			const total = format(entries.length) + (entries.length === 1 ? ' blueprint' : ' blueprints');
-			const position = 'Page ' + page + ' of ' + pages;
-			status.querySelector('strong').textContent = total;
-			status.querySelector('.sr-only').textContent = pages > 1 ? ' – ' + position : '';
+			const position = pages > 1 ? 'Page ' + page + ' of ' + pages : '';
+			renderStatus(entries.length, position);
 			results.replaceChildren(...visible.map(renderCard));
 			results.setAttribute('aria-busy', 'false');
 			pager.hidden = pages <= 1;
+			skipPages.hidden = pager.hidden;
 			previous.hidden = page === 1;
 			next.hidden = page >= pages;
 			pageLabel.textContent = position;
 			notice.hidden = entries.length > 0;
-			if (!entries.length) showEmptyState(matches.all.length > 0);
+			if (!entries.length) showEmptyState(matches.all.length);
 			if (focusResults) {
 				main.scrollIntoView();
 				status.focus({ preventScroll: true });

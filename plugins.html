@@ -85,7 +85,8 @@
                 filterCatalog: (catalog, query) => filterCatalog(catalog[query.sort], query.search),
                 searchLabel: 'Search plugins',
                 filterLabel: 'Blueprint source',
-                filters: sources,
+                filters: { 'user-contributed': 'Community', wporg: 'Plugin authors', all: 'All' },
+                filterScopes: { 'user-contributed': 'from the community', wporg: 'from plugin authors', all: 'across all sources' },
                 sorts: { popular: 'Most installs', name: 'Name (A–Z)' },
                 listFilters: ['wporg', 'all'],
             });

@@ -384,14 +384,14 @@
 			{
 				"type": "note",
 				"title": "Keep an application log",
-				"description": "Link to the saved listing and add a dated entry, like \"I applied on June 3. Email Jo on June 10.\" Update the note after each interview.",
+				"description": "Link to the saved listing and add a dated entry, like \"I applied on June 3. Jo promised a reply by June 10.\" Update the note after each interview.",
 				"url": "/memex/new/",
 				"url_label": "Create a Memex note"
 			},
 			{
 				"type": "note",
 				"title": "Review follow-ups each week",
-				"description": "Check Overdue and Due Soon in Outreach. If a recruiter missed a promised reply date, send a follow-up and choose Log Contact.",
+				"description": "Check your application log in Memex for promised reply dates. Follow up if a reply is late. In Outreach, review Overdue and Due Soon. After you reach out to someone on either list, choose Log Contact.",
 				"url": "/personal-crm/outreach/",
 				"url_label": "Open Outreach"
 			}

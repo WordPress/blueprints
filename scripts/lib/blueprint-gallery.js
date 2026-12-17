@@ -35,6 +35,7 @@ export function buildCatalog(index) {
 	const alphabetical = [...gallery].sort((a, b) => byName.compare(a.title, b.title));
 	return {
 		categoryGroups,
+		counts: { all: gallery.length, featured: gallery.filter(entry => entry.featured).length },
 		gallery,
 		alphabetical,
 		author: [...alphabetical].sort((a, b) => byName.compare(a.author, b.author)),
@@ -46,11 +47,12 @@ export function buildCatalog(index) {
 export function filterCatalog(catalog, { search, categories, sort }) {
 	const terms = search.trim().split(/\s+/).map(normalize).filter(Boolean);
 	const selected = categories.map(category => category.toLowerCase());
-	const all = catalog[sort].filter(entry =>
-		(!selected.length || entry.categories.some(category => selected.includes(category))) &&
-		terms.every(term => entry.searchText.includes(term))
-	);
-	return { all, featured: all.filter(entry => entry.featured) };
+	const all = catalog[sort].filter(entry => terms.every(term => entry.searchText.includes(term)));
+	return {
+		all,
+		featured: all.filter(entry => entry.featured),
+		category: selected.length ? all.filter(entry => entry.categories.some(name => selected.includes(name))) : [],
+	};
 }
 
 export function readQuery(params) {
@@ -60,10 +62,12 @@ export function readQuery(params) {
 		categories.push(filter);
 	}
 	const sort = params.get('sort');
+	// Older links could combine a category with Featured. Prefer the selected category.
+	const featured = params.get('featured') === 'true' || filter === 'featured';
 	return {
 		search: params.get('search') || '',
 		categories,
-		filter: params.get('featured') === 'true' || filter === 'featured' ? 'featured' : 'all',
+		filter: categories.length ? 'category' : featured ? 'featured' : 'all',
 		sort: ['alphabetical', 'author', 'newest'].includes(sort) ? sort : 'gallery',
 		page: readPage(params),
 	};
@@ -73,7 +77,7 @@ export function writeQuery(params, { search, categories, filter, sort, page }) {
 	const featured = filter === 'featured';
 	writeParams(params, {
 		search,
-		categories: categories.join(','),
+		categories: filter === 'category' ? categories.join(',') : '',
 		featured: featured ? 'true' : '',
 		filter: featured ? 'featured' : '',
 		sort: sort === 'gallery' ? '' : sort,

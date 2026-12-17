@@ -48,8 +48,9 @@
             loadCatalog: () => buildCatalog(JSON.parse(document.getElementById('blueprint-data').textContent)),
             readQuery, writeQuery, filterCatalog, renderCard,
             searchLabel: 'Search blueprints',
-            filterLabel: 'Filter blueprints',
+            filterLabel: 'Browse by collection or category',
             filters: { all: 'All', featured: 'Featured' },
+            filterScopes: { all: 'across all blueprints', featured: 'in Featured' },
             sorts: { gallery: 'Featured first', alphabetical: 'Name (A–Z)', author: 'Author', newest: 'Folder (Z–A)' },
         });
     </script>

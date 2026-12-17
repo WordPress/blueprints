@@ -60,13 +60,27 @@ test('both galleries work with only repository files', async t => {
 	};
 	const button = name => page.getByRole('button', { name });
 	const search = page.getByRole('searchbox');
+	const status = page.getByRole('status');
+	const skipPages = button('Skip to pagination');
 	for (const file of ['gallery.html', 'plugins.html']) {
 		await page.goto(base + file);
 		await page.locator('article h2').first().waitFor();
 		const firstPage = await titles();
 		assert.equal(firstPage.length, 24);
-		await expectTransition('next-page', () => button('Next').click());
+		assert.match(await status.innerText(), /Page 1 of /);
+		await page.locator('#gallery-sort').focus();
+		await page.keyboard.press('Tab');
+		assert.ok(await skipPages.evaluate(element => element === document.activeElement));
+		await page.keyboard.press('Enter');
+		assert.ok(await button('Next').evaluate(element => element === document.activeElement));
+		await expectTransition('next-page', () => page.keyboard.press('Enter'));
 		const secondPage = await titles();
+		assert.match(await status.innerText(), /Page 2 of /);
+		assert.ok(await status.evaluate(element => element === document.activeElement));
+		if (!await button('Next').isVisible()) {
+			await skipPages.press('Enter');
+			assert.ok(await button('Previous').evaluate(element => element === document.activeElement));
+		}
 		assert.notDeepEqual(secondPage, firstPage);
 		assert.equal(new URL(page.url()).searchParams.get('page'), '2');
 		await expectTransition('previous-page', () => page.goBack());
@@ -78,22 +92,54 @@ test('both galleries work with only repository files', async t => {
 	await expectTransition('filter', () => search.fill('wp-mail-smtp'));
 	await page.waitForURL(/search=wp-mail-smtp/);
 	assert.equal((await titles()).length, 1);
+	assert.equal(await status.innerText(), '1 match from the community');
+	assert.equal(await skipPages.isVisible(), false);
+	assert.deepEqual(await page.locator('.badge').allTextContents(), ['1 match', '1 match', '2 matches']);
 	await button(/^All/).click();
 	await resultsReady();
+	assert.equal(await status.innerText(), '2 matches across all sources');
 	const sources = await page.locator('article .view').evaluateAll(links => links.map(link => link.href));
 	assert.equal(new Set(sources).size, 2);
 	await page.goBack();
 	assert.equal((await titles()).length, 1);
 	assert.equal(await search.inputValue(), 'wp-mail-smtp');
 
+	const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'));
+	const blueprints = Object.values(index);
+	const category = page.getByLabel('Category', { exact: true });
+	const totals = [String(blueprints.length), String(blueprints.filter(entry => entry.featured).length)];
 	await page.goto(base + 'gallery.html?filter=featured');
 	const picks = await titles();
 	assert.ok(picks.length > 0);
+	await category.selectOption('WordPress Setup');
+	const setup = blueprints.filter(entry => entry.categories?.[0] === 'WordPress Setup');
+	assert.deepEqual(await titles(), setup.map(entry => entry.title));
+	assert.equal(await status.innerText(), setup.length + ' blueprints in WordPress Setup');
+	assert.equal(await category.locator('option').first().textContent(), 'All categories');
+	assert.deepEqual(await page.locator('.filter .count').allTextContents(), totals);
+	assert.equal(await page.locator('.filter[aria-pressed=true]').count(), 0);
+	const underlined = await category.evaluate(select => {
+		const style = getComputedStyle(select);
+		return style.borderBottomColor === style.color && style.borderBottomWidth !== '0px';
+	});
+	assert.ok(underlined);
+	assert.equal(new URL(page.url()).search, '?categories=WordPress+Setup');
+	await button(/^Featured/).click();
+	assert.deepEqual(await titles(), picks);
+	assert.equal(await category.inputValue(), '');
+	await page.goBack();
+	assert.deepEqual(await titles(), setup.map(entry => entry.title));
+	assert.equal(await category.inputValue(), 'WordPress Setup');
+	await button(/^All/).click();
+	await resultsReady();
+	assert.equal(await category.inputValue(), '');
+	assert.equal(new URL(page.url()).search, '');
+	assert.equal(await button(/^All/).getAttribute('aria-pressed'), 'true');
+
 	await page.goto(base + 'gallery.html?categories=Featured');
 	assert.deepEqual(await titles(), picks);
 
 	await page.goto(base + 'gallery.html?categories=Website,Store&featured=true');
-	const category = page.getByLabel('Category', { exact: true });
 	assert.equal(await category.inputValue(), 'Website,Store');
 	await category.selectOption('');
 	await resultsReady();
@@ -101,7 +147,7 @@ test('both galleries work with only repository files', async t => {
 	await page.goBack();
 	await resultsReady();
 	assert.equal(await category.inputValue(), 'Website,Store');
-	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'true');
+	assert.equal(await button(/^Featured/).getAttribute('aria-pressed'), 'false');
 
 	await page.goto(base + 'gallery.html?categories=website');
 	await resultsReady();
@@ -109,9 +155,7 @@ test('both galleries work with only repository files', async t => {
 	await category.selectOption('');
 	await resultsReady();
 	const sections = ['Websites & Stores', 'Apps', 'Getting Started', 'WordPress Setup', 'Developer Examples', 'Testing & Debugging'];
-	assert.deepEqual(await category.locator('option').allTextContents(), ['All categories', ...sections]);
-	const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'));
-	const blueprints = Object.values(index);
+	assert.deepEqual(await category.locator('option').allTextContents(), ['Choose category', ...sections]);
 	for (const section of sections) {
 		await category.selectOption(section);
 		await resultsReady();
@@ -163,6 +207,15 @@ test('both galleries work with only repository files', async t => {
 	await page.waitForURL(/search=photography/);
 	await resultsReady();
 	assert.ok((await titles()).some(title => /photography/i.test(title)));
+	assert.deepEqual(await page.locator('.filter .count').allTextContents(), totals);
+	assert.deepEqual(await page.locator('.badge').allTextContents(), totals.map(total => total + ' total'));
+	await category.selectOption('WordPress Setup');
+	await resultsReady();
+	assert.equal(await status.innerText(), '0 matches in WordPress Setup');
+	await button('Show all matches').click();
+	assert.ok((await titles()).some(title => /photography/i.test(title)));
+	assert.equal(await category.inputValue(), '');
+	assert.equal(await search.inputValue(), 'photography');
 
 	await page.goto(base + 'gallery.html');
 	await resultsReady();
@@ -209,7 +262,7 @@ test('both galleries work with only repository files', async t => {
 	assert.ok(await page.evaluate(() => window.revealSnapshot.appChildren > 0));
 	await page.evaluate(() => document.activeViewTransition?.finished);
 	await resultsReady();
-	assert.equal(await button(/^By Community/).getAttribute('aria-pressed'), 'true');
+	assert.equal(await button(/^Community/).getAttribute('aria-pressed'), 'true');
 	await page.getByRole('link', { name: 'All Blueprints', exact: true }).click();
 	await page.waitForFunction(() => window.galleryTransition);
 	assert.equal(await page.evaluate(() => window.revealSnapshot.articles), 24);
@@ -228,7 +281,7 @@ test('both galleries work with only repository files', async t => {
 		window.originalSupports = CSS.supports;
 		CSS.supports = (...args) => args.join(' ').includes('active-view-transition-type') ? false : window.originalSupports.call(CSS, ...args);
 	});
-	await button(/^By Author/).click();
+	await button(/^Plugin authors/).click();
 	assert.equal(await page.evaluate(() => !!document.activeViewTransition), false);
 	await resultsReady();
 	await page.evaluate(() => {

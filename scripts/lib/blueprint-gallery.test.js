@@ -30,18 +30,24 @@ test('search combines titles, slugs, descriptions, categories and authors', () =
 	assert.equal(results('search=missing').all.length, 0);
 });
 
-test('categories ignore case and featured counts use the index flag within the current results', () => {
+test('categories ignore case and take precedence over Featured in legacy links', () => {
 	assert.equal(results('categories=websites+%26+stores').entries[0].title, 'Coffee Shop');
 	assert.equal(results('categories=WordPress+Setup').entries[0].title, 'Apparel');
 	const matches = results('categories=woocommerce&featured=true');
-	assert.equal(matches.all.length, 2);
-	assert.equal(matches.featured.length, 1);
-	assert.deepEqual(matches.entries.map(item => item.title), ['Coffee Shop']);
-	assert.equal(results('categories=Demo,Store').all.length, 3);
-	assert.equal(results('filter=Demo').all.length, 2);
+	assert.deepEqual(matches.entries.map(item => item.title), ['Coffee Shop', 'Apparel']);
+	assert.equal(results('categories=Demo,Store').entries.length, 3);
+	assert.equal(results('filter=Demo').entries.length, 2);
+	assert.equal(results('categories=WordPress+Setup&filter=featured').entries[0].title, 'Apparel');
+});
+
+test('All and Featured are independent of category and respect the search', () => {
+	const matches = results('categories=WordPress+Setup');
+	assert.equal(matches.all.length, 4);
+	assert.deepEqual(matches.featured.map(item => item.title), ['Coffee Shop']);
 	assert.equal(results('filter=featured').entries.length, 1);
 	assert.equal(results('filter=curated').entries.length, 4);
 	assert.equal(results('filter=featured&search=apparel').entries.length, 0);
+	assert.equal(results('categories=WordPress+Setup&search=coffee').entries.length, 0);
 });
 
 test('secondary topics stay searchable without assigning a second primary category', () => {
@@ -59,19 +65,21 @@ test('default order follows the index, with name and author ordering available',
 	assert.deepEqual(titles('sort=newest'), ['Coffee Shop', 'Cookbook', 'Apparel', 'Blog']);
 });
 
-test('category links keep the All tab on reload, even for a category named featured', () => {
-	for (const link of ['categories=featured', 'filter=Store']) {
+test('category links keep only the category active on reload, even for a topic named featured', () => {
+	for (const link of ['categories=featured', 'filter=Store', 'categories=Store&featured=true&filter=featured']) {
 		const params = new URLSearchParams(link);
 		const query = readQuery(params);
+		assert.equal(query.filter, 'category');
 		writeQuery(params, query);
 		assert.equal(params.has('filter'), false);
+		assert.equal(params.has('featured'), false);
 		assert.deepEqual(readQuery(params), query);
 	}
 });
 
 test('legacy filters, sort and pagination round trip while preserving unrelated parameters', () => {
 	const params = new URLSearchParams('utm_source=docs');
-	const query = { search: 'A & B', sort: 'author', categories: ['Store', 'Demo'], filter: 'featured', page: 2 };
+	const query = { search: 'A & B', sort: 'author', categories: [], filter: 'featured', page: 2 };
 	writeQuery(params, query);
 	assert.equal(params.get('filter'), 'featured');
 	assert.deepEqual(readQuery(params), query);

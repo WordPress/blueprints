@@ -138,14 +138,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <br clear="all">
 
 
-<h2>Creating a new user for the blog</h2>
-<p>This is a simple example to update user meta data</p>
-<p><small>By <a href="https://github.com/fellyph">@fellyph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/user-meta/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/user-meta/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/user-meta/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/user-meta/screenshot.jpg" alt="Creating a new user for the blog screenshot" width="400"></p>
-<br clear="all">
-
-
 <h2>Custom Post Type: Books</h2>
 <p>Blueprint that added a custom post type to playground</p>
 <p><small>By <a href="https://github.com/bph">@bph</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/custom-post/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/90d64780e67373c77a8e02deed2b30f46f2ff4ba/blueprints/custom-post/blueprint.json">Edit</a></small></p>
@@ -300,8 +292,8 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 
 <h2>Personal CRM</h2>
 <p>Manage your contacts and relationships directly from WordPress</p>
-<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-crm/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/33d0f14c1c330d5e9571081fc160b39362204117/blueprints/personal-crm/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/33d0f14c1c330d5e9571081fc160b39362204117/blueprints/personal-crm/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
+<p><small>By <a href="https://github.com/Alex Kirk">@Alex Kirk</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/personal-crm/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/blueprint.json">Edit</a></small></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/personal-crm/screenshot.jpg" alt="Personal CRM screenshot" width="400"></p>
 <br clear="all">
 
@@ -503,14 +495,6 @@ Here's the list of all the community Blueprints submitted to this repository. Se
 <p><small>By <a href="https://github.com/alopezari">@alopezari</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json">Edit</a></small></p>
 <p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
 <p align="left"><img src="blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg" alt="WooCommerce Store (Hello Elementor) screenshot" width="400"></p>
-<br clear="all">
-
-
-<h2>WooCommerce product feed</h2>
-<p>Blueprint to create a WooCommerce product and export an XML/CSV product feed</p>
-<p><small>By <a href="https://github.com/mujuonly">@mujuonly</a> • <a href="https://github.com/wordpress/blueprints/blob/trunk/blueprints/woocommerce-product-feed/blueprint.json">View source</a> • <a href="https://playground.wordpress.net/builder/builder.html?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/woocommerce-product-feed/blueprint.json">Edit</a></small></p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wordpress/blueprints/d17b1bb6a5f6b2b3293625804a4f2a73284052f3/blueprints/woocommerce-product-feed/blueprint.json"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>
-<p align="left"><img src="blueprints/woocommerce-product-feed/screenshot.jpg" alt="WooCommerce product feed screenshot" width="400"></p>
 <br clear="all">
 
 

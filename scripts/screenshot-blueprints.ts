@@ -285,6 +285,11 @@ async function shootBlueprint(
       console.log(`WordPress content detection timed out for ${slug}, taking screenshot anyway`);
     }
 
+    if (slug === 'personal-crm') {
+      // Keep the existing screenshot if Playground shows a download error or a 404.
+      await wpContentFrame.getByRole('heading', { name: 'Welcome to Personal CRM', exact: true }).waitFor({ timeout: 60_000 });
+    }
+
     if (slug === 'family-wiki') {
       // Require the seeded biography, rather than capturing a Blueprint error.
       await wpContentFrame.locator('main h1').filter({ hasText: 'Elisabeth von Bayern' }).waitFor({ timeout: 60_000 });

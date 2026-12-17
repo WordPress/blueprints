@@ -207,17 +207,6 @@
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/create-block-theme/screenshot-mobile.jpg",
     "featured": false
   },
-  "blueprints/user-meta/blueprint.json": {
-    "title": "Creating a new user for the blog",
-    "description": "This is a simple example to update user meta data",
-    "author": "fellyph",
-    "categories": [
-      "meta"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/user-meta/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/user-meta/screenshot-mobile.jpg",
-    "featured": false
-  },
   "blueprints/custom-post/blueprint.json": {
     "title": "Custom Post Type: Books",
     "description": "Blueprint that added a custom post type to playground",
@@ -446,8 +435,8 @@
       "Apps",
       "Productivity"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/8cd702e159bb2db8159446d34ba6e7966211f733/blueprints/personal-crm/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/personal-crm/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/9483fd614f5381f8df91ff8a6107698f68cc481e/blueprints/personal-crm/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/playground-builder/blueprint.json": {
@@ -754,18 +743,6 @@
     ],
     "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot.jpg",
     "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/3e23ef8219f28a1535b6f2caba186cf640a44607/blueprints/woocommerce-test-store-hello-elementor/screenshot-mobile.jpg",
-    "featured": false
-  },
-  "blueprints/woocommerce-product-feed/blueprint.json": {
-    "title": "WooCommerce product feed",
-    "description": "Blueprint to create a WooCommerce product and export an XML/CSV product feed",
-    "author": "mujuonly",
-    "categories": [
-      "WooCommerce",
-      "Content"
-    ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c399585e8578db32a8706af8cfe25caf760c56cc/blueprints/woocommerce-product-feed/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/76a9e50a4d5ef1bf06547a73fc772c0c15b104cd/blueprints/woocommerce-product-feed/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/beta-rc/blueprint.json": {

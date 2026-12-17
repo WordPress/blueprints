@@ -684,15 +684,15 @@
   },
   "blueprints/stylish-press/blueprint.json": {
     "title": "Stylish Press",
-    "description": "A Woo store with custom theme, content, and products.",
+    "description": "Browse an illustrated WooCommerce shop with a custom block theme, product variations and a working cart.",
     "author": "adamziel",
     "categories": [
       "Websites & Stores",
-      "Woocommerce",
+      "WooCommerce",
       "Site"
     ],
-    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot.jpg",
-    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/c05b5789d4142c30f407742ce8a960d6f275a9a2/blueprints/stylish-press/screenshot-mobile.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/wordpress/blueprints/ba900bea06f642ebb5e1d975f180261fcdab6580/blueprints/stylish-press/screenshot.jpg",
+    "screenshot_mobile_url": "https://raw.githubusercontent.com/wordpress/blueprints/ba900bea06f642ebb5e1d975f180261fcdab6580/blueprints/stylish-press/screenshot-mobile.jpg",
     "featured": false
   },
   "blueprints/symfony-package-radar/blueprint.json": {

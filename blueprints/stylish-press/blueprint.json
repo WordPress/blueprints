@@ -34,7 +34,7 @@
 			"step": "setSiteOptions",
 			"options": {
 				"blogname": "Stylish Press",
-				"woocommerce_store_city": "Wrocław",
+				"woocommerce_store_city": "Wroc\u0142aw",
 				"woocommerce_default_country": "PL",
 				"woocommerce_onboarding_profile": {
 					"skipped": true

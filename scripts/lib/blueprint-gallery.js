@@ -87,10 +87,10 @@ export function writeQuery(params, { search, categories, filter, sort, page }) {
 
 export function blueprintLinks(path) {
 	const file = path.split('/').map(encodeURIComponent).join('/');
-	const url = encodeURIComponent(rawPrefix + 'trunk/' + file);
+	const runUrl = 'https://playground.wordpress.net/?blueprint-url=' + encodeURIComponent(rawPrefix + 'trunk/' + file);
 	return {
 		sourceUrl: 'https://github.com/wordpress/blueprints/blob/trunk/' + file,
-		editUrl: 'https://playground.wordpress.net/builder/builder.html?blueprint-url=' + url,
-		runUrl: 'https://playground.wordpress.net/?blueprint-url=' + url,
+		editUrl: runUrl + '&overlay=blueprint',
+		runUrl,
 	};
 }

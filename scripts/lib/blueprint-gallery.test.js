@@ -98,8 +98,11 @@ test('View Blueprint, Edit and Run target the same file, including special chara
 	const { sourceUrl, editUrl, runUrl } = blueprintLinks('blueprints/tea & coffee/blueprint.json');
 	assert.equal(sourceUrl, 'https://github.com/wordpress/blueprints/blob/trunk/blueprints/tea%20%26%20coffee/blueprint.json');
 	const raw = 'https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/tea%20%26%20coffee/blueprint.json';
-	assert.equal(new URL(editUrl).searchParams.get('blueprint-url'), raw);
-	assert.equal(new URL(runUrl).searchParams.get('blueprint-url'), raw);
+	const playground = new URL('https://playground.wordpress.net/');
+	playground.searchParams.set('blueprint-url', raw);
+	assert.equal(runUrl, playground.href);
+	playground.searchParams.set('overlay', 'blueprint');
+	assert.equal(editUrl, playground.href);
 });
 
 test('pagination limits results and bounds shared page numbers after filtering', () => {

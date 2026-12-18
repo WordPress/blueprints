@@ -209,9 +209,9 @@ test('both galleries work with only repository files', async t => {
 	assert.ok((await titles()).some(title => /photography/i.test(title)));
 	assert.deepEqual(await page.locator('.filter .count').allTextContents(), totals);
 	assert.deepEqual(await page.locator('.badge').allTextContents(), totals.map(total => total + ' total'));
-	await category.selectOption('WordPress Setup');
+	await category.selectOption('Developer Examples');
 	await resultsReady();
-	assert.equal(await status.innerText(), '0 matches in WordPress Setup');
+	assert.equal(await status.innerText(), '0 matches in Developer Examples');
 	await button('Show all matches').click();
 	assert.ok((await titles()).some(title => /photography/i.test(title)));
 	assert.equal(await category.inputValue(), '');

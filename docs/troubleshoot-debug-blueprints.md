@@ -6,12 +6,9 @@ When you build Blueprints, you might run into issues. Here are tips and tools to
 
 - Require `wp-load`: to run a WordPress PHP function using the `runPHP` step, you would need to require [wp-load.php](https://github.com/WordPress/WordPress/blob/master/wp-load.php). So, the value of the `code` key should start with `"<?php require_once('/wordpress/wp-load.php'); /* Your PHP code here */"`.
 
-## Blueprints Builder
+## Blueprint editor
 
-You can use an in-browser [Blueprints editor](https://playground.wordpress.net/builder/builder.html) to build, validate, and preview your Blueprints in the browser. 
-
-> [!CAUTION]
-> The editor is currently under development, and the embedded Playground sometimes fails to load. If this happens, refresh the page. We are aware of this issue and are working to improve the experience.
+Open the [Blueprint editor](https://playground.wordpress.net/?overlay=blueprint) to edit and run a Blueprint in Playground. To start from an example, select **Edit** in the [Blueprint Gallery](https://wordpress.github.io/blueprints/gallery.html).
 
 ## Check for errors in the browser console
 

@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 from functools import lru_cache
+from html import escape
 from urllib.parse import quote, unquote, urlsplit
 
 # Maintainers curate Featured by folder name so title edits do not change the selection.
@@ -81,7 +82,16 @@ def build_preview_url(path):
 
 
 def build_edit_url(path):
-    return 'https://playground.wordpress.net/builder/builder.html?blueprint-url={0}'.format(build_raw_blueprint_url(path))
+    """
+    >>> from urllib.parse import parse_qs
+    >>> path = 'blueprints/brewcommerce/blueprint.json'
+    >>> edit = urlsplit(build_edit_url(path))
+    >>> edit.path
+    '/'
+    >>> parse_qs(edit.query) == {'blueprint-url': [build_raw_blueprint_url(path)], 'overlay': ['blueprint']}
+    True
+    """
+    return build_preview_url(path) + '&overlay=blueprint'
 
 
 def resolve_screenshot_path(meta, blueprint_path):
@@ -209,7 +219,7 @@ def build_markdown_table():
         description_html = f'<p>{description}</p>' if description else ''
 
         preview_button = f'<p><a href="{preview}"><img src="playground-preview-button.svg" alt="Try it in Playground" width="220"></a></p>'
-        edit_url = build_edit_url(path)
+        edit_url = escape(build_edit_url(path))
         author = meta.get('author', '').strip()
         if author:
             author_link = f'<a href="https://github.com/{author}">@{author}</a>'

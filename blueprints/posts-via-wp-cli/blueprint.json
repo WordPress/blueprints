@@ -1,17 +1,235 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Use wp-cli command to add posts",
-		"description": "Blueprint example to add posts via a wp-cli command.",
+		"title": "Practice bulk editing with WP-CLI sample posts",
+		"description": "WP-CLI creates 12 community garden posts across three statuses. Filter the review queue by category and publish two workshop announcements together.",
 		"author": "bph",
 		"categories": ["Developer Examples", "Content", "wpcli"]
 	},
-	"landingPage": "/wp-admin/edit.php",
+	"landingPage": "/wp-admin/edit.php?post_status=pending",
 	"login": true,
+	"siteOptions": {
+		"blogname": "The Garden Bulletin"
+	},
 	"steps": [
 		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			},
+			"options": {
+				"activate": false
+			},
+			"progress": {
+				"caption": "Loading botanical photos from Twenty Twenty-Five"
+			}
+		},
+		{
 			"step": "wp-cli",
-			"command": "wp post generate --count=12 --post_type=post --post_date=1999-01-04"
+			"command": "wp term create category Workshops"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp term create category 'Growing Guides'"
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-01 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=seeds,planning",
+				"--post_title=How to read a seed packet",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/flower-meadow-square.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/flower-meadow-square.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">A seed packet is a planting plan</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Check the spacing</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Start with the sowing depth and the space each plant needs. A row of tiny lettuce seeds can fill a whole bed once the leaves spread out.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Label the row</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Write the variety and sowing date on a label before you open the packet. Keep the empty packet with your garden notes.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-08 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=seeds,community",
+				"--post_title=Workshop: Build a seed library",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/delphinium-flowers.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Saturday, 9 am</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">Potting shed</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Help start our seed library. We’ll fold paper envelopes, sort the first donations and leave a few packets out for neighbors to take home.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Seeds from your garden</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A note with the plant name, harvest year and garden</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-15 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=herbs,containers",
+				"--post_title=A windowsill pot for mint",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/botany-flowers.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/botany-flowers.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">Give mint room to spread</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Plant it separately</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Give mint a pot of its own. Its runners can take over a shared planter before the other herbs have a chance to settle in.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Encourage new shoots</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Choose a pot with drainage holes and place it on a saucer. Pinch off the tips just above a pair of leaves to encourage new shoots.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_date=2025-03-22 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=soil,community",
+				"--post_title=Workshop: Meet the compost crew",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/star-thristle-flower.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Sunday, 10 am</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">By the wheelbarrows</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Join the compost crew as we open all three bins. Compare fresh scraps with finished compost, then help us start a new pile.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>A handful of dry leaves</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Garden gloves, or borrow a pair from the shed</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-03 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=water,containers",
+				"--post_title=Which pots dry out first?",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/northern-buttercups-flowers.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/northern-buttercups-flowers.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">Clay or glaze? Try both</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Compare the pots</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">The clay pots on the south wall needed water twice this week. The glazed pots beside them still felt damp below the surface.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Swap their places</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Next week we will swap their positions and record how long each pot holds moisture.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-10 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=herbs,community",
+				"--post_title=Workshop: Swap herb cuttings",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/akaka-falls-state-park-flora.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Saturday, 2 pm</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">Under the pear tree</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Meet at the long table to trade cuttings and compare notes on rooting herbs. Everyone will take home a new variety to try.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>An herb cutting wrapped in damp paper</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A label with the name of the herb</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-17 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=soil,water",
+				"--post_title=A mulch trial in the bean beds",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/malibu-plantlife.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/malibu-plantlife.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">What happens under the straw?</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Set up the trial</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">We covered one bean bed with straw and left the bed beside it bare. Both rows get the same amount of water each morning.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Check the soil</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Check the soil under the straw before the next watering. Record what you notice on the clipboard by the gate.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=draft",
+				"--post_date=2025-04-24 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=containers,community",
+				"--post_title=Workshop: Plant a balcony box",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/grid-flower-1.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Sunday, 3 pm</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">Nursery courtyard</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Sketch a planting plan for your balcony. We’ll compare sunny and shady spots, then pot up the young strawberries donated by the nursery.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>The measurements of your balcony ledge</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A planter with drainage holes</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-02 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=herbs,water",
+				"--post_title=When to water basil",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/botany-flowers-closeup.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/botany-flowers-closeup.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">Let the soil set the schedule</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Test the top inch</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Check the soil with a finger before reaching for the watering can. If the top inch feels dry, water slowly at the base of the plant.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Drain the saucer</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Let the extra water drain away. Empty the saucer before returning the pot to the windowsill.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-09 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=seeds,community",
+				"--post_title=Workshop: Save tomato seeds",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/red-hibiscus-closeup.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Saturday, 10 am</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">Potting bench</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Learn to save tomato seeds for next season. We’ll separate the seeds from the pulp and start a jar for each variety. Take home labels and a drying rack.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>One ripe tomato from your favorite variety</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A small jar and a pencil</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-16 10:00:00",
+				"--post_category=growing-guides",
+				"--tags_input=seeds,planning",
+				"--post_title=Make room for a second sowing",
+				"--post_content=<!-- wp:cover {\"url\":\"/wp-content/themes/twentytwentyfive/assets/images/coming-soon-bg-image.webp\",\"dimRatio\":60,\"customOverlayColor\":\"#102d20\",\"minHeight\":240,\"minHeightUnit\":\"px\",\"contentPosition\":\"bottom left\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}}}} -->\n<div class=\"wp-block-cover has-custom-content-position is-position-bottom-left\" style=\"padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);min-height:240px\"><img class=\"wp-block-cover__image-background\" alt=\"\" src=\"/wp-content/themes/twentytwentyfive/assets/images/coming-soon-bg-image.webp\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim-60 has-background-dim\" style=\"background-color:#102d20\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"font-style:normal;font-weight:700;letter-spacing:0.12em\">GROWING GUIDE</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"color\":{\"text\":\"#ffffff\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"xx-large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-xx-large-font-size\" style=\"color:#ffffff;margin-top:var(--wp--preset--spacing--20)\">A little space, a longer harvest</h2>\n<!-- /wp:heading --></div></div>\n<!-- /wp:cover -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Find the gaps</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Mark the gaps left by the first radish harvest with short sticks. A few small spaces can hold another round of salad leaves.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"style\":{\"color\":{\"text\":\"#153b2a\"}},\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-text-color has-large-font-size\" style=\"color:#153b2a\">Stagger the rows</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20)\">Sow one gap each week and date each label. The staggered rows will give you a longer harvest.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=pending",
+				"--post_date=2025-05-23 10:00:00",
+				"--post_category=workshops",
+				"--tags_input=soil,containers",
+				"--post_title=Workshop: Mix your own potting soil",
+				"--post_content=<!-- wp:media-text {\"mediaType\":\"image\",\"mediaWidth\":40,\"imageFill\":true,\"style\":{\"color\":{\"text\":\"#153b2a\",\"background\":\"#eef1d9\"},\"spacing\":{\"padding\":{\"top\":\"0\",\"bottom\":\"0\"}}}} -->\n<div class=\"wp-block-media-text is-stacked-on-mobile is-image-fill-element has-text-color has-background\" style=\"color:#153b2a;background-color:#eef1d9;padding-top:0;padding-bottom:0;grid-template-columns:40% auto\"><figure class=\"wp-block-media-text__media\"><img src=\"/wp-content/themes/twentytwentyfive/assets/images/campanula-alliariifolia-flower.webp\" alt=\"\" style=\"object-position:50% 50%\"/></figure><div class=\"wp-block-media-text__content\"><!-- wp:paragraph {\"style\":{\"typography\":{\"letterSpacing\":\"0.12em\",\"fontWeight\":\"700\",\"fontStyle\":\"normal\"},\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"0\"}}},\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\" style=\"margin-top:var(--wp--preset--spacing--40);margin-bottom:0;font-style:normal;font-weight:700;letter-spacing:0.12em\">GARDEN WORKSHOP</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"0\"}}},\"fontSize\":\"x-large\"} -->\n<h2 class=\"wp-block-heading has-x-large-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:0\">Sunday, 11 am</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"spacing\":{\"margin\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|40\"}}},\"fontSize\":\"medium\"} -->\n<p class=\"has-medium-font-size\" style=\"margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--40)\">Garden shed</p>\n<!-- /wp:paragraph --></div></div>\n<!-- /wp:media-text -->\n\n<!-- wp:paragraph -->\n<p>Mix compost, coir and grit in three different proportions. We’ll pour the same amount of water through each mix and time how quickly it drains.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"fontSize\":\"large\"} -->\n<h2 class=\"wp-block-heading has-large-font-size\">What to bring</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>An empty flowerpot to take home a sample</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A notebook for recording drainage times</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+			]
+		},
+		{
+			"step": "wp-cli",
+			"command": [
+				"wp",
+				"post",
+				"create",
+				"--user=admin",
+				"--post_status=publish",
+				"--post_name=bulk-editing-guide",
+				"--post_title=Practice bulk editing with WP-CLI sample posts",
+				"--post_content=<!-- wp:paragraph -->\n<p>You edit <em>The Garden Bulletin</em>. Two workshop announcements are ready to go live. The growing guides still need review. Your task is to publish both announcements in one edit.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><a href=\"/wp-admin/edit.php?post_status=pending\">Open the pending posts</a></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Explore the post layouts</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Preview <strong>Workshop: Save tomato seeds</strong>. The Media &amp; Text block pairs a photo with the time and place. A List block tells visitors what to bring.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Preview <strong>When to water basil</strong>. A Cover block introduces the guide, followed by two columns of instructions that stack on a phone.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Open either post in the editor and use <strong>List View</strong> to explore the blocks. You can replace the photos without changing the layout. The Blueprint installs Twenty Twenty-Five for its photos and keeps your current theme active. Keep Twenty Twenty-Five installed while using its images.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Publish the workshops</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>In the <strong>Pending</strong> list, choose <strong>Workshops</strong> from <strong>All Categories</strong> and click <strong>Filter</strong>. Skip this step on a phone.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Select the two posts whose titles start with “Workshop”.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Choose <strong>Bulk edit</strong> from <strong>Bulk actions</strong> and click <strong>Apply</strong>. On a phone, look below the list.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Set <strong>Status</strong> to <strong>Published</strong> and click <strong>Update</strong>.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Click <strong>Pending</strong> to clear the category filter. Only the two growing guides should remain. Check <strong>Published</strong> for both announcements.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Adapt the sample data</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The Blueprint uses <code>wp term create</code> to add two categories and <a href=\"https://developer.wordpress.org/cli/commands/post/create/\"><code>wp post create</code></a> to add 12 garden posts. Each status starts with two workshops and two growing guides. The published list also includes this guide and the default WordPress post.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Each post command is an array so titles and markup can contain spaces without shell quoting. Copy a sample post step and edit its arguments. Set <code>--post_status</code> to <code>draft</code>, <code>pending</code> or <code>publish</code> and <code>--post_category</code> to the category slug.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>To adapt a layout, edit its blocks in WordPress. Copy the markup from the code editor into <code>--post_content</code> and escape it as a JSON string.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The final <code>writeFile</code> step adds the tip on the Pending screen. Omit it if you only need sample content. Run the Blueprint in a fresh Playground each time.</p>\n<!-- /wp:paragraph -->"
+			]
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/bulk-edit-practice.php",
+			"data": "<?php\nadd_action( 'admin_notices', function () {\n\tglobal $wp_query;\n\n\tif ( 'edit-post' !== get_current_screen()->id || 'pending' !== ( $_GET['post_status'] ?? '' ) ) {\n\t\treturn;\n\t}\n\n\tforeach ( $wp_query->posts as $post ) {\n\t\tif ( has_category( 'workshops', $post ) ) {\n\t\t\t$message = '<strong>Publish the workshops together.</strong> Select both workshop posts and use Bulk edit to set their status to Published.';\n\t\t\t$guide = get_page_by_path( 'bulk-editing-guide', OBJECT, 'post' );\n\t\t\tif ( $guide && 'publish' === $guide->post_status ) {\n\t\t\t\t$message .= ' <a href=\"' . esc_url( get_permalink( $guide ) ) . '\">Read the bulk editing guide</a>.';\n\t\t\t}\n\t\t\twp_admin_notice( $message, [ 'type' => 'info', 'dismissible' => true ] );\n\t\t\tbreak;\n\t\t}\n\t}\n} );\n"
 		}
 	]
 }

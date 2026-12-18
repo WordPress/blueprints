@@ -1,0 +1,41 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Roofing Quote Calculator (Contractor Quote Block Lite)",
+		"description": "A ballpark price calculator for a made-up roofing company. The block shows a price range that updates as the visitor picks a service and a size. Prices are typed by the site owner under Settings.",
+		"author": "Kelvarion",
+		"categories": [
+			"Business",
+			"Plugin demo"
+		]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"siteOptions": {
+		"blogname": "Harborview Roofing demo"
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/Kelvarion/kelvarion-contractor-quote-block-lite/releases/download/v1.0.1/kelvarion-contractor-quote-block-lite-v1.0.1.zip"
+			},
+			"options": {
+				"activate": true,
+				"humanReadableName": "Contractor Quote Block Lite"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\nwp_set_current_user( 1 );\n\n$in = KQBLite_Settings::defaults();\n$in['phone'] = '(512) 555-0147';\n$in['trades']['roofing']['live'] = 1;\n$in['trades']['roofing']['min_fee'] = 450;\n$in['trades']['roofing']['services'] = array(\n\tarray( 'label' => 'Shingle roof replacement', 'unit' => 'sq ft', 'rate' => 5.75, 'qty' => 2200, 'max' => 10000 ),\n\tarray( 'label' => 'Roof repair', 'unit' => 'sq ft', 'rate' => 14, 'qty' => 120, 'max' => 1000 ),\n\tarray( 'label' => 'Gutter installation', 'unit' => 'linear ft', 'rate' => 9.5, 'qty' => 160, 'max' => 2000 ),\n);\nupdate_option( 'kqblite_settings', KQBLite_Settings::sanitize( $in ) );\n$content = <<<'KELV'\n<!-- wp:paragraph -->\n<p>Harborview Roofing is a made-up company. Pick a service, change the size and watch the price range update. The three services and their prices were entered under Settings, Quote Calculator Lite (<a href=\"/wp-admin/options-general.php?page=kelvarion-contractor-quote-block-lite\">open the settings screen</a>).</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:kelvarion/quote-calculator {\"trade\":\"roofing\",\"title\":\"Estimate your roofing job\"} /-->\n\n<!-- wp:paragraph -->\n<p>The same calculator can be placed anywhere with the shortcode [kelvarion_quote trade=\"roofing\"]. The prices here are invented for the demo and are not market rates.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"fontSize\":\"small\"} -->\n<p class=\"has-small-font-size\"><strong>Demo with sample data. Free GPLv2 plugin. Written with AI assistance.</strong></p>\n<!-- /wp:paragraph -->\nKELV;\n$id = wp_insert_post( array(\n\t'post_type'    => 'page',\n\t'post_status'  => 'publish',\n\t'post_title'   => 'Try the plugin',\n\t'post_name'    => 'try-the-plugin',\n\t'post_content' => wp_slash( $content ),\n) );\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $id );\nupdate_option( 'blogdescription', 'A throwaway demo site with made-up content' );\n"
+		}
+	]
+}

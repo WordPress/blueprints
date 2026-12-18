@@ -1,0 +1,43 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Daytide Café",
+		"author": "marshymcfloat",
+		"description": "Try a café homepage with a two-column menu, a journal and opening hours. Choose Customize → Café front page to change a latte price and the weekend closing time, then check both on the homepage.",
+		"categories": [
+			"Websites & Stores",
+			"Themes",
+			"Customizer",
+			"Food and Drink"
+		]
+	},
+	"landingPage": "/",
+	"features": {
+		"networking": false
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/marshymcfloat/blueprints/codex/daytide-cafe/blueprints/daytide-cafe/daytide-cafe.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Daytide Café",
+				"blogdescription": "Coffee & brunch",
+				"show_on_front": "posts"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$sample = get_post(1);\nif ($sample && $sample->post_type === 'post' && $sample->post_name === 'hello-world') {\n    wp_update_post([\n        'ID' => 1,\n        'post_name' => 'sea-salt-latte',\n        'post_title' => 'How we make our sea salt latte',\n        'post_excerpt' => 'A spoonful of brown sugar, a double espresso and a pinch of flaky salt. The order makes all the difference.',\n        'post_content' => '<p>On the first cold morning of the season, we put a jar of dark brown sugar next to the espresso machine. By the end of the week, the sea salt latte had a spot on the board.</p><p>We pull a double shot over a spoonful of brown sugar and stir while the coffee is hot. Then we pour the steamed milk and crumble a few flakes of sea salt over the foam. That first sip tastes a little like salted caramel.</p><p>At home, try it with a small cup of strong coffee and warm milk. Save the salt for the very last moment.</p>',\n        'comment_status' => 'closed'\n    ]);\n    foreach (get_comments(['post_id' => 1, 'status' => 'approve']) as $comment) {\n        if ($comment->comment_author === 'A WordPress Commenter') wp_set_comment_status($comment->comment_ID, 'hold');\n    }\n}"
+		}
+	]
+}

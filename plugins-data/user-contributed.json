@@ -4,6 +4,11 @@
 		"author": "Adam Zielinski",
 		"screenshot_url": "plugins-user-contributed/tinymce-advanced.jpg"
 	},
+	"plugins-user-contributed/aeo-inspector.json": {
+		"title": "AEO Inspector",
+		"author": "dario933",
+		"screenshot_url": "plugins-user-contributed/aeo-inspector.jpg"
+	},
 	"plugins-user-contributed/all-in-one-seo-pack.json": {
 		"title": "All in One SEO",
 		"author": "Jan Jakes",

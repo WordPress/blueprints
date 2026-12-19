@@ -1,0 +1,33 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "AEO Inspector",
+		"author": "dario933",
+		"description": "Find a search visibility setting left over from staging on a fictional heating contractor’s website. Open Reading Settings, clear the indexing restriction, save, then return to Tools → AEO Inspector to verify the change.",
+		"categories": [
+			"plugins",
+			"SEO",
+			"Site launch"
+		]
+	},
+	"landingPage": "/wp-admin/tools.php?page=aeo-inspector",
+	"login": true,
+	"plugins": [
+		{
+			"resource": "url",
+			"url": "https://github.com/dario933/aeo-inspector-wordpress/releases/download/v1.1.0/aeo-inspector-wordpress-org-1.1.0.zip",
+			"caption": "Installing AEO Inspector 1.1.0"
+		}
+	],
+	"siteOptions": {
+		"blogname": "Prairie Bell Heating · Demo",
+		"blogdescription": "A fictional service business in Des Moines, Iowa",
+		"blog_public": "0"
+	},
+	"steps": [
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$home = wp_insert_post( array(\n    'post_type'    => 'page',\n    'post_status'  => 'publish',\n    'post_title'   => 'Heating repair in Des Moines',\n    'post_content' => '<!-- wp:paragraph --><p>Prairie Bell Heating repairs furnaces and heat pumps in Des Moines, Ankeny and West Des Moines, Iowa.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class=\"wp-block-heading\">Do you offer weekend repairs?</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Our Saturday repair appointments run from 8 a.m. to noon. We close on Sundays.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><em>This fictional website is a WordPress Playground exercise.</em> Open Tools → AEO Inspector to check whether the site is ready for public search.</p><!-- /wp:paragraph -->',\n), true );\nif ( is_wp_error( $home ) ) {\n    throw new RuntimeException( $home->get_error_message() );\n}\nupdate_option( 'page_on_front', $home );\nupdate_option( 'show_on_front', 'page' );"
+		}
+	]
+}

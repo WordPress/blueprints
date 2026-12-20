@@ -1,0 +1,66 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Contributor Day",
+		"description": "Start a WordPress Contributor Day sandbox with networking enabled, debugging constants turned on, a starter mu-plugin, and an active snippet plugin opened directly in the WordPress Plugin File Editor for reproducing issues and testing quick code snippets.",
+		"author": "robelsust",
+		"categories": [
+			"Testing & Debugging",
+			"Developer Examples",
+			"Testing"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"landingPage": "/wp-admin/plugin-editor.php?file=contributor-day%2Fcontributor-day.php&plugin=contributor-day%2Fcontributor-day.php",
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": true,
+				"WP_DEBUG_DISPLAY": false,
+				"SCRIPT_DEBUG": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "WordPress Contributor Day",
+				"blogdescription": "Sandbox for reproducing issues and testing snippets"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/mu-plugins"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/mu-plugin.php",
+			"data": "<?php\n/**\n * Plugin Name: Contributor Day MU-Plugin\n * Description: Empty must-use plugin placeholder for Contributor Day reproductions.\n */\n\n// Add must-use code snippets here.\n"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/contributor-day"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contributor-day/contributor-day.php",
+			"data": "<?php\n/**\n * Plugin Name: Contributor Day Snippets\n * Description: Edit this file in the WordPress Plugin File Editor to reproduce issues or test code snippets.\n * Version: 1.0.0\n */\n\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n\n// Paste a reproduction or test snippet below and click \"Update File\".\n"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "contributor-day/contributor-day.php"
+		}
+	]
+}

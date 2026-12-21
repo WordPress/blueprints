@@ -56,7 +56,7 @@
 		{
 			"step": "writeFile",
 			"path": "/wordpress/wp-content/plugins/contributor-day/contributor-day.php",
-			"data": "<?php\n/**\n * Plugin Name: Contributor Day Snippets\n * Description: Edit this file in the WordPress Plugin File Editor to reproduce issues or test code snippets.\n * Version: 1.0.0\n */\n\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n\n// Paste a reproduction or test snippet below and click \"Update File\".\n"
+			"data": "<?php\n/**\n * Plugin Name: Contributor Day Snippets\n * Description: Edit this file in the WordPress Plugin File Editor to reproduce issues or test code snippets.\n * Version: 1.0.0\n */\n\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n\n// Paste a reproduction or test snippet below and click \"Update File\".\n// Note: Early-load hooks (such as `muplugins_loaded`) run before regular plugins.\n// For those snippets, edit wp-content/mu-plugins/mu-plugin.php via Playground's Files pane.\n"
 		},
 		{
 			"step": "activatePlugin",

@@ -1,4 +1,9 @@
 {
+	"plugins-user-contributed/12happy-uptime-monitor.json": {
+		"title": "12happy Uptime Monitor",
+		"author": "12happy",
+		"screenshot_url": "plugins-user-contributed/12happy-uptime-monitor.jpg"
+	},
 	"plugins-user-contributed/tinymce-advanced.json": {
 		"title": "Advanced Editor Tools",
 		"author": "Adam Zielinski",

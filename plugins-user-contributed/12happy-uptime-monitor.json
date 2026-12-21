@@ -1,0 +1,31 @@
+{
+	"landingPage": "/wp-admin/tools.php?page=12happy-uptime-monitor",
+	"preferredVersions": {
+		"php": "latest",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"TWELVEHAPPY_DEMO": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "12happy-uptime-monitor"
+			},
+			"options": {
+				"activate": true
+			}
+		}
+	],
+	"meta": {
+		"title": "12happy Uptime Monitor",
+		"author": "12happy",
+		"description": "Press Check my site now for a labelled sample result (Playground can't be reached from outside), then see the Connect step."
+	}
+}

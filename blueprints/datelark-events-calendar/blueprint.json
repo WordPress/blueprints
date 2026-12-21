@@ -1,0 +1,50 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Datelark Events Calendar",
+		"description": "A small events site with a month calendar, an upcoming events list and a weekly repeating event, built with the free Datelark plugin for the block editor.",
+		"author": "ElevenMou",
+		"categories": [
+			"Websites & Stores",
+			"Events",
+			"Calendar",
+			"Block Editor"
+		]
+	},
+	"landingPage": "/calendar/",
+	"preferredVersions": {
+		"php": "latest",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Datelark demo",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$tz = wp_timezone_string();\n$day = static fn( int $days, string $time ): string => gmdate( 'Y-m-d', time() + $days * DAY_IN_SECONDS ) . ' ' . $time;\n$music = wp_insert_term( 'Music', 'datelark_event_cat' );\n$venue = wp_insert_post( array( 'post_type' => 'datelark_venue', 'post_status' => 'publish', 'post_title' => 'Town Hall', 'meta_input' => array( '_datelark_address' => '1 Main Street', '_datelark_city' => 'Springfield' ) ) );\n$events = array(\n\tarray( 'Weekly yoga in the park', $day( 1, '08:00:00' ), $day( 1, '09:00:00' ), array( '_datelark_rrule' => 'FREQ=WEEKLY;COUNT=10', '_datelark_cost' => 'Free' ) ),\n\tarray( 'Jazz night', $day( 4, '20:00:00' ), $day( 4, '23:00:00' ), array( '_datelark_cost' => '$15', '_datelark_venue_id' => $venue ) ),\n\tarray( 'Book club', $day( 9, '18:30:00' ), $day( 9, '20:00:00' ), array( '_datelark_venue_id' => $venue ) ),\n\tarray( 'Spring fair', $day( 15, '00:00:00' ), $day( 17, '00:00:00' ), array( '_datelark_all_day' => true ) ),\n);\nforeach ( $events as $event ) {\n\t$id = wp_insert_post( array( 'post_type' => 'datelark_event', 'post_status' => 'publish', 'post_title' => $event[0], 'post_excerpt' => 'A sample event made for this preview.', 'meta_input' => $event[3] + array( '_datelark_start' => $event[1], '_datelark_end' => $event[2], '_datelark_timezone' => $tz ) ) );\n\tif ( 'Jazz night' === $event[0] && ! is_wp_error( $music ) ) {\n\t\twp_set_object_terms( $id, array( (int) $music['term_id'] ), 'datelark_event_cat' );\n\t}\n}\nwp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Calendar', 'post_name' => 'calendar', 'post_content' => '<!-- wp:datelark/month-calendar {\"calendarId\":\"demo\"} /-->' . \"\\n\\n\" . '<!-- wp:heading --><h2 class=\"wp-block-heading\">Coming up</h2><!-- /wp:heading -->' . \"\\n\\n\" . '<!-- wp:datelark/upcoming-list {\"listId\":\"demo\"} /-->' ) );\nflush_rewrite_rules( false );\n"
+		}
+	]
+}

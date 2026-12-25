@@ -129,6 +129,11 @@
 		"author": "Adam Zielinski",
 		"screenshot_url": "plugins-user-contributed/one-click-demo-import.jpg"
 	},
+	"plugins-user-contributed/qot-move-admin-menu.json": {
+		"title": "QOT Move Admin Menu",
+		"author": "quickonlinetips",
+		"screenshot_url": "plugins-user-contributed/qot-move-admin-menu.jpg"
+	},
 	"plugins-user-contributed/seo-by-rank-math.json": {
 		"title": "Rank Math SEO",
 		"author": "Jan Jakes",

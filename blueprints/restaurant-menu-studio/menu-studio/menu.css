@@ -1,0 +1,200 @@
+@font-face {
+	font-family: Studio;
+	src: url(fonts/bricolage-grotesque.woff2) format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: Fraunces;
+	src: url(fonts/fraunces.woff2) format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: Rye;
+	src: url(fonts/rye.woff2) format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: Anton;
+	src: url(fonts/anton.woff2) format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "DM Serif Display";
+	src: url(fonts/dm-serif-display.woff2) format("woff2");
+	font-style: italic;
+	font-display: swap;
+}
+
+/* The same composition scales from the gallery to a printed menu. */
+.ms-menu {
+	--ink: #191914;
+	--stock: #fff;
+	--accent: var(--ink);
+	--type: Studio, sans-serif;
+	container-type: inline-size;
+	width: 100%;
+	position: relative;
+	isolation: isolate;
+	font-family: var(--type);
+	color: var(--ink);
+	background: var(--stock);
+	overflow-wrap: anywhere;
+	print-color-adjust: exact;
+}
+.ms-menu, .ms-menu * { box-sizing: border-box; }
+.ms-menu :is(.ms-head,.ms-list,.ms-section,.ms-row,h1,h2,p) {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	letter-spacing: normal;
+}
+.ms-menu .ms-head { padding: 6cqi 7cqi 0; text-align: center; }
+.ms-menu .ms-head::before {
+	content: "";
+	display: block;
+	width: 17cqi;
+	height: 12cqi;
+	margin: 0 auto 2cqi;
+	background: var(--accent);
+	mask: var(--mark) center / contain no-repeat;
+	-webkit-mask: var(--mark) center / contain no-repeat;
+}
+.ms-menu .ms-head h1 {
+	font: 800 14cqi/1 Studio, sans-serif;
+	letter-spacing: -.045em;
+	text-wrap: balance;
+}
+.ms-menu .ms-tagline, .ms-menu .ms-footer {
+	font: 700 2.45cqi/1.3 Studio, sans-serif;
+	letter-spacing: .13em;
+	text-align: center;
+	text-transform: uppercase;
+}
+.ms-menu .ms-tagline { margin-top: 2.5cqi; }
+.ms-menu .ms-list { padding: 6cqi 9cqi; }
+.ms-menu .ms-section + .ms-section { margin-top: 6cqi; }
+.ms-menu .ms-section h2 {
+	font: 750 4.6cqi/1.12 var(--type);
+	letter-spacing: -.025em;
+	color: var(--accent);
+	padding-bottom: 1.8cqi;
+	border-bottom: .35cqi solid;
+}
+.ms-menu .ms-row {
+	display: grid;
+	grid-template-columns: minmax(0,1fr) fit-content(36%);
+	align-items: baseline;
+	column-gap: 3cqi;
+	margin-top: 3cqi;
+	font: 650 clamp(16px,3.55cqi,23px)/1.2 var(--type);
+	break-inside: avoid;
+}
+.ms-menu .ms-price {
+	grid-column: 2;
+	grid-row: 1;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.ms-menu .ms-note {
+	grid-column: 1 / -1;
+	font: 400 clamp(14px,2.7cqi,19px)/1.4 Studio,sans-serif;
+	margin-top: .6cqi;
+}
+.ms-menu .ms-footer { margin: 0 9cqi; border-top: 1px solid; padding: 4cqi 0 6cqi; }
+
+/* Public house */
+.ms-pub {
+	--stock: #142c29;
+	--ink: #fff3d4;
+	--accent: #f0c579;
+	--mark: url(art/stag.svg);
+	--type: Fraunces, Georgia, serif;
+}
+.ms-pub::after, .ms-classic::after {
+	content: "";
+	position: absolute;
+	inset: 2cqi;
+	border: .7cqi double var(--accent);
+	pointer-events: none;
+}
+.ms-pub .ms-head::before { width: 23cqi; height: 15cqi; margin-bottom: 1cqi; }
+.ms-pub .ms-head h1 { font: 400 12.4cqi/1.1 Rye,serif; text-transform: uppercase; }
+.ms-pub .ms-tagline { color: var(--accent); }
+.ms-pub .ms-section h2 { font-weight: 600; text-align: center; border: 0; padding: 0; }
+.ms-pub .ms-section h2::before, .ms-pub .ms-section h2::after { content: ""; display: inline-block; vertical-align: middle; margin: 0 2cqi; width: 8cqi; border-top: .28cqi solid; }
+.ms-pub .ms-price { color: var(--accent); font-weight: 500; }
+
+/* Breakfast diner */
+.ms-brunch {
+	--ink: #ac2916;
+	--stock: #ffdf71;
+	--mark: url(art/sun.svg);
+	--type: Fraunces, Georgia, serif;
+}
+.ms-brunch::before, .ms-brunch::after {
+	content: "";
+	display: block;
+	height: 6.25cqi;
+	background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%,transparent 0) 0 0 / 6.25cqi 6.25cqi;
+}
+.ms-brunch .ms-head { padding-top: 4cqi; }
+.ms-brunch .ms-head::before { width: 20cqi; height: 12cqi; margin-bottom: 0; }
+.ms-brunch .ms-head h1 { font: 900 14cqi/1.07 Fraunces,serif; letter-spacing: -.055em; word-spacing: .075em; transform: rotate(-3deg); }
+.ms-brunch .ms-tagline { margin-top: 3cqi; }
+.ms-brunch .ms-list { padding-inline: 7cqi; }
+.ms-brunch .ms-section h2 { font-weight: 900; border: 0; padding: 1cqi 3cqi; border-radius: 6cqi; color: var(--stock); background: var(--ink); text-align: center; }
+.ms-brunch .ms-row { padding-inline: 1.5cqi; }
+
+/* Coffee roaster */
+.ms-coffee { --ink: #123690; --stock: #b6dafe; --mark: url(art/cup.svg); }
+.ms-coffee .ms-head { text-align: left; padding-top: 7cqi; }
+.ms-coffee .ms-head::before { float: right; width: 20cqi; height: 18cqi; margin: 3cqi 0 0 2cqi; transform: rotate(9deg); }
+.ms-coffee .ms-head h1 { font: 400 16cqi/1.1 Anton,Impact,sans-serif; text-transform: uppercase; }
+.ms-coffee .ms-tagline { text-align: left; font-size: 3cqi; letter-spacing: .24em; }
+.ms-coffee .ms-list { padding: 7cqi; }
+.ms-coffee .ms-section h2 { text-transform: uppercase; border: solid; border-width: .5cqi 0; padding: 1cqi 0; }
+.ms-coffee .ms-row { margin-top: 0; padding: 2cqi 0; border-bottom: 1px dashed; }
+.ms-coffee .ms-footer { border: 0; }
+
+/* Garden kitchen */
+.ms-vegan { --ink: #163f29; --stock: #c3ec82; --mark: url(art/leaf.svg); }
+.ms-vegan .ms-head { padding: 6cqi 7cqi; color: var(--stock); background: var(--ink); border-radius: 0 0 50% 50% / 0 0 24% 24%; }
+.ms-vegan .ms-head::before { background: currentColor; float: left; width: 20cqi; height: 22cqi; margin: 0; transform: rotate(-20deg); }
+.ms-vegan .ms-head h1 { font: 650 14.5cqi/1.05 Fraunces,Georgia,serif; letter-spacing: -.06em; }
+.ms-vegan .ms-section h2 { font-family: Fraunces,Georgia,serif; font-weight: 600; border-bottom: .4cqi dotted; }
+.ms-vegan .ms-row .ms-price { font-weight: 500; }
+
+/* Trattoria */
+.ms-classic {
+	--ink: #851b32;
+	--stock: #f8e9da;
+	--mark: url(art/glass.svg);
+	--type: Georgia,serif;
+}
+.ms-classic::after { border: .27cqi solid; border-radius: 13cqi; inset: 2.5cqi; }
+.ms-classic .ms-head::before { height: 9cqi; width: 22cqi; margin: 1cqi auto 0; }
+.ms-classic .ms-head h1 { font: italic 400 18cqi/.95 "DM Serif Display",Georgia,serif; letter-spacing: -.05em; }
+.ms-classic .ms-section h2 { font: italic 400 6.4cqi/1 "DM Serif Display",Georgia,serif; text-align: center; border-bottom: 1px solid; }
+.ms-classic .ms-tagline { letter-spacing: .28em; }
+.ms-classic .ms-footer { padding-bottom: 7cqi; }
+.ms-classic .ms-row { font-weight: normal; }
+
+/* Contemporary dining */
+.ms-modern { --ink: #151510; --stock: #ff582f; --mark: url(art/orbit.svg); }
+.ms-modern .ms-head { padding: 6cqi 6cqi 0; text-align: left; }
+.ms-modern .ms-head::before { float: right; width: 21cqi; height: 21cqi; margin: 0; }
+.ms-modern .ms-head h1 { font: 800 19.5cqi/1 Studio,sans-serif; letter-spacing: -.08em; text-transform: uppercase; }
+.ms-modern .ms-tagline { font-size: 2.9cqi; text-align: left; border-top: 1cqi solid; padding-top: 1.5cqi; }
+.ms-modern .ms-list { padding-inline: 6cqi; counter-reset: part; }
+.ms-modern .ms-section { counter-increment: part; }
+.ms-modern .ms-section h2 { text-transform: uppercase; font-size: 5.2cqi; border-bottom: .6cqi solid; }
+.ms-modern .ms-section h2::before { content: counter(part,decimal-leading-zero) " / "; font-weight: 400; }
+.ms-modern .ms-row { font-weight: 750; }
+.ms-modern .ms-note { font-family: monospace; }
+@container (max-width: 500px) {
+	.ms-menu .ms-tagline, .ms-menu .ms-footer { font-size: max(11px,2.5cqi); }
+	.ms-menu .ms-section h2 { font-size: max(19px,4.6cqi); }
+}

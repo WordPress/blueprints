@@ -1,0 +1,242 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Restaurant Menu Studio",
+		"description": "Choose one of six restaurant menus, edit it with WordPress blocks and download a standalone HTML file to share or open offline.",
+		"author": "fellyph",
+		"categories": [
+			"Apps",
+			"Food",
+			"Block Editor",
+			"Restaurant"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"siteOptions": {
+		"blogname": "Menu Studio",
+		"blogdescription": ""
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/menu-studio"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/menu-studio/art"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/themes/menu-studio/templates"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/cup.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/cup.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/glass.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/glass.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/leaf.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/leaf.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/orbit.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/orbit.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/stag.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/stag.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/art/sun.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/art/sun.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/anton-OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/anton-OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/bricolage-grotesque-OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/bricolage-grotesque-OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/bricolage-grotesque.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/bricolage-grotesque.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/dm-serif-display-OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/dm-serif-display-OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/dm-serif-display.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/dm-serif-display.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/fraunces-OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/fraunces-OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/fraunces.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/fraunces.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/rye-OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/rye-OFL.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/fonts/rye.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/fonts/rye.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/functions.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/functions.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/menu.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/menu.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/menus.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/menus.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/studio.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/studio.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/studio.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/studio.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/style.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/style.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/templates/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/templates/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/themes/menu-studio/theme.json",
+			"data": {
+				"resource": "bundled",
+				"path": "./menu-studio/theme.json"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "menu-studio"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; \\Menu_Studio\\seed();"
+		}
+	]
+}

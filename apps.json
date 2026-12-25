@@ -141,6 +141,15 @@
 		"source_url": "https://github.com/akirk/friends",
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/rss-reader/icon.png"
 	},
+	"blueprints/restaurant-menu-studio/blueprint.json": {
+		"title": "Restaurant Menu Studio",
+		"description": "Choose one of six restaurant menus, edit it with WordPress blocks and download a standalone HTML file to share or open offline.",
+		"author": "fellyph",
+		"categories": ["Apps", "Food", "Block Editor", "Restaurant"],
+		"icon": "dashicons-food",
+		"icon_background": "#ec4827",
+		"icon_color": "#fff9ee"
+	},
 	"blueprints/session-planner-for-wordcamps/blueprint.json": {
 		"title": "Session Planner for WordCamps",
 		"description": "Plan the WordCamp you are attending: save sessions from the schedule, follow a live timeline through your day, and export your notes.",

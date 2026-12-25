@@ -1,0 +1,31 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/options-general.php?page=qot-move-admin-menu",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "qot-move-admin-menu"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"qotdev_move_admin_menu": {
+					"position": "right",
+					"start": "open"
+				}
+			}
+		}
+	],
+	"meta": {
+		"title": "QOT Move Admin Menu",
+		"author": "quickonlinetips",
+		"description": "Opens with the WordPress admin menu on the right. Try it on the left, top or bottom, or collapse it to icons."
+	}
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 112">
+ <defs>
+  <g id="horn">
+   <path fill="none" stroke="black" stroke-width="4" stroke-linecap="round" d="M75 64C68 39 15 54 16 6M28 34Q8 33 4 20m45 24Q29 28 36 7m3 25-2-2Q24 17 26 3m39 46Q49 34 56 18m4 24Q44 35 46 20m22 31q-4-10 3-18"/>
+   <path d="M76 65Q61 52 46 56q11 17 28 14M85 54Q72 53 68 64l4 14q4 2 6 16l7 7z"/>
+   <path d="m85 107-8-7-6-15-6-4 3 12z"/>
+  </g>
+ </defs>
+ <use href="#horn"/><use href="#horn" transform="translate(170 0) scale(-1 1)"/>
+ <path d="m85 10 2 10 9 2-9 2-2 10-2-10-9-2 9-2z"/>
+</svg>

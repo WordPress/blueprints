@@ -7,6 +7,8 @@ Welcome to this comprehensive guide to Blueprints, where you'll find everything 
 3. [Build your first Blueprint](./build-your-first-blueprint.md)
 4. [Troubleshoot and debug Blueprints](./troubleshoot-debug-blueprints.md)
 
+Ready to share your Blueprint? [Choose between the Blueprints Gallery and the Community Plugin Library](../CONTRIBUTING.md#where-to-submit-your-blueprint) and follow the submission steps for your gallery.
+
 > [!NOTE]
 > ## Blueprints version 2
 > The team is exploring ways to transition Blueprints from their current TypeScript implementation to a PHP-based library. This would enable Blueprints to run in any WordPress environment, including Playground, a hosted site, or a local setup.

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Domain Storefront for domains.fun",
+		"author": "markeljan",
+		"description": "Explore four sample domains on a WordPress page. Compare priced and unpriced cards, then open the dynamic block in the editor."
+	},
+	"landingPage": "/",
+	"login": true,
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/markeljan/domains-fun-wordpress/releases/download/v1.0.0/domains-fun-storefront.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/storefront-example.php",
+			"data": "<?php\n// Local sample data for this Playground only. Do not contact a real seller.\ndefined( 'ABSPATH' ) || exit;\nadd_filter( 'pre_http_request', static function ( $response, $args, $url ) {\n    if ( 'https://domains.fun/p/SampleDataForPlayground1/listings.json' !== $url ) {\n        return $response;\n    }\n    return array(\n        'headers'  => array(),\n        'body'     => '{\"version\":1,\"items\":[{\"name\":\"forestnotes.example\",\"description\":\"A field journal for hikers and birders.\",\"askingUSD\":1375},{\"name\":\"mossandmug.example\",\"description\":\"A coffee shop with a sunny courtyard.\",\"askingUSD\":null},{\"name\":\"trailstudio.example\",\"description\":\"Small-group classes for outdoor photography.\",\"askingUSD\":900},{\"name\":\"tinypost.example\",\"description\":\"A neighborhood newsletter in five minutes.\",\"askingUSD\":null}]}',\n        'response' => array( 'code' => 200, 'message' => 'Example' ),\n        'cookies'  => array(),\n    );\n}, 10, 3 );\n\nadd_filter( 'render_block_domains-fun/storefront', static function ( $html ) {\n    if ( get_option( 'domains_fun_storefront_id' ) !== 'SampleDataForPlayground1' ) {\n        return $html;\n    }\n    $tags = new WP_HTML_Tag_Processor( $html );\n    while ( $tags->next_tag( 'a' ) ) {\n        $tags->set_attribute( 'href', '#how-it-works' );\n    }\n    return $tags->get_updated_html();\n} );"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$front = wp_insert_post( array(\n    'post_type'    => 'page',\n    'post_status'  => 'publish',\n    'post_title'   => 'Available domains',\n    'post_content' => <<<'BLOCKS'\n<!-- wp:paragraph -->\n<p>These four sample listings use local data. Try a price request or an offer to see how it works. No message will be sent.</p>\n<!-- /wp:paragraph -->\n<!-- wp:domains-fun/storefront /-->\n<!-- wp:heading {\"anchor\":\"how-it-works\"} -->\n<h2 class=\"wp-block-heading\" id=\"how-it-works\">How it works</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>For a name with a price, buyers can propose an amount. For an unpriced name, they can ask what the seller has in mind. On a connected site, the buyer opens the selected listing on domains.fun and reviews their inquiry before sending.</p>\n<!-- /wp:paragraph -->\n<!-- wp:paragraph -->\n<p>Open this page in the editor to inspect the Domain storefront block. You can also try the shortcode <code>[[domains_fun_storefront]]</code> on your own site. Settings → Domain storefront controls the public portfolio connection. Leave your real details out of this demo.</p>\n<!-- /wp:paragraph -->\nBLOCKS\n) );\nupdate_option( 'blogname', 'Domain storefront demo' );\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $front );\nupdate_option( 'domains_fun_storefront_id', 'SampleDataForPlayground1', false );"
+		}
+	]
+}

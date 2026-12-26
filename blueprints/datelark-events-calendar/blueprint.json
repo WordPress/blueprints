@@ -3,7 +3,7 @@
 	"meta": {
 		"title": "Datelark Events Calendar",
 		"description": "A small events site with a month calendar, an upcoming events list and a weekly repeating event, built with the free Datelark plugin for the block editor.",
-		"author": "ElevenMou",
+		"author": "Datelark",
 		"categories": [
 			"Websites & Stores",
 			"Events",
@@ -36,7 +36,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://github.com/ElevenMou/Datelark/releases/latest/download/datelark.zip"
+				"url": "https://github.com/Datelark/Datelark/releases/latest/download/datelark.zip"
 			},
 			"options": {
 				"activate": true

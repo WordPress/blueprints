@@ -4,12 +4,28 @@
 
 ## Where to submit your Blueprint
 
--   The [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html) includes sites, apps, WordPress setups and examples that teach a technique, such as enabling a Gutenberg experiment. Add `blueprints/<folder-name>/blueprint.json` and its assets. See the [existing Blueprints](./blueprints/) for examples.
--   The [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) lets visitors try a single plugin, such as Gutenberg. Put `<plugin-slug>.json` and `<plugin-slug>.jpg` in [plugins-user-contributed/](./plugins-user-contributed/). Run `npm ci` and `npm run build-plugins` to update the library index.
+Choose one gallery based on what visitors come to do. Blueprints in either gallery can install plugins.
+
+### Blueprints Gallery
+
+Use the [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html) for sites, apps, WordPress setups and techniques that others in the community can use or adapt. For example, the [Theme Review Environment](./blueprints/theme-review-environment/blueprint.json) installs several plugins so contributors can review a theme.
+
+Add `blueprints/<folder-name>/blueprint.json` and its assets. After your pull request is merged, automation builds [index.json](./index.json) from [blueprints/](./blueprints/). The gallery and WordPress Playground both use this index.
+
+### Community Plugin Library
+
+Use the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) when visitors come to try a particular plugin. A demo can include sample content, a custom page or other plugins to show how it works. For example, the [WPForms demo](./plugins-user-contributed/wpforms-lite.json) opens the form builder.
+
+1. Check the plugin slug. The library links the card title to `https://wordpress.org/plugins/<plugin-slug>/`. For [WPForms](https://wordpress.org/plugins/wpforms-lite/), the slug is `wpforms-lite`. If the plugin has no directory listing, mention that in your pull request.
+2. Add your Blueprint as `plugins-user-contributed/<plugin-slug>.json` and a screenshot as `plugins-user-contributed/<plugin-slug>.jpg`. If you started under `blueprints/`, move and rename `blueprint.json` and `screenshot.jpg` in the same pull request.
+3. From the repository root, run `npm ci` and then `npm run build-plugins`.
+4. Include the generated change to [plugins-data/user-contributed.json](./plugins-data/user-contributed.json) in your pull request. This lists the demo under **Community**.
+
+The file location determines which gallery lists your Blueprint. Changing `meta.categories` alone won't move it.
 
 ## Include your Blueprint's files
 
-Keep the files your Blueprint uses in the same folder as `blueprint.json`. Reference them with raw URLs in the form `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`. If you submit from a fork, use the fork's owner, repository and branch so reviewers can load the files before merge. GitHub's `/blob/` links return HTML.
+For the Blueprints Gallery, keep the files your Blueprint uses in the same folder as `blueprint.json`. Reference them with raw URLs in the form `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`. If you submit from a fork, use the fork's owner, repository and branch so reviewers can load the files before merge. GitHub's `/blob/` links return HTML.
 
 For example, put `content-export.xml` next to `blueprint.json` in `blueprints/woocommerce-subscriptions/`. This step loads the file from the `feature/woo-subscription` branch of `example-contributor/blueprints`.
 
@@ -40,13 +56,13 @@ Indent JSON with tabs. The repository includes a [Prettier](https://prettier.io/
 
 ## Blueprint metadata
 
-Gallery submissions require a title in `meta.title` and your GitHub username in `meta.author`. Use `meta.description` to explain what someone can try.
+Both galleries require a title in `meta.title` and your GitHub username in `meta.author`. Use `meta.description` to explain what someone can try.
 
 Each Blueprint needs a unique title and must differ from existing Blueprints outside `meta`. If you submit a new Blueprint on behalf of someone else, use their GitHub username in `meta.author`. The username mismatch triggers a warning but does not block the pull request.
 
 ## Choose a gallery category
 
-If you include `meta.categories`, put the category that best describes the visitor's main activity first. The gallery uses it for the card label and category filter. Add searchable topics after it.
+The Blueprints Gallery uses the first entry in `meta.categories` for the card label and category filter. If you include categories, put the visitor's main activity first. Add searchable topics after it.
 
 | Category | Main activity | Example |
 | --- | --- | --- |
@@ -116,7 +132,7 @@ Design the icon with its own padding. Both the launcher and the App Store draw i
 
 ## Blueprint screenshots
 
-To help your Blueprint stand out in the gallery, include a screenshot alongside `blueprint.json`:
+For the Blueprints Gallery, include a screenshot alongside `blueprint.json`. For plugin demos, follow the [Community Plugin Library instructions](#community-plugin-library).
 
 -   Add a JPEG named `screenshot.jpg` inside your Blueprint directory (for example, `blueprints/my-blueprint/screenshot.jpg`). JPEG keeps file sizes small and matches the automation that builds the site.
 -   Shoot in a landscape aspect ratio (≈16:9) at about 1600–2000px wide so the preview stays sharp on Retina displays, and try to keep it under ~500 KB.

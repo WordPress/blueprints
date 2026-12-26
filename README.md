@@ -44,11 +44,13 @@ Choose a category in the [Blueprints Gallery](https://wordpress.github.io/bluepr
 | [Developer Examples](https://wordpress.github.io/blueprints/gallery.html?categories=Developer%20Examples) | Study and reuse a technique, such as creating posts with WP-CLI. |
 | [Testing & Debugging](https://wordpress.github.io/blueprints/gallery.html?categories=Testing%20%26%20Debugging) | Try a beta release, review a theme or diagnose a problem. |
 
-[Featured](https://wordpress.github.io/blueprints/gallery.html?filter=featured) shows the maintainers' picks across all six categories. To try a single plugin, visit the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+[Featured](https://wordpress.github.io/blueprints/gallery.html?filter=featured) shows the maintainers' picks across all six categories.
 
 ## How to contribute your Blueprint
 
-To share your setup with the community, submit a pull request with your `blueprint.json` file and any assets it uses. The [contribution guidelines](./CONTRIBUTING.md) explain where to put your files and what metadata to include.
+Submit reusable sites, apps, WordPress setups and techniques to the [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html). If the main goal is to try a particular plugin, submit the demo to the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+
+[Choose where to submit your Blueprint](./CONTRIBUTING.md#where-to-submit-your-blueprint) before opening a pull request. Each gallery uses different filenames and a separate index.
 
 ## Need help?
 

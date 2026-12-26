@@ -49,6 +49,11 @@
 		"author": "Adam Zielinski",
 		"screenshot_url": "plugins-user-contributed/disable-comments.jpg"
 	},
+	"plugins-user-contributed/domains-fun-storefront.json": {
+		"title": "Domain Storefront for domains.fun",
+		"author": "markeljan",
+		"screenshot_url": "plugins-user-contributed/domains-fun-storefront.jpg"
+	},
 	"plugins-user-contributed/duplicate-page.json": {
 		"title": "Duplicate Page",
 		"author": "Alex Kirk",

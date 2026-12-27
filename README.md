@@ -48,7 +48,7 @@ Choose a category in the [Blueprints Gallery](https://wordpress.github.io/bluepr
 
 ## How to contribute your Blueprint
 
-Submit reusable sites, apps, WordPress setups and techniques to the [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html). If the main goal is to try a particular plugin, submit the demo to the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
+Submit reusable sites, apps, WordPress setups, and techniques to the [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html). If the main goal is to try a particular plugin, submit the demo to the [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html).
 
 [Choose where to submit your Blueprint](./CONTRIBUTING.md#where-to-submit-your-blueprint) before opening a pull request. Each gallery uses different filenames and a separate index.
 

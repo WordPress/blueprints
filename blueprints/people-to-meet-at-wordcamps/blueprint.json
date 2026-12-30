@@ -1,0 +1,71 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "People to Meet at WordCamps",
+		"author": "fellyph",
+		"description": "Choose conversation starters, add names and keep track of introductions and follow-ups.",
+		"categories": ["Apps", "Community", "WordCamp"]
+	},
+	"landingPage": "/wp-content/plugins/people-to-meet-at-wordcamps/index.html",
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/people-to-meet-at-wordcamps.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/people-to-meet-at-wordcamps.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/people.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/people.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/people.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/people.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/people-to-meet-at-wordcamps/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "people-to-meet-at-wordcamps/people-to-meet-at-wordcamps.php"
+		}
+	]
+}

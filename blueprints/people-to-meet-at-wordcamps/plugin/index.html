@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>People to Meet at WordCamps</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="people.css">
+	<script src="people.js" defer></script>
+</head>
+<body>
+	<a href="#meet-list" class="skip">Skip to checklist</a>
+	<header>
+		<h1>People to Meet <span>at WordCamps</span></h1>
+		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
+			<defs>
+				<g id="flower" fill="var(--pop)">
+					<ellipse cx="50" cy="50" rx="13" ry="49"/>
+					<ellipse cx="50" cy="50" rx="49" ry="13"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(45 50 50)"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(-45 50 50)"/>
+					<circle cx="50" cy="50" r="15" fill="var(--ink)"/>
+				</g>
+				<g id="arch">
+					<path fill="white" d="M0 0h100A100 100 0 0 1 0 100Z"/>
+					<path fill="var(--ink)" d="M0 0h65A65 65 0 0 1 0 65Z"/>
+					<path fill="var(--pop)" d="M0 0h30A30 30 0 0 1 0 30Z"/>
+				</g>
+			</defs>
+			<use href="#flower"/>
+			<use href="#arch" x="100"/>
+			<path fill="var(--pop)" d="M200 0h100L200 100Zm100 36v64h-64Z"/>
+			<circle cx="232" cy="32" r="17" fill="var(--ink)"/>
+			<path fill="var(--ink)" d="M300 0h100v100H300z"/>
+			<path fill="var(--pop)" d="M300 0a50 50 0 0 0 50 50A50 50 0 0 0 300 0m50 50a50 50 0 0 0 50 50A50 50 0 0 0 350 50"/>
+			<path fill="white" d="M300 100a50 50 0 0 1 50-50A50 50 0 0 1 300 100m50-50a50 50 0 0 1 50-50A50 50 0 0 1 350 50"/>
+			<use href="#flower" x="400"/>
+			<use href="#arch" x="500"/>
+		</svg>
+	</header>
+	<noscript>Enable JavaScript to manage your checklist.</noscript>
+	<div class="toolbar">
+		<div class="event">
+			<select id="pick" aria-label="Event"></select>
+			<p class="location">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+				<span id="when"></span>
+			</p>
+			<button id="edit-event" hidden>Edit event</button>
+		</div>
+		<div id="files">
+			<button id="backup" class="primary" aria-describedby="note">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+				Save file
+			</button>
+			<button id="restore">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>
+				Open file
+			</button>
+			<input id="import-file" hidden type="file" accept=".json,application/json" aria-label="Open saved file">
+			<button id="clear" title="Reset current event">Reset</button>
+		</div>
+	</div>
+	<p id="status" role="status"></p>
+	<main>
+		<section id="meet-list" tabindex="-1" aria-labelledby="checklist">
+			<div class="inner">
+				<div class="heading">
+					<h2 id="checklist">My checklist</h2>
+					<strong id="meet-count"></strong>
+				</div>
+				<progress id="meet-progress" aria-label="People met"></progress>
+				<form id="meet-add">
+					<label for="meet-name">Name or community role</label>
+					<input id="meet-name" placeholder="e.g. Meetup organizer" maxlength="100" required>
+					<button>
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+						Add
+					</button>
+				</form>
+				<div id="meet-filters" role="group" aria-label="Show people">
+					<button data-filter="All">All <span></span></button>
+					<button data-filter="To meet">To meet <span></span></button>
+					<button data-filter="Met">Met <span></span></button>
+					<button data-filter="Follow up">Follow up <span></span></button>
+				</div>
+				<a class="jump" href="#meet-ideas">Jump to conversation starters</a>
+				<div id="meet-undo" hidden>Removed from your list. <button>Undo</button></div>
+				<div id="meet-empty">
+					<svg viewBox="0 0 320 144" aria-hidden="true">
+						<path fill="var(--pop)" d="M66 4h73a48 48 0 0 1 0 96h-51l-36 29V98A48 48 0 0 1 66 4"/>
+						<g fill="var(--ink)">
+							<circle cx="65" cy="52" r="9"/><circle cx="97" cy="52" r="9"/><circle cx="129" cy="52" r="9"/>
+						</g>
+						<path fill="white" stroke="var(--ink)" stroke-width="6" d="M200 25h56a48 48 0 0 1 12 95v24l-32-23h-36a48 48 0 0 1 0-96Z"/>
+						<g stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none">
+							<path d="M208 59v8m36-8v8m-36 15q18 20 36 0"/>
+						</g>
+						<path stroke="var(--pop)" stroke-width="5" stroke-linecap="round" d="m287 27 9-12m3 24 15-6M127 118l7 14m-21-19-4 14"/>
+					</svg>
+					<h3>Who’s on your list?</h3>
+					<p>Add a name above or pick a <a href="#meet-ideas">conversation starter</a>. Check people off as you meet them.</p>
+				</div>
+				<p id="no-results" hidden></p>
+				<ul id="meet-rows"></ul>
+				<p id="note">
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+					<span>Changes stay in this tab. Save a file before closing. It includes your private notes, so keep it safe.</span>
+				</p>
+				<p id="storage-warning" role="alert" hidden>Browser storage is unavailable. Save a file before reloading.</p>
+			</div>
+		</section>
+		<section id="meet-ideas" tabindex="-1" aria-labelledby="starters">
+			<div class="inner">
+				<h2 id="starters">Conversation starters</h2>
+				<p>Add a role, then use Edit to replace it with a name. These examples don’t imply confirmed attendance.</p>
+				<div id="meet-options"></div>
+				<a class="back" href="#meet-list">Back to my checklist</a>
+			</div>
+		</section>
+	</main>
+	<template id="idea">
+		<article>
+			<svg class="symbol" viewBox="0 0 60 60" aria-hidden="true"><use/></svg>
+			<h3></h3>
+			<p></p>
+			<button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Add</button>
+			<span class="added"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Added</span>
+		</article>
+	</template>
+	<svg class="symbols" width="0" height="0" aria-hidden="true">
+		<defs>
+			<g id="chat">
+				<path fill="var(--accent)" d="M22 18h20a17 17 0 0 1 6 33v8l-11-7H22Z"/>
+				<path fill="var(--pop)" d="M20 2h10a19 19 0 0 1 0 38H19L8 48V36A19 19 0 0 1 20 2"/>
+				<circle cx="15" cy="21" r="3"/><circle cx="25" cy="21" r="3"/><circle cx="35" cy="21" r="3"/>
+			</g>
+			<g id="access">
+				<circle cx="30" cy="30" r="29" fill="var(--ink)"/>
+				<circle cx="30" cy="15" r="5" fill="var(--pop)"/>
+				<path stroke="var(--pop)" fill="none" stroke-width="5" stroke-linecap="round" d="m14 23 16 2 16-2M30 25v8m-8 14 8-14 8 14"/>
+			</g>
+			<g id="play">
+				<rect x="1" y="7" width="58" height="46" rx="10" fill="var(--accent)"/>
+				<path d="M24 18v24l18-12Z" fill="var(--pop)"/>
+			</g>
+			<g id="blocks">
+				<path d="M2 2h28v28H2Zm28 28h28v28H30Z" fill="var(--pop)"/>
+				<path d="M30 30V2h28ZM2 58V30h28Z" fill="var(--accent)"/>
+				<circle cx="16" cy="16" r="10"/><path d="M30 58V30a28 28 0 0 1 28 28Z"/>
+			</g>
+			<g id="globe">
+				<circle cx="30" cy="30" r="28" fill="var(--pop)"/>
+				<g stroke="var(--accent)" stroke-width="3" fill="none">
+					<ellipse cx="30" cy="30" rx="14" ry="27"/><path d="M5 20h50M5 40h50"/>
+				</g>
+			</g>
+			<g id="book">
+				<path fill="var(--accent)" d="M30 14Q16 3 2 8v41q14-5 28 5Z"/>
+				<path fill="var(--pop)" d="M30 14Q44 3 58 8v41q-14-5-28 5Z"/>
+			</g>
+			<g id="mic">
+				<rect x="19" y="1" width="22" height="36" rx="11" fill="var(--accent)"/>
+				<path d="M10 26a20 20 0 0 0 40 0M30 46v10M20 56h20" stroke="var(--ink)" fill="none" stroke-width="5" stroke-linecap="round"/>
+			</g>
+		</defs>
+	</svg>
+	<template id="person">
+		<li>
+			<div class="person">
+				<label><input type="checkbox"><span><span class="sr-only">Met </span><span class="name"></span></span></label>
+				<button>Edit</button>
+			</div>
+			<p class="topic"></p>
+			<p class="private">Private notes saved</p>
+			<label class="next"><input type="checkbox"><span></span></label>
+		</li>
+	</template>
+	<dialog id="meet-edit" aria-labelledby="meet-heading">
+		<form>
+			<h2 id="meet-heading">Edit person</h2>
+			<label>Name or community role<input name="person" maxlength="100" required autofocus></label>
+			<label>Conversation starter<textarea name="topic" rows="2" maxlength="240"></textarea></label>
+			<label>Private notes<textarea name="note" rows="3" maxlength="2000" placeholder="What did you talk about?"></textarea></label>
+			<label>Next step<input name="next" maxlength="240" placeholder="Send the link to the workshop"></label>
+			<div class="buttons">
+				<button type="button" class="danger" id="meet-remove">Remove</button>
+				<button type="button" id="meet-cancel">Cancel</button>
+				<button class="primary">Save changes</button>
+			</div>
+		</form>
+	</dialog>
+	<dialog id="event-form" aria-labelledby="dialog-title">
+		<form>
+			<h2 id="dialog-title">My event</h2>
+			<label>Event name<input name="title" required maxlength="70"></label>
+			<label>City<input name="city" required maxlength="50"></label>
+			<div class="dates">
+				<label>Start date<input type="date" name="start" min="1901-01-01" max="2099-12-31" required></label>
+				<label>End date (optional)<input type="date" name="end" max="2099-12-31"></label>
+			</div>
+			<p id="event-hint"></p>
+			<div class="buttons">
+				<button class="primary">Use event</button>
+				<button type="button" id="cancel">Cancel</button>
+			</div>
+		</form>
+	</dialog>
+	<dialog id="confirm" aria-labelledby="confirm-title">
+		<form method="dialog">
+			<h2 id="confirm-title"></h2>
+			<p id="confirm-message"></p>
+			<div class="buttons">
+				<button value="cancel" autofocus>Cancel</button>
+				<button value="ok" id="proceed" class="primary">Continue</button>
+			</div>
+		</form>
+	</dialog>
+</body>
+</html>

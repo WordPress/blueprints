@@ -106,6 +106,15 @@
 		"categories": ["Apps", "Productivity"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/memex/icon.svg"
 	},
+	"blueprints/people-to-meet-at-wordcamps/blueprint.json": {
+		"title": "People to Meet at WordCamps",
+		"author": "fellyph",
+		"description": "Choose conversation starters, add names and keep track of introductions and follow-ups.",
+		"categories": ["Apps", "Community", "WordCamp"],
+		"icon": "dashicons-groups",
+		"icon_background": "#075749",
+		"icon_color": "#8bf2cc"
+	},
 	"blueprints/personal-crm/blueprint.json": {
 		"title": "Personal CRM",
 		"description": "Manage your contacts and relationships directly from WordPress",

@@ -13,6 +13,15 @@
 		"categories": ["Apps", "Productivity"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/apiary-press/icon.svg"
 	},
+	"blueprints/avatar-maker-for-wordcamps/blueprint.json": {
+		"title": "Avatar Maker for WordCamps",
+		"author": "fellyph",
+		"description": "Choose a WordCamp, frame your photo with the event artwork and your role, then download a 1080 × 1080 PNG.",
+		"categories": ["Apps", "Community", "WordCamp"],
+		"icon": "dashicons-camera",
+		"icon_background": "#892545",
+		"icon_color": "#ffbca8"
+	},
 	"blueprints/chat-to-blog/blueprint.json": {
 		"title": "Chat to Blog",
 		"description": "Import media from Beeper chats and create blog posts. Requires Beeper Desktop running.",

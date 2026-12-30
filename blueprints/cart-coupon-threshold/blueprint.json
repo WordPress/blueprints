@@ -1,0 +1,41 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Test a coupon after changing the cart quantity",
+		"author": "autominhlinh",
+		"description": "Drop below a minimum spend in the WooCommerce Cart block. Check the notice, discount and total again after reload. Try a second product with a fee and a fictional tax.",
+		"categories": [
+			"Testing & Debugging",
+			"WooCommerce"
+		]
+	},
+	"landingPage": "/coupon-lab/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.2"
+	},
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/woocommerce/woocommerce/releases/download/11.4.1/woocommerce.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/cup-lab.php",
+			"data": "<?php\nadd_action( 'woocommerce_cart_calculate_fees', function ( $cart ) {\n    foreach ( $cart->get_cart() as $line ) {\n        if ( (int) $line['product_id'] === (int) get_option( 'tin_lab_product' ) ) {\n            $cart->add_fee( 'Packing', 1, false );\n            break;\n        }\n    }\n} );"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\nif ( ! defined( 'WC_VERSION' ) || get_option( 'cup_lab_product' ) ) {\n    throw new Exception( 'Start with a fresh WooCommerce site.' );\n}\nforeach ( array(\n    'woocommerce_enable_coupons'          => 'yes',\n    'woocommerce_coming_soon'            => 'no',\n    'woocommerce_currency'               => 'USD',\n    'woocommerce_default_country'        => 'US:OR',\n    'woocommerce_default_customer_address' => 'base',\n    'woocommerce_calc_taxes'             => 'yes',\n    'woocommerce_prices_include_tax'      => 'no',\n    'woocommerce_tax_display_cart'        => 'excl',\n    'woocommerce_tax_based_on'            => 'base',\n    'woocommerce_tax_total_display'       => 'single',\n    'woocommerce_allow_tracking'          => 'no',\n) as $key => $value ) {\n    update_option( $key, $value );\n}\nrequire_once ABSPATH . 'wp-admin/includes/upgrade.php';\nrequire_once WP_PLUGIN_DIR . '/woocommerce/includes/admin/wc-admin-functions.php';\nWC_Install::create_pages();\nglobal $wp_rewrite;\n$wp_rewrite->set_permalink_structure( '/%postname%/' );\nflush_rewrite_rules( false );\n\n$zone = new WC_Shipping_Zone( 0 );\n$rate = $zone->add_shipping_method( 'flat_rate' );\nupdate_option( \"woocommerce_flat_rate_{$rate}_settings\", array(\n    'enabled' => 'yes', 'title' => 'Ground', 'tax_status' => 'none', 'cost' => '3',\n) );\nWC_Cache_Helper::get_transient_version( 'shipping', true );\nWC_Tax::_insert_tax_rate( array(\n    'tax_rate_country' => 'US', 'tax_rate_state' => 'OR', 'tax_rate' => '10.0000',\n    'tax_rate_name' => 'Sample tax', 'tax_rate_priority' => 1, 'tax_rate_compound' => 0,\n    'tax_rate_shipping' => 0, 'tax_rate_order' => 1, 'tax_rate_class' => '',\n) );\n\n$links = '';\nforeach ( array( 'cup' => 'Sample cup', 'tin' => 'Gift tin' ) as $sku => $label ) {\n    $item = new WC_Product_Simple();\n    $item->set_name( $label );\n    $item->set_regular_price( '15' );\n    $item->set_sku( $sku );\n    $item->set_tax_status( 'tin' === $sku ? 'taxable' : 'none' );\n    $id = $item->save();\n    update_option( $sku . '_lab_product', $id );\n    $url = add_query_arg( 'add-to-cart', $id, wc_get_cart_url() );\n    $links .= '<p><a href=\"' . esc_url( $url ) . '\">Add one ' . esc_html( $label ) . '</a></p>';\n}\n$coupon = new WC_Coupon();\n$coupon->set_code( 'pair3' );\n$coupon->set_discount_type( 'fixed_cart' );\n$coupon->set_minimum_amount( '30' );\n$coupon->set_amount( '3' );\n$coupon->save();\n\nwp_insert_post( array(\n    'post_type'    => 'page',\n    'post_status'  => 'publish',\n    'post_name'    => 'coupon-lab',\n    'post_title'   => 'Does a coupon survive a quantity change?',\n    'post_content' => '<p>Start with an empty cart. The prices and tax rate are fictional.</p>'\n        . '<ol><li>Add one Sample cup below. With $3 shipping the total is $18.</li>'\n        . '<li>Set the quantity to two. Apply <strong>pair3</strong> for $3 off a $30 subtotal. Expect $30 including shipping.</li>'\n        . '<li>Reduce to one. Look for a minimum spend notice. The discount should disappear and the total should return to $18.</li>'\n        . '<li>Open the Cart page from the site menu without the add-to-cart parameter. Is the coupon still gone?</li></ol>'\n        . '<p>Try a separate empty cart with a Gift tin for a taxable item and a $1 packing fee. Stop before checkout.</p>' . $links,\n) );"
+		}
+	]
+}

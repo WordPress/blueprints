@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>Avatar Maker for WordCamps</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="avatar.css">
+	<script src="avatar.js" defer></script>
+</head>
+<body>
+	<a href="#controls" class="skip">Skip to photo and artwork</a>
+	<header>
+		<h1>Avatar Maker <span>for WordCamps</span></h1>
+		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
+			<defs>
+				<g id="flower" fill="var(--pop)">
+					<ellipse cx="50" cy="50" rx="13" ry="49"/>
+					<ellipse cx="50" cy="50" rx="49" ry="13"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(45 50 50)"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(-45 50 50)"/>
+					<circle cx="50" cy="50" r="15" fill="var(--ink)"/>
+				</g>
+				<g id="arch">
+					<path fill="white" d="M0 0h100A100 100 0 0 1 0 100Z"/>
+					<path fill="var(--ink)" d="M0 0h65A65 65 0 0 1 0 65Z"/>
+					<path fill="var(--pop)" d="M0 0h30A30 30 0 0 1 0 30Z"/>
+				</g>
+			</defs>
+			<use href="#flower"/>
+			<use href="#arch" x="100"/>
+			<path fill="var(--pop)" d="M200 0h100L200 100Zm100 36v64h-64Z"/>
+			<circle cx="232" cy="32" r="17" fill="var(--ink)"/>
+			<path fill="var(--ink)" d="M300 0h100v100H300z"/>
+			<path fill="var(--pop)" d="M300 0a50 50 0 0 0 50 50A50 50 0 0 0 300 0m50 50a50 50 0 0 0 50 50A50 50 0 0 0 350 50"/>
+			<path fill="white" d="M300 100a50 50 0 0 1 50-50A50 50 0 0 1 300 100m50-50a50 50 0 0 1 50-50A50 50 0 0 1 350 50"/>
+			<use href="#flower" x="400"/>
+			<use href="#arch" x="500"/>
+		</svg>
+	</header>
+	<noscript>Enable JavaScript to create an avatar.</noscript>
+	<main>
+		<div class="event">
+			<div class="heading">
+				<label for="pick">Event</label>
+				<button id="edit-event" class="link" hidden>Edit event</button>
+			</div>
+			<select id="pick">
+				<option value="europe">WordCamp Europe 2027</option>
+				<option value="asia">WordCamp Asia 2027</option>
+				<option value="custom">My own event…</option>
+			</select>
+			<p class="location">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+				<span id="when"></span>
+			</p>
+		</div>
+		<section class="stage" aria-label="Preview" id="preview">
+			<div class="proof">
+				<div class="heading">
+					<h2>Preview</h2>
+					<label class="crop"><input id="round" type="checkbox" aria-describedby="crop-hint">Round crop</label>
+				</div>
+				<canvas id="avatar" width="1080" height="1080" role="img" aria-label="Avatar preview"></canvas>
+				<button id="avatar-download" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+					Download PNG <span>1080 × 1080</span>
+				</button>
+				<p id="crop-hint">Round crop is a preview. Your PNG stays square.</p>
+			</div>
+		</section>
+		<section id="controls" tabindex="-1" aria-label="Customize your avatar">
+			<fieldset>
+				<legend>Your role</legend>
+				<div class="roles">
+					<label><input name="role" type="radio" value="Attendee" checked>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg>
+						Attendee</label>
+					<label><input name="role" type="radio" value="Speaker">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+						Speaker</label>
+					<label><input name="role" type="radio" value="Organizer">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="17" rx="2"/><path d="M9 2h6v6H9zM8 13h8M8 17h4"/></svg>
+						Organizer</label>
+					<label><input name="role" type="radio" value="Volunteer">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12a5.7 5.7 0 0 1 8.2-8 5.7 5.7 0 0 1 8.2 8Z"/></svg>
+						Volunteer</label>
+				</div>
+			</fieldset>
+			<section>
+				<div class="heading">
+					<h2>Your photo</h2>
+					<button class="link" id="reset-portrait" hidden>Use sample photo</button>
+				</div>
+				<label class="upload">
+					<canvas aria-hidden="true" id="portrait-thumb" width="96" height="96"></canvas>
+					<span id="portrait-label">Choose photo</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>
+					<input type="file" id="portrait" aria-labelledby="portrait-label" aria-describedby="limits" accept="image/png,image/jpeg,image/webp">
+				</label>
+				<div class="sliders">
+					<label for="zoom">Zoom <span id="zoom-value" aria-hidden="true">100%</span></label>
+					<input type="range" id="zoom" min="100" max="250" value="100">
+					<label for="horizontal">Horizontal</label>
+					<input type="range" id="horizontal" min="-100" max="100" value="0" disabled>
+					<label for="vertical">Vertical</label>
+					<input type="range" id="vertical" min="-100" max="100" value="0" disabled>
+				</div>
+				<p>Zoom in, then drag your photo or use the sliders.</p>
+			</section>
+			<section>
+				<div class="heading">
+					<h2>Event artwork</h2>
+					<button class="link" id="reset-artwork" hidden>Use demo art</button>
+				</div>
+				<label class="upload">
+					<canvas aria-hidden="true" id="artwork-thumb" width="96" height="96"></canvas>
+					<span id="artwork-label">Choose background</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>
+					<input type="file" id="artwork" aria-labelledby="artwork-label" aria-describedby="limits" accept="image/png,image/jpeg,image/webp">
+				</label>
+				<p>Use square artwork with details near the edges.</p>
+				<button class="link" id="backdrop-download">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+					Download background only
+				</button>
+			</section>
+			<a href="#preview" class="back">Back to preview</a>
+			<p id="limits">PNG, JPEG or WebP up to 12 MB and 50 MP each. Images stay on this device. Sample designs are unofficial and roles are self-reported.</p>
+		</section>
+	</main>
+	<p id="status" role="status"></p>
+	<dialog id="event-form" aria-labelledby="dialog-title">
+		<form>
+			<h2 id="dialog-title">My event</h2>
+			<label>Event name<input name="title" required pattern=".*\S.*" title="Enter at least one non-space character" maxlength="70"></label>
+			<label>City<input name="city" required pattern=".*\S.*" title="Enter at least one non-space character" maxlength="50"></label>
+			<label>Start date<input type="date" name="start" min="1901-01-01" max="2099-12-31" required></label>
+			<label>End date (optional)<input type="date" name="end" max="2099-12-31"></label>
+			<p id="event-hint" role="status">The event name will appear on your avatar.</p>
+			<div class="buttons">
+				<button class="primary">Use event</button>
+				<button type="button" id="cancel">Cancel</button>
+			</div>
+		</form>
+	</dialog>
+</body>
+</html>

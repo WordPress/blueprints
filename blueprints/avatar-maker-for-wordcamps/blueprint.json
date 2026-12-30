@@ -1,0 +1,79 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Avatar Maker for WordCamps",
+		"author": "fellyph",
+		"description": "Choose a WordCamp, frame your photo with the event artwork and your role, then download a 1080 × 1080 PNG.",
+		"categories": ["Apps", "Community", "WordCamp"]
+	},
+	"landingPage": "/wp-content/plugins/avatar-maker-for-wordcamps/index.html",
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/avatar-maker-for-wordcamps.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/avatar-maker-for-wordcamps.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/avatar.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/avatar.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/avatar.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/avatar.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/speaker.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/speaker.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/avatar-maker-for-wordcamps/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "avatar-maker-for-wordcamps/avatar-maker-for-wordcamps.php"
+		}
+	]
+}

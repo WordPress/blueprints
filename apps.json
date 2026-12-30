@@ -13,6 +13,15 @@
 		"categories": ["Apps", "Productivity"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/apiary-press/icon.svg"
 	},
+	"blueprints/campus-connect-planner/blueprint.json": {
+		"title": "Campus Connect Planner",
+		"author": "fellyph",
+		"description": "Plan a WordPress Campus Connect event from the application through student feedback.",
+		"categories": ["Apps", "Community", "Education"],
+		"icon": "dashicons-welcome-learn-more",
+		"icon_background": "#572799",
+		"icon_color": "#ffd873"
+	},
 	"blueprints/chat-to-blog/blueprint.json": {
 		"title": "Chat to Blog",
 		"description": "Import media from Beeper chats and create blog posts. Requires Beeper Desktop running.",

@@ -26,14 +26,22 @@ const zoom = get('zoom');
 const horizontal = get('horizontal');
 const vertical = get('vertical');
 let ink, pop, base, bright, cream;
-let eventId, portrait, artwork, drag, notice;
+let eventId, portrait, artwork, drag;
+let noticeTimer, noticeOwner;
 const pending = new Set();
 const storageKey = 'avatar-maker:' + location.pathname;
 
-function announce(message) {
-	clearTimeout(notice);
+function clearNotice() {
+	clearTimeout(noticeTimer);
+	noticeOwner = null;
+	get('status').textContent = '';
+}
+
+function announce(message, owner = null) {
+	clearTimeout(noticeTimer);
+	noticeOwner = owner;
 	get('status').textContent = message;
-	notice = setTimeout(() => { get('status').textContent = ''; }, 6000);
+	noticeTimer = setTimeout(clearNotice, 6000);
 }
 
 function showEvent(id) {
@@ -311,13 +319,14 @@ for (const id of ['portrait', 'artwork']) {
 				if (image.width * image.height > 50000000) throw new Error();
 			}
 			if (version !== request) return;
-			get('status').textContent = '';
 			setPicture(id, image);
+			if (noticeOwner === id) clearNotice();
 			reset.hidden = !file;
 		} catch {
 			if (version !== request) return;
 			input.value = '';
-			announce('Could not open that image. Try a PNG, JPEG or WebP under 12 MB and 50 megapixels.');
+			const target = id === 'portrait' ? 'photo' : 'background';
+			announce(`Could not open that ${target}. Try a PNG, JPEG or WebP up to 12 MB and 50 megapixels.`, id);
 		} finally {
 			if (url) URL.revokeObjectURL(url);
 			if (version === request) {

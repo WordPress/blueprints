@@ -477,7 +477,9 @@
 		const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 		const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Community tools//Organizer checklist//EN'];
 		for (const task of items().filter(t => !t.state.done)) {
-			lines.push('BEGIN:VEVENT', 'UID:' + crypto.randomUUID() + '@community-tools.local',
+			// WordPress embeds can run over HTTP, where randomUUID() is unavailable.
+			const uid = crypto.getRandomValues(new Uint32Array(4)).join('-');
+			lines.push('BEGIN:VEVENT', 'UID:' + uid + '@community-tools.local',
 				'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + task.due.replaceAll('-', ''), 'TRANSP:TRANSPARENT',
 				calendarText(planName() + ' · ' + task.title), 'END:VEVENT');
 		}

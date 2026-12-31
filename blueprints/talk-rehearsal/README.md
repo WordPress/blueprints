@@ -2,7 +2,7 @@
 
 Prepare a proposal and rehearse a WordCamp or meetup talk in WordPress Playground. Start with the WordCamp Asia example, switch to **WordCamp Europe 2027** for a ten-minute lightning talk in Málaga, or choose **My own event** to start from scratch.
 
-![Talk Rehearsal showing the countdown and four sections of the Málaga example beside the timing editor](screenshot.jpg)
+![Talk Rehearsal showing the countdown and highlighted current section beside the timing editor](screenshot.jpg)
 
 ## Rehearse a talk
 

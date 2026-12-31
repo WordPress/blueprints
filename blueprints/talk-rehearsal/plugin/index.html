@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>Talk Rehearsal</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="rehearsal.css">
+	<script src="rehearsal.js" defer></script>
+</head>
+<body>
+	<a href="#stage" class="skip">Skip to timer</a>
+	<header>
+		<h1>Talk <span>Rehearsal</span></h1>
+		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
+			<defs>
+				<g id="flower" fill="var(--pop)">
+					<ellipse cx="50" cy="50" rx="13" ry="49"/>
+					<ellipse cx="50" cy="50" rx="49" ry="13"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(45 50 50)"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(-45 50 50)"/>
+					<circle cx="50" cy="50" r="15" fill="var(--ink)"/>
+				</g>
+				<g id="arch">
+					<path fill="white" d="M0 0h100A100 100 0 0 1 0 100Z"/>
+					<path fill="var(--ink)" d="M0 0h65A65 65 0 0 1 0 65Z"/>
+					<path fill="var(--pop)" d="M0 0h30A30 30 0 0 1 0 30Z"/>
+				</g>
+			</defs>
+			<use href="#flower"/>
+			<use href="#arch" x="100"/>
+			<path fill="var(--pop)" d="M200 0h100L200 100Zm100 36v64h-64Z"/>
+			<circle cx="232" cy="32" r="17" fill="var(--ink)"/>
+			<path fill="var(--ink)" d="M300 0h100v100H300z"/>
+			<path fill="var(--pop)" d="M300 0a50 50 0 0 0 50 50A50 50 0 0 0 300 0m50 50a50 50 0 0 0 50 50A50 50 0 0 0 350 50"/>
+			<path fill="white" d="M300 100a50 50 0 0 1 50-50A50 50 0 0 1 300 100m50-50a50 50 0 0 1 50-50A50 50 0 0 1 350 50"/>
+			<use href="#flower" x="400"/>
+			<use href="#arch" x="500"/>
+		</svg>
+	</header>
+	<noscript>Enable JavaScript to rehearse a talk.</noscript>
+	<div class="toolbar">
+		<div class="event">
+			<select id="pick" aria-label="Event"></select>
+			<p class="location">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+				<span id="when"></span>
+			</p>
+			<button id="edit-event">Edit event</button>
+			<a href="#settings" id="edit-talk">Edit talk</a>
+		</div>
+		<div id="files">
+			<button id="backup" aria-describedby="note">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+				Save file
+			</button>
+			<button id="restore">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>
+				Open file
+			</button>
+			<input id="import-file" hidden type="file" accept=".json,application/json" aria-label="Open saved file">
+			<button id="clear" title="Reset all changes to this event">Reset event</button>
+		</div>
+	</div>
+	<p id="status" role="status"></p>
+	<p id="storage-warning" role="alert" hidden>Browser storage is unavailable. Save a file before reloading.</p>
+	<main id="app">
+		<section id="stage" aria-labelledby="talk-title" tabindex="-1">
+			<div class="console">
+				<div class="stage-top">
+					<h2 id="talk-title"></h2>
+					<button id="focus-mode" aria-pressed="false"><svg class="icon focus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>Focus</span></button>
+				</div>
+				<div class="clock-face">
+					<div class="countdown">
+						<div id="phase" aria-live="polite"></div>
+						<div id="digits" role="timer" aria-labelledby="phase"></div>
+					</div>
+					<svg class="mic" viewBox="0 0 184 142" aria-hidden="true">
+						<g stroke="var(--pop)" stroke-width="4" fill="none" stroke-linecap="round">
+							<path d="M75 132h30c30 0 42-12 30-22-12-10-24 13 1 15 16 1 19-17 42-17"/>
+							<path d="M72 84v44" stroke-width="8"/>
+							<path d="M45 132h54" stroke-width="8"/>
+						</g>
+						<g transform="rotate(24 76 60)">
+							<path d="M41 54v4a35 35 0 0 0 70 0v-4" stroke="white" fill="none" stroke-width="6" stroke-linecap="round"/>
+							<rect x="51" y="8" width="50" height="75" rx="25" fill="var(--pop)"/>
+							<path d="M51 47h50v11a25 25 0 0 1-50 0Z" fill="white"/>
+							<path d="M49 32h18m-18 9h18m18-9h18m-18 9h18M72 8v11m8-11v11" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+							<path d="M76 58v10" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+						</g>
+						<g class="waves" stroke="var(--pop)" stroke-linecap="round" stroke-width="5">
+							<path d="M5 56v8m9-21v34m9-28v22M32 54v9"/>
+							<path d="M124 57v9m10-22v34m10-44v54m10-39v24m10-19v13m10-9v5"/>
+						</g>
+					</svg>
+				</div>
+				<div id="track"><i></i></div>
+				<p id="total"></p>
+				<div class="controls">
+					<button id="run"><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Start</span></button>
+					<button id="mark"><svg class="icon mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Finish section</button>
+					<button id="restart" title="Reset timer"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Reset timer</span></button>
+				</div>
+				<div class="section-bar">
+					<h3>Sections</h3>
+					<button id="undo"><svg class="icon undo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg>Undo mark</button>
+				</div>
+				<p id="mark-status" class="sr-only" role="status"></p>
+				<p id="empty">Add one section per line in Timing to track your progress.</p>
+				<ol id="sections" aria-label="Talk sections"></ol>
+				<div class="notes">
+					<button id="report"><svg class="icon download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download timing notes</button>
+					<a class="jump" href="#settings"><svg class="icon settings" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M7 4h4v4H7zM13 16h4v4h-4z"/></svg>Prepare your talk</a>
+				</div>
+			</div>
+		</section>
+		<section id="settings" class="stack" aria-labelledby="settings-heading" tabindex="-1">
+			<h2 id="settings-heading">Prepare your talk</h2>
+			<div role="tablist" aria-label="Speaker preparation">
+				<button id="pitch-tab" role="tab" aria-controls="proposal"><svg class="icon pitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16ZM11 21h10"/></svg>Pitch</button>
+				<button id="timing-tab" role="tab" aria-controls="timing"><svg class="icon timing" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6m-3 0v3m6 2 2-2m-8 4v5l3 2M21 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Timing</button>
+				<button id="practice-tab" role="tab" aria-controls="practice"><svg class="icon practice" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></svg>Practice</button>
+			</div>
+			<label for="subject">Talk title<input id="subject" maxlength="120" placeholder="Name the problem or the result"></label>
+			<div id="proposal" class="stack" role="tabpanel" aria-labelledby="pitch-tab" hidden>
+				<details id="brainstorm">
+					<summary>Find a topic from your experience</summary>
+					<div class="stack">
+						<p>What did you learn the hard way? What have you shown a friend? Pick one thing you can demonstrate.</p>
+						<label>Working titles, one per line<textarea data-prep="ideas" rows="3" placeholder="How I stopped copying old meetup posts"></textarea></label>
+						<p class="muted">Choose a title below to use it for this talk. Each title can have up to 120 characters.</p>
+						<div id="idea-list"></div>
+					</div>
+				</details>
+				<label>Who is this for?<input data-prep="audience" placeholder="Meetup hosts who publish events"></label>
+				<label>What will they be able to do?<textarea rows="2" data-prep="outcome" placeholder="Turn a meetup post into a reusable block pattern."></textarea></label>
+				<label>Session description<textarea rows="4" data-prep="pitch" placeholder="Describe the problem, what you’ll show and how people can try it." aria-describedby="pitch-count"></textarea></label>
+				<span id="pitch-count"></span>
+				<label>Short speaker bio<textarea rows="3" data-prep="bio" placeholder="What connects you to the topic? A first-hand story is enough."></textarea></label>
+				<button id="download-pitch" class="primary"><svg class="icon download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download proposal (.txt)</button>
+				<p class="muted">Enter a title and description to export. The file also includes your audience, outcome and bio. It leaves out topic ideas and practice notes.</p>
+			</div>
+			<div id="timing" class="stack" role="tabpanel" aria-labelledby="timing-tab">
+				<label>Session format<select id="format"></select></label>
+				<div class="row">
+					<label>Talk minutes<input id="talk" type="number" required min="1" max="240"></label>
+					<label>Q&amp;A minutes<input id="questions" type="number" required min="0" max="60"></label>
+				</div>
+				<p class="muted" id="timing-hint"></p>
+				<label>Sections, one per line<textarea id="outline" maxlength="1000" rows="4" placeholder="Open with the problem&#10;Show an example&#10;Invite people to try it"></textarea></label>
+				<div class="row outline-tools">
+					<button id="start-outline"><svg class="icon outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg><span></span></button>
+					<button id="export-plan" class="primary"><svg class="icon download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export plan (.json)</button>
+				</div>
+				<p class="muted">Select Finish section as you speak. Reset the timer to edit your outline.</p>
+				<p class="muted">The presentation plan splits your talk time evenly across sections. It excludes private notes and rehearsal marks.</p>
+			</div>
+			<div id="practice" class="stack" role="tabpanel" aria-labelledby="practice-tab" hidden>
+				<h3>Before you present</h3>
+				<label class="check"><input type="checkbox" data-prep="opening">I can explain the problem in my opening minute.</label>
+				<label class="check"><input type="checkbox" data-prep="example">I can show one example and explain what changed.</label>
+				<label class="check"><input type="checkbox" data-prep="slides">My slides are legible from the back row, including any code.</label>
+				<div class="drill stack">
+					<h3>Practice a tough question</h3>
+					<div class="stack" aria-live="polite" aria-atomic="true">
+						<strong id="audience-question"></strong>
+						<p id="response-tip"></p>
+					</div>
+					<button id="next-question">Try another question</button>
+				</div>
+				<label>Private feedback (optional)<textarea data-prep="feedback" rows="3" placeholder="What landed well? What will you change on the next run?"></textarea></label>
+				<p class="muted">Your JSON backup includes these notes. The proposal and timing report leave them out.</p>
+			</div>
+			<a class="reading" href="https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/" target="_blank" rel="noopener noreferrer">Learn WordPress speaker training (Portuguese)</a>
+			<a class="jump" href="#stage">Back to the timer</a>
+			<p id="note"></p>
+		</section>
+	</main>
+	<dialog id="event-form" aria-labelledby="dialog-title">
+		<form>
+			<h2 id="dialog-title">My event</h2>
+			<label>Event name<input name="title" required maxlength="70"></label>
+			<label>City<input name="city" required maxlength="50"></label>
+			<div class="dates">
+				<label>Start date<input type="date" name="start" min="1901-01-01" max="2099-12-31" required></label>
+				<label>End date (optional)<input type="date" name="end" max="2099-12-31"></label>
+			</div>
+			<p id="event-hint"></p>
+			<div class="buttons">
+				<button class="primary">Use event</button>
+				<button type="button" id="cancel">Cancel</button>
+			</div>
+		</form>
+	</dialog>
+	<dialog id="confirm" aria-labelledby="confirm-title">
+		<form method="dialog">
+			<h2 id="confirm-title"></h2>
+			<p id="confirm-message"></p>
+			<div class="buttons">
+				<button value="cancel" autofocus>Cancel</button>
+				<button value="ok" id="proceed" class="primary">Continue</button>
+			</div>
+		</form>
+	</dialog>
+</body>
+</html>

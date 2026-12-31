@@ -1,0 +1,71 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Talk Rehearsal",
+		"author": "fellyph",
+		"description": "Draft your pitch, time each section and practice audience questions before your talk.",
+		"categories": ["Apps", "Community", "WordCamp"]
+	},
+	"landingPage": "/wp-content/plugins/talk-rehearsal/index.html",
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/talk-rehearsal.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/talk-rehearsal.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/rehearsal.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/rehearsal.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/rehearsal.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/rehearsal.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/talk-rehearsal/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "talk-rehearsal/talk-rehearsal.php"
+		}
+	]
+}

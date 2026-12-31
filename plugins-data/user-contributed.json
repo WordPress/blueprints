@@ -129,6 +129,11 @@
 		"author": "Adam Zielinski",
 		"screenshot_url": "plugins-user-contributed/one-click-demo-import.jpg"
 	},
+	"plugins-user-contributed/plainmap.json": {
+		"title": "Plainmap",
+		"author": "Zabaca",
+		"screenshot_url": "plugins-user-contributed/plainmap.jpg"
+	},
 	"plugins-user-contributed/seo-by-rank-math.json": {
 		"title": "Rank Math SEO",
 		"author": "Jan Jakes",

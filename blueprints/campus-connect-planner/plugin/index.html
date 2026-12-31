@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>Campus Connect Planner</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="planner.css">
+	<script src="curriculum.js" defer></script>
+	<script src="planner.js" defer></script>
+</head>
+<body>
+	<a href="#checklist" class="skip">Skip to checklist</a>
+	<header>
+		<h1>Campus Connect <span>Planner</span></h1>
+		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
+			<defs>
+				<g id="flower" fill="var(--pop)">
+					<ellipse cx="50" cy="50" rx="13" ry="49"/>
+					<ellipse cx="50" cy="50" rx="49" ry="13"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(45 50 50)"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(-45 50 50)"/>
+					<circle cx="50" cy="50" r="15" fill="var(--ink)"/>
+				</g>
+				<g id="arch">
+					<path fill="white" d="M0 0h100A100 100 0 0 1 0 100Z"/>
+					<path fill="var(--ink)" d="M0 0h65A65 65 0 0 1 0 65Z"/>
+					<path fill="var(--pop)" d="M0 0h30A30 30 0 0 1 0 30Z"/>
+				</g>
+			</defs>
+			<use href="#flower"/>
+			<use href="#arch" x="100"/>
+			<path fill="var(--pop)" d="M200 0h100L200 100Zm100 36v64h-64Z"/>
+			<circle cx="232" cy="32" r="17" fill="var(--ink)"/>
+			<path fill="var(--ink)" d="M300 0h100v100H300z"/>
+			<path fill="var(--pop)" d="M300 0a50 50 0 0 0 50 50A50 50 0 0 0 300 0m50 50a50 50 0 0 0 50 50A50 50 0 0 0 350 50"/>
+			<path fill="white" d="M300 100a50 50 0 0 1 50-50A50 50 0 0 1 300 100m50-50a50 50 0 0 1 50-50A50 50 0 0 1 350 50"/>
+			<use href="#flower" x="400"/>
+			<use href="#arch" x="500"/>
+		</svg>
+	</header>
+	<noscript>Enable JavaScript to manage your checklist.</noscript>
+	<div class="toolbar">
+		<div class="event">
+			<select id="pick" aria-label="Event"></select>
+			<p class="location">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+				<span id="when"></span>
+			</p>
+			<button id="edit-event">Plan my event</button>
+		</div>
+		<div id="files">
+			<button id="backup" aria-describedby="note">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+				Save file
+			</button>
+			<button id="restore">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>
+				Open file
+			</button>
+			<input id="import-file" hidden type="file" accept=".json,application/json" aria-label="Open saved file">
+			<button id="clear" title="Reset current event">Reset</button>
+		</div>
+	</div>
+	<p id="status" role="status"></p>
+	<p id="storage-warning" role="alert" hidden>Browser storage is unavailable. Save a file before reloading.</p>
+	<main>
+		<aside aria-label="Plan overview">
+			<div class="overview">
+				<div id="plan-progress">
+					<h2 id="completion" aria-live="polite"></h2>
+					<progress aria-label="Checklist progress"></progress>
+					<svg class="books" viewBox="0 0 128 90" aria-hidden="true">
+						<path fill="var(--pop)" d="M5 31h58v54C45 70 24 72 5 75Zm118 0H65v54c18-15 39-13 58-10Z"/>
+						<path fill="white" d="M12 17q31-3 50 14v49Q42 60 12 63Zm104 0Q85 14 66 31v49q20-20 50-17Z"/>
+						<path d="M23 32q17 0 29 8M23 43q17 0 29 8m25-6q10-6 28-8M77 56q12-7 28-8" stroke="var(--accent)" stroke-width="4" fill="none"/>
+						<path fill="var(--pop)" d="m88 12 13-2v23l-6-4-7 6Z"/>
+						<path d="m62 13-1-11m-14 15-6-8m37 7 6-9" stroke="var(--pop)" stroke-width="4" stroke-linecap="round"/>
+					</svg>
+				</div>
+				<button id="upcoming">
+					<time></time>
+					<span></span>
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+				</button>
+				<nav id="plan-groups" aria-label="Task groups"></nav>
+				<div class="resources">
+					<p id="application-window" aria-live="polite"></p>
+					<details id="training">
+						<summary>
+							<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v8"/></svg>
+							<span><span class="long-label">Organizer </span>Resources</span>
+						</summary>
+						<div class="stack">
+							<p>Apply at least six weeks before your first session. Keep attendance free. The sample events are fictional.</p>
+							<a id="orientation" target="_blank" rel="noopener noreferrer">Campus Connect orientation</a>
+							<a id="guide" target="_blank" rel="noopener noreferrer">Planning guide</a>
+							<a id="quiz" target="_blank" rel="noopener noreferrer">Knowledge check</a>
+						</div>
+					</details>
+				</div>
+				<p id="note">Changes stay in this tab. Save a file before closing. Your file includes private notes.</p>
+			</div>
+		</aside>
+		<section id="checklist" tabindex="-1" aria-labelledby="group-label">
+			<div class="row heading">
+				<h2 id="group-label">All tasks</h2>
+				<select id="plan-select" aria-label="Task group"></select>
+				<label class="row"><input id="pending" type="checkbox">Open tasks only</label>
+			</div>
+			<p class="muted" id="hint">Edit suggested dates, assign owners and add private notes.</p>
+			<div id="plan-actions">
+				<details id="extra" name="tools">
+					<summary>
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+						Add a task
+					</summary>
+					<form class="stack">
+						<label>Task<input name="task" required maxlength="120" pattern=".*\S.*"></label>
+						<div class="row">
+							<label>Group<select name="group"></select></label>
+							<label>Fixed deadline<input name="date" type="date" min="1901-01-01" max="2099-12-31" required></label>
+						</div>
+						<button class="primary">Add to checklist</button>
+					</form>
+				</details>
+				<details id="brief" name="tools">
+					<summary>
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8Zm-7 10v-1a7 6 0 0 1 14 0v1M16 3a4 4 0 0 1 0 7.6m2 3q4 1 4 6"/></svg>
+						Sponsor prep
+					</summary>
+					<div class="stack">
+						<h3>Prepare a sponsor conversation</h3>
+						<p id="sponsor-hint"></p>
+						<label>Partner or sector<textarea data-brief="0" maxlength="350" rows="2"></textarea></label>
+						<label>What support would help?<textarea data-brief="1" maxlength="350" rows="2"></textarea></label>
+						<label>Approved recognition<textarea data-brief="2" maxlength="350" rows="2"></textarea></label>
+						<label>Who will follow up, and when?<textarea data-brief="3" maxlength="350" rows="2"></textarea></label>
+						<p class="muted">For internal review only. No emails are sent.</p>
+						<button id="export-brief" class="primary">Download preparation notes</button>
+					</div>
+				</details>
+				<details id="plan-guide" name="tools">
+					<summary>
+						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2"/></svg>
+						Export
+					</summary>
+					<div class="stack">
+						<h3>Checklist and calendar exports</h3>
+						<p>The full checklist includes owners. The calendar includes open tasks and dates across all groups. Both omit private notes and sponsor preparation.</p>
+						<div class="row">
+							<button id="export-list">Download full checklist</button>
+							<button id="calendar" class="primary">Save open tasks to calendar</button>
+						</div>
+					</div>
+				</details>
+			</div>
+			<ul id="tasks"></ul>
+			<a href="#pick" class="back">Back to event and file controls</a>
+		</section>
+	</main>
+	<template id="task-template">
+		<li>
+			<div class="task-row">
+				<time><span class="stamp"></span> <span class="year"></span></time>
+				<label><input type="checkbox"><span></span></label>
+				<button class="edit" aria-expanded="false">Edit</button>
+			</div>
+			<div class="task-meta">
+				<span class="group"></span>
+				<span class="fixed" hidden>Fixed date</span>
+				<span class="assigned"></span>
+				<details class="task-guide">
+					<summary>Guidance<span class="sr-only"></span></summary>
+					<div class="stack">
+						<strong></strong>
+						<p></p>
+						<a target="_blank" rel="noopener noreferrer"></a>
+					</div>
+				</details>
+			</div>
+			<div class="task-edit stack" hidden>
+				<div class="row">
+					<label>Fixed deadline<input type="date" min="1901-01-01" max="2099-12-31" required></label>
+					<label>Owner<input class="owner" maxlength="80"></label>
+				</div>
+				<p class="date-warning" role="status" hidden></p>
+				<label>Private notes<textarea rows="2" maxlength="500"></textarea></label>
+				<div class="row">
+					<button class="close primary">Done editing</button>
+					<button class="revert">Use suggested date</button>
+					<button class="remove danger">Remove task</button>
+				</div>
+			</div>
+		</li>
+	</template>
+	<dialog id="event-form" aria-labelledby="dialog-title">
+		<form>
+			<h2 id="dialog-title">My event</h2>
+			<label>Event name<input name="title" required maxlength="70"></label>
+			<label>City<input name="city" required maxlength="50"></label>
+			<div class="dates">
+				<label>Start date<input type="date" name="start" min="1901-01-01" max="2099-12-31" required></label>
+				<label>End date (optional)<input type="date" name="end" max="2099-12-31"></label>
+			</div>
+			<p id="event-hint"></p>
+			<div class="buttons">
+				<button class="primary">Use event</button>
+				<button type="button" id="cancel">Cancel</button>
+			</div>
+		</form>
+	</dialog>
+	<dialog id="confirm" aria-labelledby="confirm-title">
+		<form method="dialog">
+			<h2 id="confirm-title"></h2>
+			<p id="confirm-message"></p>
+			<div class="buttons">
+				<button value="cancel" autofocus>Cancel</button>
+				<button value="ok" id="proceed" class="primary">Continue</button>
+			</div>
+		</form>
+	</dialog>
+</body>
+</html>

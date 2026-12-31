@@ -1,0 +1,79 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Campus Connect Planner",
+		"author": "fellyph",
+		"description": "Plan a WordPress Campus Connect event from the application through student feedback.",
+		"categories": ["Apps", "Community", "Education"]
+	},
+	"landingPage": "/wp-content/plugins/campus-connect-planner/index.html",
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/campus-connect-planner.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/campus-connect-planner.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/planner.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/planner.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/curriculum.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/curriculum.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/planner.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/planner.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/campus-connect-planner/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "campus-connect-planner/campus-connect-planner.php"
+		}
+	]
+}

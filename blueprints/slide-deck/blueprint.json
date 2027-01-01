@@ -4,12 +4,7 @@
 		"title": "Slide Deck Studio",
 		"description": "Mix six example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
 		"author": "fellyph",
-		"categories": [
-			"Apps",
-			"Education",
-			"Content",
-			"Block Editor"
-		]
+		"categories": ["Apps", "Education", "Content", "Block Editor"]
 	},
 	"preferredVersions": {
 		"php": "8.3",
@@ -110,6 +105,22 @@
 			"data": {
 				"resource": "bundled",
 				"path": "./plugin/speaker.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
 			}
 		},
 		{

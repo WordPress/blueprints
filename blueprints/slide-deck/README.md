@@ -2,11 +2,13 @@
 
 Pick an **Example deck** and click a thumbnail. Try different **Deck styles** on that slide. For example, open Developer Talk, select the code slide and switch between Terminal and Minimal. The text, image and slide order stay the same.
 
+Choose **Expand** for a larger preview. Swipe or use the arrow keys to browse. Home and End take you to the first and last slides. **Close** or Escape returns to the same slide in the gallery. You can try all six decks and five styles before creating a draft.
+
 Choose **Use template** to edit a copy in WordPress. **New blank deck** starts with a single title slide. Both use the selected style.
 
 The **Quick guide** link jumps to the instructions below the gallery. Open **How to save locally** there for Playground storage and backup steps.
 
-![Slide Deck Studio template gallery](screenshot.jpg)
+![Slide Deck Studio with the current slide, a strip of thumbnails and five style choices](screenshot.jpg)
 
 ## Practice your first talk
 
@@ -106,4 +108,4 @@ The CLI serves a disposable WordPress site. Test the Dock and storage options on
 - Keep the gallery, preview and editor changes scoped to the studio. If you add a runtime file, include its bundled resource in the Blueprint.
 - Check every starter and the blank deck in a fresh Playground. Change the style on a middle slide, save and reopen the deck. Check that the selected design persists and the slide content stays intact. Verify the block editor shows no invalid blocks, create an unsynced multi-slide pattern, reuse it and confirm the source stays unchanged. Test keyboard and touch navigation, print page counts, and reopening a saved site.
 
-Inspired by [WordPress/blueprints issue #46](https://github.com/WordPress/blueprints/issues/46) and the [Playground for Site Builders presentation](https://github.com/adamziel/playground-sites) by Anne McCarthy and Adam Zieliński. This Blueprint uses original sample decks, Twenty Twenty-Four and native WordPress blocks. Licensed under GPL-2.0-or-later.
+Inspired by [WordPress/blueprints issue #46](https://github.com/WordPress/blueprints/issues/46) and the [Playground for Site Builders presentation](https://github.com/adamziel/playground-sites) by Anne McCarthy and Adam Zieliński. This Blueprint uses original sample decks, Twenty Twenty-Four and native WordPress blocks. Licensed under GPL-2.0-or-later. The gallery bundles the [Anton font](../stylish-press/stylish-press-theme/assets/anton.woff2) under the [SIL Open Font License](plugin/OFL.txt).

@@ -13,7 +13,7 @@
 	--ice: #eaf0ff;
 	--line: #c9cdd5;
 	--pad: clamp(24px, 5.55vw, 105px);
-	--edge: max(var(--pad), (100vw - 1630px) / 2);
+	--edge: max(clamp(24px, 5.55cqi, 105px), (100cqi - 1630px) / 2);
 	scroll-behavior: smooth;
 	scrollbar-color: var(--blue) var(--ice);
 }
@@ -74,20 +74,20 @@ img { display: block; max-width: 100%; }
 #menu { display: none; }
 
 /* The portrait follows the forward angle of Maya's mark. */
-.hero { display: grid; grid-template-columns: 49% 51%; align-items: center; background: var(--blue); color: white; }
-.intro { grid-area: 1 / 1 / 2 / -1; padding-block: clamp(64px, 6.7vw, 124px); margin-left: var(--edge); max-width: 46%; }
+.hero { container-type: inline-size; display: grid; grid-template-columns: 49% 51%; align-items: center; background: var(--blue); color: white; }
+.intro { grid-area: 1 / 1 / 2 / -1; padding-block: clamp(64px, 6.7cqi, 124px); margin-left: var(--edge); max-width: min(46%, 805px); }
 h1, h2, h3 { font-weight: 700; line-height: 1.05; letter-spacing: -.04em; }
-h1 { margin-bottom: clamp(26px, 2.4vw, 42px); font-size: min(5.45vw, 6rem); line-height: 1; }
+h1 { margin-bottom: clamp(26px, 2.4cqi, 42px); font-size: min(5.45cqi, 6rem); line-height: 1; }
 h1 em, h2 em { display: inline-block; transform: skewX(-11deg); font-style: normal; }
 h1 em { position: relative; }
 h1 em::after { content: ''; position: absolute; left: 0; width: 98%; height: .065em; bottom: -.08em; background: var(--paper); }
 h2 em { color: var(--blue); }
-.intro p { width: 86%; max-width: 26em; font-size: clamp(18px, 1.45vw, 25px); line-height: 1.5; color: var(--ice); }
+.intro p { width: 86%; max-width: 26em; font-size: clamp(18px, 1.45cqi, 25px); line-height: 1.5; color: var(--ice); }
 .actions { justify-content: flex-start; gap: clamp(20px, 2.35vw, 50px); margin-top: clamp(24px, 2.5vw, 54px); }
 .actions .pill { padding: 18px 27px; color: var(--ink); background: white; }
 .actions .pill:hover { background: var(--ink); }
 .secondary { gap: 8px; }
-.portrait { position: relative; grid-area: 1 / 2; align-self: stretch; min-height: min(38vw, 700px); overflow: hidden; }
+.portrait { position: relative; grid-area: 1 / 2; align-self: stretch; min-height: min(38cqi, 700px); overflow: hidden; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 8%; position: absolute; inset: 0; }
 .portrait::before, .portrait::after {
 	content: '';
@@ -105,19 +105,19 @@ h2 em { color: var(--blue); }
 	display: grid;
 	grid-template-columns: auto 1fr auto auto auto auto;
 	align-items: center;
-	gap: clamp(20px, 3.2vw, 68px);
+	gap: clamp(20px, 3.2cqi, 68px);
 	text-align: left;
-	padding: clamp(22px, 2.1vw, 38px) var(--edge);
+	padding: clamp(22px, 2.1cqi, 38px) var(--edge);
 	background: var(--ink);
 	color: white;
-	font-size: clamp(16px, 1.3vw, 23px);
+	font-size: clamp(16px, 1.3cqi, 23px);
 	font-weight: 550;
 	font-variant-numeric: tabular-nums;
 }
 .upcoming:focus-visible { outline-offset: -5px; }
 .next-label { display: flex; align-items: center; gap: 9px; font-size: .85em; font-weight: 650; color: var(--ice); }
 .next-label .icon { width: 1.55em; height: 1.55em; }
-.upcoming strong { font-size: clamp(24px, 2.1vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+.upcoming strong { font-size: clamp(24px, 2.1cqi, 38px); line-height: 1.15; letter-spacing: -.035em; }
 .upcoming .terms { color: #d3dcf4; }
 .availability { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .availability::before { content: ''; background: #16ab71; width: 9px; height: 9px; border-radius: 50%; }

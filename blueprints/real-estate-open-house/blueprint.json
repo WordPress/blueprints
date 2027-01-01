@@ -1,0 +1,213 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Real Estate Open House",
+		"author": "fellyph",
+		"description": "Tour a villa in Lagos, Portugal. Browse room photos and a floor plan, request a showing, then confirm it from the WordPress dashboard.",
+		"categories": [
+			"Websites & Stores",
+			"Real Estate",
+			"Appointments",
+			"Photography"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Maralto Real Estate",
+				"blogdescription": "",
+				"timezone_string": "Europe/Lisbon"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/admin.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/admin.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/booking.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/booking.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/fonts/cardo-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/cardo-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/fonts/cardo.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/cardo.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/fonts/instrument-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/fonts/instrument.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/agent.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/agent.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/bedroom.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/bedroom.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/kitchen.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/kitchen.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/living.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/living.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/plan.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/plan.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/terrace.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/terrace.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/images/villa.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/villa.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/listing.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/listing.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/listing.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/listing.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/listing.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/listing.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/open-house.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/open-house.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/seed.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/seed.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/real-estate-open-house/tours.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/tours.php"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "real-estate-open-house/open-house.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/real-estate-open-house/seed.php';",
+			"progress": {
+				"caption": "Preparing the villa, photo gallery and tour dates"
+			}
+		}
+	]
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>First Contribution Lab</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="lab.css">
+	<script src="missions.js" defer></script>
+	<script src="lab.js" defer></script>
+</head>
+<body>
+	<a class="skip" href="#workspace">Skip to activity</a>
+	<header>
+		<h1>First Contribution <span>Lab</span></h1>
+		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
+			<defs>
+				<g id="flower" fill="var(--pop)">
+					<ellipse cx="50" cy="50" rx="13" ry="49"/>
+					<ellipse cx="50" cy="50" rx="49" ry="13"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(45 50 50)"/>
+					<ellipse cx="50" cy="50" rx="13" ry="49" transform="rotate(-45 50 50)"/>
+					<circle cx="50" cy="50" r="15" fill="var(--ink)"/>
+				</g>
+				<g id="arch">
+					<path fill="white" d="M0 0h100A100 100 0 0 1 0 100Z"/>
+					<path fill="var(--ink)" d="M0 0h65A65 65 0 0 1 0 65Z"/>
+					<path fill="var(--pop)" d="M0 0h30A30 30 0 0 1 0 30Z"/>
+				</g>
+			</defs>
+			<use href="#flower"/>
+			<use href="#arch" x="100"/>
+			<path fill="var(--pop)" d="M200 0h100L200 100Zm100 36v64h-64Z"/>
+			<circle cx="232" cy="32" r="17" fill="var(--ink)"/>
+			<path fill="var(--ink)" d="M300 0h100v100H300z"/>
+			<path fill="var(--pop)" d="M300 0a50 50 0 0 0 50 50A50 50 0 0 0 300 0m50 50a50 50 0 0 0 50 50A50 50 0 0 0 350 50"/>
+			<path fill="white" d="M300 100a50 50 0 0 1 50-50A50 50 0 0 1 300 100m50-50a50 50 0 0 1 50-50A50 50 0 0 1 350 50"/>
+			<use href="#flower" x="400"/>
+			<use href="#arch" x="500"/>
+		</svg>
+	</header>
+	<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<defs>
+			<symbol id="i-docs" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M5 9h3m-3 4h3m8-4h3m-3 4h3"/></symbol>
+			<symbol id="i-translate" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0C11 12 7 15 3 17m2-9c1 3 4 6 6 7m1 6 5-12 5 12m-8-4h6"/></symbol>
+			<symbol id="i-test" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6M7 10l2 2 4-4"/></symbol>
+			<symbol id="i-mentor" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6L1 9Zm4 3v6q7 5 14 0v-6m3-2v8"/></symbol>
+			<symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+			<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+			<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></symbol>
+			<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+			<symbol id="i-editor" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm10-9 5 5M4 15l5 5"/></symbol>
+			<symbol id="i-link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+			<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+			<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+			<symbol id="art-docs" viewBox="0 0 180 158">
+				<circle cx="85" cy="82" r="70" fill="#68deb5"/>
+				<g stroke="#131934" stroke-width="4" stroke-linejoin="round">
+					<g transform="rotate(-10 76 81)">
+						<rect x="32" y="24" width="94" height="117" fill="#131934" rx="5"/>
+						<path d="M26 17h74l20 20v98H26Z" fill="#fffdf3"/>
+						<path d="M100 17v21h20" fill="#ffd46a"/>
+						<path d="M42 44h36M42 61h59M42 76h50M42 91h28" stroke-linecap="round"/>
+						<path d="M41 113q6-23 13-9t17-1" fill="none" stroke="#075749" stroke-linecap="round"/>
+					</g>
+					<g transform="rotate(32 123 75)">
+						<path fill="#ffd46a" d="M112 11h23v95l-11.5 22-11.5-22Z"/>
+						<path fill="#ff876e" d="M112 20v-9q0-6 7-6h9q7 0 7 6v9Z"/>
+						<path d="M112 27h23M123.5 27v77" stroke-width="3"/>
+						<path fill="#ffe5c7" d="M112 106l6-3 5.5 3 5.5-3 6 3-11.5 22Z"/>
+						<path d="M120 121h7l-3.5 7Z"/>
+					</g>
+				</g>
+				<path fill="#131934" d="M157 85q1 18 18 20-17 1-18 20-1-19-18-20 17-2 18-20ZM12 89q0 11 11 12-11 1-11 12-1-11-11-12 10-1 11-12Z"/>
+			</symbol>
+			<symbol id="art-translate" viewBox="0 0 180 158">
+				<circle cx="90" cy="78" r="70" fill="#ffaf98"/>
+				<g stroke="#131934" stroke-width="4" stroke-linejoin="round">
+					<path fill="#131934" d="M14 29h98v69H62l-29 22V98H14Z"/>
+					<path fill="white" d="M8 22h98v69H56l-29 22V91H8Z"/>
+					<path fill="#ffd46a" d="M82 61h89v63h-18v21l-28-21H82Z"/>
+					<path stroke-width="7" fill="none" d="m33 78 19-42 19 42m-30-14h23"/>
+					<path d="M102 80h47m-24-9v9m-17 5q9 22 38 29m-4-34q-5 23-38 34" fill="none" stroke-width="5"/>
+				</g>
+			</symbol>
+			<symbol id="art-test" viewBox="0 0 180 158">
+				<circle cx="88" cy="79" r="70" fill="#ffd46a"/>
+				<g stroke="#131934" stroke-width="4" stroke-linejoin="round">
+					<rect fill="white" x="6" y="25" width="133" height="97" rx="8"/>
+					<path d="M6 50h133M23 37h5m8 0h5m8 0h5M21 68h36M21 82h31M21 96h26"/>
+					<path stroke-width="20" d="m116 94 44 44" stroke-linecap="round"/>
+					<path stroke="#ff876e" stroke-width="10" d="m121 99 39 39" stroke-linecap="round"/>
+					<circle cx="101" cy="78" r="39" fill="#8bf2cc"/>
+					<path d="m81 77 13 13 25-26" fill="none" stroke-width="8"/>
+				</g>
+			</symbol>
+		</defs>
+	</svg>
+	<noscript>Enable JavaScript to start the lab.</noscript>
+	<p id="storage" role="alert" hidden></p>
+	<p id="status" role="status"></p>
+	<main>
+		<aside aria-label="Mission selector">
+			<div class="side">
+				<div class="row spread">
+					<h2>Pick a mission</h2>
+					<label class="time">
+						<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+						<select id="time" aria-label="Time available">
+							<option value="0">Any time</option><option value="15">Up to 15 min</option>
+							<option value="20">Up to 20 min</option><option value="35">Up to 35 min</option>
+						</select>
+					</label>
+				</div>
+				<div id="missions"></div>
+				<select id="mobile" aria-label="Choose a mission"></select>
+				<div class="tools">
+					<button id="mentor"><svg class="icon" aria-hidden="true"><use href="#i-mentor"/></svg> Mentor tools</button>
+					<button id="backup"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Save progress</button>
+					<button id="restore"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg> Open file</button>
+					<input type="file" id="file" accept=".json,application/json" hidden aria-label="Open lab or card file">
+				</div>
+				<p class="hint">Work stays in this tab. Save a file before closing.</p>
+			</div>
+		</aside>
+		<section id="workspace" tabindex="-1" aria-labelledby="title">
+			<nav class="steps" aria-label="Mission steps">
+				<button data-step="0"><span>1</span>Explore</button>
+				<button data-step="1"><span>2</span>Draft</button>
+				<button data-step="2"><span>3</span>Review</button>
+			</nav>
+			<h2 id="title" tabindex="-1"></h2>
+			<section id="explore">
+				<p id="start"></p>
+				<p id="help" class="hint" hidden></p>
+				<div id="example">
+					<div id="comparison"></div>
+					<svg viewBox="0 0 180 158" aria-hidden="true"><use id="art"/></svg>
+				</div>
+				<h3>Your turn</h3>
+				<p id="goal"></p>
+				<div class="row resources">
+					<button id="practice"><svg class="icon" aria-hidden="true"><use href="#i-editor"/></svg> Open practice post</button>
+					<a id="source" target="_blank" rel="noopener noreferrer"><span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+				</div>
+				<button class="primary" id="write"><span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+			</section>
+			<form id="draft" hidden>
+				<p id="prompt"></p>
+				<div id="fields"></div>
+				<button class="primary" id="to-review">Review my draft <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+			</form>
+			<section id="review" hidden>
+				<p class="hint">This is a practice draft. Nothing is submitted automatically.</p>
+				<div id="preview"></div>
+				<div class="row">
+					<button class="primary" id="download"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Download draft</button>
+					<button id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy text</button>
+					<button id="revise">Edit draft</button>
+				</div>
+				<h3>Before you share</h3>
+				<p id="next"></p>
+				<a id="guide" target="_blank" rel="noopener noreferrer"></a>
+				<label class="check"><input type="checkbox" id="check"><span></span></label>
+			</section>
+		</section>
+	</main>
+	<template id="mission">
+		<button class="mission">
+			<svg class="topic icon" aria-hidden="true"><use/></svg>
+			<span><strong></strong><small></small></span>
+			<svg class="state icon" aria-hidden="true"><use/></svg>
+		</button>
+	</template>
+	<dialog id="editor" aria-labelledby="editor-heading">
+		<div class="row spread"><h2 id="editor-heading">Practice post</h2><button class="primary" id="return">Back to lab</button></div>
+		<p id="reminder"></p>
+		<iframe title="WordPress block editor"></iframe>
+	</dialog>
+	<dialog id="mentors" aria-labelledby="deck-title">
+		<div class="row spread"><h2 id="deck-title">Mentor tools</h2><button id="leave">Close</button></div>
+		<section id="deck">
+			<p>Share a task card with your group. Cards leave out student drafts and progress.</p>
+			<div class="row">
+				<button class="primary" id="create">Add a mission</button>
+				<select id="team" aria-label="Filter by team"></select>
+			</div>
+			<div id="cards"></div>
+			<div class="row">
+				<button id="share">Save custom cards</button><button id="text">Download text</button><button id="print">Print cards</button>
+			</div>
+			<p class="hint">Save custom cards includes only missions you add. Students can import them with Open file. Text and print include all missions in the current filter.</p>
+		</section>
+		<form id="card-form" hidden>
+			<h3 id="form-title"></h3>
+			<label>Mission title<input name="title" maxlength="110" required></label>
+			<div class="row">
+				<label>Team<input name="team" maxlength="60" required></label>
+				<label>Minutes<input name="minutes" type="number" min="1" max="480" value="20" required></label>
+			</div>
+			<label>Experience<select name="level"><option>First contribution</option><option>Some experience</option><option>Advanced</option></select></label>
+			<label>First step<textarea name="start" maxlength="480" rows="2" required></textarea></label>
+			<label>Goal<textarea name="done" maxlength="480" rows="2" required></textarea></label>
+			<label>Resource link (optional)<input name="url" type="url" placeholder="https://" maxlength="400"></label>
+			<label>Who can help? (optional)<input name="contact" maxlength="90"></label>
+			<p role="alert" id="card-error"></p>
+			<div class="row"><button class="primary">Save mission</button><button type="button" id="cancel">Cancel</button></div>
+		</form>
+	</dialog>
+	<dialog id="confirm" aria-labelledby="question">
+		<form method="dialog">
+			<h2 id="question"></h2><p id="details"></p>
+			<div class="row"><button value="cancel" autofocus>Cancel</button><button id="proceed" value="ok" class="primary">Continue</button></div>
+		</form>
+	</dialog>
+	<div id="paper"></div>
+</body>
+</html>

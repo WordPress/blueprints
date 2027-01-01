@@ -69,6 +69,15 @@
 		"author": "akirk",
 		"categories": ["Apps", "rss", "social web"]
 	},
+	"blueprints/first-contribution-lab/blueprint.json": {
+		"title": "First Contribution Lab",
+		"author": "fellyph",
+		"description": "Practice documentation, translation or testing in WordPress. Draft a contribution and take it to a mentor for review.",
+		"categories": ["Apps", "Education", "Community"],
+		"icon": "dashicons-welcome-learn-more",
+		"icon_background": "#075749",
+		"icon_color": "#8bf2cc"
+	},
 	"blueprints/flight-log/blueprint.json": {
 		"title": "Flight Log",
 		"description": "A private flight log and statistics app for WordPress.",

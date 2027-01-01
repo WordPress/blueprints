@@ -44,7 +44,9 @@ Use a fresh, disposable Playground. With the repository dependencies and Playwri
 node blueprints/contractor-project-estimate/smoke.mjs http://127.0.0.1:9400
 ```
 
-The test uses separate homeowner and administrator sessions. It checks photo comparison, review navigation, ZIP coverage, project selection, coverage changes in another tab, duplicate submissions, the saved brief, status updates and visitor privacy. It leaves one sample request in the inbox.
+The test uses separate homeowner and administrator sessions. It checks photo comparison, review navigation, ZIP coverage, project selection, phone links, coverage changes in another tab, retries after a lost response, status updates and visitor privacy. It leaves two sample requests in the inbox.
+
+If a response is lost, rechecking the ZIP code and submitting the same details returns the original reference. If you change the details, the form explains that the changes were not saved. Choose **Use these details for a new request** to submit a separate brief.
 
 ## Assets
 

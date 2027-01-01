@@ -25,6 +25,15 @@ function field( string $name ): string {
 	return isset( $_POST[ $name ] ) && is_string( $_POST[ $name ] ) ? trim( wp_unslash( $_POST[ $name ] ) ) : '';
 }
 
+function phone_uri( string $phone, bool $us_only = false ): string {
+	if ( ! preg_match( '/^(?:\+[1-9])?[0-9() .-]+$/D', $phone ) ) {
+		return '';
+	}
+	$number = preg_replace( '/[() .-]/', '', $phone );
+	$format = $us_only ? '/^(?:\+?1)?[0-9]{10}$/' : '/^\+?[0-9]{7,15}$/';
+	return preg_match( $format, $number ) ? 'tel:' . $number : '';
+}
+
 function register_content() {
 	foreach ( array( 'oak_project' => 'Projects', 'oak_review' => 'Client Reviews' ) as $post_type => $label ) {
 		register_post_type( $post_type, array(

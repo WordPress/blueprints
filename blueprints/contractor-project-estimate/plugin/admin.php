@@ -57,8 +57,13 @@ function inbox() {
 							<strong><?php echo esc_html( TIMING[ $row->timing ] ); ?></strong><br><?php echo nl2br( esc_html( $row->scope ) ); ?>
 						</td>
 						<td><?php echo esc_html( $row->client_name ); ?><br>
-							<?php $uri = 'email' === $row->method ? 'mailto:' . $row->contact : 'tel:' . preg_replace( '/[^0-9+]/', '', $row->contact ); ?>
-							<?php echo esc_html( ucfirst( $row->method ) ); ?> · <a href="<?php echo esc_url( $uri ); ?>"><?php echo esc_html( $row->contact ); ?></a>
+							<?php $uri = 'email' === $row->method ? 'mailto:' . $row->contact : phone_uri( $row->contact, true ); ?>
+							<?php echo esc_html( ucfirst( $row->method ) ); ?> ·
+							<?php if ( $uri ) : ?>
+								<a href="<?php echo esc_url( $uri ); ?>"><?php echo esc_html( $row->contact ); ?></a>
+							<?php else : ?>
+								<?php echo esc_html( $row->contact ); ?>
+							<?php endif; ?>
 						</td>
 						<td>
 							<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
@@ -93,6 +98,9 @@ add_action( 'admin_post_oak_company', static function () {
 		if ( '' === $data[ $key ] || ( 'email' === $key && ! is_email( $data[ $key ] ) ) ) {
 			wp_die( esc_html( "Check the field “$label”." ), '', array( 'response' => 400, 'back_link' => true ) );
 		}
+	}
+	if ( ! phone_uri( $data['phone'] ) ) {
+		wp_die( 'Enter a phone number with an optional leading country code.', '', array( 'response' => 400, 'back_link' => true ) );
 	}
 	$codes = preg_split( '/[\s,]+/', field( 'zips' ), -1, PREG_SPLIT_NO_EMPTY );
 	if ( ! $codes || preg_grep( '/^[0-9]{5}$/', $codes, PREG_GREP_INVERT ) ) {

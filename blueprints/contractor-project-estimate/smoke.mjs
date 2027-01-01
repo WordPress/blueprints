@@ -1,4 +1,4 @@
-// Use a fresh, disposable Playground. This leaves one sample estimate marked Visit scheduled.
+// Use a fresh, disposable Playground. This leaves two sample estimates.
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -19,7 +19,7 @@ try {
 		scope: 'Repair the missing shingles above the garage.',
 		timing: 'month',
 		method: 'phone',
-		contact: '3035550137',
+		contact: '(303) 555-0137',
 	};
 
 	async function result(response, status) {
@@ -59,6 +59,7 @@ try {
 	await owner.getByText(/No requests yet/).waitFor();
 	await guest.context().addCookies([{ name: 'playground_auto_login_already_happened', value: '1', url: site.href }]);
 	await guest.goto('/');
+	assert.equal(await guest.locator('.call').getAttribute('href'), 'tel:7205550148');
 	assert.ok(!(await guest.context().cookies()).some(cookie => cookie.name.startsWith('wordpress_logged_in_')));
 	assert.ok(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
@@ -105,6 +106,13 @@ try {
 	// Coverage and project type are checked again at the point of saving.
 	await post({ ...brief, zip: '99999' }, 422);
 	await post({ ...brief, project: await guest.locator('[data-kind=kitchen]').first().getAttribute('data-id') }, 409);
+	for (const contact of ['303+5550137', '+3035550137', '++1 (303) 555-0137', '+44 3035550137']) {
+		assert.match((await post({ ...brief, contact }, 400)).message, /US phone number/);
+	}
+	await owner.goto(company);
+	await owner.fill('[name=phone]', '720+5550148');
+	await owner.getByRole('button', { name: 'Save changes' }).click();
+	await owner.getByText(/Enter a phone number/).waitFor();
 	await owner.goto(company);
 	const original = await owner.locator('[name=zips]').inputValue();
 	try {
@@ -118,14 +126,27 @@ try {
 	await field('name').fill(sample.name);
 	await field('method').selectOption(sample.method);
 	await field('contact').fill(sample.contact);
-	const saved = await submit('#send', 'oak_estimate', 200);
-	assert.equal(saved.data.reference, 'EST-0001');
-	await guest.locator('#receipt').filter({ hasText: saved.data.reference }).waitFor();
-	assert.equal((await post(saved.fields, 200)).reference, saved.data.reference);
+
+	// Deliver the first request without giving its response to the open form.
+	const saved = await post(brief, 200);
+	assert.equal(saved.reference, 'EST-0001');
+	assert.equal((await post({ ...brief, name: ' ' + sample.name + ' ' }, 200)).reference, saved.reference);
+	assert.equal((await post({ ...brief, contact: '3035550123' }, 409)).reference, saved.reference);
+	await form.locator('#edit').click();
+	await submit('#check-area', 'oak_area', 200);
+	await details.waitFor();
+	assert.equal(await field('ticket').inputValue(), brief.ticket);
+	const revision = 'Replace the roof over the garage.';
+	await field('scope').fill(revision);
+	const conflict = await submit('#send', 'oak_estimate', 409);
+	assert.equal(conflict.data.reference, saved.reference);
+	await guest.locator('#estimate-error').filter({ hasText: /EST-0001.*changes weren’t saved/ }).waitFor();
+	assert.ok(await guest.locator('#receipt').isHidden());
 
 	await owner.goto(inbox);
 	const row = owner.locator('tbody tr');
 	assert.equal(await row.count(), 1);
+	assert.equal(await row.locator('a[href^="tel:"]').getAttribute('href'), 'tel:3035550137');
 	const text = await row.innerText();
 	for (const value of ['EST-0001', 'Roof repair', '80211', 'Berkeley bungalow', 'Within a month', sample.scope, sample.name, 'Phone', sample.contact]) {
 		assert.ok(text.includes(value), 'Missing estimate detail ' + value);
@@ -138,9 +159,30 @@ try {
 	assert.equal((await updated).status(), 302);
 	await owner.goto(inbox);
 	assert.equal(await status.inputValue(), 'visit');
+
+	// Starting over is explicit. Carry forward the edits, but get a fresh ticket.
+	await form.locator('#restart').click();
+	assert.equal(await field('ticket').inputValue(), '');
+	await submit('#check-area', 'oak_area', 200);
+	await details.waitFor();
+	assert.notEqual(await field('ticket').inputValue(), brief.ticket);
+	assert.equal(await field('scope').inputValue(), revision);
+	await field('contact').fill('+1 (303) 555-0137');
+	const next = await submit('#send', 'oak_estimate', 200);
+	assert.equal(next.data.reference, 'EST-0002');
+	await guest.locator('#receipt').filter({ hasText: next.data.reference }).waitFor();
+	assert.equal((await post(next.fields, 200)).reference, next.data.reference);
+	await owner.goto(inbox);
+	assert.equal(await row.count(), 2);
+	const revised = row.filter({ hasText: 'EST-0002' });
+	assert.ok((await revised.innerText()).includes(revision));
+	assert.equal(await revised.locator('a[href^="tel:"]').getAttribute('href'), 'tel:+13035550137');
+	await guest.locator('#again').click();
+	assert.equal(await field('ticket').inputValue(), '');
+	assert.equal(await field('scope').inputValue(), '');
 	await guest.reload();
 	const html = await guest.content();
-	for (const value of [sample.name, sample.contact, sample.scope, 'EST-0001']) assert.ok(!html.includes(value));
+	for (const value of [sample.name, sample.contact, sample.scope, revision, 'EST-0001', 'EST-0002']) assert.ok(!html.includes(value));
 
 	// Match the gallery screenshot workflow's desktop viewport and page zoom.
 	await guest.setViewportSize({ width: 1920, height: 1080 });
@@ -156,7 +198,7 @@ try {
 		};
 	});
 	assert.deepEqual(headline, { lines: 2, overlapsPhoto: false });
-	console.log('PASS: gallery zoom, photo comparison, reviews, ZIP coverage, stale form, roof repair, retry, saved status and homeowner privacy.');
+	console.log('PASS: gallery zoom, photo comparison, reviews, ZIP coverage, stale form, roof repair, phone links, lost responses, edited retries, new tickets, saved status and privacy.');
 } finally {
 	await browser.close();
 }

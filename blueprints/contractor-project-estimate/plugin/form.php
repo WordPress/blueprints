@@ -14,7 +14,9 @@ defined( 'ABSPATH' ) || exit;
 			<p><?php echo esc_html( implode( ', ', $company['zips'] ) ); ?></p>
 		</details>
 		<a href="mailto:<?php echo esc_attr( $company['email'] ); ?>"><?php echo esc_html( $company['email'] ); ?></a>
-		<a href="<?php echo esc_url( $tel ); ?>"><?php echo esc_html( $company['phone'] ); ?></a>
+		<?php if ( $tel ) : ?>
+			<a href="<?php echo esc_url( $tel ); ?>"><?php echo esc_html( $company['phone'] ); ?></a>
+		<?php endif; ?>
 	</div>
 	<form id="estimate-form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'oak_estimate' ) ); ?>">
@@ -69,6 +71,7 @@ defined( 'ABSPATH' ) || exit;
 			<button class="cta" id="send" type="submit">Send request <?php icon( 'up' ); ?></button>
 		</fieldset>
 		<p id="estimate-error" role="alert"></p>
+		<button class="link" id="restart" type="button" hidden>Use these details for a new request <?php icon( 'arrow' ); ?></button>
 	</form>
 	<div id="receipt" tabindex="-1" hidden>
 		<?php icon( 'check' ); ?>

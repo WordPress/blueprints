@@ -44,7 +44,7 @@ $company  = get_option( 'oak_company' );
 $work     = projects();
 $first    = array_key_first( $work );
 $reviews  = published( 'oak_review' );
-$tel      = 'tel:' . preg_replace( '/[^0-9+]/', '', $company['phone'] );
+$tel      = phone_uri( $company['phone'] );
 $first_id = reset( $work )['service'] ?? 'kitchen';
 ?>
 <!doctype html>
@@ -65,7 +65,9 @@ $first_id = reset( $work )['service'] ?? 'kitchen';
 		<?php if ( $reviews ) : ?><a href="#reviews">Reviews</a><?php endif; ?>
 		<a href="#estimate">Service area</a>
 	</nav>
-	<a href="<?php echo esc_url( $tel ); ?>" class="call"><?php icon( 'phone' ); ?><?php echo esc_html( $company['phone'] ); ?></a>
+	<?php if ( $tel ) : ?>
+		<a href="<?php echo esc_url( $tel ); ?>" class="call"><?php icon( 'phone' ); ?><?php echo esc_html( $company['phone'] ); ?></a>
+	<?php endif; ?>
 	<button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><?php icon( 'menu' ); ?></button>
 </header>
 <main>

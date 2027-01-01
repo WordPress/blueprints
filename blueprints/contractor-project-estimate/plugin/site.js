@@ -69,6 +69,7 @@
 	const location = get( '#location' );
 	const match = get( '#match' );
 	const error = get( '#estimate-error' );
+	const restart = get( '#restart' );
 	const receipt = get( '#receipt' );
 	function service( id ) {
 		const roof = fields.service.value === 'roofing';
@@ -91,6 +92,7 @@
 	}
 	function step( contact ) {
 		error.textContent = '';
+		restart.hidden = true;
 		location.hidden = contact;
 		details.disabled = details.hidden = ! contact;
 		if ( contact ) {
@@ -102,6 +104,7 @@
 		if ( form.hasAttribute( 'aria-busy' ) ) return;
 		if ( receipt.hidden === false ) {
 			form.reset();
+			fields.ticket.value = '';
 			method();
 		}
 		form.hidden = false;
@@ -124,6 +127,11 @@
 		step( false );
 		fields.zip.focus();
 	} );
+	restart.addEventListener( 'click', () => {
+		fields.ticket.value = '';
+		step( false );
+		fields.zip.focus();
+	} );
 	service();
 
 	form.addEventListener( 'submit', async event => {
@@ -136,6 +144,7 @@
 		const label = button.firstChild.nodeValue;
 		button.firstChild.nodeValue = checking ? 'Checking…' : 'Sending…';
 		error.textContent = '';
+		restart.hidden = true;
 		form.setAttribute( 'aria-busy', 'true' );
 		form.inert = true;
 		try {
@@ -145,8 +154,10 @@
 				if ( result.data?.location ) step( false );
 				if ( response.status === 422 ) get( '#zip-list' ).open = true;
 				error.textContent = result.data?.message || 'Check your details and try again.';
+				restart.hidden = ! result.data?.reference;
 			} else if ( checking ) {
-				fields.ticket.value = result.data.ticket;
+				// Rechecking coverage is still part of the same request.
+				if ( ! fields.ticket.value ) fields.ticket.value = result.data.ticket;
 				step( true );
 			} else {
 				get( '#reference' ).textContent = result.data.reference + ' · ' + get( '.summary strong' ).textContent;
@@ -162,6 +173,7 @@
 			form.inert = false;
 			form.removeAttribute( 'aria-busy' );
 			if ( error.textContent ) {
+				if ( ! restart.hidden ) restart.focus();
 				error.scrollIntoView( { block: 'nearest' } );
 			} else if ( checking ) {
 				fields.scope.focus( { preventScroll: true } );

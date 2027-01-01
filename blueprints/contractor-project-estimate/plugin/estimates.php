@@ -78,7 +78,7 @@ function estimate() {
 			reject( 'Enter a valid email address.' );
 		}
 	} elseif ( 'phone' === $method ) {
-		if ( ! preg_match( '/^[+()0-9 .-]{10,32}$/', $contact ) || ! preg_match( '/^1?[0-9]{10}$/', preg_replace( '/\D/', '', $contact ) ) ) {
+		if ( strlen( $contact ) > 32 || ! phone_uri( $contact, true ) ) {
 			reject( 'Enter a US phone number with area code.' );
 		}
 	} else {
@@ -89,20 +89,38 @@ function estimate() {
 	if ( $project_id && ( ! $project || $project['service'] !== $service ) ) {
 		reject( 'The selected project has changed. Reload the page and choose another project.', 409, true );
 	}
+	$brief = array(
+		'service'     => $service,
+		'roof_job'    => 'roofing' === $service ? field( 'roof_job' ) : '',
+		'project'     => $project['title'] ?? '',
+		'zip'         => field( 'zip' ),
+		'scope'       => $scope,
+		'timing'      => $timing,
+		'client_name' => $name,
+		'method'      => $method,
+		'contact'     => $contact,
+	);
 	$table = $wpdb->prefix . 'oak_estimates';
 	// Retrying a submission with the same ticket must not create another brief.
 	$inserted = $wpdb->query( $wpdb->prepare(
 		"INSERT INTO $table (ticket, created_at, service, roof_job, project, zip, scope, timing, client_name, method, contact, status)
 		 SELECT %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'new'
 		 WHERE NOT EXISTS (SELECT 1 FROM $table WHERE ticket = %s)",
-		$ticket, current_time( 'mysql' ), $service, 'roofing' === $service ? field( 'roof_job' ) : '',
-		$project['title'] ?? '', field( 'zip' ), $scope, $timing, $name, $method, $contact, $ticket
+		array_merge( array( $ticket, current_time( 'mysql' ) ), array_values( $brief ), array( $ticket ) )
 	) );
-	$id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $table WHERE ticket = %s", $ticket ) );
-	if ( false === $inserted || ! $id ) {
+	$saved = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE ticket = %s", $ticket ), ARRAY_A );
+	if ( false === $inserted || ! $saved ) {
 		reject( 'We couldn’t save your brief. Try again.', 500 );
 	}
-	wp_send_json_success( array( 'reference' => sprintf( 'EST-%04d', $id ) ) );
+	$reference = sprintf( 'EST-%04d', $saved['id'] );
+	// A lost response can leave the same form open for edits. Never acknowledge unsaved changes.
+	if ( array_diff_assoc( $brief, $saved ) ) {
+		wp_send_json_error( array(
+			'reference' => $reference,
+			'message'   => "We already received request $reference. Your changes weren’t saved.",
+		), 409 );
+	}
+	wp_send_json_success( array( 'reference' => $reference ) );
 }
 
 foreach ( array( 'oak_area' => 'coverage', 'oak_estimate' => 'estimate' ) as $action => $handler ) {

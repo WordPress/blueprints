@@ -33,6 +33,8 @@ Open `/wp-admin/admin-post.php?action=block_editor_creator_lab` at the local add
 
 The Blueprint installs a bundled plugin and creates one marked draft page. Repeating setup reuses that draft without replacing your edits. If it was removed or published, setup creates a new draft and leaves the previous page alone. The lab uses native WordPress blocks and the current theme. Only the optional documentation links require external sites.
 
+The project editor uses WordPress’s server-side image processing within Playground to keep the canvas at full width on high-density mobile screens. Other pages keep the site’s media settings.
+
 ## Credits
 
 The code, geometric masthead and original coastal illustration are GPL-2.0-or-later. The [Anton typeface](../stylish-press/stylish-press-theme/assets/anton.woff2) is distributed under the [SIL Open Font License](plugin/OFL.txt).

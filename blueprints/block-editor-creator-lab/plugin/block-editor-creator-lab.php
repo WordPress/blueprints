@@ -41,6 +41,17 @@ add_action( 'admin_post_block_editor_creator_lab', static function () {
 	exit;
 } );
 
+// The client-side upload pipeline can halve the editor viewport on high-density
+// phones in Playground. Use WordPress's server-side processing for this draft only.
+add_filter( 'wp_client_side_media_processing_enabled', static function ( $enabled ) {
+	global $pagenow;
+	if ( ! $enabled || 'post.php' !== $pagenow || ! isset( $_GET['post'] ) || ! is_string( $_GET['post'] ) ) {
+		return $enabled;
+	}
+	$id = block_editor_creator_lab_page();
+	return ! $id || absint( $_GET['post'] ) !== $id;
+} );
+
 // Mount the guide in Gutenberg itself so it can observe this document even in a sandboxed Playground.
 add_action( 'enqueue_block_editor_assets', static function () {
 	$page_id = block_editor_creator_lab_page();

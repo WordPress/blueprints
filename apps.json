@@ -158,6 +158,15 @@
 		"author": "fellyph",
 		"categories": ["Apps", "Education", "Content", "Block Editor"]
 	},
+	"blueprints/talk-rehearsal/blueprint.json": {
+		"title": "Talk Rehearsal",
+		"author": "fellyph",
+		"description": "Draft your pitch, time each section and practice audience questions before your talk.",
+		"categories": ["Apps", "Community", "WordCamp"],
+		"icon": "dashicons-microphone",
+		"icon_background": "#892545",
+		"icon_color": "#ffbca8"
+	},
 	"blueprints/travel-app/blueprint.json": {
 		"title": "Travel App",
 		"description": "A private travel organizer for WordPress: turn booking confirmations into itineraries, follow them on a day-by-day timeline, and keep a travel journal.",

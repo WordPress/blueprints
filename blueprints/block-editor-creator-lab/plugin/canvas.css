@@ -3,13 +3,16 @@
 	font-display: swap;
 	src: url("anton.woff2") format("woff2");
 }
-/* Only the editor embedded inside the lab omits the second admin toolbar. */
-html.creator-lab-frame.wp-toolbar {
+/* Confine the editor to the space beside the mission guide on this page. */
+html.creator-lab-open.wp-toolbar {
 	--wp-admin--admin-bar--height: 0px;
 	padding-top: 0;
 }
-.creator-lab-frame .is-fullscreen-mode #wpadminbar { display: none !important; }
-.creator-lab-frame .is-fullscreen-mode .editor-editor-interface { top: 0; }
+.creator-lab-open #wpadminbar { display: none !important; }
+html.creator-lab-open .editor-editor-interface {
+	top: var(--lab-top) !important;
+	left: var(--lab-left) !important;
+}
 .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { margin-top: 30px !important; }
 .editor-styles-wrapper .editor-post-title,
 main .wp-block-post-title {

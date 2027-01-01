@@ -1,9 +1,27 @@
 'use strict';
 
-(() => {
-	const $ = id => document.getElementById(id);
-	const frame = $('editor');
-	const project = Number(frame.dataset.id);
+wp.domReady(() => {
+	const template = document.getElementById('creator-lab-template');
+	if (!template) return;
+	const project = Number(template.dataset.id);
+	const host = document.createElement('div');
+	host.id = 'creator-lab';
+	const root = host.attachShadow({mode: 'open'});
+	const $ = id => root.getElementById(id);
+	root.append(template.content.cloneNode(true));
+	const style = root.querySelector('link');
+	host.style.display = 'none';
+	style.addEventListener('load', () => {
+		host.style.display = '';
+		document.documentElement.classList.add('creator-lab-open');
+		// Track the actual guide size, including phone orientation and browser zoom.
+		const resize = new ResizeObserver(() => {
+			document.documentElement.style.setProperty('--lab-left', $('workspace').offsetLeft + 'px');
+			document.documentElement.style.setProperty('--lab-top', $('workspace').offsetTop + 'px');
+		});
+		resize.observe($('workspace'));
+	});
+	document.body.append(host);
 	const small = () => getComputedStyle($('collapse')).display !== 'none';
 	const toText = value => wp.richText.getTextContent(wp.richText.create({html: String(value ?? '')})).trim().replace(/\s+/g, ' ');
 	const content = block => toText(block?.attributes.content);
@@ -29,7 +47,7 @@
 		}
 	}
 
-	let wp, unsubscribe, messageTimer, busy = false;
+	let messageTimer, busy = false;
 	const editor = () => wp.data.select('core/editor');
 	const blocks = () => wp.data.select('core/block-editor');
 	const edit = () => wp.data.dispatch('core/block-editor');
@@ -43,7 +61,6 @@
 	function focusBlock(block) {
 		if (!block) return;
 		if (small()) setGuide(false);
-		frame.focus();
 		edit().selectBlock(block.clientId);
 	}
 
@@ -72,9 +89,9 @@
 		{
 			title: 'Make it yours',
 			intro: 'Give this sketch club a new identity. Edit the page directly on the canvas.',
-			checks: ['Rename ' + frame.dataset.title + '.', 'Rewrite the introduction below the image.'],
-			test: ({title, intro}) => [title && title !== frame.dataset.title,
-				content(intro) && content(intro) !== frame.dataset.intro],
+			checks: ['Rename ' + template.dataset.title + '.', 'Rewrite the introduction below the image.'],
+			test: ({title, intro}) => [title && title !== template.dataset.title,
+				content(intro) && content(intro) !== template.dataset.intro],
 			hint: 'Click the big page title and type a new name. In the first paragraph, invite a friend to a place you know.',
 			guide: 'https://wordpress.org/documentation/article/wordpress-block-editor/',
 		},
@@ -145,7 +162,7 @@
 	function setGuide(open) {
 		$('collapse').setAttribute('aria-expanded', String(open));
 		$('collapse').textContent = open ? 'Hide guide' : 'Show guide';
-		document.querySelector('aside').classList.toggle('collapsed', !open);
+		root.querySelector('aside').classList.toggle('collapsed', !open);
 	}
 	$('collapse').onclick = () => setGuide($('collapse').getAttribute('aria-expanded') !== 'true');
 
@@ -157,7 +174,7 @@
 			toggle.setAttribute('aria-disabled', String(open));
 			task.hidden = !open;
 		});
-		if (small()) document.querySelector('aside').scrollTop = 0;
+		if (small()) root.querySelector('aside').scrollTop = 0;
 		else rows[index].task.scrollIntoView({block: 'nearest'});
 	}
 	$('choose').onchange = () => selectMission(Number($('choose').value));
@@ -261,37 +278,25 @@
 
 	// Read Gutenberg's actual document, including undo/redo and changes made via List View.
 	let tick;
-	const projectURL = frame.src;
-	function connect() {
-		cancelAnimationFrame(tick);
+	const projectURL = location.href;
+	$('resume').onclick = () => { location.href = projectURL; };
+	$('skip').onclick = () => {
+		if (small()) setGuide(false);
+		const first = blocks().getBlocks()[0];
+		if (first) focusBlock(first);
+	};
+
+	function sync() {
 		tick = 0;
-		previous = null;
-		if (unsubscribe) unsubscribe();
-		controls(false);
-		$('download').disabled = true;
-		$('resume').hidden = true;
-		if (frame.contentDocument?.URL === 'about:blank') return;
-		$('opening').hidden = true;
-		const api = frame.contentDocument && frame.contentWindow.wp;
-		if (!api?.data?.select('core/editor')) {
-			$('resume').hidden = false;
-			return;
+		if (editor().getCurrentPostId() && blocks()) {
+			update();
 		}
-		wp = api;
-		frame.contentDocument.documentElement.classList.add('creator-lab-frame');
-		wp.data.dispatch('core/preferences').setDefaults('core/edit-post', {welcomeGuide: false});
-		function sync() {
-			tick = 0;
-			if (editor().getCurrentPostId() && blocks()) update();
-		}
-		unsubscribe = wp.data.subscribe(() => {
-			if (!tick) tick = requestAnimationFrame(sync);
-		});
-		sync();
 	}
-	$('resume').onclick = () => { frame.src = projectURL; };
-	frame.addEventListener('load', connect);
-	if (frame.contentDocument?.readyState === 'complete') connect();
+	wp.data.dispatch('core/preferences').setDefaults('core/edit-post', {welcomeGuide: false});
+	wp.data.subscribe(() => {
+		if (!tick) tick = requestAnimationFrame(sync);
+	});
+	sync();
 
 	async function save() {
 		if (busy || $('save').disabled) return false;
@@ -322,7 +327,7 @@
 	const preview = viewer.querySelector('iframe');
 	$('preview').onclick = async () => {
 		if (!await save()) return;
-		preview.src = frame.dataset.preview;
+		preview.src = template.dataset.preview;
 		viewer.showModal();
 	};
 	$('phone').onclick = () => {
@@ -339,4 +344,4 @@
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(url), 30000);
 	};
-})();
+});

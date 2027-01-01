@@ -2,19 +2,13 @@
 defined( 'ABSPATH' ) || exit;
 $assets = plugin_dir_url( __FILE__ );
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="referrer" content="same-origin">
-	<title>Block Editor Creator Lab</title>
-	<link rel="icon" href="data:,">
+<template id="creator-lab-template"
+	data-id="<?php echo (int) $page_id; ?>"
+	data-title="<?php echo esc_attr( BLOCK_EDITOR_CREATOR_LAB_TITLE ); ?>"
+	data-intro="<?php echo esc_attr( BLOCK_EDITOR_CREATOR_LAB_INTRO ); ?>"
+	data-preview="<?php echo esc_url( get_preview_post_link( $page_id ) ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( $assets . 'lab.css' ); ?>">
-	<script src="<?php echo esc_url( $assets . 'lab.js' ); ?>" defer></script>
-</head>
-<body>
-	<a class="skip" href="#editor">Skip to editor</a>
+	<button class="skip" id="skip">Skip to editor</button>
 	<header>
 		<h1>Block Editor <span>Creator Lab</span></h1>
 		<svg class="tiles" preserveAspectRatio="xMinYMid slice" viewBox="0 0 600 100" aria-hidden="true">
@@ -51,7 +45,6 @@ $assets = plugin_dir_url( __FILE__ );
 			</button>
 		</div>
 	</header>
-	<noscript>Enable JavaScript to edit your page and check the missions.</noscript>
 	<main>
 		<aside aria-label="Guided missions">
 			<div class="heading">
@@ -74,19 +67,7 @@ $assets = plugin_dir_url( __FILE__ );
 				<p class="hint">Use Save draft to keep editing here. The text file contains the blocks only.</p>
 			</div>
 		</aside>
-		<section id="workspace" aria-label="Page editor">
-			<div id="opening">
-				<p role="status">Opening the WordPress editor…</p>
-				<h2><?php echo esc_html( get_the_title( $page_id ) ); ?></h2>
-				<img src="<?php echo esc_url( $assets . 'coast.svg' ); ?>" alt="">
-			</div>
-			<iframe id="editor" title="WordPress page editor"
-				data-id="<?php echo (int) $page_id; ?>"
-				data-title="<?php echo esc_attr( BLOCK_EDITOR_CREATOR_LAB_TITLE ); ?>"
-				data-intro="<?php echo esc_attr( BLOCK_EDITOR_CREATOR_LAB_INTRO ); ?>"
-				data-preview="<?php echo esc_url( get_preview_post_link( $page_id ) ); ?>"
-				src="<?php echo esc_url( get_edit_post_link( $page_id, 'raw' ) ); ?>"></iframe>
-		</section>
+		<div id="workspace" aria-hidden="true"></div>
 	</main>
 	<template id="mission">
 		<section class="mission">
@@ -114,5 +95,4 @@ $assets = plugin_dir_url( __FILE__ );
 		<iframe title="Page preview"></iframe>
 	</dialog>
 	<p id="message" role="status"></p>
-</body>
-</html>
+</template>

@@ -37,16 +37,23 @@ add_action( 'admin_post_block_editor_creator_lab', static function () {
 	if ( ! current_user_can( 'edit_post', $page_id ) ) {
 		wp_die( esc_html__( 'Your account cannot edit this project.', 'block-editor-creator-lab' ), '', array( 'response' => 403 ) );
 	}
-	require __DIR__ . '/lab.php';
+	wp_safe_redirect( get_edit_post_link( $page_id, 'raw' ) );
 	exit;
 } );
 
-// Leave room for the guide. Respect explicit editor preferences and other pages.
+// Mount the guide in Gutenberg itself so it can observe this document even in a sandboxed Playground.
 add_action( 'enqueue_block_editor_assets', static function () {
-	$id = block_editor_creator_lab_page();
-	if ( $id && (int) get_the_ID() === $id ) {
-		wp_add_inline_script( 'wp-edit-post', 'wp.data.dispatch("core/preferences").setDefaults("core", { isComplementaryAreaVisible: false });', 'before' );
+	$page_id = block_editor_creator_lab_page();
+	if ( ! $page_id || (int) get_the_ID() !== $page_id || ! current_user_can( 'edit_post', $page_id ) ) {
+		return;
 	}
+
+	// Keep room for the guide while respecting explicit editor preferences.
+	wp_add_inline_script( 'wp-edit-post', 'wp.data.dispatch("core/preferences").setDefaults("core", { isComplementaryAreaVisible: false });', 'before' );
+	wp_enqueue_script( 'block-editor-creator-lab', plugins_url( 'lab.js', __FILE__ ), array( 'wp-edit-post', 'wp-dom-ready', 'wp-rich-text' ), '1.0.0', true );
+	add_action( 'admin_footer', static function () use ( $page_id ) {
+		require __DIR__ . '/lab.php';
+	} );
 } );
 
 // Share the project typography between the editor canvas and the theme preview.

@@ -1,30 +1,29 @@
-@font-face {
-	font-family: Anton;
-	src: url("anton.woff2") format("woff2");
-	font-display: swap;
-}
-
 * { box-sizing: border-box; }
 [hidden], dialog:not([open]) { display: none !important; }
-html, body { height: 100%; margin: 0; }
-body {
+:host {
+	display: flex;
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	pointer-events: none;
+	text-align: left;
+	letter-spacing: normal;
 	--ink: #131934;
 	--purple: #4b2ac7;
 	--pop: #ffdc73;
 	--mint: #78ebc4;
 	--muted: #c4cce1;
 	--border: #414a68;
-	display: flex;
 	flex-direction: column;
-	background: white;
 	color: var(--ink);
 	container: lab / inline-size;
 	font: 1rem/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 ::selection { color: var(--ink); background: var(--pop); }
+header, aside, .skip, dialog { pointer-events: auto; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, #finish h3 {
-	font: 400 1.7rem/1.2 Anton, sans-serif;
+	font: 400 1.7rem/1.2 CreatorAnton, sans-serif;
 	text-transform: uppercase;
 }
 button, summary {
@@ -53,7 +52,7 @@ button:disabled { opacity: .63; cursor: default; }
 .icon { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 a { color: var(--pop); font-weight: 650; text-underline-offset: .22em; }
 :focus-visible { outline: 3px solid white; outline-offset: 3px; }
-.skip { position: absolute; z-index: 4; background: var(--ink); padding: 10px 24px; }
+.skip { position: absolute; z-index: 4; background: var(--ink); color: white; padding: 10px 24px; }
 .skip:not(:focus) { transform: translateY(-100%); }
 
 header {
@@ -152,13 +151,8 @@ details a { display: inline-block; margin: 8px 0; }
 .hint { color: var(--muted); font-size: .89rem; margin-top: 3px; }
 #finish { margin-top: 20px; }
 #finish h3 { color: var(--mint); margin-bottom: 8px; }
-#workspace { position: relative; min-height: 0; background: white; }
+#workspace { min-height: 0; }
 iframe { display: block; width: 100%; height: 100%; border: 0; background: white; }
-#opening { position: absolute; inset: 0; z-index: 1; background: white; padding: 0 6%; overflow: hidden; }
-#opening p { line-height: 60px; color: #444c69; border-bottom: 1px solid #d5d9de; }
-#opening h2 { font-size: clamp(2.2rem, 4.3cqw, 4rem); margin: 34px auto 18px; max-width: 760px; }
-#opening img { display: block; width: 100%; max-width: 760px; margin-inline: auto; border-radius: 10px; }
-#editor:focus-visible { outline: 3px solid var(--purple); outline-offset: -3px; }
 #message:not(:empty) {
 	position: fixed;
 	bottom: 24px;
@@ -237,8 +231,6 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: white
 	#guide .hint { display: none; }
 	#missions:has(details:not([open])) + #finish[hidden] + #download { position: absolute; right: 0; bottom: 0; }
 	#missions:has(.task:not([hidden]) :is(.next:not([hidden]), .actions button:enabled, details[open])) + #finish[hidden] + #download { position: static; }
-	#opening p { font-size: .85rem; line-height: 42px; }
-	#opening h2 { margin-top: 20px; font-size: 1.8rem; }
 	#viewer > div { flex-wrap: wrap; padding: 12px; gap: 6px; }
 	#viewer h2 { font-size: 1.12rem; }
 	#phone { display: none; }

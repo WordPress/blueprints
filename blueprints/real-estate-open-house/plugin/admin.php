@@ -148,6 +148,9 @@ add_action( 'admin_post_oh_listing', function () {
 	if ( ! in_array( $home['status'], array( 'available', 'sold' ), true ) || ! is_email( $home['email'] ) ) {
 		listing_error( 'Check the listing status and agent email address.' );
 	}
+	if ( ! phone_uri( $home['phone'] ) ) {
+		listing_error( 'Enter a valid agent phone number with 7 to 15 digits. Use + only at the start of an international number.' );
+	}
 	$open    = array_filter( explode( "\n", $home['open'] ) );
 	$private = array_filter( explode( "\n", $home['private'] ) );
 	if ( array_intersect( $open, $private ) ) {

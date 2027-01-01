@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 the_post();
 $page_id   = get_the_ID();
 $home      = listing( $page_id );
+$phone     = phone_uri( $home['phone'] );
 $times     = slots( $page_id );
 $sold      = 'sold' === $home['status'];
 $can_visit = $times['open'] || $times['private'];
@@ -195,7 +196,9 @@ function tour_button() {
 			<p><?php echo esc_html( $home['bio'] ); ?></p>
 			<div class="contacts">
 				<a href="mailto:<?php echo esc_attr( $home['email'] ); ?>"><?php echo esc_html( $home['email'] ); ?></a>
-				<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $home['phone'] ) ); ?>"><?php echo esc_html( $home['phone'] ); ?></a>
+				<?php if ( $phone ) : ?>
+					<a href="<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $home['phone'] ); ?></a>
+				<?php endif; ?>
 			</div>
 			<?php if ( $can_visit ) { tour_button(); } ?>
 		</div>

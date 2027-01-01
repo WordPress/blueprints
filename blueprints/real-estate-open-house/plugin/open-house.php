@@ -22,6 +22,14 @@ function listing( int $page_id ): array {
 	return is_array( $home ) ? $home : array();
 }
 
+function phone_uri( string $phone ): string {
+	if ( ! preg_match( '/^\+?[0-9() .-]+$/D', $phone ) ) {
+		return '';
+	}
+	$number = str_replace( array( ' ', '(', ')', '.', '-' ), '', $phone );
+	return preg_match( '/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/D', $number ) ? 'tel:' . $number : '';
+}
+
 // Use the property layout only for pages with listing data. The normal page
 // editor still controls the title and description.
 add_action( 'wp', function () {

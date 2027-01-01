@@ -17,9 +17,17 @@ try {
 	const viewer = visitor.locator('#viewer');
 	const button = (scope, name) => scope.getByRole('button', { name, exact: true });
 
-	// The Playground CLI automatically signs in each new browser once.
+	// Give the CLI's initial sign-in to the agent before opening a separate visitor session.
+	await agent.goto(inbox);
+	if (await agent.locator('#user_login').count()) {
+		await agent.fill('#user_login', 'admin');
+		await agent.fill('#user_pass', 'password');
+		await agent.click('#wp-submit');
+		await agent.goto(inbox);
+	}
 	await visitor.context().addCookies([{ name: 'playground_auto_login_already_happened', value: '1', url: site.href }]);
 	await visitor.goto('/');
+	assert.equal(await visitor.locator('#agent a[href^="tel:"]').getAttribute('href'), 'tel:+351000000018');
 	assert.equal(await visitor.locator('footer a[href*="oh-tours"]').count(), 0, 'Visitor must be signed out.');
 	assert.ok(await visitor.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	await button(visitor, 'View gallery').click();
@@ -66,12 +74,6 @@ try {
 	await submit();
 
 	await agent.goto(inbox);
-	if (await agent.locator('#user_login').count()) {
-		await agent.fill('#user_login', 'admin');
-		await agent.fill('#user_pass', 'password');
-		await agent.click('#wp-submit');
-		await agent.goto(inbox);
-	}
 	const row = email => agent.getByRole('row').filter({ hasText: email });
 	const open = row('open@example.org');
 	await open.getByText('Pending').waitFor();
@@ -82,6 +84,11 @@ try {
 	console.log('PASS: gallery, floor plan, public request and agent confirmation.');
 
 	await agent.goto(settings);
+	await agent.fill('input[name=phone]', '351+000000018');
+	await button(agent, 'Save changes').click();
+	await agent.getByText(/Enter a valid agent phone number/).waitFor();
+	await agent.goto(settings);
+	assert.equal(await agent.inputValue('input[name=phone]'), '+351 000 000 018');
 	const groupTimes = await agent.inputValue('textarea[name=open]');
 	const privateTimes = await agent.inputValue('textarea[name=private]');
 	await agent.fill('textarea[name=private]', privateTimes + '\n' + groupTimes.split('\n')[0]);

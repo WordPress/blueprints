@@ -1,0 +1,60 @@
+name: Sync plugin author blueprints
+
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: "17 6 * * 1"
+
+permissions:
+    contents: write
+    pull-requests: write
+
+concurrency: sync-wporg
+
+jobs:
+    sync:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ github.event.repository.default_branch }}
+                  persist-credentials: false
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+
+            - run: npm ci --ignore-scripts
+
+            - name: Find plugins with author blueprints
+              id: source
+              working-directory: ${{ runner.temp }}
+              shell: bash
+              env:
+                  ANALYZER_REV: 7f6afe35f91fbab41c2905459a5e2711d0d3336b
+              run: |
+                  revision=$(git ls-remote --exit-code https://github.com/dd32/wp-public-data.git refs/heads/trunk | cut -f1)
+                  echo "revision=$revision" >> "$GITHUB_OUTPUT"
+                  curl -fsSL --retry 3 -o trunk.zip \
+                      "https://codeload.github.com/dd32/wp-public-data/zip/$revision"
+                  curl -fsSL --retry 3 -o analyze-plugins-with-blueprints.php \
+                      "https://raw.githubusercontent.com/akirk/wp-public-data-analyzer/$ANALYZER_REV/analyze-plugins-with-blueprints.php"
+                  php analyze-plugins-with-blueprints.php
+
+            - name: Rebuild and test the plugin index
+              run: |
+                  npm run sync-wporg -- "$RUNNER_TEMP/plugins-with-blueprints.json"
+                  npm run test:plugins
+
+            - name: Open or update the author index pull request
+              uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8.1.6
+              with:
+                  add-paths: plugins-data/wporg-official.json
+                  branch: ci/sync-wporg
+                  delete-branch: true
+                  commit-message: Refresh the plugin author blueprint index
+                  title: Refresh the plugin author blueprint index
+                  body: |
+                      Refreshes the **Plugin authors** list from [WordPress.org plugin data](https://github.com/dd32/wp-public-data/tree/${{ steps.source.outputs.revision }}).
+                      Review the additions and removals before merging.

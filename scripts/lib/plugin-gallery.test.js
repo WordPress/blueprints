@@ -12,6 +12,17 @@ test('cached plugin pages can still import the gallery page size', () => {
 	assert.equal(pageSize, 24);
 });
 
+test('the generated author index contains valid plugin slugs, names and install counts', () => {
+	const file = new URL('../../plugins-data/wporg-official.json', import.meta.url);
+	const index = JSON.parse(readFileSync(file, 'utf8'));
+	assert.ok(!Array.isArray(index) && Object.keys(index).length > 0);
+	for (const [slug, entry] of Object.entries(index)) {
+		assert.match(slug, /^[a-z0-9_-]+$/);
+		assert.match(entry.name, /\S/, slug);
+		assert.ok(Number.isSafeInteger(entry.active_installs) && entry.active_installs >= 0, slug);
+	}
+});
+
 const community = {
 	'plugins-user-contributed/example-mail.json': {
 		title: 'Example Mail',

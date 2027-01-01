@@ -1,0 +1,88 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "First Contribution Lab",
+		"author": "fellyph",
+		"description": "Practice documentation, translation or testing in WordPress. Draft a contribution and take it to a mentor for review.",
+		"categories": [
+			"Apps",
+			"Education",
+			"Community"
+		]
+	},
+	"landingPage": "/wp-content/plugins/first-contribution-lab/index.html",
+	"login": true,
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/first-contribution-lab.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/first-contribution-lab.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/lab.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/lab.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/missions.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/missions.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/lab.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/lab.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/first-contribution-lab/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "first-contribution-lab/first-contribution-lab.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\nif ( first_contribution_lab_draft_id() ) {\n\treturn;\n}\n$authors = get_users( array( 'role' => 'administrator', 'fields' => 'ID', 'number' => 1 ) );\nif ( ! $authors ) {\n\tthrow new RuntimeException( 'The practice draft needs a site administrator.' );\n}\n$id = wp_insert_post( array(\n\t'post_author'  => $authors[0],\n\t'post_status'  => 'draft',\n\t'post_type'    => 'post',\n\t'post_title'   => 'Workshop notes',\n\t'post_content' => \"<!-- wp:paragraph -->\\n<p>Bring your laptop.</p>\\n<!-- /wp:paragraph -->\\n\\n<!-- wp:paragraph -->\\n<p>Meet us in the library.</p>\\n<!-- /wp:paragraph -->\",\n\t'meta_input'   => array( '_first_contribution_lab_practice' => '1' ),\n), true );\nif ( is_wp_error( $id ) ) {\n\tthrow new RuntimeException( $id->get_error_message() );\n}\nupdate_option( 'first_contribution_lab_draft_id', $id, false );\nif ( ! $id || first_contribution_lab_draft_id() !== (int) $id ) {\n\tthrow new RuntimeException( 'Could not register the practice draft.' );\n}\n"
+		}
+	]
+}

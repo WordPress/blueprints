@@ -168,6 +168,14 @@ body.pg-studio {
 .pg-actions .pg-primary { gap: 24px; font-size: 17px; }
 .pg-actions .pg-primary svg { color: #ff774a; width: 23px; height: 23px; }
 .pg-gallery > form > h2, :is(.pg-library,.pg-guide) h2 { font-size: 29px; margin: 36px 0 20px; }
+.pg-plan-import { margin-top: 42px; border-top: 1px solid var(--line); padding-top: 24px; }
+.pg-plan-import h2 { font-size: 29px; margin: 0 0 12px; }
+.pg-plan-import form { display: grid; gap: 12px; max-width: 660px; }
+.pg-plan-import label { font-weight: 650; }
+.pg-plan-import input, .pg-plan-import select { max-width: 100%; }
+.pg-plan-import li { overflow-wrap: anywhere; }
+.pg-plan-import button { justify-self: start; }
+.pg-plan-import button:disabled { opacity: .55; cursor: not-allowed; }
 .pg-guide ol {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));

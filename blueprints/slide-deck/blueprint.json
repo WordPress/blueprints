@@ -2,9 +2,14 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Slide Deck Studio",
-		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
+		"description": "Mix six example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
 		"author": "fellyph",
-		"categories": ["Apps", "Education", "Content", "Block Editor"]
+		"categories": [
+			"Apps",
+			"Education",
+			"Content",
+			"Block Editor"
+		]
 	},
 	"preferredVersions": {
 		"php": "8.3",
@@ -49,6 +54,14 @@
 			"data": {
 				"resource": "bundled",
 				"path": "./plugin/patterns.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/presentation-plan.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/presentation-plan.php"
 			}
 		},
 		{

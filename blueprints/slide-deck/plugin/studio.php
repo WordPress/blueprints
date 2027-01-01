@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Slide Deck Studio
  * Description: Block-based presentations and reusable slide layouts for Playground.
- * Version: 1.6.0
+ * Version: 1.7.0
  * License: GPL-2.0-or-later
  * Text Domain: slide-deck
  */
@@ -10,7 +10,9 @@
 namespace Playground\Slides;
 
 defined( 'ABSPATH' ) || exit;
+const VERSION = '1.7.0';
 require_once __DIR__ . '/patterns.php';
+require_once __DIR__ . '/presentation-plan.php';
 
 // Called once by the Blueprint, never by ordinary plugin activation.
 function setup_gallery() {
@@ -150,8 +152,8 @@ add_action( 'admin_post_pg_create_deck', function () {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_die( esc_html__( 'You cannot create presentations.', 'slide-deck' ), '', 403 );
 	}
-	check_admin_referer( 'pg_create_deck' );
 	$key    = sanitize_key( wp_unslash( $_POST['template'] ?? '' ) );
+	check_admin_referer( 'pg_create_deck', 'presentation-plan' === $key ? 'pg_plan_nonce' : '_wpnonce' );
 	$design = sanitize_key( wp_unslash( $_POST['design'] ?? '' ) );
 	if ( ! isset( designs()[ $design ] ) ) {
 		wp_die( esc_html__( 'Choose a deck style and try again.', 'slide-deck' ), '', 400 );
@@ -163,6 +165,17 @@ add_action( 'admin_post_pg_create_deck', function () {
 			$name    = $deck['name'];
 			$content = implode( "\n\n", array_map( __NAMESPACE__ . '\starter_slide', $deck['slides'] ) );
 		}
+	} elseif ( 'presentation-plan' === $key ) {
+		$raw  = $_POST['presentation_plan'] ?? '';
+		$plan = parse_presentation_plan( is_string( $raw ) ? wp_unslash( $raw ) : '' );
+		if ( is_wp_error( $plan ) ) {
+			wp_die( esc_html( $plan->get_error_message() ), '', 400 );
+		}
+		$name    = wp_strip_all_tags( $plan['title'] );
+		if ( '' === $name ) {
+			$name = __( 'Untitled presentation', 'slide-deck' );
+		}
+		$content = presentation_plan_content( $plan );
 	} elseif ( 'blank' === $key ) {
 		$name    = __( 'Untitled presentation', 'slide-deck' );
 		$content = slide( 'title', array( '', __( 'Your title', 'slide-deck' ), __( 'Your name', 'slide-deck' ) ) );
@@ -179,7 +192,7 @@ add_action( 'admin_post_pg_create_deck', function () {
 		'post_status'  => 'draft',
 		'post_title'   => $name,
 		'post_content' => $content,
-		'meta_input'   => array( 'pg_design' => $design ),
+		'meta_input'   => array( 'pg_design' => $design ) + ( isset( $plan ) ? array( '_pg_presentation_plan' => $plan ) : array() ),
 	) ), true );
 	if ( is_wp_error( $id ) ) {
 		wp_die( esc_html( $id->get_error_message() ) );
@@ -211,8 +224,8 @@ add_filter( 'template_include', function ( $template ) {
 			wp_die( esc_html__( 'Sign in as an editor to use the studio.', 'slide-deck' ), '', 403 );
 		}
 	}
-	wp_enqueue_style( 'pg-studio', plugins_url( 'studio.css', __FILE__ ), array(), '1.6' );
-	wp_enqueue_script( 'pg-studio', plugins_url( 'studio.js', __FILE__ ), array(), '1.6', true );
+	wp_enqueue_style( 'pg-studio', plugins_url( 'studio.css', __FILE__ ), array(), VERSION );
+	wp_enqueue_script( 'pg-studio', plugins_url( 'studio.js', __FILE__ ), array(), VERSION, true );
 	return __DIR__ . '/view.php';
 } );
 
@@ -236,7 +249,7 @@ function deck_editor() {
 
 add_action( 'enqueue_block_assets', function () {
 	if ( deck_editor() || ( ! is_admin() && ( is_gallery() || is_singular( 'pg_deck' ) ) ) ) {
-		wp_enqueue_style( 'pg-slides', plugins_url( 'slides.css', __FILE__ ), array(), '1.6' );
+		wp_enqueue_style( 'pg-slides', plugins_url( 'slides.css', __FILE__ ), array(), VERSION );
 	}
 } );
 
@@ -244,7 +257,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	if ( ! deck_editor() ) {
 		return;
 	}
-	wp_enqueue_script( 'pg-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-hooks', 'wp-plugins', 'wp-element', 'wp-editor', 'wp-components', 'wp-data', 'wp-i18n' ), '1.6', true );
+	wp_enqueue_script( 'pg-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-hooks', 'wp-plugins', 'wp-element', 'wp-editor', 'wp-components', 'wp-data', 'wp-i18n' ), VERSION, true );
 	wp_set_script_translations( 'pg-editor', 'slide-deck' );
 	wp_localize_script( 'pg-editor', 'pgStudio', array(
 		'gallery'     => home_url( '/' ),

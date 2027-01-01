@@ -106,6 +106,17 @@ function starters() {
 				array( 'closing', 'Alex Rivera', 'Thank you.', 'alex@example.org', 'WordPress events', 'https://events.wordpress.org/' ),
 			),
 		),
+		'lightning' => array(
+			'name'   => __( 'First Lightning Talk', 'slide-deck' ),
+			'slides' => array(
+				array( 'title', 'From a blank page', 'to a block pattern', 'Sam Rivera' ),
+				array( 'portrait', 'My first meetup post', 'Sam Rivera', 'I write event listings for our local WordPress group.' ),
+				array( 'comparison', 'The problem', 'Last month’s address', 'Copy a post', 'Old details can slip through.', 'Start with a pattern', 'Keep the layout. Fill in the blanks.' ),
+				array( 'bullets', 'Live demo', 'Build a meetup pattern', 'Add a heading, date and venue.', 'Select the blocks and create a pattern.', 'Leave sync off for separate events.' ),
+				array( 'content', 'Try it', 'Plan a second meetup', 'Insert the pattern into a new post. Change the venue and check that the first post still has its original address.' ),
+				array( 'question', 'Your next post', 'What would you reuse?', 'Pick a layout you recreate every month. Which details change each time?' ),
+			),
+		),
 		'speaker' => array(
 			'name'   => __( 'Speaker Spotlight', 'slide-deck' ),
 			'slides' => array(

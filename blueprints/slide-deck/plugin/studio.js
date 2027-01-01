@@ -17,6 +17,92 @@
 		output.replaceChildren( number + ' / ' + total, title );
 	}
 
+	// Keep the submitter's value in the POST while blocking repeated clicks.
+	document.querySelectorAll( '.pg-gallery form' ).forEach( ( form ) => {
+		form.addEventListener( 'submit', ( event ) => {
+			if ( form.hasAttribute( 'aria-busy' ) ) {
+				event.preventDefault();
+				return;
+			}
+			form.setAttribute( 'aria-busy', 'true' );
+		} );
+		window.addEventListener( 'pageshow', () => form.removeAttribute( 'aria-busy' ) );
+	} );
+
+	function parsePlan( raw ) {
+		const plan = JSON.parse( raw );
+		const integer = ( value, min, max ) => Number.isInteger( value ) && value >= min && value <= max;
+		const text = ( value, max, required = false ) => typeof value === 'string' &&
+			Array.from( value ).length <= max && ( ! required || value.trim() ) && ! /[\u0000-\u001f\u007f]/.test( value );
+
+		if ( plan?.type !== 'wordcamp-presentation-plan' || plan.schemaVersion !== 1 ||
+			! text( plan.title, 120, true ) || ! text( plan.audience, 140 ) ||
+			! Array.isArray( plan.objectives ) || plan.objectives.length > 5 ||
+			! plan.objectives.every( ( item ) => text( item, 240, true ) ) ||
+			! integer( plan.durationSeconds, 60, 14400 ) || ! integer( plan.questionsSeconds ?? 0, 0, 3600 ) ||
+			! Array.isArray( plan.sections ) || ! integer( plan.sections.length, 1, 60 ) ||
+			! plan.sections.every( ( item ) => typeof item?.id === 'string' && /^[a-z0-9-]{1,64}$/.test( item.id ) &&
+				text( item.title, 1000, true ) && integer( item.durationSeconds, 1, 14400 ) ) ||
+			new Set( plan.sections.map( ( item ) => item.id ) ).size !== plan.sections.length ||
+			plan.sections.reduce( ( total, item ) => total + item.durationSeconds, 0 ) !== plan.durationSeconds ) {
+			throw new Error( 'Invalid plan' );
+		}
+		// Submit only the public plan fields, even if a file contains extra notes.
+		const { schemaVersion, type, title, audience, objectives, durationSeconds, questionsSeconds } = plan;
+		const sections = plan.sections.map( ( { id, title, durationSeconds } ) => ( { id, title, durationSeconds } ) );
+		return { schemaVersion, type, title, audience, objectives, durationSeconds, questionsSeconds, sections };
+	}
+
+	const planFile = find( '#pg-plan-file' );
+	if ( planFile ) {
+		const data = find( '#pg-plan-data' );
+		const preview = find( '#pg-plan-preview' );
+		const status = find( '#pg-plan-status' );
+		const create = find( '#pg-plan-create' );
+		const time = ( seconds ) => Math.floor( seconds / 60 ) + ':' + String( seconds % 60 ).padStart( 2, '0' );
+		let generation = 0;
+
+		async function readPlan() {
+			const current = ++generation;
+			data.value = '';
+			preview.replaceChildren();
+			create.disabled = true;
+			status.textContent = '';
+			const file = planFile.files[ 0 ];
+			if ( ! file ) return;
+			try {
+				if ( file.size > 32768 ) throw new Error( 'File too large' );
+				const raw = await file.text();
+				if ( current !== generation ) return;
+				const plan = parsePlan( raw );
+				const count = plan.sections.length;
+				status.textContent = [
+					plan.title,
+					count + ( count === 1 ? ' section' : ' sections' ),
+					time( plan.durationSeconds ) + ' talk',
+					plan.questionsSeconds && time( plan.questionsSeconds ) + ' Q&A',
+					plan.audience && 'Audience: ' + plan.audience,
+					plan.objectives.length && 'Objectives: ' + plan.objectives.join( ' / ' ),
+				].filter( Boolean ).join( ' · ' );
+				for ( const section of plan.sections ) {
+					const item = document.createElement( 'li' );
+					const duration = document.createElement( 'span' );
+					duration.textContent = time( section.durationSeconds );
+					item.append( section.title, duration );
+					preview.append( item );
+				}
+				data.value = JSON.stringify( plan );
+				create.disabled = false;
+			} catch {
+				if ( current === generation ) {
+					status.textContent = 'Invalid or unsupported presentation plan. Choose a JSON file from Export plan in Talk Rehearsal (up to 32 KB).';
+				}
+			}
+		}
+		planFile.addEventListener( 'change', readPlan );
+		window.addEventListener( 'pageshow', readPlan );
+	}
+
 	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	const picker = find( '.pg-picker' );
 	if ( picker ) {
@@ -83,15 +169,7 @@
 				form.requestSubmit( picker.querySelector( '[value="starter"]' ) );
 			}
 		} );
-		form.addEventListener( 'submit', ( event ) => {
-			if ( form.hasAttribute( 'aria-busy' ) ) {
-				event.preventDefault();
-				return;
-			}
-			form.setAttribute( 'aria-busy', 'true' );
-		} );
 		window.addEventListener( 'pageshow', ( event ) => {
-			form.removeAttribute( 'aria-busy' );
 			if ( event.persisted ) {
 				selectTemplate();
 			}

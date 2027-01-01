@@ -84,7 +84,7 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 		<?php if ( $author ) : ?>
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="pg-brand"><span aria-hidden="true"></span><?php esc_html_e( 'Slide Deck Studio', 'slide-deck' ); ?></a>
 		<?php else : ?>
-			<strong><?php the_title(); ?></strong>
+			<strong><?php echo esc_html( get_the_title() ); ?></strong>
 		<?php endif; ?>
 		<nav aria-label="<?php esc_attr_e( 'Presentation tools', 'slide-deck' ); ?>">
 			<?php if ( $gallery ) : ?>
@@ -122,7 +122,7 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 			<div class="pg-intro">
 				<div>
 					<h1><?php esc_html_e( 'Design your deck', 'slide-deck' ); ?></h1>
-					<p><?php esc_html_e( 'Choose an example and try different styles on the same slides.', 'slide-deck' ); ?></p>
+					<p><?php esc_html_e( 'Choose an example and try different styles on the same slides.', 'slide-deck' ); ?> <a href="#pg-plan-heading"><?php esc_html_e( 'Import a Talk Rehearsal plan', 'slide-deck' ); ?></a>.</p>
 				</div>
 				<button name="template" value="blank" class="pg-border"><?php icon( 'plus' ); ?><?php esc_html_e( 'New blank deck', 'slide-deck' ); ?></button>
 			</div>
@@ -142,6 +142,27 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 				</div>
 			<?php endif; ?>
 		</form>
+		<section class="pg-plan-import" aria-labelledby="pg-plan-heading">
+			<h2 id="pg-plan-heading"><?php esc_html_e( 'Import a presentation plan', 'slide-deck' ); ?></h2>
+			<p><?php esc_html_e( 'In Talk Rehearsal, choose Timing → Export plan (.json). Select that file here and review the outline before creating a new draft.', 'slide-deck' ); ?></p>
+			<form id="pg-plan-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<input type="hidden" name="action" value="pg_create_deck">
+				<input type="hidden" name="template" value="presentation-plan">
+				<input type="hidden" name="presentation_plan" id="pg-plan-data">
+				<?php wp_nonce_field( 'pg_create_deck', 'pg_plan_nonce', false ); ?>
+				<label for="pg-plan-file"><?php esc_html_e( 'Presentation plan (.json)', 'slide-deck' ); ?></label>
+				<input id="pg-plan-file" type="file" accept=".json,application/json">
+				<label for="pg-plan-design"><?php esc_html_e( 'Deck style', 'slide-deck' ); ?></label>
+				<select id="pg-plan-design" name="design">
+					<?php foreach ( designs() as $slug => $label ) : ?>
+						<option value="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<p id="pg-plan-status" role="status" aria-live="polite"></p>
+				<ol id="pg-plan-preview"></ol>
+				<button id="pg-plan-create" class="pg-primary" disabled><?php esc_html_e( 'Create draft from plan', 'slide-deck' ); ?></button>
+			</form>
+		</section>
 		<section class="pg-guide" aria-labelledby="pg-guide">
 			<h2 id="pg-guide" tabindex="-1"><?php esc_html_e( 'Quick guide', 'slide-deck' ); ?></h2>
 			<ol role="list">
@@ -163,6 +184,12 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 					<button type="button" aria-haspopup="dialog" data-help="pg-save"><?php esc_html_e( 'How to save locally', 'slide-deck' ); ?><?php icon( 'arrow' ); ?></button>
 				</li>
 			</ol>
+			<details id="pg-practice">
+				<summary><?php esc_html_e( 'How do I rehearse my first lightning talk?', 'slide-deck' ); ?></summary>
+				<p><?php esc_html_e( 'Choose “First Lightning Talk” under Example deck. Replace the meetup story with a problem you solved. Show one example, then give listeners something they can try.', 'slide-deck' ); ?></p>
+				<p><?php esc_html_e( 'Present from across the room. Can you read the smallest text? Trim long code samples and explain images aloud. Try the opening without reading the slide, then ask a listener what they would do next.', 'slide-deck' ); ?></p>
+				<a href="https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Speaker training on Learn WordPress (Portuguese)', 'slide-deck' ); ?></a>
+			</details>
 			<details>
 				<summary><?php esc_html_e( 'How do I change the style or transition?', 'slide-deck' ); ?></summary>
 				<p><?php esc_html_e( 'Open the editor’s presentation settings and expand Slide Deck Studio. Choose a deck style and transition, then save. In Preview, try Fade, Slide or Zoom beside “Present”. The preview picker is hidden for single slides, reduced motion and browsers without View Transitions support.', 'slide-deck' ); ?></p>
@@ -208,7 +235,7 @@ $author  = $gallery || current_user_can( 'edit_post', get_queried_object_id() );
 	</main>
 <?php else : ?>
 	<main class="pg-deck" aria-labelledby="pg-title">
-		<h1 class="screen-reader-text" id="pg-title"><?php the_title(); ?></h1>
+		<h1 class="screen-reader-text" id="pg-title"><?php echo esc_html( get_the_title() ); ?></h1>
 		<?php while ( have_posts() ) : the_post(); the_content(); endwhile; ?>
 	</main>
 	<nav class="pg-controls" hidden aria-label="<?php esc_attr_e( 'Slide controls', 'slide-deck' ); ?>">

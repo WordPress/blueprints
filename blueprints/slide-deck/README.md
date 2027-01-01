@@ -8,6 +8,16 @@ The **Quick guide** link jumps to the instructions below the gallery. Open **How
 
 ![Slide Deck Studio template gallery](screenshot.jpg)
 
+## Practice your first talk
+
+Select **First Lightning Talk** for a six-slide example inspired by [speaker training on Learn WordPress (Portuguese)](https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/). Introduce the problem, demonstrate one change and ask the audience how they could apply it. Open **Quick guide** for a rehearsal exercise.
+
+### Bring in a Talk Rehearsal plan
+
+1. Open [Talk Rehearsal in Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FWordPress%2Fblueprints%2Ff441f0f706bb20daa78a8ebcf323a49b3eef5160%2Fblueprints%2Ftalk-rehearsal%2Fblueprint.json). In **Timing**, choose **Export plan (.json)**. Keep your separate **Save file** backup private.
+2. In Slide Deck Studio, choose **Import plan**. Select the JSON file (up to 32 KB), check the outline and timing, then choose a deck style.
+3. Choose **Create draft from plan**. You get a cover, an optional learning objectives slide and one editable slide per section. The original deck and file stay unchanged. The draft keeps the plan fields in private post metadata. They are excluded from the REST response.
+
 ## Edit and present
 
 1. Rename the presentation and edit its blocks. The presentation title identifies the draft in **My presentations**. Edit the heading on the first slide to change what the audience sees.
@@ -56,7 +66,7 @@ Fullscreen appears when supported by the browser and the embedding page. You can
 
 ## Add a speaker photo
 
-Every starter includes a speaker introduction. **Speaker Spotlight** opens with it. In **Community Talk**, **Workshop**, **Developer Talk** and **Minimal**, choose **Next slide** to preview it after the cover. For a blank or existing deck, insert **Patterns → Slides → Speaker introduction**.
+Every starter includes a speaker introduction. **Speaker Spotlight** opens with it. In the other examples, choose **Next slide** to preview it after the cover. For a blank or existing deck, insert **Patterns → Slides → Speaker introduction**.
 
 Select the portrait, choose **Replace** in the image toolbar and upload your photo or pick one from the Media Library. Use a centered, square headshot. Update the alternative text, name and bio, then edit the cover separately if it also lists the speaker. The starters share an AI-generated sample portrait and use fictional speakers.
 

@@ -180,6 +180,15 @@
 		"icon_background": "linear-gradient(135deg, #11998e, #38ef7d)",
 		"icon_color": "#fff"
 	},
+	"blueprints/wordcamp-planner/blueprint.json": {
+		"title": "WordCamp Planner",
+		"author": "fellyph",
+		"description": "Plan a WordCamp with a dated checklist, calls for speakers and volunteers, sponsor preparation and calendar exports.",
+		"categories": ["Apps", "Community", "WordCamp"],
+		"icon": "dashicons-calendar-alt",
+		"icon_background": "#253bc5",
+		"icon_color": "#d2f856"
+	},
 	"blueprints/wordopedia/blueprint.json": {
 		"title": "Wordopedia",
 		"description": "Search, browse, and save Wikipedia articles and snippets.",

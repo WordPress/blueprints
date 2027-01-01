@@ -25,7 +25,9 @@ function close_button() {
 			<p>Unsure which class to pick? Tell me what you’d like to work on.</p>
 			<address>
 				<a href="mailto:<?php echo esc_attr( $profile['email'] ); ?>"><?php icon( 'mail' ); ?><?php echo esc_html( $profile['email'] ); ?></a>
-				<a href="<?php echo esc_url( $phone ); ?>"><?php icon( 'phone' ); ?><?php echo esc_html( $profile['phone'] ); ?></a>
+				<?php if ( $phone ) : ?>
+					<a href="<?php echo esc_url( $phone ); ?>"><?php icon( 'phone' ); ?><?php echo esc_html( $profile['phone'] ); ?></a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener noreferrer"><?php icon( 'pin' ); ?><?php echo esc_html( $profile['address'] ); ?></a>
 			</address>
 		</div>

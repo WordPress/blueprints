@@ -26,6 +26,9 @@ add_action( 'admin_post_pt_profile', static function () {
 	$profile = array();
 	foreach ( PROFILE_FIELDS as $key => $label ) {
 		$value = sanitize_text_field( field( $key ) );
+		if ( 'phone' === $key && '' === phone_uri( $value ) ) {
+			wp_die( 'Enter a phone number with 7 to 15 digits. For international numbers, start with + and a country code.', '', array( 'response' => 400, 'back_link' => true ) );
+		}
 		if ( '' === $value || ( 'email' === $key && ! is_email( $value ) ) ) {
 			wp_die( esc_html( "Check the field “$label”." ), '', array( 'response' => 400, 'back_link' => true ) );
 		}

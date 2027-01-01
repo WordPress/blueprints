@@ -22,6 +22,14 @@ function field( string $key ): string {
 	return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( wp_unslash( $_POST[ $key ] ) ) : '';
 }
 
+function phone_uri( string $phone ): string {
+	if ( ! preg_match( '/^\+?[0-9() .-]+$/D', $phone ) ) {
+		return '';
+	}
+	$number = preg_replace( '/[() .-]/', '', $phone );
+	return preg_match( '/^(?:\+[1-9][0-9]{6,14}|[0-9]{7,15})$/D', $number ) ? 'tel:' . $number : '';
+}
+
 function failure( string $message, int $code = 400 ) {
 	wp_send_json_error( array( 'message' => $message ), $code );
 }

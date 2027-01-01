@@ -110,7 +110,22 @@ try {
 	await post('pt_book', { ...second, session_id: solo.id }, 409);
 	await post('pt_book', { ...second, session_id: solo.id, waitlist: '1' }, 409);
 
+	await admin('profile');
+	const profile = await owner.locator('form:has([name=phone])').evaluate(form => Object.fromEntries(new FormData(form)));
+	const savePhone = phone => owner.request.post('/wp-admin/admin-post.php', {
+		form: { ...profile, phone }, maxRedirects: 0,
+	});
+	assert.equal((await savePhone('512+5550146')).status(), 400);
 	await guest.reload();
+	const call = guest.locator('#contact a[href^="tel:"]');
+	assert.equal(await call.getAttribute('href'), 'tel:5125550146');
+	try {
+		assert.equal((await savePhone('+1 (512) 555-0146')).status(), 302);
+		await guest.reload();
+		assert.equal(await call.getAttribute('href'), 'tel:+15125550146');
+	} finally {
+		assert.equal((await savePhone(profile.phone)).status(), 302);
+	}
 	const contact = guest.locator('#contact-form');
 	const message = 'Could I bring my own resistance bands on Thursday?';
 	await contact.locator('[name=name]').fill(first.name);
@@ -181,7 +196,7 @@ try {
 		};
 	});
 	assert.deepEqual(headline, { lines: 2, overlapsPhoto: false });
-	console.log('PASS: gallery zoom, gallery booking, last spot, waitlist, simultaneous requests, duplicates, cancellation, changed terms, private capacity, message privacy and review moderation.');
+	console.log('PASS: gallery zoom, gallery booking, last spot, waitlist, simultaneous requests, duplicates, cancellation, changed terms, private capacity, phone links, message privacy and review moderation.');
 } finally {
 	await browser.close();
 }

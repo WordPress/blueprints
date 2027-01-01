@@ -72,7 +72,7 @@ add_filter( 'render_block_core/post-featured-image', static function ( $html, $a
 
 the_post();
 $profile = get_option( 'pt_profile' );
-$phone   = 'tel:' . preg_replace( '/[^0-9+]/', '', $profile['phone'] );
+$phone   = phone_uri( $profile['phone'] );
 $map     = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $profile['address'] );
 $zone    = 'America/Chicago' === wp_timezone_string() ? 'Central time' : str_replace( '_', ' ', wp_timezone_string() );
 $past    = sessions( true );

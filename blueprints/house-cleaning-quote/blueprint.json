@@ -1,0 +1,141 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "House Cleaning Quote",
+		"author": "fellyph",
+		"description": "Price a home cleaning by service, room count, frequency and extras. Reserve a time in Austin, confirm the visit in WordPress and edit rates and ZIP codes.",
+		"categories": [
+			"Websites & Stores",
+			"Home Services",
+			"Appointments",
+			"Small Business"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Sundrop House Cleaning",
+				"blogdescription": "",
+				"timezone_string": "America/Chicago"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/images"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/admin.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/app.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/app.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/cleaning.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/cleaning.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/fonts/bricolage.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/bricolage.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/fonts/bricolagegrotesque-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/bricolagegrotesque-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/fonts/figtree-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/figtree-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/fonts/figtree.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/figtree.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/images/home.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/home.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/images/sundrop.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/sundrop.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/site.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/site.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/house-cleaning-quote/view.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/view.php"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "house-cleaning-quote/cleaning.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; Playground\\Cleaning\\seed();",
+			"progress": {
+				"caption": "Setting up cleaning services, rates and appointment times"
+			}
+		}
+	]
+}

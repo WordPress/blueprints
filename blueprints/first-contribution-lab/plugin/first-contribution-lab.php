@@ -25,13 +25,14 @@ function first_contribution_lab_draft_id() {
 	return '1' === get_post_meta( $id, '_first_contribution_lab_practice', true ) ? $id : 0;
 }
 
+add_action( 'admin_post_nopriv_first_contribution_lab_practice', 'auth_redirect' );
 add_action( 'admin_post_first_contribution_lab_practice', static function () {
 	$id = first_contribution_lab_draft_id();
 	if ( ! $id ) {
 		wp_die( esc_html__( 'The practice draft is missing. Run the First Contribution Lab Blueprint again to create a new draft.', 'first-contribution-lab' ), '', array( 'response' => 404 ) );
 	}
 	if ( ! current_user_can( 'edit_post', $id ) ) {
-		wp_die( esc_html__( 'Sign in with an account that can edit the practice draft.', 'first-contribution-lab' ), '', array( 'response' => 403 ) );
+		wp_die( esc_html__( 'Your account cannot edit this practice draft. Ask the workshop organizer for access.', 'first-contribution-lab' ), '', array( 'response' => 403 ) );
 	}
 	wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit' ) );
 	exit;

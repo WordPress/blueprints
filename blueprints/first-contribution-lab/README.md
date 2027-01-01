@@ -25,6 +25,8 @@ The lab keeps responses in this tab’s session storage when available. Choose *
 
 The WordPress practice post is separate. Its edits stay in the Playground site and are excluded from the JSON file. The Blueprint reuses its marked practice draft on subsequent runs while it remains a draft.
 
+Playground signs you in automatically. If your session expires, **Open practice post** takes you to the site’s login screen. After you sign in, WordPress checks whether your account can edit that specific draft. You can still work on your lab answers without editor access.
+
 ## Prepare a workshop
 
 In **Mentor tools**, add a mission with a team, time estimate, first step and goal. Optionally add an HTTPS resource and a contact you have permission to share. Filter by team to prepare material for one table.

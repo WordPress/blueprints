@@ -1,0 +1,39 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "ClientBrief WP — Client Content Portal",
+		"description": "Test a zero-login magic-link client content portal inside WordPress admin. Pre-seeded with a fictional studio and draft page so you can try structured brief collection and strict Draft import in the browser.",
+		"author": "IberiaTools",
+		"categories": ["Apps", "Agency", "Client Portal", "Content"]
+	},
+	"landingPage": "/wp-admin/admin.php?page=clientbrief-wp",
+	"features": {
+		"networking": true
+	},
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/IberiaTools/clientbrief-wp/releases/download/v0.1.0/clientbrief-wp-0.1.0.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/cbwp-playground-stub.php",
+			"data": "<?php\n/**\n * Zero-PII Playground stub: intercepts wp_mail() so no emails leave the sandbox.\n */\ndefined( 'ABSPATH' ) || exit;\nadd_filter( 'pre_wp_mail', static function () {\n\treturn true;\n} );\n"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; update_option( 'blogname', 'Northbeam Studio (Demo)' ); update_option( 'cbwp_cloud_consent', 'no' ); update_option( 'cbwp_api_base', 'https://clientbrief-wp.iberiatools.workers.dev' ); wp_insert_post( array( 'post_title' => 'Sample Draft: Luma Roast Coffee Co.', 'post_content' => '<p><em>Fictional zero-PII seed draft. Connect ClientBrief WP or open the /demo sandbox to test magic links.</em></p>', 'post_status' => 'draft', 'post_type' => 'page' ) );"
+		}
+	]
+}

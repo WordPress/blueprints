@@ -17,6 +17,8 @@ Turn a tentative WordCamp date into a checklist for your organizing team. The pl
 - **Save file** downloads a JSON backup for the selected event. It contains private notes and sponsor preparation in plain text. Keep it private. **Open file** asks before replacing the corresponding plan.
 - **Export** downloads the full checklist with owners or an ICS calendar of open tasks. Both omit private notes and sponsor preparation. The calendar is a snapshot. Importing it repeatedly may create duplicates.
 - The planner uses session storage in the current tab when available. Save before closing the tab or reusing the custom event. Share the original Blueprint to give someone else a fresh copy.
+- If two planners in one tab edit the same event, the older copy loads the latest plan when you try to save a change. Check the updated plan and repeat your edit.
+- The event and its tasks are saved together. If storage is full or unavailable, use **Save file** before reloading. The new copy stays in memory and the previous saved plan remains intact.
 
 ## Run locally
 
@@ -27,5 +29,7 @@ npx @wp-playground/cli@latest server --blueprint=./blueprints/wordcamp-planner -
 ```
 
 Open `/wp-content/plugins/wordcamp-planner/index.html` at the address printed by the CLI. You can also use **Open tool** on the Plugins screen or add `[wp_event_wordcamp_planner]` to a Shortcode block.
+
+To test two embeds and a failed restore, install the repository dependencies and Playwright Chromium, then run `node --test blueprints/wordcamp-planner/storage.test.js` from the repository root.
 
 The plugin code and original artwork are GPL-2.0-or-later. The [Anton font](../stylish-press/stylish-press-theme/assets/anton.woff2) is distributed under the [SIL Open Font License](plugin/OFL.txt).

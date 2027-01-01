@@ -26,8 +26,8 @@
 	const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 	const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 	const prefix = 'community-tools/v1/' + location.pathname + '/' + slug + '/';
-	const memory = new Map();
-	let current, data, group, notice;
+	const unsaved = new Map();
+	let current, data, group, notice, loadedSnapshot, editSnapshot;
 
 	function announce(message) {
 		clearTimeout(notice);
@@ -35,26 +35,64 @@
 		notice = setTimeout(() => { $('status').textContent = ''; }, 4500);
 	}
 
-	function read(key) {
-		if (memory.has(key)) return memory.get(key);
+	function read(key, fallback = null) {
+		if (unsaved.has(key)) return unsaved.get(key);
 		try {
-			return JSON.parse(sessionStorage.getItem(prefix + key));
+			return sessionStorage.getItem(prefix + key);
+		} catch {
+			$('storage-warning').hidden = false;
+			unsaved.set(key, fallback);
+			return fallback;
+		}
+	}
+
+	function parse(raw) {
+		try {
+			return JSON.parse(raw);
 		} catch {
 			return null;
 		}
 	}
 
-	function put(key, value) {
-		memory.set(key, value);
-		try {
-			sessionStorage.setItem(prefix + key, JSON.stringify(value));
-		} catch {
-			$('storage-warning').hidden = false;
+	function put(key, raw) {
+		// After a failed write, keep this copy local so a retry cannot displace another embed's changes.
+		if (!unsaved.has(key)) {
+			try {
+				sessionStorage.setItem(prefix + key, raw);
+				return;
+			} catch {
+				$('storage-warning').hidden = false;
+			}
 		}
+		unsaved.set(key, raw);
 	}
 
-	function save() {
-		put('data/' + current.id, data);
+	function savedCustom(raw = read('data/custom')) {
+		// Earlier versions stored the custom event separately from its tasks.
+		return customEvent(parse(raw)?.event ?? parse(read('custom')));
+	}
+
+	function snapshot(id) {
+		return id === current.id ? loadedSnapshot : read('data/' + id);
+	}
+
+	function save(event = current, plan = data, expected = loadedSnapshot) {
+		// Same-origin shortcode embeds share sessionStorage within a tab.
+		const key = 'data/' + event.id;
+		if (read(key, expected) !== expected) {
+			openEvent(event.id);
+			announce('Another planner changed this plan. The latest copy is open. Please repeat your edit.');
+			return false;
+		}
+		loadedSnapshot = JSON.stringify({event, data: plan});
+		put(key, loadedSnapshot);
+		return true;
+	}
+
+	function replacePlan(event, plan, expected, message) {
+		if (!save(event, plan, expected)) return;
+		openEvent(event.id);
+		announce(unsaved.has('data/' + event.id) ? 'Changes are in memory only. Save a file before reloading.' : message);
 	}
 
 	function download(filename, contents, type = 'text/plain;charset=utf-8') {
@@ -119,11 +157,15 @@
 		dialog.showModal();
 	}
 
-	function openEvent(id, replacement) {
-		const custom = customEvent(read('custom'));
+	function openEvent(id) {
+		const customRaw = read('data/custom');
+		const custom = savedCustom(customRaw);
 		const choices = custom ? [...examples, custom] : examples;
 		current = choices.find(e => e.id === id) || examples[0];
-		put('selected', current.id);
+		loadedSnapshot = current.id === 'custom' ? customRaw : read('data/' + current.id);
+		const saved = parse(loadedSnapshot);
+		data = readPlan(saved?.data ?? saved) ?? newPlan();
+		put('selected', JSON.stringify(current.id));
 		pick.replaceChildren(...choices.map(e => new Option(e.name, e.id)));
 		if (!custom) pick.add(new Option('My own event…', 'custom'));
 		pick.value = current.id;
@@ -133,8 +175,6 @@
 			? 'Edit suggested dates, assign owners and add private notes.'
 			: 'Sample plan with suggested deadlines.';
 		$('status').textContent = '';
-		data = replacement ?? readPlan(read('data/' + current.id)) ?? newPlan();
-		if (replacement) save();
 		for (const panel of document.querySelectorAll('main details')) panel.open = false;
 		taskForm.reset();
 		taskForm.elements.date.value = current.date;
@@ -144,7 +184,8 @@
 	}
 
 	function editEvent() {
-		const custom = customEvent(read('custom'));
+		editSnapshot = snapshot('custom');
+		const custom = current.id === 'custom' ? current : null;
 		fields.title.value = custom?.name || '';
 		fields.city.value = custom?.city || '';
 		fields.start.value = custom?.date || '';
@@ -157,13 +198,13 @@
 	}
 
 	pick.onchange = () => {
-		if (pick.value === 'custom' && !customEvent(read('custom'))) {
+		if (pick.value === 'custom' && !savedCustom()) {
 			pick.value = current.id;
 			editEvent();
 		} else openEvent(pick.value);
 	};
 	$('edit-event').onclick = () => {
-		if (current.id !== 'custom' && customEvent(read('custom'))) openEvent('custom');
+		if (current.id !== 'custom' && savedCustom()) openEvent('custom');
 		else editEvent();
 	};
 	fields.start.onchange = () => { fields.end.min = fields.start.value; };
@@ -179,13 +220,11 @@
 			return;
 		}
 		eventDialog.close();
-		put('custom', item);
-		openEvent('custom');
+		replacePlan(item, current.id === 'custom' ? data : newPlan(), editSnapshot, 'Event updated.');
 	};
 	$('clear').onclick = () => confirmAction('Reset this plan?', 'Reset all tasks, notes and sponsor preparation for ' +
 		current.name + '? Files you saved are unaffected.', 'Reset', () => {
-		openEvent(current.id, newPlan());
-		announce('Plan reset.');
+		replacePlan(current, newPlan(), loadedSnapshot, 'Plan reset.');
 	});
 	$('backup').onclick = () => {
 		const copy = {version: 1, tool: slug, event: current, data};
@@ -204,11 +243,10 @@
 			const plan = readPlan(copy.data);
 			if (copy.tool !== slug || copy.version !== 1 || !plan || !target) throw new Error();
 			const label = target.id === 'custom' ? 'your custom event and plan' : 'the plan for ' + target.name;
+			const expected = snapshot(target.id);
 			confirmAction('Open saved file?', 'Replace ' + label + ' with the saved copy for ' +
 				target.name + ' (' + target.date + ')?', 'Open', () => {
-				if (target.id === 'custom') put('custom', target);
-				openEvent(target.id, plan);
-				announce('Opened your saved copy.');
+				replacePlan(target, plan, expected, 'Opened your saved copy.');
 			});
 		} catch {
 			announce('Choose a valid JSON file saved by this tool, up to 5 MB.');
@@ -367,7 +405,7 @@
 
 		box.onchange = () => {
 			state.done = box.checked;
-			save();
+			if (!save()) return;
 			if (pending.checked) {
 				const next = li.nextElementSibling || li.previousElementSibling;
 				if (next) {
@@ -403,7 +441,7 @@
 			if (validDate(date.value)) {
 				state.due = date.value;
 				showDate(state.due);
-				save();
+				if (!save()) return;
 				counts(items());
 			} else date.value = state.due || due;
 		};
@@ -411,14 +449,14 @@
 			find('.remove').remove();
 			find('.revert').onclick = () => {
 				state.due = '';
-				save();
+				if (!save()) return;
 				render(state);
 			};
 		} else {
 			find('.revert').remove();
 			find('.remove').onclick = () => confirmAction('Remove task?', title, 'Remove', () => {
 				data.extra.splice(item.index, 1);
-				save();
+				if (!save()) return;
 				render();
 				$('extra').querySelector('summary').focus();
 			});
@@ -434,10 +472,10 @@
 		const chosen = taskForm.elements.group.value;
 		const entry = {...empty(), title: task.value.trim(), group: chosen, due: date.value};
 		data.extra.push(entry);
+		if (!save()) return;
 		if (group) group = chosen;
 		task.value = '';
 		$('extra').open = false;
-		save();
 		render(entry, true);
 		announce('Task added to ' + chosen + '.');
 	};
@@ -489,5 +527,5 @@
 		download('open-tasks.ics', lines.join('\r\n'), 'text/calendar;charset=utf-8');
 	};
 
-	openEvent(read('selected'));
+	openEvent(parse(read('selected')));
 })();

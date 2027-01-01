@@ -141,7 +141,22 @@ try {
 	await guest.reload();
 	const html = await guest.content();
 	for (const value of [sample.name, sample.contact, sample.scope, 'EST-0001']) assert.ok(!html.includes(value));
-	console.log('PASS: photo comparison, reviews, ZIP coverage, stale form, roof repair, retry, saved status and homeowner privacy.');
+
+	// Match the gallery screenshot workflow's desktop viewport and page zoom.
+	await guest.setViewportSize({ width: 1920, height: 1080 });
+	const headline = await guest.locator('h1').evaluate(async node => {
+		document.body.style.zoom = '150%';
+		await document.fonts.ready;
+		const range = document.createRange();
+		range.selectNodeContents(node);
+		const photo = document.querySelector('.showcase').getBoundingClientRect();
+		return {
+			lines: Math.round(node.offsetHeight / parseFloat(getComputedStyle(node).lineHeight)),
+			overlapsPhoto: [...range.getClientRects()].some(rect => rect.right > photo.left),
+		};
+	});
+	assert.deepEqual(headline, { lines: 2, overlapsPhoto: false });
+	console.log('PASS: gallery zoom, photo comparison, reviews, ZIP coverage, stale form, roof repair, retry, saved status and homeowner privacy.');
 } finally {
 	await browser.close();
 }

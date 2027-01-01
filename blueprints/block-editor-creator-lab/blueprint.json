@@ -1,0 +1,104 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Block Editor Creator Lab",
+		"author": "fellyph",
+		"description": "Build a sketch club page in the WordPress block editor. Complete five guided missions with live feedback, save a draft and preview your work.",
+		"categories": [
+			"Apps",
+			"Education",
+			"Block Editor"
+		]
+	},
+	"landingPage": "/wp-admin/admin-post.php?action=block_editor_creator_lab",
+	"login": true,
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/block-editor-creator-lab.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/block-editor-creator-lab.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/project.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/project.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/lab.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/lab.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/lab.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/lab.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/lab.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/lab.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/canvas.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/canvas.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/coast.svg",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/coast.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/block-editor-creator-lab/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "block-editor-creator-lab/block-editor-creator-lab.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\nrequire_once WP_PLUGIN_DIR . '/block-editor-creator-lab/project.php';\nblock_editor_creator_lab_setup();\n"
+		}
+	]
+}

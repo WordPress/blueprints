@@ -139,10 +139,13 @@
 		' in this tab will be lost. Files you saved are unaffected.', 'Reset', () => {
 		openEvent(current.id, null);
 	});
+	const invalidDuration = () => [$('talk'), $('questions')].find(field => !field.validity.valid);
 	$('backup').onclick = () => {
 		const copy = {version: 1, tool: slug, event: current, data};
 		download(slug + '-' + current.date + '.json', JSON.stringify(copy, null, 2), 'application/json');
-		announce('Keep this file private. It includes your entries and notes.');
+		announce(invalidDuration()
+			? `Saved the last valid timing (${data.talk} min talk, ${data.questions} min Q&A). Keep this file private.`
+			: 'Keep this file private. It includes your entries and notes.');
 	};
 	$('restore').onclick = () => $('import-file').click();
 	$('import-file').onchange = async e => {
@@ -290,8 +293,16 @@
 			const lines = fields.filter(([, value]) => value.trim()).map(([label, value]) => label + '\n' + value.trim());
 			download('talk-proposal.txt', [state.title.trim(), ...lines].join('\n\n'));
 		};
+		function validateTiming() {
+			const invalid = invalidDuration();
+			if (!invalid) return true;
+			if (document.body.classList.contains('focused')) setFocusMode(false);
+			selectTab($('timing-tab'));
+			invalid.focus();
+			return invalid.reportValidity();
+		}
 		$('export-plan').onclick = () => {
-			if (!talk.reportValidity() || !qa.reportValidity()) return;
+			if (!validateTiming()) return;
 			const cues = sections(outline.value);
 			if (!subject.value.trim() || !cues.length || cues.length > 60) {
 				announce('Enter a talk title and 1 to 60 outline sections before exporting.');
@@ -365,7 +376,7 @@
 			talk.disabled = qa.disabled = format.disabled = running;
 			outline.disabled = buildOutline.disabled = running || state.elapsed > 0 || state.marks.length > 0;
 			$('timing-hint').textContent = state.talk === 1 && !state.questions
-				? 'Take a breath. Introduce the problem and tell listeners what they’ll learn. Stop after one minute and try again.'
+				? 'Introduce the problem and what listeners will learn. After one minute, select Reset timer, then restore your talk and Q&A minutes.'
 				: 'Your slot includes the talk and Q&A. The clock keeps counting in overtime.';
 			$('talk-title').textContent = state.title.trim() || 'Untitled talk';
 			updateProposal();
@@ -421,21 +432,14 @@
 		}
 		run.onclick = () => {
 			if (timer !== undefined) return pause();
-			const invalid = [talk, qa].find(field => !field.validity.valid);
-			if (invalid) {
-				if (document.body.classList.contains('focused')) setFocusMode(false);
-				selectTab($('timing-tab'));
-				invalid.focus();
-				invalid.reportValidity();
-				return;
-			}
+			if (!validateTiming()) return;
 			origin = performance.now() - state.elapsed;
 			timer = setInterval(tick, 200);
 			render();
 		};
 		$('restart').onclick = () => {
-			pause();
 			confirmAction('Reset the timer?', 'This clears the elapsed time and section marks. Your talk setup stays in place.', 'Reset timer', () => {
+				pause();
 				state.elapsed = 0;
 				state.marks = [];
 				$('mark-status').textContent = '';
@@ -473,6 +477,7 @@
 			};
 		}
 		$('report').onclick = () => {
+			if (!validateTiming()) return;
 			const report = [event.name, $('talk-title').textContent,
 				`Talk ${state.talk} min · Q&A ${state.questions} min`, $('total').textContent, phase.textContent + ' ' + $('digits').textContent, ''];
 			sections(state.outline).forEach((name, i) => {

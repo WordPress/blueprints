@@ -7,12 +7,15 @@ Prepare a proposal and rehearse a WordCamp or meetup talk in WordPress Playgroun
 ## Rehearse a talk
 
 1. In **Pitch**, turn something you learned into a topic. Describe your audience, what they will learn, the example you will show and your experience with it. **Download proposal** saves a text file for you to review.
-2. In **Timing**, set the minutes for speaking and questions. Write one section per line or adapt the starter outline. Select **Practice your opening** to try just the first minute.
-3. Press **Start** and choose **Focus** to hide the editor. Select **Finish section** as you speak. The next section stays highlighted. **Undo mark** corrects a misplaced mark. The clock moves from the talk to questions, if scheduled, and then counts overtime.
+2. In **Timing**, set the minutes for speaking and questions. Write one section per line or adapt the starter outline.
+
+   For an optional warm-up, note your timings first. **Practice your opening** sets the talk to one minute and Q&A to zero. Press **Start** and rehearse your opening. After one minute, select **Reset timer** and confirm. In **Timing**, reselect your original session format or re-enter both **Talk minutes** and **Q&A minutes**.
+
+3. Press **Start** for the full rehearsal and choose **Focus** to hide the editor. Select **Finish section** as you speak. The next section stays highlighted. **Undo mark** corrects a misplaced mark. The clock moves from the talk to questions, if scheduled, and then counts overtime.
 4. Press **Escape** to leave Focus without interrupting the timer. Download your timing notes before using **Reset timer** to clear the marks and edit the outline.
 5. In **Practice**, check your slides, answer a sample question aloud and record one change to try on your next run.
 
-The exercises draw on the [Learn WordPress speaker training plan in Portuguese](https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/). The one-minute warm-up is optional.
+The exercises draw on the [Learn WordPress speaker training plan in Portuguese](https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/).
 
 ## Save and share
 

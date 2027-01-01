@@ -13,6 +13,15 @@
 		"categories": ["Apps", "Productivity"],
 		"icon": "https://raw.githubusercontent.com/wordpress/blueprints/trunk/blueprints/apiary-press/icon.svg"
 	},
+	"blueprints/block-editor-creator-lab/blueprint.json": {
+		"title": "Block Editor Creator Lab",
+		"author": "fellyph",
+		"description": "Build a sketch club page in the WordPress block editor. Complete five guided missions with live feedback, save a draft and preview your work.",
+		"categories": ["Apps", "Education", "Block Editor"],
+		"icon": "dashicons-block-default",
+		"icon_background": "#4b2ac7",
+		"icon_color": "#ffdc73"
+	},
 	"blueprints/chat-to-blog/blueprint.json": {
 		"title": "Chat to Blog",
 		"description": "Import media from Beeper chats and create blog posts. Requires Beeper Desktop running.",

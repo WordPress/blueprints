@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Slide Deck Studio",
-		"description": "Mix five example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
+		"description": "Mix six example decks with five styles. Edit reusable WordPress patterns, present your slides, and print to PDF.",
 		"author": "fellyph",
 		"categories": ["Apps", "Education", "Content", "Block Editor"]
 	},
@@ -53,6 +53,14 @@
 		},
 		{
 			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/presentation-plan.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/presentation-plan.php"
+			}
+		},
+		{
+			"step": "writeFile",
 			"path": "/wordpress/wp-content/plugins/slide-deck/view.php",
 			"data": {
 				"resource": "bundled",
@@ -97,6 +105,22 @@
 			"data": {
 				"resource": "bundled",
 				"path": "./plugin/speaker.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/slide-deck/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
 			}
 		},
 		{

@@ -2,11 +2,23 @@
 
 Pick an **Example deck** and click a thumbnail. Try different **Deck styles** on that slide. For example, open Developer Talk, select the code slide and switch between Terminal and Minimal. The text, image and slide order stay the same.
 
+Choose **Expand** for a larger preview. Swipe or use the arrow keys to browse. Home and End take you to the first and last slides. **Close** or Escape returns to the same slide in the gallery. You can try all six decks and five styles before creating a draft.
+
 Choose **Use template** to edit a copy in WordPress. **New blank deck** starts with a single title slide. Both use the selected style.
 
 The **Quick guide** link jumps to the instructions below the gallery. Open **How to save locally** there for Playground storage and backup steps.
 
-![Slide Deck Studio template gallery](screenshot.jpg)
+![Slide Deck Studio with the current slide, a strip of thumbnails and five style choices](screenshot.jpg)
+
+## Practice your first talk
+
+Select **First Lightning Talk** for a six-slide example inspired by [speaker training on Learn WordPress (Portuguese)](https://learn.wordpress.org/lesson-plan/treinamento-de-palestrantes/). Introduce the problem, demonstrate one change and ask the audience how they could apply it. Open **Quick guide** for a rehearsal exercise.
+
+### Bring in a Talk Rehearsal plan
+
+1. Open [Talk Rehearsal in Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FWordPress%2Fblueprints%2Ff441f0f706bb20daa78a8ebcf323a49b3eef5160%2Fblueprints%2Ftalk-rehearsal%2Fblueprint.json). In **Timing**, choose **Export plan (.json)**. Keep your separate **Save file** backup private.
+2. In Slide Deck Studio, choose **Import plan**. Select the JSON file (up to 32 KB), check the outline and timing, then choose a deck style.
+3. Choose **Create draft from plan**. You get a cover, an optional learning objectives slide and one editable slide per section. The original deck and file stay unchanged. The draft keeps the plan fields in private post metadata. They are excluded from the REST response.
 
 ## Edit and present
 
@@ -56,7 +68,7 @@ Fullscreen appears when supported by the browser and the embedding page. You can
 
 ## Add a speaker photo
 
-Every starter includes a speaker introduction. **Speaker Spotlight** opens with it. In **Community Talk**, **Workshop**, **Developer Talk** and **Minimal**, choose **Next slide** to preview it after the cover. For a blank or existing deck, insert **Patterns → Slides → Speaker introduction**.
+Every starter includes a speaker introduction. **Speaker Spotlight** opens with it. In the other examples, choose **Next slide** to preview it after the cover. For a blank or existing deck, insert **Patterns → Slides → Speaker introduction**.
 
 Select the portrait, choose **Replace** in the image toolbar and upload your photo or pick one from the Media Library. Use a centered, square headshot. Update the alternative text, name and bio, then edit the cover separately if it also lists the speaker. The starters share an AI-generated sample portrait and use fictional speakers.
 
@@ -96,4 +108,4 @@ The CLI serves a disposable WordPress site. Test the Dock and storage options on
 - Keep the gallery, preview and editor changes scoped to the studio. If you add a runtime file, include its bundled resource in the Blueprint.
 - Check every starter and the blank deck in a fresh Playground. Change the style on a middle slide, save and reopen the deck. Check that the selected design persists and the slide content stays intact. Verify the block editor shows no invalid blocks, create an unsynced multi-slide pattern, reuse it and confirm the source stays unchanged. Test keyboard and touch navigation, print page counts, and reopening a saved site.
 
-Inspired by [WordPress/blueprints issue #46](https://github.com/WordPress/blueprints/issues/46) and the [Playground for Site Builders presentation](https://github.com/adamziel/playground-sites) by Anne McCarthy and Adam Zieliński. This Blueprint uses original sample decks, Twenty Twenty-Four and native WordPress blocks. Licensed under GPL-2.0-or-later.
+Inspired by [WordPress/blueprints issue #46](https://github.com/WordPress/blueprints/issues/46) and the [Playground for Site Builders presentation](https://github.com/adamziel/playground-sites) by Anne McCarthy and Adam Zieliński. This Blueprint uses original sample decks, Twenty Twenty-Four and native WordPress blocks. Licensed under GPL-2.0-or-later. The gallery bundles the [Anton font](../stylish-press/stylish-press-theme/assets/anton.woff2) under the [SIL Open Font License](plugin/OFL.txt).

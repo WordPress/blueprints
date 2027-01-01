@@ -10,7 +10,15 @@ try {
 	const visitor = await browser.newPage({ baseURL: site.href, viewport: { width: 390, height: 844 } });
 	const owner = await browser.newPage({ baseURL: site.href });
 	await owner.route('https://*.gravatar.com/**', route => route.abort());
-	// Opt out of the CLI's automatic admin login in the public session.
+	// Give the CLI's initial sign-in to the owner before opening a separate visitor session.
+	const inbox = '/wp-admin/admin.php?page=ba-appointments';
+	await owner.goto(inbox);
+	if (await owner.locator('#user_login').count()) {
+		await owner.fill('#user_login', 'admin');
+		await owner.fill('#user_pass', 'password');
+		await owner.click('#wp-submit');
+		await owner.goto(inbox);
+	}
 	await visitor.context().addCookies([{ name: 'playground_auto_login_already_happened', value: '1', url: site.href }]);
 	const form = visitor.locator('#appointment');
 	const day = form.locator('select[name=day]');
@@ -31,6 +39,8 @@ try {
 	}
 
 	await openClassicCut();
+	assert.ok(!(await visitor.context().cookies()).some(cookie => cookie.name.startsWith('wordpress_logged_in_')));
+	assert.equal(await visitor.locator('a[href="tel:5035550148"]').count(), 2);
 	// The second Tuesday in a two-week window is always a full future workday.
 	const tuesday = await day.locator('option').filter({ hasText: /Tue,/ }).last().getAttribute('value');
 	await day.selectOption(tuesday);
@@ -71,13 +81,7 @@ try {
 	assert.equal(calendar[tuesday].slots.leo['10:45'], 30);
 	assert.ok(!JSON.stringify(calendar).includes(email));
 
-	await owner.goto('/wp-admin/admin.php?page=ba-appointments');
-	if (await owner.locator('#user_login').count()) {
-		await owner.fill('#user_login', 'admin');
-		await owner.fill('#user_pass', 'password');
-		await owner.click('#wp-submit');
-		await owner.goto('/wp-admin/admin.php?page=ba-appointments');
-	}
+	await owner.goto(inbox);
 	const row = owner.getByRole('row').filter({ hasText: email });
 	await row.getByText('Pending').waitFor();
 	const details = await row.innerText();
@@ -105,11 +109,16 @@ try {
 	const hours = owner.locator('input[name=barber_leo_hours_2]');
 	const save = owner.getByRole('button', { name: 'Save changes' });
 	await owner.goto(settings);
+	await owner.fill('input[name=phone]', '503+5550148');
+	await save.click();
+	await owner.getByText(/Enter a valid shop phone number/).waitFor();
+	await owner.goto(settings);
+	assert.equal(await owner.inputValue('input[name=phone]'), '(503) 555-0148');
 	const saved = await hours.inputValue();
 	await hours.fill('09:00-11:45,13:00-18:00');
 	await save.click();
 	await owner.getByText(/conflict with an appointment/).waitFor();
-	await owner.goto('/wp-admin/admin.php?page=ba-appointments');
+	await owner.goto(inbox);
 	await row.getByRole('button', { name: 'Cancel' }).click();
 	await row.getByText('Cancelled').waitFor();
 	await openClassicCut();

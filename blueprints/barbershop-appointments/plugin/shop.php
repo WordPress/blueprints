@@ -9,7 +9,7 @@ the_post();
 $shop     = shop();
 $menu     = $shop['services'];
 $beard    = $menu['beard'];
-$phone    = 'tel:' . preg_replace( '/[^0-9+]/', '', $shop['phone'] );
+$phone    = phone_uri( $shop['phone'] );
 $map      = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $shop['address'] );
 $location = explode( ',', $shop['address'] );
 $city     = count( $location ) > 1 ? trim( $location[1] ) : $shop['address'];
@@ -80,7 +80,9 @@ function next_opening( int $minutes ): string {
 		<a href="#reviews">Reviews</a>
 		<a href="#visit">Visit us</a>
 	</nav>
-	<a class="phone" href="<?php echo esc_attr( $phone ); ?>"><?php icon( 'phone' ); ?><?php echo esc_html( $shop['phone'] ); ?></a>
+	<?php if ( $phone ) : ?>
+		<a class="phone" href="<?php echo esc_attr( $phone ); ?>"><?php icon( 'phone' ); ?><?php echo esc_html( $shop['phone'] ); ?></a>
+	<?php endif; ?>
 	<button type="button" class="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><?php icon( 'menu' ); ?></button>
 </header>
 <main>
@@ -180,7 +182,9 @@ function next_opening( int $minutes ): string {
 		<h2>Visit us</h2>
 		<div><h3 class="micro">Walk-in hours</h3><p><?php echo esc_html( $shop['walkins'] ); ?></p><button class="link" type="button" data-book>Book ahead <?php icon( 'up' ); ?></button></div>
 		<div><h3 class="micro">Find the shop</h3><p><?php echo esc_html( $shop['address'] ); ?></p><a class="link" href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener noreferrer">Get directions <?php icon( 'up' ); ?></a></div>
-		<div><h3 class="micro">Call us</h3><a href="<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $shop['phone'] ); ?></a></div>
+		<?php if ( $phone ) : ?>
+			<div><h3 class="micro">Call us</h3><a href="<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $shop['phone'] ); ?></a></div>
+		<?php endif; ?>
 	</section>
 </main>
 <footer class="dark">

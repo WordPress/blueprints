@@ -21,6 +21,14 @@ function shop(): array {
 	return get_option( 'ba_shop', array() );
 }
 
+function phone_uri( string $phone ): string {
+	if ( ! preg_match( '/^\+?[0-9() .-]+$/D', $phone ) ) {
+		return '';
+	}
+	$number = str_replace( array( ' ', '(', ')', '.', '-' ), '', $phone );
+	return preg_match( '/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/D', $number ) ? 'tel:' . $number : '';
+}
+
 add_action( 'wp', static function () {
 	if ( ! is_page() || get_queried_object_id() !== (int) get_option( 'ba_page' ) || post_password_required() ) {
 		return;

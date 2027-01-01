@@ -158,6 +158,9 @@ add_action( 'admin_post_ba_save_shop', function () {
 	foreach ( SHOP_FIELDS as $key => $label ) {
 		$shop[ $key ] = shop_text( $key );
 	}
+	if ( ! phone_uri( $shop['phone'] ) ) {
+		settings_error( 'Enter a valid shop phone number with 7 to 15 digits. Use + only at the start of an international number.' );
+	}
 	$shop['hero'] = shop_image_id( 'hero' );
 	foreach ( $shop['services'] as $id => $service ) {
 		$key     = 'service_' . $id . '_';

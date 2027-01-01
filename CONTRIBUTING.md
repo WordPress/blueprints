@@ -7,6 +7,12 @@
 -   The [Blueprints Gallery](https://wordpress.github.io/blueprints/gallery.html) includes sites, apps, WordPress setups and examples that teach a technique, such as enabling a Gutenberg experiment. Add `blueprints/<folder-name>/blueprint.json` and its assets. See the [existing Blueprints](./blueprints/) for examples.
 -   The [Community Plugin Library](https://wordpress.github.io/blueprints/plugins.html) lets visitors try a single plugin, such as Gutenberg. Put `<plugin-slug>.json` and `<plugin-slug>.jpg` in [plugins-user-contributed/](./plugins-user-contributed/). Run `npm ci` and `npm run build-plugins` to update the library index.
 
+## Plugin author blueprints
+
+The **Plugin authors** filter lists plugins with a nonempty `blueprints` array in [WordPress.org plugin data](https://github.com/dd32/wp-public-data). The [sync workflow](./.github/workflows/sync-wporg.yml) runs every Monday at 06:17 UTC. Maintainers can also run it from the Actions tab. When the index changes, the workflow opens or updates a pull request for `plugins-data/wporg-official.json`.
+
+To refresh locally, run `composer update-data` and `composer analyze:plugins-with-blueprints` in [wp-public-data-analyzer](https://github.com/akirk/wp-public-data-analyzer). Then run `npm ci`, `npm run sync-wporg -- /path/to/plugins-with-blueprints.json` and `npm run test:plugins` in this repository. The sync restores links to local screenshots.
+
 ## Include your Blueprint's files
 
 Keep the files your Blueprint uses in the same folder as `blueprint.json`. Reference them with raw URLs in the form `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`. If you submit from a fork, use the fork's owner, repository and branch so reviewers can load the files before merge. GitHub's `/blob/` links return HTML.

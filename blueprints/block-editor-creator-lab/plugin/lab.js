@@ -27,7 +27,7 @@ wp.domReady(() => {
 	const content = block => toText(block?.attributes.content);
 	const children = (block, name) => block.innerBlocks.filter(b => b.name === 'core/' + name);
 	const flatten = blocks => blocks.flatMap(b => [b, ...flatten(b.innerBlocks)]);
-	const hasList = group => children(group, 'list').length;
+	const hasList = block => block.innerBlocks.some(child => child.name === 'core/list' || hasList(child));
 	function scheduleHeadings(row) {
 		return children(row, 'column')
 			.filter(col => children(col, 'paragraph').some(b => content(b)))
@@ -148,11 +148,12 @@ wp.domReady(() => {
 
 	function snapshot() {
 		const top = blocks().getBlocks();
+		const imageIndex = top.findIndex(b => b.name === 'core/image');
 		const tree = flatten(top);
 		const ofType = name => tree.filter(b => b.name === 'core/' + name);
 		return {
 			title: editor().getEditedPostAttribute('title')?.trim(),
-			intro: top.find(b => b.name === 'core/paragraph'),
+			intro: top.find((b, i) => i > imageIndex && b.name === 'core/paragraph'),
 			lists: ofType('list'), groups: ofType('group').filter(hasList),
 			columns: ofType('columns'), buttons: ofType('button'),
 			anchors: new Set(tree.map(block => block.attributes.anchor)),

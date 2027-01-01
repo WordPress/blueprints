@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img">
+	<title>A sailboat passes a hillside village and a striped lighthouse</title>
+	<defs>
+		<g id="house">
+			<path fill="#fff5da" d="M0 0h62v67H0z"/>
+			<path fill="#fcbb93" d="M62 0h18v67H62z"/>
+			<path fill="#ea573a" d="M-5 0 7-14h68L85 0Z"/>
+			<path fill="#24255a" d="M11 12h10v15H11zm28 0h10v15H39zM23 67V48a8 8 0 0 1 16 0v19Z"/>
+		</g>
+		<g id="cypress">
+			<path fill="#102046" d="M0 0q-10-9-4-48L3-96q26 83 7 96Z"/>
+			<path fill="#115f62" d="M0 0q-16-5 3-96L6 0Z"/>
+		</g>
+		<g id="flower">
+			<path fill="#fff1b7" d="M0-6c-25-49 25-49 0 0 32-37 47 7 5 7 52 15 11 45-3 5-6 55-43 14-7-4-52 2-23-44 5-8Z"/>
+			<circle r="9" fill="#ff864b"/>
+		</g>
+	</defs>
+	<path fill="#ffb28b" d="M0 0h1200v450H0z"/>
+	<path fill="#ffd46a" d="M0 0h1200v121Q660 36 0 155Z"/>
+	<circle fill="#fff5c3" cx="452" cy="142" r="105"/>
+	<path fill="#fff3cd" d="M47 111h269q-45-7-72-9-21-26-52-14-36-40-77 0-23-3-36 17Zm499-55h261q-32-3-48-7-20-26-50-14-29-43-67-11-34-5-48 21Z"/>
+	<path fill="#ac7cbd" d="m0 156 85-24 96 10 54-17 108 53 89 6 76 43 210 8 105-76 174-38 203-38v188H0Z"/>
+	<path fill="#6853ba" d="M0 151q74 7 124 31l70-10 112 31 90 5 79 38 216-14 145-39 99-2 265-64v140H0Z"/>
+	<path fill="#2561cd" d="M0 233h1200v217H0Z"/>
+	<path fill="#319dda" d="M0 236h878l-120 10-233 8 50 6-321 27 339-8-160 14-433 47Zm1200 69q-278 31-476 16l-107 14-313 19 354 2-366 28-292 1v65h1200Z"/>
+	<path fill="#83e1df" d="m114 253 177-12-9 10 139-1-125 9zm414 15 214-15-9 8-144 8zm-316 40 95-7 54 4-142 10zm650 51 203-21-25 16-262 16-169 19 62-15-254 4zm-89 55-454 36h352l193-36-91 8z"/>
+	<path fill="#ffdc84" d="m350 239 186-2-75 7 25 4-75 3 35-6zm104 19 46 2-149 10 18-6zm-84 23 122-6-94 9zm58 17 58-2-123 10zm-49 31 103-9-67 11z"/>
+	<path fill="#3541a2" d="m0 160 166 48 69 3 67 22 66 8-149 4-219-6z"/>
+	<g fill="none" stroke="#181c48" stroke-width="5" stroke-linecap="round">
+		<path d="M271 59q22 1 32 19 7-22 26-28m231 61q26-5 40 12 3-21 26-33m-82 60q13-2 23 9 2-13 18-20"/>
+	</g>
+	<path fill="#184058" d="m723 280 90-63 87-7 44-50 77 19 119-103 60-10v217Z"/>
+	<use href="#cypress" x="1008" y="185"/>
+	<use href="#cypress" x="1026" y="203"/>
+	<use href="#cypress" x="1147" y="123"/>
+	<use href="#cypress" x="1172" y="108"/>
+	<use href="#house" transform="translate(1047 112) scale(.95)"/>
+	<use href="#house" transform="translate(1115 142) scale(1.25)"/>
+	<use href="#house" transform="translate(959 167) scale(.83)"/>
+	<use href="#house" transform="translate(1025 190) scale(1.06)"/>
+	<use href="#house" transform="translate(893 195) scale(.85)"/>
+	<use href="#house" transform="translate(1135 209)"/>
+	<path fill="#ef6141" d="m783 242 54-12 64-14 107 3 45 34 147-21v105l-154-12-99 5-105-29-108-27Z"/>
+	<path fill="#982d5e" d="m773 260 40-9 54-1 35-14-8 43 38-35 47 2 24 31 34-10 43 10 57-22 63-14v100l-136 1-87-19-199-37Z"/>
+	<path fill="#172453" d="m657 286 66-21 31-25 64 6 31 17 84-10 46 55 56 3 48-30 47-5 70-35v119l-68 1-80-30-198-4-126-36Z"/>
+	<path fill="#327c68" d="M717 268q77-62 123-53 45-6 107 26l-52 19-64-4-43 12Z"/>
+	<path fill="#fcf1d0" d="m773 240 14-139h46l15 139Z"/>
+	<path fill="#ff5234" d="m784 131 51-9 4 33-58 10zm-6 62 63-11 4 35-70 11z"/>
+	<path fill="#192149" d="M782 78h57v26h-57zm-6 24h68v8h-68zm31-68h5v25h-5zm-7 205v-21a9 9 0 0 1 18 0v21zm6-102h7v14h-7zm0 42h7v14h-7z"/>
+	<path fill="#ff5637" d="m768 79 42-29 42 29Z"/>
+	<path fill="#ffdc7f" d="M791 83h13v17h-13zm19 0h12v17h-12z"/>
+	<use href="#cypress" transform="translate(861 239) scale(.8)"/>
+	<use href="#cypress" transform="translate(879 239) scale(.6)"/>
+	<path fill="#15234d" d="m478 343 174-9-29 22-113 3z"/>
+	<path fill="#fff9dc" d="m581 181 4 148-109 5Z"/>
+	<path fill="#ff7842" d="m592 203 4 126 60-4Z"/>
+	<path fill="#ff5438" d="m580 176-44 3 43-18Z"/>
+	<path fill="#fff4d8" d="m308 368 308-6 76-13-69 6 46 6-73 7zm393-70 110-5 42 5zm-380-27 53 5-62 3z"/>
+	<path fill="#161d48" d="M0 19q105 8 123 143Q70 135 56 98q101 117 124 261 39-129 148-122-24 73-122 115 56-23 120-6-17 46-93 54 139-41 190 50H0Zm1200 225q-105 33-111 145-19-76-96-70 10 62 69 93-100-50-167 38h305Z"/>
+	<path fill="#097874" d="M0 147q118 12 140 139-46-84 15-181 73 97 1 228 49-126 126-142-12 100-136 160Q95 264 0 243Zm0 123q89-2 150 102 51-50 132-28-36 64-117 56 23 22 64 50H0Zm1200 83q-43 0-83 97h83zm-95 97q-48-73-124-56 34 36 69 56Z"/>
+	<path fill="#46c8a9" d="M0 312q60 3 96 84-34-10-96-84Zm98 138q73-98 125-90-12 42-85 90zm187 0q48-55 87-37-15 17-44 37zm905-173q-7 60-76 99 14-73 76-99Z"/>
+	<use href="#flower" transform="translate(68 293) rotate(14) scale(1.25)"/>
+	<use href="#flower" transform="translate(208 294) rotate(-17) scale(.9)"/>
+	<use href="#flower" transform="translate(251 395) rotate(18) scale(1.05)"/>
+	<use href="#flower" transform="translate(1051 368) rotate(-5) scale(.95)"/>
+	<use href="#flower" transform="translate(1142 406) rotate(-15) scale(1.35)"/>
+</svg>

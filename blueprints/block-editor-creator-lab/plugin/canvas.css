@@ -1,0 +1,43 @@
+@font-face {
+	font-family: CreatorAnton;
+	font-display: swap;
+	src: url("anton.woff2") format("woff2");
+}
+/* Only the editor embedded inside the lab omits the second admin toolbar. */
+html.creator-lab-frame.wp-toolbar {
+	--wp-admin--admin-bar--height: 0px;
+	padding-top: 0;
+}
+.creator-lab-frame .is-fullscreen-mode #wpadminbar { display: none !important; }
+.creator-lab-frame .is-fullscreen-mode .editor-editor-interface { top: 0; }
+.editor-styles-wrapper .editor-visual-editor__post-title-wrapper { margin-top: 30px !important; }
+.editor-styles-wrapper .editor-post-title,
+main .wp-block-post-title {
+	font: 400 clamp(1.75rem, 6vw, 4rem)/1.14 CreatorAnton, sans-serif;
+	text-transform: uppercase;
+	letter-spacing: 0;
+	color: #131934;
+}
+.editor-styles-wrapper .editor-post-title {
+	margin-top: 0;
+	margin-bottom: 22px;
+}
+.editor-styles-wrapper .is-root-container > :first-child { margin-block-start: 0; }
+.editor-styles-wrapper .is-root-container > p,
+.entry-content > p {
+	font: 1.2rem/1.5 system-ui, sans-serif;
+}
+.editor-styles-wrapper .wp-block-group,
+.entry-content .wp-block-group {
+	padding: 24px;
+	border-radius: 12px;
+}
+.editor-styles-wrapper .is-root-container > .wp-block-group:not(.has-background),
+.entry-content > .wp-block-group:not(.has-background) { background: #f2f0fa; }
+.editor-styles-wrapper .wp-block-heading,
+.entry-content .wp-block-heading {
+	font: 400 1.9rem/1.25 CreatorAnton, sans-serif;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+.editor-styles-wrapper .wp-block-image img, .entry-content .wp-block-image img { border-radius: 10px; }

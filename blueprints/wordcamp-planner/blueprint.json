@@ -1,0 +1,79 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "WordCamp Planner",
+		"author": "fellyph",
+		"description": "Plan a WordCamp with a dated checklist, calls for speakers and volunteers, sponsor preparation and calendar exports.",
+		"categories": ["Apps", "Community", "WordCamp"]
+	},
+	"landingPage": "/wp-content/plugins/wordcamp-planner/index.html",
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/wordcamp-planner.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/wordcamp-planner.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/index.html",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/index.html"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/planner.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/planner.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/curriculum.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/curriculum.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/planner.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/planner.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/wordcamp-planner/OFL.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/OFL.txt"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "wordcamp-planner/wordcamp-planner.php"
+		}
+	]
+}

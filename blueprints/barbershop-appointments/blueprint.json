@@ -1,0 +1,221 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Barbershop Appointments",
+		"author": "fellyph",
+		"description": "Browse haircuts and prices, pick a barber and add a beard trim. Find a time that fits the full service, then manage appointments and shifts in WordPress.",
+		"categories": [
+			"Websites & Stores",
+			"Appointments",
+			"Barbershop",
+			"Small Business"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Union Cut Barbershop",
+				"blogdescription": "",
+				"timezone_string": "America/Los_Angeles"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/admin.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/admin.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/appointments.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/appointments.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/barbershop.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/barbershop.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/booking.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/booking.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/fonts/anton-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/anton-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/fonts/anton.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/anton.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/fonts/instrument-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/fonts/instrument.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/buzz.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/buzz.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/classic.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/classic.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/crop.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/crop.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/fade.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/fade.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/hero.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/hero.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/james.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/james.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/leo.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/leo.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/images/sam.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/sam.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/seed.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/seed.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/shop.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/shop.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/shop.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/shop.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/barbershop-appointments/shop.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/shop.php"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "barbershop-appointments/barbershop.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/barbershop-appointments/seed.php';",
+			"progress": {
+				"caption": "Setting up the service menu, photos and barber schedules"
+			}
+		}
+	]
+}

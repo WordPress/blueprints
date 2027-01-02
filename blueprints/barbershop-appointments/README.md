@@ -7,10 +7,10 @@ Union Cut is a fictional barbershop in Portland, Oregon. This WordPress Playgrou
 ## Try a booking
 
 1. Open a photo in **Cuts & prices**. Swipe, use the arrows or press the left and right arrow keys. Choose **Book this cut** on the Classic Cut. The form suggests Leo Cruz, the barber credited in the gallery.
-2. Select a future Tuesday at **11:30 AM**. The $35 cut takes 30 minutes and ends when Leo leaves for lunch at noon.
+2. Select the last Tuesday in the date list at **11:30 AM**. The $35 cut takes 30 minutes and ends when Leo leaves for lunch at noon.
 3. Check **Add Beard Trim**. The total changes to **45 minutes and $50**. The next start that fits is **1:00 PM**. Select **11:15 AM** to finish both services by noon instead.
 4. Choose **Continue**, review the appointment and enter fictional details such as Alex Sample and `alex@example.org`. Select **Send request** and follow **Review appointments in WordPress**.
-5. Choose **Confirm**. Try booking another Classic Cut on the same Tuesday. Leo is busy from 11:15 AM to noon. James Reed can still take an 11:15 AM appointment. **Cancel** the first booking to release Leo's time.
+5. Choose **Confirm**, then **Visit shop** in the same Playground. Try booking another Classic Cut on the same Tuesday. Leo is busy from 11:15 AM to noon. James Reed can still take an 11:15 AM appointment. Use **Appointments** in the footer to cancel the first booking. Return to the same date and verify that Leo's 11:15 AM opening is available again.
 
 ## Run the shop
 
@@ -40,6 +40,8 @@ npx @wp-playground/cli@latest server --blueprint=./barbershop-appointments.zip -
 ## Verify the booking flow
 
 Start a fresh, disposable Playground. After installing this repository's dependencies, run the test in another terminal with Playwright Chromium or Google Chrome available.
+
+Let the test open the site first so it can use the initial administrator sign-in. It creates a separate visitor session.
 
 ```sh
 node blueprints/barbershop-appointments/smoke.mjs http://127.0.0.1:9400

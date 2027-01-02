@@ -1,39 +1,63 @@
 <?php
 /**
  * Private appointment inbox and shop settings.
+ *
+ * @package Playground\Barbershop
  */
 
 namespace Playground\Barbershop;
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_menu', function () {
-	add_menu_page( 'Appointments', 'Appointments', 'manage_options', 'ba-appointments', __NAMESPACE__ . '\appointment_inbox', 'dashicons-calendar-alt' );
-	$hook = add_submenu_page( 'ba-appointments', 'Shop Settings', 'Shop Settings', 'manage_options', 'ba-settings', __NAMESPACE__ . '\shop_settings' );
-	add_action( 'load-' . $hook, function () {
-		wp_enqueue_media();
-		wp_enqueue_script( 'ba-media', plugins_url( 'admin.js', __FILE__ ), array( 'media-editor' ), '1.0', true );
-	} );
-} );
+add_action(
+	'admin_menu',
+	function () {
+		add_menu_page( 'Appointments', 'Appointments', 'manage_options', 'ba-appointments', __NAMESPACE__ . '\appointment_inbox', 'dashicons-calendar-alt' );
+		$hook = add_submenu_page( 'ba-appointments', 'Shop Settings', 'Shop Settings', 'manage_options', 'ba-settings', __NAMESPACE__ . '\shop_settings' );
+		add_action(
+			'load-' . $hook,
+			function () {
+				wp_enqueue_media();
+				wp_enqueue_script( 'ba-media', plugins_url( 'admin.js', __FILE__ ), array( 'media-editor' ), '1.0', true );
+			}
+		);
+	}
+);
 
+/**
+ * Restrict appointment and settings screens to shop managers.
+ */
 function require_manager() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'You cannot manage this shop.', '', 403 );
 	}
 }
 
-add_action( 'admin_post_ba_change_appointment', function () {
-	require_manager();
-	$id = (int) field( 'appointment_id' );
-	check_admin_referer( 'ba_change_' . $id );
-	$status = field( 'status' );
-	if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) || ! update_appointment( $id, $status ) ) {
-		wp_die( 'This appointment could not be updated. Reload the list and try again.', '', array( 'response' => 409, 'back_link' => true ) );
+add_action(
+	'admin_post_ba_change_appointment',
+	function () {
+		require_manager();
+		$id = (int) field( 'appointment_id' );
+		check_admin_referer( 'ba_change_' . $id );
+		$status = field( 'status' );
+		if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) || ! update_appointment( $id, $status ) ) {
+			wp_die(
+				'This appointment could not be updated. Reload the list and try again.',
+				'',
+				array(
+					'response'  => 409,
+					'back_link' => true,
+				)
+			);
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=ba-appointments' ) );
+		exit;
 	}
-	wp_safe_redirect( admin_url( 'admin.php?page=ba-appointments' ) );
-	exit;
-} );
+);
 
+/**
+ * Display requests and the actions available for each appointment.
+ */
 function appointment_inbox() {
 	require_manager();
 	$rows = appointments();
@@ -89,13 +113,44 @@ function appointment_inbox() {
 	<?php
 }
 
-const WEEKDAYS = array( 1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' );
-const SHOP_FIELDS = array( 'name' => 'Shop name', 'address' => 'Street address', 'phone' => 'Phone number', 'walkins' => 'Walk-in hours' );
+const WEEKDAYS    = array(
+	1 => 'Monday',
+	'Tuesday',
+	'Wednesday',
+	'Thursday',
+	'Friday',
+	'Saturday',
+	'Sunday',
+);
+const SHOP_FIELDS = array(
+	'name'    => 'Shop name',
+	'address' => 'Street address',
+	'phone'   => 'Phone number',
+	'walkins' => 'Walk-in hours',
+);
 
+/**
+ * Stop a settings update and offer a link back to the form.
+ *
+ * @param string $message Explanation for the manager.
+ */
 function settings_error( string $message ) {
-	wp_die( esc_html( $message ), 'Check shop settings', array( 'response' => 400, 'back_link' => true ) );
+	wp_die(
+		esc_html( $message ),
+		'Check shop settings',
+		array(
+			'response'  => 400,
+			'back_link' => true,
+		)
+	);
 }
 
+/**
+ * Require a nonempty shop setting.
+ *
+ * @param string $key Form field name.
+ * @return string Sanitized text.
+ */
 function shop_text( string $key ): string {
 	$value = sanitize_text_field( field( $key ) );
 	if ( '' === $value ) {
@@ -104,6 +159,12 @@ function shop_text( string $key ): string {
 	return $value;
 }
 
+/**
+ * Check that a selected photo is available in the Media Library.
+ *
+ * @param string $key Form field name.
+ * @return int Image attachment ID.
+ */
 function shop_image_id( string $key ): int {
 	$id = absint( field( $key ) );
 	if ( ! $id || ! wp_attachment_is_image( $id ) || 'trash' === get_post_status( $id ) ) {
@@ -112,6 +173,13 @@ function shop_image_id( string $key ): int {
 	return $id;
 }
 
+/**
+ * Validate ordered, non-overlapping shifts on quarter-hour boundaries.
+ *
+ * @param string $raw   Submitted shifts for one day.
+ * @param string $label Barber and weekday for validation errors.
+ * @return string Comma-separated shifts, or an empty string for a day off.
+ */
 function shop_hours( string $raw, string $label ): string {
 	$value = preg_replace( '/\s+/', '', $raw );
 	if ( '' === $value ) {
@@ -128,6 +196,11 @@ function shop_hours( string $raw, string $label ): string {
 	return $value;
 }
 
+/**
+ * Reject hours that would leave a future appointment outside a shift.
+ *
+ * @param array $staff Proposed barber settings keyed by barber slug.
+ */
 function check_existing_visits( array $staff ) {
 	$now = current_datetime();
 	foreach ( appointments() as $visit ) {
@@ -141,67 +214,79 @@ function check_existing_visits( array $staff ) {
 		$hours = $staff[ $visit['barber'] ]['hours'][ $start->format( 'N' ) ];
 		$free  = openings( $hours, array(), 0 );
 		if ( ( $free[ $start->format( 'H:i' ) ] ?? 0 ) < (int) $visit['minutes'] ) {
-			settings_error( sprintf(
-				'These hours conflict with an appointment for %1$s on %2$s. Keep the full %3$d minutes or cancel the appointment before changing hours.',
-				$visit['barber_name'],
-				$start->format( 'D, M j \a\t g:i A' ),
-				$visit['minutes']
-			) );
+			settings_error(
+				sprintf(
+					'These hours conflict with an appointment for %1$s on %2$s. Keep the full %3$d minutes or cancel the appointment before changing hours.',
+					$visit['barber_name'],
+					$start->format( 'D, M j \a\t g:i A' ),
+					$visit['minutes']
+				)
+			);
 		}
 	}
 }
 
-add_action( 'admin_post_ba_save_shop', function () {
-	require_manager();
-	check_admin_referer( 'ba_save_shop' );
-	$shop = shop();
-	foreach ( SHOP_FIELDS as $key => $label ) {
-		$shop[ $key ] = shop_text( $key );
-	}
-	if ( ! phone_uri( $shop['phone'] ) ) {
-		settings_error( 'Enter a valid shop phone number with 7 to 15 digits. Use + only at the start of an international number.' );
-	}
-	$shop['hero'] = shop_image_id( 'hero' );
-	foreach ( $shop['services'] as $id => $service ) {
-		$key     = 'service_' . $id . '_';
-		$price   = field( $key . 'price' );
-		$minutes = field( $key . 'minutes' );
-		if ( ! preg_match( '/^[0-9]{1,3}$/', $price ) || ! preg_match( '/^[0-9]{1,3}$/', $minutes )
-			|| (int) $minutes < 15 || (int) $minutes > 180 || (int) $minutes % 15 ) {
-			settings_error( 'Enter a whole-dollar price up to $999 and a duration of 15 to 180 minutes in 15-minute steps.' );
+add_action(
+	'admin_post_ba_save_shop',
+	function () {
+		require_manager();
+		check_admin_referer( 'ba_save_shop' );
+		$shop = shop();
+		foreach ( SHOP_FIELDS as $key => $label ) {
+			$shop[ $key ] = shop_text( $key );
 		}
-		$service['name']    = shop_text( $key . 'name' );
-		$service['minutes'] = (int) $minutes;
-		$service['price']   = (int) $price;
-		if ( isset( $service['photo'] ) ) {
-			$service['photo']  = shop_image_id( $key . 'photo' );
-			$service['barber'] = field( $key . 'barber' );
-			if ( ! isset( $shop['barbers'][ $service['barber'] ] ) ) {
-				settings_error( 'Select a barber for each gallery photo.' );
+		if ( ! phone_uri( $shop['phone'] ) ) {
+			settings_error( 'Enter a valid shop phone number with 7 to 15 digits. Use + only at the start of an international number.' );
+		}
+		$shop['hero'] = shop_image_id( 'hero' );
+		foreach ( $shop['services'] as $id => $service ) {
+			$key     = 'service_' . $id . '_';
+			$price   = field( $key . 'price' );
+			$minutes = field( $key . 'minutes' );
+			if ( ! preg_match( '/^[0-9]{1,3}$/', $price ) || ! preg_match( '/^[0-9]{1,3}$/', $minutes )
+				|| (int) $minutes < 15 || (int) $minutes > 180 || (int) $minutes % 15 ) {
+				settings_error( 'Enter a whole-dollar price up to $999 and a duration of 15 to 180 minutes in 15-minute steps.' );
 			}
-		}
-		$shop['services'][ $id ] = $service;
-	}
-	foreach ( $shop['barbers'] as $id => $barber ) {
-		$key             = 'barber_' . $id . '_';
-		$barber['name']  = shop_text( $key . 'name' );
-		$barber['bio']   = shop_text( $key . 'bio' );
-		$barber['photo'] = shop_image_id( $key . 'photo' );
-		foreach ( WEEKDAYS as $day => $name ) {
-			$hours = $key . 'hours_' . $day;
-			if ( ! isset( $_POST[ $hours ] ) || ! is_string( $_POST[ $hours ] ) ) {
-				settings_error( 'Some hours are missing. Reload the settings and try again.' );
+			$service['name']    = shop_text( $key . 'name' );
+			$service['minutes'] = (int) $minutes;
+			$service['price']   = (int) $price;
+			if ( isset( $service['photo'] ) ) {
+				$service['photo']  = shop_image_id( $key . 'photo' );
+				$service['barber'] = field( $key . 'barber' );
+				if ( ! isset( $shop['barbers'][ $service['barber'] ] ) ) {
+					settings_error( 'Select a barber for each gallery photo.' );
+				}
 			}
-			$barber['hours'][ $day ] = shop_hours( field( $hours ), $barber['name'] . ' on ' . $name );
+			$shop['services'][ $id ] = $service;
 		}
-		$shop['barbers'][ $id ] = $barber;
+		foreach ( $shop['barbers'] as $id => $barber ) {
+			$key             = 'barber_' . $id . '_';
+			$barber['name']  = shop_text( $key . 'name' );
+			$barber['bio']   = shop_text( $key . 'bio' );
+			$barber['photo'] = shop_image_id( $key . 'photo' );
+			foreach ( WEEKDAYS as $day => $name ) {
+				$hours = $key . 'hours_' . $day;
+				if ( ! isset( $_POST[ $hours ] ) || ! is_string( $_POST[ $hours ] ) ) {
+					settings_error( 'Some hours are missing. Reload the settings and try again.' );
+				}
+				$barber['hours'][ $day ] = shop_hours( field( $hours ), $barber['name'] . ' on ' . $name );
+			}
+			$shop['barbers'][ $id ] = $barber;
+		}
+		check_existing_visits( $shop['barbers'] );
+		update_option( 'ba_shop', $shop );
+		wp_safe_redirect( admin_url( 'admin.php?page=ba-settings&saved=1' ) );
+		exit;
 	}
-	check_existing_visits( $shop['barbers'] );
-	update_option( 'ba_shop', $shop );
-	wp_safe_redirect( admin_url( 'admin.php?page=ba-settings&saved=1' ) );
-	exit;
-} );
+);
 
+/**
+ * Render an image preview and Media Library button.
+ *
+ * @param string $key   Form field name.
+ * @param int    $id    Selected image attachment ID.
+ * @param string $label Button label.
+ */
 function photo_picker( string $key, int $id, string $label ) {
 	?>
 	<div class="ba-photo">
@@ -212,13 +297,18 @@ function photo_picker( string $key, int $id, string $label ) {
 	<?php
 }
 
+/**
+ * Render the shop details, services and weekly schedules.
+ */
 function shop_settings() {
 	require_manager();
 	$shop = shop();
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag for a static success notice.
+	$saved = isset( $_GET['saved'] );
 	?>
 	<div class="wrap">
 		<h1>Shop Settings</h1>
-		<?php if ( isset( $_GET['saved'] ) ) : ?>
+		<?php if ( $saved ) : ?>
 			<div class="notice notice-success"><p>Shop settings saved.</p></div>
 		<?php endif; ?>
 		<p>
@@ -267,7 +357,11 @@ function shop_settings() {
 							</label>
 						<?php endif; ?>
 					</div>
-					<?php if ( isset( $service['photo'] ) ) { photo_picker( $key . 'photo', $service['photo'], 'Change cut photo' ); } ?>
+					<?php
+					if ( isset( $service['photo'] ) ) {
+						photo_picker( $key . 'photo', $service['photo'], 'Change cut photo' );
+					}
+					?>
 				</fieldset>
 			<?php endforeach; ?>
 			<h2>Barbers and weekly hours</h2>

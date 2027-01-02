@@ -1,4 +1,10 @@
 <?php
+/**
+ * Public appointment booking dialog.
+ *
+ * @package Playground\Barbershop
+ */
+
 namespace Playground\Barbershop;
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 			<div class="pair">
 				<label>Service
 					<select name="service">
-						<?php foreach ( $menu as $key => $service ) : ?>
+						<?php foreach ( $service_menu as $key => $service ) : ?>
 							<option value="<?php echo esc_attr( $key ); ?>" data-minutes="<?php echo (int) $service['minutes']; ?>" data-price="<?php echo (int) $service['price']; ?>"><?php echo esc_html( $service['name'] ); ?></option>
 						<?php endforeach; ?>
 					</select>

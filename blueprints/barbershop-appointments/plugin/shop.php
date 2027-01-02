@@ -1,19 +1,28 @@
 <?php
-/** Public barbershop and booking dialogs. */
+/**
+ * Public barbershop and booking dialogs.
+ *
+ * @package Playground\Barbershop
+ */
 
 namespace Playground\Barbershop;
 
 defined( 'ABSPATH' ) || exit;
 
 the_post();
-$shop     = shop();
-$menu     = $shop['services'];
-$beard    = $menu['beard'];
-$phone    = phone_uri( $shop['phone'] );
-$map      = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $shop['address'] );
-$location = explode( ',', $shop['address'] );
-$city     = count( $location ) > 1 ? trim( $location[1] ) : $shop['address'];
+$shop         = shop();
+$service_menu = $shop['services'];
+$beard        = $service_menu['beard'];
+$phone        = phone_uri( $shop['phone'] );
+$directions   = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $shop['address'] );
+$location     = explode( ',', $shop['address'] );
+$city         = count( $location ) > 1 ? trim( $location[1] ) : $shop['address'];
 
+/**
+ * Render a decorative SVG icon.
+ *
+ * @param string $name Icon key.
+ */
 function icon( string $name ) {
 	static $icons = array(
 		'arrow'  => 'M3 12h18m-7-7 7 7-7 7',
@@ -28,9 +37,14 @@ function icon( string $name ) {
 		'pin'    => 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 		'check'  => 'M4 13l5 5L20 6',
 	);
-	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', $icons[ $name ] );
+	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', esc_attr( $icons[ $name ] ) );
 }
 
+/**
+ * Render the shop logo and link to the top of the page.
+ *
+ * @param string $name Shop name.
+ */
 function brand( string $name ) {
 	?>
 	<a class="brand" href="#top">
@@ -44,6 +58,12 @@ function brand( string $name ) {
 	<?php
 }
 
+/**
+ * Find the first time any barber can fit the service.
+ *
+ * @param int $minutes Required service duration.
+ * @return string Local date and time label or a notice when no slots are open.
+ */
 function next_opening( int $minutes ): string {
 	foreach ( calendar() as $day ) {
 		$first = '';
@@ -87,7 +107,18 @@ function next_opening( int $minutes ): string {
 </header>
 <main>
 	<section class="hero" aria-labelledby="headline">
-		<?php echo wp_get_attachment_image( $shop['hero'], 'full', false, array( 'class' => 'hero-image', 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+		<?php
+		echo wp_get_attachment_image(
+			$shop['hero'],
+			'full',
+			false,
+			array(
+				'class'         => 'hero-image',
+				'fetchpriority' => 'high',
+				'loading'       => 'eager',
+			)
+		);
+		?>
 		<div class="intro">
 			<h1 id="headline">Find your <span>cut.</span><br>Pick your <span>barber.</span></h1>
 			<div class="actions">
@@ -123,29 +154,40 @@ function next_opening( int $minutes ): string {
 			<span>Established 2012</span>
 		</a>
 		<button class="opening" type="button" data-book>
-			<span>Next <?php echo esc_html( $menu['classic']['name'] ); ?></span>
-			<span id="next-slot"><?php echo esc_html( next_opening( $menu['classic']['minutes'] ) ); ?></span>
+			<span>Next <?php echo esc_html( $service_menu['classic']['name'] ); ?></span>
+			<span id="next-slot"><?php echo esc_html( next_opening( $service_menu['classic']['minutes'] ) ); ?></span>
 			<?php icon( 'up' ); ?>
 		</button>
 	</div>
 	<section id="cuts" class="section">
 		<div class="heading"><h2>Cuts &amp; prices</h2></div>
 		<div class="cuts">
-			<?php foreach ( $menu as $id => $service ) :
+			<?php
+			foreach ( $service_menu as $service_id => $service ) :
 				if ( ! isset( $service['photo'] ) ) {
 					continue;
 				}
 				$credit = $shop['barbers'][ $service['barber'] ]['name'];
 				?>
 				<article>
-					<button class="cut-photo" type="button" data-preview="<?php echo esc_attr( $id ); ?>" aria-label="Enlarge <?php echo esc_attr( $service['name'] ); ?> photo">
-						<?php echo wp_get_attachment_image( $service['photo'], 'full', false, array( 'loading' => 'eager', 'sizes' => '(max-width: 820px) 45vw, 22vw' ) ); ?>
+					<button class="cut-photo" type="button" data-preview="<?php echo esc_attr( $service_id ); ?>" aria-label="Enlarge <?php echo esc_attr( $service['name'] ); ?> photo">
+						<?php
+						echo wp_get_attachment_image(
+							$service['photo'],
+							'full',
+							false,
+							array(
+								'loading' => 'eager',
+								'sizes'   => '(max-width: 820px) 45vw, 22vw',
+							)
+						);
+						?>
 						<?php icon( 'expand' ); ?>
 					</button>
 					<div class="price-row"><h3><?php echo esc_html( $service['name'] ); ?></h3><span class="price">$<?php echo (int) $service['price']; ?></span></div>
 					<div class="row">
 						<span class="byline"><?php echo (int) $service['minutes']; ?> min · <?php echo esc_html( $credit ); ?></span>
-						<button class="book-link" type="button" data-book data-service="<?php echo esc_attr( $id ); ?>" data-barber="<?php echo esc_attr( $service['barber'] ); ?>" aria-label="Book <?php echo esc_attr( $service['name'] . ' with ' . $credit ); ?>">Book <?php icon( 'up' ); ?></button>
+						<button class="book-link" type="button" data-book data-service="<?php echo esc_attr( $service_id ); ?>" data-barber="<?php echo esc_attr( $service['barber'] ); ?>" aria-label="Book <?php echo esc_attr( $service['name'] . ' with ' . $credit ); ?>">Book <?php icon( 'up' ); ?></button>
 					</div>
 				</article>
 			<?php endforeach; ?>
@@ -161,13 +203,13 @@ function next_opening( int $minutes ): string {
 	<section id="barbers" class="section dark">
 		<div class="heading"><h2>Our barbers</h2><button class="link" data-book type="button">First available <?php icon( 'up' ); ?></button></div>
 		<div class="crew">
-			<?php foreach ( $shop['barbers'] as $id => $person ) : ?>
+			<?php foreach ( $shop['barbers'] as $barber_id => $person ) : ?>
 				<article>
 					<?php echo wp_get_attachment_image( $person['photo'], 'full' ); ?>
 					<div>
 						<h3><?php echo esc_html( $person['name'] ); ?></h3>
 						<p><?php echo esc_html( $person['bio'] ); ?></p>
-						<button class="book-link" type="button" data-book data-barber="<?php echo esc_attr( $id ); ?>">Book with <?php echo esc_html( explode( ' ', $person['name'] )[0] ); ?> <?php icon( 'up' ); ?></button>
+						<button class="book-link" type="button" data-book data-barber="<?php echo esc_attr( $barber_id ); ?>">Book with <?php echo esc_html( explode( ' ', $person['name'] )[0] ); ?> <?php icon( 'up' ); ?></button>
 					</div>
 				</article>
 			<?php endforeach; ?>
@@ -181,7 +223,7 @@ function next_opening( int $minutes ): string {
 	<section id="visit" class="dark section">
 		<h2>Visit us</h2>
 		<div><h3 class="micro">Walk-in hours</h3><p><?php echo esc_html( $shop['walkins'] ); ?></p><button class="link" type="button" data-book>Book ahead <?php icon( 'up' ); ?></button></div>
-		<div><h3 class="micro">Find the shop</h3><p><?php echo esc_html( $shop['address'] ); ?></p><a class="link" href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener noreferrer">Get directions <?php icon( 'up' ); ?></a></div>
+		<div><h3 class="micro">Find the shop</h3><p><?php echo esc_html( $shop['address'] ); ?></p><a class="link" href="<?php echo esc_url( $directions ); ?>" target="_blank" rel="noopener noreferrer">Get directions <?php icon( 'up' ); ?></a></div>
 		<?php if ( $phone ) : ?>
 			<div><h3 class="micro">Call us</h3><a href="<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $shop['phone'] ); ?></a></div>
 		<?php endif; ?>

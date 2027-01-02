@@ -1,17 +1,34 @@
 <?php
 /**
  * Install the fictional Union Cut shop in a fresh Playground.
+ *
+ * @package Playground\Barbershop
  */
 
 namespace Playground\Barbershop;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Import a bundled WebP image into the Media Library.
+ *
+ * @param int    $page  Parent page ID.
+ * @param string $file  Image filename without the extension.
+ * @param string $title Attachment title.
+ * @param string $alt   Image alternative text.
+ * @return int Attachment ID.
+ * @throws \RuntimeException If the image cannot be imported.
+ */
 function photo( int $page, string $file, string $title, string $alt ): int {
 	$name = $file . '.webp';
-	$copy = wp_upload_bits( $name, null, file_get_contents( __DIR__ . '/images/' . $name ) );
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local bundled image, not a remote URL.
+	$bytes = file_get_contents( __DIR__ . '/images/' . $name );
+	if ( false === $bytes ) {
+		throw new \RuntimeException( 'Could not read the bundled shop photo.' );
+	}
+	$copy = wp_upload_bits( $name, null, $bytes );
 	if ( $copy['error'] ) {
-		throw new \RuntimeException( $copy['error'] );
+		throw new \RuntimeException( esc_html( $copy['error'] ) );
 	}
 	$id = wp_insert_attachment(
 		array(
@@ -24,13 +41,18 @@ function photo( int $page, string $file, string $title, string $alt ): int {
 		true
 	);
 	if ( is_wp_error( $id ) ) {
-		throw new \RuntimeException( $id->get_error_message() );
+		throw new \RuntimeException( esc_html( $id->get_error_message() ) );
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $copy['file'] ) );
 	return $id;
 }
 
+/**
+ * Build editable quote blocks for the sample reviews.
+ *
+ * @return string Serialized block markup.
+ */
 function reviews(): string {
 	$quotes = array(
 		'Elias M.'  => 'I showed Leo a photo and he asked how much time I spend styling my hair. The cut still looks right when I just towel it dry.',
@@ -49,6 +71,11 @@ function reviews(): string {
 	return implode( "\n\n", $blocks );
 }
 
+/**
+ * Set up the sample shop once per Playground site.
+ *
+ * @throws \RuntimeException If the page or a photo cannot be created.
+ */
 function seed() {
 	if ( get_option( 'ba_page' ) && shop() ) {
 		return;
@@ -65,7 +92,7 @@ function seed() {
 		true
 	);
 	if ( is_wp_error( $page ) ) {
-		throw new \RuntimeException( $page->get_error_message() );
+		throw new \RuntimeException( esc_html( $page->get_error_message() ) );
 	}
 
 	$services = array();
@@ -98,31 +125,58 @@ function seed() {
 			'name'  => 'Leo Cruz',
 			'bio'   => 'Classic side parts, clean tapers and a soft, natural finish.',
 			'photo' => photo( $page, 'leo', 'Leo Cruz', 'Leo Cruz in a black apron with his tattooed arms crossed.' ),
-			'hours' => array( 1 => '', $early, $early, $early, $early, $short, '' ),
+			'hours' => array(
+				1 => '',
+				$early,
+				$early,
+				$early,
+				$early,
+				$short,
+				'',
+			),
 		),
 		'james' => array(
 			'name'  => 'James Reed',
 			'bio'   => 'Skin fades, sharp line-ups and carefully shaped beards.',
 			'photo' => photo( $page, 'james', 'James Reed', 'James Reed smiling in front of the shop mirrors.' ),
-			'hours' => array( 1 => '', $late, $late, $late, $late, $short, '' ),
+			'hours' => array(
+				1 => '',
+				$late,
+				$late,
+				$late,
+				$late,
+				$short,
+				'',
+			),
 		),
 		'sam'   => array(
 			'name'  => 'Sam Ellis',
 			'bio'   => 'Textured crops, curls and scissor work with plenty of movement.',
 			'photo' => photo( $page, 'sam', 'Sam Ellis', 'Sam Ellis with a short, wavy pixie cut and hoop earrings.' ),
-			'hours' => array( 1 => $early, $early, '', $late, $early, $short, '' ),
+			'hours' => array(
+				1 => $early,
+				$early,
+				'',
+				$late,
+				$early,
+				$short,
+				'',
+			),
 		),
 	);
-	$hero = photo( $page, 'hero', 'Union Cut', 'A barber blends a tapered haircut with metal clippers by the shop window.' );
-	update_option( 'ba_shop', array(
-		'name'     => 'Union Cut',
-		'phone'    => '(503) 555-0148',
-		'address'  => '1428 SE Division St, Portland, OR 97202',
-		'walkins'  => 'Tuesday to Saturday, 10 AM to 3 PM',
-		'hero'     => $hero,
-		'services' => $services,
-		'barbers'  => $staff,
-	) );
+	$hero  = photo( $page, 'hero', 'Union Cut', 'A barber blends a tapered haircut with metal clippers by the shop window.' );
+	update_option(
+		'ba_shop',
+		array(
+			'name'     => 'Union Cut',
+			'phone'    => '(503) 555-0148',
+			'address'  => '1428 SE Division St, Portland, OR 97202',
+			'walkins'  => 'Tuesday to Saturday, 10 AM to 3 PM',
+			'hero'     => $hero,
+			'services' => $services,
+			'barbers'  => $staff,
+		)
+	);
 	update_option( 'ba_page', $page );
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $page );

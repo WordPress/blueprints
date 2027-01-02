@@ -1,0 +1,205 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Contractor Project Estimate",
+		"author": "fellyph",
+		"description": "Compare before and after renovation photos, explore services and request an estimate. Check ZIP code coverage and manage homeowner inquiries in WordPress.",
+		"categories": [
+			"Websites & Stores",
+			"Construction",
+			"Home Improvement",
+			"Small Business"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Oakline Construction",
+				"blogdescription": "",
+				"timezone_string": "America/Denver"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/admin.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/contractor.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/contractor.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/estimates.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/estimates.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/fonts/cardo-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/cardo-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/fonts/cardo.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/cardo.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/fonts/instrument-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/fonts/instrument.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/form.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/form.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/bathroom-after.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/bathroom-after.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/bathroom-before.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/bathroom-before.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/kitchen-after.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/kitchen-after.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/kitchen-before.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/kitchen-before.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/roofing-after.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/roofing-after.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/images/roofing-before.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/roofing-before.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/media.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/media.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/seed.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/seed.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/site.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/site.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/site.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/site.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/contractor-project-estimate/site.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/site.php"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "contractor-project-estimate/contractor.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/contractor-project-estimate/seed.php';",
+			"progress": {
+				"caption": "Adding renovation photos, client reviews and local services"
+			}
+		}
+	]
+}

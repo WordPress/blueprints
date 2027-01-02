@@ -1,10 +1,19 @@
 <?php
-/** Public template for the single training page. */
+/**
+ * Public template for the single training page.
+ *
+ * @package PersonalTrainerSessions
+ */
 
 namespace Playground\Trainer;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Render a decorative studio icon.
+ *
+ * @param string $name Icon key.
+ */
 function icon( string $name ) {
 	static $icons = array(
 		'arrow'  => 'M3 12h18m-7-7 7 7-7 7',
@@ -19,9 +28,14 @@ function icon( string $name ) {
 		'clock'  => 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
 		'date'   => 'M4 5h16v16H4zm0 5h16M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
 	);
-	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', $icons[ $name ] );
+	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', esc_attr( $icons[ $name ] ) );
 }
 
+/**
+ * Render the logo with a link to the top of the page.
+ *
+ * @param string $name Trainer name.
+ */
 function brand( string $name ) {
 	?>
 	<a class="brand" href="#top">
@@ -34,31 +48,51 @@ function brand( string $name ) {
 }
 
 // Keep the editor's Query Loop and use the post's own category to find its class.
-add_filter( 'query_loop_block_query_vars', static function ( $args, $block ) {
-	if ( 1 === ( $block->context['queryId'] ?? null ) ) {
-		$args['category__in'] = array_values( get_option( 'pt_categories' ) );
-		$args['meta_key']     = '_thumbnail_id';
-	}
-	return $args;
-}, 10, 2 );
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $args, $block ) {
+		if ( 1 === ( $block->context['queryId'] ?? null ) ) {
+			$args['category__in'] = array_values( get_option( 'pt_categories' ) );
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Only posts with featured images should count toward the six gallery slots.
+			$args['meta_key'] = '_thumbnail_id';
+		}
+		return $args;
+	},
+	10,
+	2
+);
 
-add_filter( 'render_block_core/post-featured-image', static function ( $html, $attrs, $block ) {
-	if ( 'pt-photo' !== ( $attrs['attrs']['className'] ?? '' ) || ! $html ) {
-		return $html;
-	}
-	$post = $block->context['postId'];
-	$ids  = array_intersect( get_option( 'pt_categories' ), wp_get_post_categories( $post ) );
-	if ( ! $ids ) {
-		return '';
-	}
-	$type    = array_key_first( $ids );
-	$class   = types()[ $type ];
-	$caption = get_the_title( $post ) ?: get_the_excerpt( $post );
-	ob_start();
-	?>
+add_filter(
+	'render_block_core/post-featured-image',
+	static function ( $html, $attrs, $block ) {
+		if ( 'pt-photo' !== ( $attrs['attrs']['className'] ?? '' ) || ! $html ) {
+			return $html;
+		}
+		$post = $block->context['postId'];
+		$ids  = array_intersect( get_option( 'pt_categories' ), wp_get_post_categories( $post ) );
+		if ( ! $ids ) {
+			return '';
+		}
+		$type    = array_key_first( $ids );
+		$class   = types()[ $type ];
+		$caption = get_the_title( $post );
+		if ( ! $caption ) {
+			$caption = get_the_excerpt( $post );
+		}
+		ob_start();
+		?>
 	<article class="session-card">
 		<button class="photo" type="button" data-type="<?php echo esc_attr( $type ); ?>" aria-label="View <?php echo esc_attr( $class['name'] ); ?> photo">
-			<?php echo get_the_post_thumbnail( $post, 'full', array( 'loading' => 'eager', 'sizes' => '(max-width: 700px) 90vw, 29vw' ) ); ?>
+			<?php
+			echo get_the_post_thumbnail(
+				$post,
+				'full',
+				array(
+					'loading' => 'eager',
+					'sizes'   => '(max-width: 700px) 90vw, 29vw',
+				)
+			);
+			?>
 			<span><?php icon( 'expand' ); ?></span>
 		</button>
 		<div class="between"><h3><?php echo esc_html( $class['name'] ); ?></h3><b>$<?php echo (int) $class['price']; ?></b></div>
@@ -66,14 +100,17 @@ add_filter( 'render_block_core/post-featured-image', static function ( $html, $a
 		<p class="caption"><?php echo esc_html( $caption ); ?></p>
 		<button type="button" class="text-link" data-join="<?php echo esc_attr( $type ); ?>"><span>Join a Class Like This</span><?php icon( 'up' ); ?></button>
 	</article>
-	<?php
-	return ob_get_clean();
-}, 10, 3 );
+		<?php
+		return ob_get_clean();
+	},
+	10,
+	3
+);
 
 the_post();
 $profile = get_option( 'pt_profile' );
 $phone   = phone_uri( $profile['phone'] );
-$map     = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $profile['address'] );
+$pt_map  = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $profile['address'] );
 $zone    = 'America/Chicago' === wp_timezone_string() ? 'Central time' : str_replace( '_', ' ', wp_timezone_string() );
 $past    = sessions( true );
 $reviews = public_reviews();
@@ -111,7 +148,15 @@ $reviews = public_reviews();
 			</div>
 		</div>
 		<div class="portrait">
-			<?php the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+			<?php
+			the_post_thumbnail(
+				'full',
+				array(
+					'fetchpriority' => 'high',
+					'loading'       => 'eager',
+				)
+			);
+			?>
 		</div>
 		<button class="upcoming" id="upcoming" type="button" hidden>
 			<span class="next-label"><?php icon( 'date' ); ?> Up next</span>
@@ -177,7 +222,9 @@ $reviews = public_reviews();
 					<figcaption>
 						<strong><?php echo esc_html( $review['name'] ); ?></strong>
 						<?php echo esc_html( types()[ $review['type'] ]['name'] ); ?>
-						<?php if ( $review['sample'] ) : ?><small>Sample review</small><?php endif; ?>
+						<?php if ( $review['sample'] ) : ?>
+							<small>Sample review</small>
+						<?php endif; ?>
 					</figcaption>
 				</figure>
 			<?php endforeach; ?>

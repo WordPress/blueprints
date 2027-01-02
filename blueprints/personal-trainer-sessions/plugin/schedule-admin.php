@@ -1,125 +1,225 @@
 <?php
-/** Private schedule and class rosters. */
+/**
+ * Private schedule and class rosters.
+ *
+ * @package PersonalTrainerSessions
+ */
 
 namespace Playground\Trainer;
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_menu', function () {
-	add_menu_page( 'Sessions', 'Training', 'manage_options', 'pt-sessions', __NAMESPACE__ . '\session_page', 'dashicons-calendar-alt' );
-	add_submenu_page( 'pt-sessions', 'Sessions', 'Sessions', 'manage_options', 'pt-sessions', __NAMESPACE__ . '\session_page' );
-	add_submenu_page( 'pt-sessions', 'Bookings', 'Bookings', 'manage_options', 'pt-bookings', __NAMESPACE__ . '\booking_page' );
-}, 9 );
+add_action(
+	'admin_menu',
+	function () {
+		add_menu_page( 'Sessions', 'Training', 'manage_options', 'pt-sessions', __NAMESPACE__ . '\session_page', 'dashicons-calendar-alt' );
+		add_submenu_page( 'pt-sessions', 'Sessions', 'Sessions', 'manage_options', 'pt-sessions', __NAMESPACE__ . '\session_page' );
+		add_submenu_page( 'pt-sessions', 'Bookings', 'Bookings', 'manage_options', 'pt-bookings', __NAMESPACE__ . '\booking_page' );
+	},
+	9
+);
 
+/**
+ * Restrict schedule management to site administrators.
+ */
 function require_trainer() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'You cannot manage training sessions.', '', 403 );
 	}
 }
 
+/**
+ * Stop a conflicting schedule change and link back to the form.
+ *
+ * @param string $message Explanation of the conflict.
+ */
 function session_error( string $message ) {
-	wp_die( esc_html( $message ), 'Check schedule', array( 'response' => 409, 'back_link' => true ) );
+	wp_die(
+		esc_html( $message ),
+		'Check schedule',
+		array(
+			'response'  => 409,
+			'back_link' => true,
+		)
+	);
 }
 
-add_action( 'admin_post_pt_save_session', function () {
-	global $wpdb;
-	require_trainer();
-	$id = (int) field( 'session_id' );
-	check_admin_referer( 'pt_session_' . $id );
-	$classes  = $wpdb->prefix . 'pt_sessions';
-	$bookings = $wpdb->prefix . 'pt_bookings';
-	$now      = current_datetime()->format( 'Y-m-d H:i' );
-	$active   = "NOT EXISTS (SELECT 1 FROM $bookings WHERE session_id = %d AND status <> 'cancelled')";
-	$url      = admin_url( 'admin.php?page=pt-sessions' );
+add_action(
+	'admin_post_pt_save_session',
+	function () {
+		global $wpdb;
+		require_trainer();
+		$id = (int) field( 'session_id' );
+		check_admin_referer( 'pt_session_' . $id );
+		$classes  = $wpdb->prefix . 'pt_sessions';
+		$bookings = $wpdb->prefix . 'pt_bookings';
+		$now      = current_datetime()->format( 'Y-m-d H:i' );
+		$url      = admin_url( 'admin.php?page=pt-sessions' );
 
-	if ( $id && 'remove' === field( 'operation' ) ) {
-		$removed = $wpdb->query( $wpdb->prepare(
-			"DELETE FROM $classes WHERE id = %d AND start_local > %s AND $active",
-			$id, $now, $id
-		) );
-		if ( 1 !== $removed ) {
-			session_error( 'Only upcoming sessions without active bookings or waitlist entries can be removed.' );
+		if ( $id && 'remove' === field( 'operation' ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Check for active bookings in the same statement that deletes the class.
+			$removed = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM %i WHERE id = %d AND start_local > %s
+					 AND NOT EXISTS (SELECT 1 FROM %i WHERE session_id = %d AND status <> 'cancelled')",
+					$classes,
+					$id,
+					$now,
+					$bookings,
+					$id
+				)
+			);
+			if ( 1 !== $removed ) {
+				session_error( 'Only upcoming sessions without active bookings or waitlist entries can be removed.' );
+			}
+			wp_safe_redirect( $url );
+			exit;
+		}
+
+		$type     = field( 'type' );
+		$start    = field( 'date' ) . ' ' . field( 'time' );
+		$date     = \DateTimeImmutable::createFromFormat( '!Y-m-d H:i', $start, wp_timezone() );
+		$minutes  = filter_var( field( 'minutes' ), FILTER_VALIDATE_INT );
+		$capacity = 'private' === $type ? 1 : filter_var( field( 'capacity' ), FILTER_VALIDATE_INT );
+		if ( ! isset( types()[ $type ] ) || ! $date || $date->format( 'Y-m-d H:i' ) !== $start || $start <= $now ) {
+			session_error( 'Choose a class type and a valid future start time.' );
+		}
+		if ( $minutes < 1 || $minutes > 1440 || $capacity < 1 || $capacity > 999 ) {
+			session_error( 'Use a duration of 1 to 1,440 minutes and a capacity of 1 to 999 people.' );
+		}
+		$end = $date->modify( "+$minutes minutes" )->format( 'Y-m-d H:i' );
+		// Protect the trainer's time and held seats in the write itself.
+		if ( $id ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prevent overlaps and protect held seats within the update.
+			$result = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE %i SET session_type = %s, start_local = %s, end_local = %s, minutes = %d, capacity = %d
+					 WHERE id = %d AND start_local > %s
+					 AND NOT EXISTS (SELECT 1 FROM %i WHERE id <> %d AND start_local < %s AND end_local > %s)
+					 AND (
+						NOT EXISTS (SELECT 1 FROM %i WHERE session_id = %d AND status <> 'cancelled')
+						OR (session_type = %s AND start_local = %s AND minutes = %d)
+					 )
+					 AND %d >= (SELECT COUNT(*) FROM %i WHERE session_id = %d AND status IN ('pending', 'confirmed'))",
+					$classes,
+					$type,
+					$start,
+					$end,
+					$minutes,
+					$capacity,
+					$id,
+					$now,
+					$classes,
+					$id,
+					$end,
+					$start,
+					$bookings,
+					$id,
+					$type,
+					$start,
+					$minutes,
+					$capacity,
+					$bookings,
+					$id
+				)
+			);
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Check the live schedule for overlaps within the insert.
+			$result = $wpdb->query(
+				$wpdb->prepare(
+					'INSERT INTO %i (session_type, start_local, end_local, minutes, capacity)
+					 SELECT %s, %s, %s, %d, %d
+					 WHERE NOT EXISTS (SELECT 1 FROM %i WHERE id <> %d AND start_local < %s AND end_local > %s)',
+					$classes,
+					$type,
+					$start,
+					$end,
+					$minutes,
+					$capacity,
+					$classes,
+					0,
+					$end,
+					$start
+				)
+			);
+		}
+		if ( 1 !== $result ) {
+			session_error( 'Could not save this session. Check for overlapping times or active bookings. Capacity must cover all held spots.' );
 		}
 		wp_safe_redirect( $url );
 		exit;
 	}
+);
 
-	$type     = field( 'type' );
-	$start    = field( 'date' ) . ' ' . field( 'time' );
-	$date     = \DateTimeImmutable::createFromFormat( '!Y-m-d H:i', $start, wp_timezone() );
-	$minutes  = filter_var( field( 'minutes' ), FILTER_VALIDATE_INT );
-	$capacity = 'private' === $type ? 1 : filter_var( field( 'capacity' ), FILTER_VALIDATE_INT );
-	if ( ! isset( types()[ $type ] ) || ! $date || $date->format( 'Y-m-d H:i' ) !== $start || $start <= $now ) {
-		session_error( 'Choose a class type and a valid future start time.' );
+add_action(
+	'admin_post_pt_change_booking',
+	function () {
+		global $wpdb;
+		require_trainer();
+		$id = (int) field( 'booking_id' );
+		check_admin_referer( 'pt_booking_' . $id );
+		$status   = field( 'status' );
+		$bookings = $wpdb->prefix . 'pt_bookings';
+		$classes  = $wpdb->prefix . 'pt_sessions';
+		if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) ) {
+			session_error( 'Choose a valid booking action.' );
+		}
+		// A pending request already holds its place. Only promoting someone from
+		// the waitlist needs another capacity check, in the same statement.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Check available seats atomically when promoting a waitlisted student.
+		$updated = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE %i SET status = %s WHERE id = %d
+				 AND session_id IN (SELECT id FROM %i WHERE start_local > %s)
+				 AND (
+					(%s = 'cancelled' AND status IN ('pending', 'waitlisted', 'confirmed'))
+					OR (%s = 'confirmed' AND (
+						status = 'pending' OR (
+							status = 'waitlisted' AND
+							(SELECT COUNT(*) FROM %i b
+							 WHERE b.session_id = %i.session_id AND b.status IN ('pending', 'confirmed')) <
+							(SELECT s.capacity FROM %i s WHERE s.id = %i.session_id)
+						)
+					))
+				 )",
+				$bookings,
+				$status,
+				$id,
+				$classes,
+				current_datetime()->format( 'Y-m-d H:i' ),
+				$status,
+				$status,
+				$bookings,
+				$bookings,
+				$classes,
+				$bookings
+			)
+		);
+		if ( 1 !== $updated ) {
+			session_error( 'The session is full or the booking has changed. Reload the roster and try again.' );
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=pt-bookings' ) );
+		exit;
 	}
-	if ( $minutes < 1 || $minutes > 1440 || $capacity < 1 || $capacity > 999 ) {
-		session_error( 'Use a duration of 1 to 1,440 minutes and a capacity of 1 to 999 people.' );
-	}
-	$end = $date->modify( "+$minutes minutes" )->format( 'Y-m-d H:i' );
-	// Protect the trainer's time and held seats in the write itself.
-	$free = "NOT EXISTS (SELECT 1 FROM $classes WHERE id <> %d AND start_local < %s AND end_local > %s)";
-	if ( $id ) {
-		$result = $wpdb->query( $wpdb->prepare(
-			"UPDATE $classes SET session_type = %s, start_local = %s, end_local = %s, minutes = %d, capacity = %d
-			 WHERE id = %d AND start_local > %s AND $free
-			 AND ($active OR (session_type = %s AND start_local = %s AND minutes = %d))
-			 AND %d >= (SELECT COUNT(*) FROM $bookings WHERE session_id = %d AND status IN ('pending', 'confirmed'))",
-			$type, $start, $end, $minutes, $capacity, $id, $now, $id, $end, $start, $id,
-			$type, $start, $minutes, $capacity, $id
-		) );
-	} else {
-		$result = $wpdb->query( $wpdb->prepare(
-			"INSERT INTO $classes (session_type, start_local, end_local, minutes, capacity)
-			 SELECT %s, %s, %s, %d, %d WHERE $free",
-			$type, $start, $end, $minutes, $capacity, 0, $end, $start
-		) );
-	}
-	if ( 1 !== $result ) {
-		session_error( 'Could not save this session. Check for overlapping times or active bookings. Capacity must cover all held spots.' );
-	}
-	wp_safe_redirect( $url );
-	exit;
-} );
+);
 
-add_action( 'admin_post_pt_change_booking', function () {
-	global $wpdb;
-	require_trainer();
-	$id = (int) field( 'booking_id' );
-	check_admin_referer( 'pt_booking_' . $id );
-	$status   = field( 'status' );
-	$bookings = $wpdb->prefix . 'pt_bookings';
-	$classes  = $wpdb->prefix . 'pt_sessions';
-	if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) ) {
-		session_error( 'Choose a valid booking action.' );
-	}
-	// A pending request already holds its place. Only promoting someone from
-	// the waitlist needs another capacity check, in the same statement.
-	$guard = "status IN ('pending','waitlisted','confirmed')";
-	if ( 'confirmed' === $status ) {
-		$guard = "(status = 'pending' OR (status = 'waitlisted' AND
-			(SELECT COUNT(*) FROM $bookings b
-			 WHERE b.session_id = $bookings.session_id AND b.status IN ('pending','confirmed')) <
-			(SELECT s.capacity FROM $classes s WHERE s.id = $bookings.session_id)))";
-	}
-	$updated = $wpdb->query( $wpdb->prepare(
-		"UPDATE $bookings SET status = %s WHERE id = %d AND $guard
-		 AND session_id IN (SELECT id FROM $classes WHERE start_local > %s)",
-		$status, $id, current_datetime()->format( 'Y-m-d H:i' )
-	) );
-	if ( 1 !== $updated ) {
-		session_error( 'The session is full or the booking has changed. Reload the roster and try again.' );
-	}
-	wp_safe_redirect( admin_url( 'admin.php?page=pt-bookings' ) );
-	exit;
-} );
-
+/**
+ * Format a class time for the trainer.
+ *
+ * @param string $start Start time in the site timezone.
+ * @return string Local date and time.
+ */
 function session_label( string $start ): string {
 	return ( new \DateTimeImmutable( $start, wp_timezone() ) )->format( 'D, M j, Y · g:i A' );
 }
 
+/**
+ * Render the class editor and upcoming schedule.
+ */
 function session_page() {
 	require_trainer();
 	$classes = sessions();
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Select an editor only. Saving a class requires a session-specific nonce.
 	$edit    = isset( $_GET['edit'] ) ? absint( $_GET['edit'] ) : 0;
 	$types   = types();
 	$default = array_key_first( $types );
@@ -206,17 +306,23 @@ function session_page() {
 	<?php
 }
 
+/**
+ * Render the private roster for upcoming sessions.
+ */
 function booking_page() {
 	global $wpdb;
 	require_trainer();
 	$classes = array_column( sessions(), null, 'id' );
 	$types   = types();
-	$rows    = $wpdb->get_results( $wpdb->prepare(
-		"SELECT b.*, s.session_type, s.start_local FROM {$wpdb->prefix}pt_bookings b
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Show the current roster and waitlist to the trainer.
+	$rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT b.*, s.session_type, s.start_local FROM {$wpdb->prefix}pt_bookings b
 		 INNER JOIN {$wpdb->prefix}pt_sessions s ON b.session_id = s.id
 		 WHERE s.start_local > %s ORDER BY s.start_local, b.id",
-		current_datetime()->format( 'Y-m-d H:i' )
-	) );
+			current_datetime()->format( 'Y-m-d H:i' )
+		)
+	);
 	?>
 	<div class="wrap">
 		<h1>Bookings</h1>

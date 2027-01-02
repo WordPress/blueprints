@@ -1,8 +1,19 @@
 <?php
+/**
+ * Public contact, booking and review forms.
+ *
+ * @package PersonalTrainerSessions
+ */
+
 namespace Playground\Trainer;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Render the shared name and email fields.
+ *
+ * @param bool $public_name Whether the name may appear in a public review.
+ */
 function identity( bool $public_name = false ) {
 	?>
 	<div class="pair">
@@ -12,6 +23,9 @@ function identity( bool $public_name = false ) {
 	<?php
 }
 
+/**
+ * Render the dialog close button.
+ */
 function close_button() {
 	?>
 	<button type="button" class="close round" aria-label="Close"><?php icon( 'close' ); ?></button>
@@ -28,7 +42,7 @@ function close_button() {
 				<?php if ( $phone ) : ?>
 					<a href="<?php echo esc_url( $phone ); ?>"><?php icon( 'phone' ); ?><?php echo esc_html( $profile['phone'] ); ?></a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener noreferrer"><?php icon( 'pin' ); ?><?php echo esc_html( $profile['address'] ); ?></a>
+				<a href="<?php echo esc_url( $pt_map ); ?>" target="_blank" rel="noopener noreferrer"><?php icon( 'pin' ); ?><?php echo esc_html( $profile['address'] ); ?></a>
 			</address>
 		</div>
 		<form id="contact-form" method="post">
@@ -98,7 +112,7 @@ function close_button() {
 				<select name="rating" required>
 					<option value="">Rate your experience</option>
 					<?php for ( $i = 5; $i >= 1; $i-- ) : ?>
-						<option value="<?php echo $i; ?>"><?php echo 1 === $i ? '1 star' : $i . ' stars'; ?></option>
+						<option value="<?php echo (int) $i; ?>"><?php echo 1 === $i ? '1 star' : (int) $i . ' stars'; ?></option>
 					<?php endfor; ?>
 				</select>
 			</label>

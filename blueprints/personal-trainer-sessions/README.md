@@ -15,7 +15,7 @@ Maya Reed is a fictional personal trainer in Austin, Texas. This WordPress Playg
 1. Open a photo in **Inside the studio**. Use the arrow buttons, keyboard or swipe to find **Strength Basics**. Select **Join a Class Like This**. The first 8 AM group starts with one spot left.
 2. Enter Jamie Sample and `jamie@example.org`. Select **Request a spot**. The pending request holds the last spot.
 3. Return to **Class schedule**. Choose **Join waitlist** for the same class and use Robin Sample and `robin@example.org`. Check the first day's Conditioning Club for another full group.
-4. Open **Training → Bookings**. Confirm Jamie. Robin stays on the waitlist while the class is full. Cancel Jamie to reopen the spot. Confirm Robin to fill it again.
+4. In the same Playground, follow **Manage training** in the footer and open **Training → Bookings**. Confirm Jamie. Robin stays on the waitlist while the class is full. Cancel Jamie to reopen the spot. Confirm Robin manually and use **Visit site** to check that the group is full again.
 5. Book a private session. A second student cannot book that time or join a private waitlist.
 
 Each email can have one active request per session. The server counts pending and confirmed requests in the database write. If two people request the last group spot simultaneously, only one holds it. The other joins the waitlist. The trainer decides whom to confirm when a spot opens.
@@ -53,6 +53,8 @@ npx @wp-playground/cli@latest server --blueprint=./personal-trainer-sessions.zip
 ## Verify the workflow
 
 Use a fresh, disposable Playground with the repository dependencies and Playwright Chromium or Google Chrome installed. Start the server, then run this test in another terminal. It creates a class, bookings, a review and a message.
+
+Let the test open the site first so it can use the initial administrator sign-in. It creates a separate visitor session.
 
 ```sh
 node blueprints/personal-trainer-sessions/smoke.mjs http://127.0.0.1:9400

@@ -1,16 +1,22 @@
 <?php
 /**
  * Keep student contact details and unpublished feedback out of posts and feeds.
+ *
+ * @package PersonalTrainerSessions
  */
 
 namespace Playground\Trainer;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Create the private table for reviews and contact messages.
+ */
 function install_feedback() {
 	global $wpdb;
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-	dbDelta( "CREATE TABLE {$wpdb->prefix}pt_feedback (
+	dbDelta(
+		"CREATE TABLE {$wpdb->prefix}pt_feedback (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 		kind varchar(10) NOT NULL,
 		status varchar(12) NOT NULL,
@@ -26,11 +32,18 @@ function install_feedback() {
 		sample tinyint(1) NOT NULL DEFAULT 0,
 		PRIMARY KEY  (id),
 		KEY inbox (kind,status)
-	) {$wpdb->get_charset_collate()};" );
+	) {$wpdb->get_charset_collate()};"
+	);
 }
 
+/**
+ * Add sample reviews once.
+ *
+ * @throws \RuntimeException If a sample review cannot be saved.
+ */
 function seed_reviews() {
 	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Check the private feedback table before seeding to avoid duplicate reviews.
 	if ( $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}pt_feedback WHERE sample = 1 LIMIT 1" ) ) {
 		return;
 	}
@@ -39,43 +52,61 @@ function seed_reviews() {
 		'conditioning' => array( 'Devon T.', 'I started with the shorter intervals. By week four I could finish the last round with the rest of the group.' ),
 		'strength'     => array( 'Amelia B.', 'I used to skip the weights at my gym. After two classes I could pick up a kettlebell and start my own warmup.' ),
 	);
-	$now = current_time( 'mysql' );
+	$now      = current_time( 'mysql' );
 	foreach ( $examples as $type => list( $name, $body ) ) {
-		$saved = $wpdb->insert( $wpdb->prefix . 'pt_feedback', array(
-			'kind'        => 'review',
-			'status'      => 'approved',
-			'received_at' => $now,
-			'updated_at'  => $now,
-			'name'        => $name,
-			'email'       => '',
-			'body'        => $body,
-			'class_type'  => $type,
-			'rating'      => 5,
-			'consent'     => 1,
-			'sample'      => 1,
-		) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Insert sample rows into the private feedback table.
+		$saved = $wpdb->insert(
+			$wpdb->prefix . 'pt_feedback',
+			array(
+				'kind'        => 'review',
+				'status'      => 'approved',
+				'received_at' => $now,
+				'updated_at'  => $now,
+				'name'        => $name,
+				'email'       => '',
+				'body'        => $body,
+				'class_type'  => $type,
+				'rating'      => 5,
+				'consent'     => 1,
+				'sample'      => 1,
+			)
+		);
 		if ( ! $saved ) {
 			throw new \RuntimeException( 'Could not create the sample reviews.' );
 		}
 	}
 }
 
+/**
+ * Get approved reviews with permission to publish.
+ *
+ * @return array[] Public review fields, newest first.
+ */
 function public_reviews(): array {
 	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read current consent and moderation status to avoid publishing withdrawn reviews.
 	$rows = $wpdb->get_results(
 		"SELECT name, class_type, rating, body, sample FROM {$wpdb->prefix}pt_feedback
 		 WHERE kind = 'review' AND status = 'approved' AND consent = 1
 		 ORDER BY updated_at DESC, id DESC"
 	);
-	return array_map( static fn( $row ) => array(
-		'name'    => $row->name,
-		'type'    => $row->class_type,
-		'rating'  => (int) $row->rating,
-		'comment' => $row->body,
-		'sample'  => (bool) $row->sample,
-	), $rows );
+	return array_map(
+		static fn( $row ) => array(
+			'name'    => $row->name,
+			'type'    => $row->class_type,
+			'rating'  => (int) $row->rating,
+			'comment' => $row->body,
+			'sample'  => (bool) $row->sample,
+		),
+		$rows
+	);
 }
 
+/**
+ * Validate and store a student submission.
+ *
+ * @param bool $review Whether this is a review instead of a private message.
+ */
 function submit_feedback( bool $review ) {
 	global $wpdb;
 	check_request();
@@ -118,12 +149,15 @@ function submit_feedback( bool $review ) {
 		$data['rating']  = (int) field( 'rating' );
 		$data['consent'] = 1;
 	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Keep submissions in the private feedback table, outside public posts.
 	if ( ! $wpdb->insert( $wpdb->prefix . 'pt_feedback', $data ) ) {
 		failure( 'Could not save your submission. Please try again.', 500 );
 	}
-	wp_send_json_success( array(
-		'message' => $review ? 'Thank you. Your review is awaiting approval.' : 'Your message was saved in the trainer’s inbox.',
-	) );
+	wp_send_json_success(
+		array(
+			'message' => $review ? 'Thank you. Your review is awaiting approval.' : 'Your message was saved in the trainer’s inbox.',
+		)
+	);
 }
 
 foreach ( array( 'wp_ajax_', 'wp_ajax_nopriv_' ) as $feedback_hook ) {
@@ -131,45 +165,73 @@ foreach ( array( 'wp_ajax_', 'wp_ajax_nopriv_' ) as $feedback_hook ) {
 	add_action( $feedback_hook . 'pt_message', static fn() => submit_feedback( false ) );
 }
 
-add_action( 'admin_menu', static function () {
-	add_submenu_page( 'pt-sessions', 'Student Reviews', 'Reviews', 'manage_options', 'pt-reviews', static fn() => feedback_inbox( true ) );
-	add_submenu_page( 'pt-sessions', 'Messages', 'Messages', 'manage_options', 'pt-messages', static fn() => feedback_inbox( false ) );
-}, 20 );
+add_action(
+	'admin_menu',
+	static function () {
+		add_submenu_page( 'pt-sessions', 'Student Reviews', 'Reviews', 'manage_options', 'pt-reviews', static fn() => feedback_inbox( true ) );
+		add_submenu_page( 'pt-sessions', 'Messages', 'Messages', 'manage_options', 'pt-messages', static fn() => feedback_inbox( false ) );
+	},
+	20
+);
 
-add_action( 'admin_post_pt_moderate', static function () {
-	global $wpdb;
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( 'You cannot manage feedback.', '', 403 );
+add_action(
+	'admin_post_pt_moderate',
+	static function () {
+		global $wpdb;
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'You cannot manage feedback.', '', 403 );
+		}
+		$id = (int) field( 'feedback_id' );
+		check_admin_referer( 'pt_moderate_' . $id );
+		$status = field( 'status' );
+		if ( ! in_array( $status, array( 'approved', 'rejected', 'read', 'unread' ), true ) ) {
+			wp_die( 'Invalid feedback status.', '', 400 );
+		}
+		$review = in_array( $status, array( 'approved', 'rejected' ), true );
+		$where  = array(
+			'id'   => $id,
+			'kind' => $review ? 'review' : 'message',
+		);
+		if ( $review ) {
+			$where['consent'] = 1;
+		}
+		$changes = array(
+			'status'     => $status,
+			'updated_at' => current_time( 'mysql' ),
+		);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Apply moderation directly to the private table so changes take effect immediately.
+		if ( false === $wpdb->update( $wpdb->prefix . 'pt_feedback', $changes, $where ) ) {
+			wp_die( 'Could not update this entry. Please try again.', '', 500 );
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=' . ( $review ? 'pt-reviews' : 'pt-messages' ) ) );
+		exit;
 	}
-	$id = (int) field( 'feedback_id' );
-	check_admin_referer( 'pt_moderate_' . $id );
-	$status = field( 'status' );
-	if ( ! in_array( $status, array( 'approved', 'rejected', 'read', 'unread' ), true ) ) {
-		wp_die( 'Invalid feedback status.', '', 400 );
-	}
-	$review = in_array( $status, array( 'approved', 'rejected' ), true );
-	$where  = array( 'id' => $id, 'kind' => $review ? 'review' : 'message' );
-	if ( $review ) {
-		$where['consent'] = 1;
-	}
-	$changes = array( 'status' => $status, 'updated_at' => current_time( 'mysql' ) );
-	if ( false === $wpdb->update( $wpdb->prefix . 'pt_feedback', $changes, $where ) ) {
-		wp_die( 'Could not update this entry. Please try again.', '', 500 );
-	}
-	wp_safe_redirect( admin_url( 'admin.php?page=' . ( $review ? 'pt-reviews' : 'pt-messages' ) ) );
-	exit;
-} );
+);
 
+/**
+ * Render the private feedback list.
+ *
+ * @param bool $review Whether to list reviews instead of messages.
+ */
 function feedback_inbox( bool $review ) {
 	global $wpdb;
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'You cannot view feedback.', '', 403 );
 	}
-	$rows = $wpdb->get_results( $wpdb->prepare(
-		"SELECT * FROM {$wpdb->prefix}pt_feedback WHERE kind = %s ORDER BY id DESC",
-		$review ? 'review' : 'message'
-	) );
-	$actions = $review ? array( 'approved' => 'Approve', 'rejected' => 'Reject' ) : array( 'read' => 'Mark as read', 'unread' => 'Mark as unread' );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read current moderation and message status from the private inbox.
+	$rows    = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT * FROM {$wpdb->prefix}pt_feedback WHERE kind = %s ORDER BY id DESC",
+			$review ? 'review' : 'message'
+		)
+	);
+	$actions = $review ? array(
+		'approved' => 'Approve',
+		'rejected' => 'Reject',
+	) : array(
+		'read'   => 'Mark as read',
+		'unread' => 'Mark as unread',
+	);
 	?>
 	<div class="wrap">
 		<h1><?php echo $review ? 'Student Reviews' : 'Messages'; ?></h1>

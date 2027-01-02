@@ -1,5 +1,9 @@
 <?php
-/** Trainer profile, prices and publishing instructions. */
+/**
+ * Trainer profile, prices and publishing instructions.
+ *
+ * @package PersonalTrainerSessions
+ */
 
 namespace Playground\Trainer;
 
@@ -14,48 +18,74 @@ const PROFILE_FIELDS = array(
 	'address' => 'Training location',
 );
 
-add_action( 'admin_menu', static function () {
-	add_submenu_page( 'pt-sessions', 'Trainer Profile', 'Trainer Profile', 'manage_options', 'pt-profile', __NAMESPACE__ . '\profile_page' );
-}, 30 );
+add_action(
+	'admin_menu',
+	static function () {
+		add_submenu_page( 'pt-sessions', 'Trainer Profile', 'Trainer Profile', 'manage_options', 'pt-profile', __NAMESPACE__ . '\profile_page' );
+	},
+	30
+);
 
-add_action( 'admin_post_pt_profile', static function () {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( 'You cannot edit this profile.', '', 403 );
-	}
-	check_admin_referer( 'pt_profile' );
-	$profile = array();
-	foreach ( PROFILE_FIELDS as $key => $label ) {
-		$value = sanitize_text_field( field( $key ) );
-		if ( 'phone' === $key && '' === phone_uri( $value ) ) {
-			wp_die( 'Enter a phone number with 7 to 15 digits. For international numbers, start with + and a country code.', '', array( 'response' => 400, 'back_link' => true ) );
+add_action(
+	'admin_post_pt_profile',
+	static function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'You cannot edit this profile.', '', 403 );
 		}
-		if ( '' === $value || ( 'email' === $key && ! is_email( $value ) ) ) {
-			wp_die( esc_html( "Check the field “$label”." ), '', array( 'response' => 400, 'back_link' => true ) );
+		check_admin_referer( 'pt_profile' );
+		$profile = array();
+		foreach ( PROFILE_FIELDS as $key => $label ) {
+			$value = sanitize_text_field( field( $key ) );
+			if ( 'phone' === $key && '' === phone_uri( $value ) ) {
+				wp_die(
+					'Enter a phone number with 7 to 15 digits. For international numbers, start with + and a country code.',
+					'',
+					array(
+						'response'  => 400,
+						'back_link' => true,
+					)
+				);
+			}
+			if ( '' === $value || ( 'email' === $key && ! is_email( $value ) ) ) {
+				wp_die(
+					esc_html( "Check the field “$label”." ),
+					'',
+					array(
+						'response'  => 400,
+						'back_link' => true,
+					)
+				);
+			}
+			$profile[ $key ] = $value;
 		}
-		$profile[ $key ] = $value;
-	}
-	$classes = types();
-	foreach ( $classes as $id => $class ) {
-		$price = field( 'price_' . $id );
-		$level = sanitize_text_field( field( 'level_' . $id ) );
-		if ( ! preg_match( '/^\d{1,4}$/', $price ) || '' === $level ) {
-			wp_die( 'Enter a whole-dollar price and an experience level for each class.', '', 400 );
+		$classes = types();
+		foreach ( $classes as $id => $class ) {
+			$price = field( 'price_' . $id );
+			$level = sanitize_text_field( field( 'level_' . $id ) );
+			if ( ! preg_match( '/^\d{1,4}$/', $price ) || '' === $level ) {
+				wp_die( 'Enter a whole-dollar price and an experience level for each class.', '', 400 );
+			}
+			$classes[ $id ]['price'] = (int) $price;
+			$classes[ $id ]['level'] = $level;
 		}
-		$classes[ $id ]['price'] = (int) $price;
-		$classes[ $id ]['level'] = $level;
+		update_option( 'pt_types', $classes );
+		update_option( 'pt_profile', $profile );
+		wp_safe_redirect( admin_url( 'admin.php?page=pt-profile&saved=1' ) );
+		exit;
 	}
-	update_option( 'pt_types', $classes );
-	update_option( 'pt_profile', $profile );
-	wp_safe_redirect( admin_url( 'admin.php?page=pt-profile&saved=1' ) );
-	exit;
-} );
+);
 
+/**
+ * Render the trainer profile and pricing form.
+ */
 function profile_page() {
 	$profile = get_option( 'pt_profile' );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. The profile update verifies its own nonce.
+	$saved = isset( $_GET['saved'] );
 	?>
 	<div class="wrap">
 		<h1>Trainer Profile</h1>
-		<?php if ( isset( $_GET['saved'] ) ) : ?>
+		<?php if ( $saved ) : ?>
 			<div class="notice notice-success"><p>Profile saved.</p></div>
 		<?php endif; ?>
 		<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Visit the studio</a></p>

@@ -1,4 +1,10 @@
 <?php
+/**
+ * Estimate request form and service area.
+ *
+ * @package Playground\Contractor
+ */
+
 namespace Playground\Contractor;
 
 defined( 'ABSPATH' ) || exit;

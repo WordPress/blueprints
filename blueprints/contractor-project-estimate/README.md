@@ -10,7 +10,7 @@ Oakline Construction is a fictional residential contractor in Denver, Colorado. 
 2. Select **Request an Estimate** or **Plan a similar project**. Check that the selected service is **Roofing**. Choose **Roof repair** or **Roof replacement**.
 3. Enter `99999` and choose **Check ZIP code**. The form explains the coverage limit before collecting contact information. Try `80211` to continue.
 4. Describe the work, choose a timeline and enter a sample name. Pick **Email** or **Phone call** and enter a fictional address such as `alex@example.org` or the sample number `(303) 555-0137`.
-5. Choose **Send request**. Follow **View requests in WordPress** or open **Estimates** in the dashboard. Verify the reference, matching project, ZIP code, work type, scope, timing and contact preference. Change the status to **Visit scheduled** and click **Update**.
+5. Choose **Send request**. Follow **View requests in WordPress** or open **Estimates** in the dashboard. Verify the reference, matching project, ZIP code, work type, scope, timing and contact preference. Change the status to **Visit scheduled** and click **Update**. Reopen **Estimates** in the same Playground. Look for a single request with that reference and the updated status.
 
 The contractor sets a price after a site visit. The form records an inquiry and does not calculate a quote, schedule a visit automatically or send messages. Use fictional contact information. Requests live in a private table in this Playground's WordPress database. Save the Playground to retain changes.
 
@@ -39,6 +39,8 @@ npx @wp-playground/cli@latest server --blueprint=./contractor-project-estimate.z
 ## Verify the workflow
 
 Use a fresh, disposable Playground. With the repository dependencies and Playwright Chromium or Google Chrome installed, run the following command in another terminal once the server is ready.
+
+Let the test open the site first so it can use the initial administrator sign-in. It creates a separate visitor session.
 
 ```sh
 node blueprints/contractor-project-estimate/smoke.mjs http://127.0.0.1:9400

@@ -1,14 +1,22 @@
 <?php
-/** Estimate briefs live outside posts, public queries and feeds. */
+/**
+ * Estimate briefs live outside posts, public queries and feeds.
+ *
+ * @package Playground\Contractor
+ */
 
 namespace Playground\Contractor;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Create or update the table for private estimate requests.
+ */
 function install() {
 	global $wpdb;
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-	dbDelta( "CREATE TABLE {$wpdb->prefix}oak_estimates (
+	dbDelta(
+		"CREATE TABLE {$wpdb->prefix}oak_estimates (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 		ticket char(36) NOT NULL,
 		created_at datetime NOT NULL,
@@ -24,13 +32,30 @@ function install() {
 		status varchar(20) NOT NULL,
 		PRIMARY KEY  (id),
 		UNIQUE KEY ticket (ticket)
-	) {$wpdb->get_charset_collate()};" );
+	) {$wpdb->get_charset_collate()};"
+	);
 }
 
+/**
+ * Send an error response and stop the request.
+ *
+ * @param string $message Message to display in the form.
+ * @param int    $status HTTP response status.
+ * @param bool   $location Whether to return to the service and ZIP code step.
+ */
 function reject( string $message, int $status = 400, bool $location = false ) {
-	wp_send_json_error( array( 'message' => $message, 'location' => $location ), $status );
+	wp_send_json_error(
+		array(
+			'message'  => $message,
+			'location' => $location,
+		),
+		$status
+	);
 }
 
+/**
+ * Verify the form nonce, page visibility, service and ZIP code.
+ */
 function check_area() {
 	if ( ! check_ajax_referer( 'oak_estimate', 'nonce', false ) ) {
 		reject( 'This form has expired. Reload the page and try again.', 403 );
@@ -52,16 +77,22 @@ function check_area() {
 	}
 }
 
+/**
+ * Issue a submission ticket for a supported project and location.
+ */
 function coverage() {
 	check_area();
 	wp_send_json_success( array( 'ticket' => wp_generate_uuid4() ) );
 }
 
+/**
+ * Save an estimate request and return the original reference on retries.
+ */
 function estimate() {
 	global $wpdb;
 	check_area();
 	$name    = sanitize_text_field( field( 'name' ) );
-	$scope   = sanitize_textarea_field( field( 'scope' ) );
+	$scope   = field( 'scope' );
 	$method  = field( 'method' );
 	$contact = sanitize_text_field( field( 'contact' ) );
 	$timing  = field( 'timing' );
@@ -102,28 +133,51 @@ function estimate() {
 	);
 	$table = $wpdb->prefix . 'oak_estimates';
 	// Retrying a submission with the same ticket must not create another brief.
-	$inserted = $wpdb->query( $wpdb->prepare(
-		"INSERT INTO $table (ticket, created_at, service, roof_job, project, zip, scope, timing, client_name, method, contact, status)
-		 SELECT %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'new'
-		 WHERE NOT EXISTS (SELECT 1 FROM $table WHERE ticket = %s)",
-		array_merge( array( $ticket, current_time( 'mysql' ) ), array_values( $brief ), array( $ticket ) )
-	) );
-	$saved = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE ticket = %s", $ticket ), ARRAY_A );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Insert once per ticket in the custom estimates table.
+	$inserted = $wpdb->query(
+		$wpdb->prepare(
+			"INSERT INTO %i (ticket, created_at, service, roof_job, project, zip, scope, timing, client_name, method, contact, status)
+			 SELECT %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'new'
+			 WHERE NOT EXISTS (SELECT 1 FROM %i WHERE ticket = %s)",
+			$table,
+			$ticket,
+			current_time( 'mysql' ),
+			$brief['service'],
+			$brief['roof_job'],
+			$brief['project'],
+			$brief['zip'],
+			$brief['scope'],
+			$brief['timing'],
+			$brief['client_name'],
+			$brief['method'],
+			$brief['contact'],
+			$table,
+			$ticket
+		)
+	);
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Compare the just-submitted brief with the row for this ticket.
+	$saved = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE ticket = %s', $table, $ticket ), ARRAY_A );
 	if ( false === $inserted || ! $saved ) {
 		reject( 'We couldn’t save your brief. Try again.', 500 );
 	}
 	$reference = sprintf( 'EST-%04d', $saved['id'] );
 	// A lost response can leave the same form open for edits. Never acknowledge unsaved changes.
 	if ( array_diff_assoc( $brief, $saved ) ) {
-		wp_send_json_error( array(
-			'reference' => $reference,
-			'message'   => "We already received request $reference. Your changes weren’t saved.",
-		), 409 );
+		wp_send_json_error(
+			array(
+				'reference' => $reference,
+				'message'   => "We already received request $reference. Your changes weren’t saved.",
+			),
+			409
+		);
 	}
 	wp_send_json_success( array( 'reference' => $reference ) );
 }
 
-foreach ( array( 'oak_area' => 'coverage', 'oak_estimate' => 'estimate' ) as $action => $handler ) {
-	add_action( 'wp_ajax_' . $action, __NAMESPACE__ . '\\' . $handler );
-	add_action( 'wp_ajax_nopriv_' . $action, __NAMESPACE__ . '\\' . $handler );
+foreach ( array(
+	'oak_area'     => 'coverage',
+	'oak_estimate' => 'estimate',
+) as $ajax_action => $handler ) {
+	add_action( 'wp_ajax_' . $ajax_action, __NAMESPACE__ . '\\' . $handler );
+	add_action( 'wp_ajax_nopriv_' . $ajax_action, __NAMESPACE__ . '\\' . $handler );
 }

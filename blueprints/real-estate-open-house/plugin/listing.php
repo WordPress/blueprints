@@ -1,6 +1,8 @@
 <?php
 /**
  * The public listing. Only property data and available slots are sent to visitors.
+ *
+ * @package RealEstateOpenHouse
  */
 
 namespace Playground\OpenHouse;
@@ -14,20 +16,30 @@ $phone     = phone_uri( $home['phone'] );
 $times     = slots( $page_id );
 $sold      = 'sold' === $home['status'];
 $can_visit = $times['open'] || $times['private'];
-$plan      = wp_get_attachment_image_url( $home['plan'], 'full' ) ?: plugins_url( 'images/plan.svg', __FILE__ );
-$photos    = array();
+$plan      = wp_get_attachment_image_url( $home['plan'], 'full' );
+if ( ! $plan ) {
+	$plan = plugins_url( 'images/plan.svg', __FILE__ );
+}
+
+$photos = array();
 foreach ( $home['photos'] as $image_id ) {
 	$src = wp_get_attachment_image_url( $image_id, 'full' );
 	if ( $src ) {
+		$alt      = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 		$photos[] = array(
 			'src'   => $src,
 			'thumb' => wp_get_attachment_image_url( $image_id, 'medium' ),
 			'room'  => get_the_title( $image_id ),
-			'alt'   => get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ?: get_the_title( $image_id ),
+			'alt'   => $alt ? $alt : get_the_title( $image_id ),
 		);
 	}
 }
 
+/**
+ * Renders a decorative icon.
+ *
+ * @param string $name Icon name.
+ */
 function icon( string $name ) {
 	static $paths = array(
 		'pin'      => 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
@@ -45,9 +57,12 @@ function icon( string $name ) {
 		'plot'     => 'M2 12 12 5l10 7-10 7zM2 7l10-6 10 6M2 17l10 6 10-6',
 		'check'    => 'm4 12 5 5L20 6',
 	);
-	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', $paths[ $name ] );
+	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', esc_attr( $paths[ $name ] ) );
 }
 
+/**
+ * Renders the gallery navigation buttons.
+ */
 function arrows() {
 	?>
 	<button type="button" class="round previous" aria-label="Previous photo"><?php icon( 'chevron' ); ?></button>
@@ -55,6 +70,9 @@ function arrows() {
 	<?php
 }
 
+/**
+ * Renders the button that opens the tour request form.
+ */
 function tour_button() {
 	?>
 	<button type="button" class="primary" data-book>Request a Tour <?php icon( 'arrow' ); ?></button>
@@ -81,7 +99,9 @@ function tour_button() {
 	</a>
 	<nav id="navigation" aria-label="Property">
 		<a href="#overview">Overview</a>
-		<?php if ( $photos ) : ?><a href="#gallery" data-gallery>Gallery</a><?php endif; ?>
+		<?php if ( $photos ) : ?>
+			<a href="#gallery" data-gallery>Gallery</a>
+		<?php endif; ?>
 		<a href="#floor-plan">Floor plan</a>
 		<a href="#location">Location</a>
 	</nav>
@@ -90,7 +110,7 @@ function tour_button() {
 </header>
 <main>
 	<section class="hero" aria-labelledby="property-name">
-		<div id="gallery" <?php if ( $photos ) : ?>aria-label="Property photos" role="region"<?php endif; ?>>
+		<div id="gallery" <?php echo $photos ? 'aria-label="Property photos" role="region"' : ''; ?>>
 			<?php if ( $photos ) : ?>
 				<button type="button" class="hero-photo" data-gallery aria-label="Enlarge property photo">
 					<img src="<?php echo esc_url( $photos[0]['src'] ); ?>" alt="<?php echo esc_attr( $photos[0]['alt'] ); ?>" fetchpriority="high">
@@ -116,14 +136,22 @@ function tour_button() {
 				<div class="status"><span><?php echo $sold ? 'Sold' : 'For sale'; ?></span> Ref. <?php echo esc_html( $home['ref'] ); ?></div>
 			</div>
 			<dl class="facts">
-				<?php foreach ( array( 'beds' => 'Bedrooms', 'baths' => 'Bathrooms', 'built' => 'Built area', 'plot' => 'Plot size' ) as $key => $label ) : ?>
+				<?php
+				foreach ( array(
+					'beds'  => 'Bedrooms',
+					'baths' => 'Bathrooms',
+					'built' => 'Built area',
+					'plot'  => 'Plot size',
+				) as $key => $label ) :
+					?>
 					<div>
 						<dt><?php icon( $key ); ?><?php echo esc_html( $label ); ?></dt>
 						<dd><?php echo esc_html( $home[ $key ] ); ?><?php echo in_array( $key, array( 'built', 'plot' ), true ) ? ' m²' : ''; ?></dd>
 					</div>
 				<?php endforeach; ?>
 			</dl>
-			<?php if ( $times['open'] ) :
+			<?php
+			if ( $times['open'] ) :
 				$first = new \DateTimeImmutable( $times['open'][0], wp_timezone() );
 				?>
 				<div class="next-date">
@@ -156,14 +184,15 @@ function tour_button() {
 			<h2>Inside <?php the_title(); ?></h2>
 			<?php the_content(); ?>
 		</div>
-			<?php if ( count( $photos ) > 1 ) :
-				$detail = end( $photos );
-				?>
-				<button type="button" class="arch" data-gallery data-room="<?php echo count( $photos ) - 1; ?>" aria-label="Enlarge <?php echo esc_attr( $detail['room'] ); ?> photo">
-					<img src="<?php echo esc_url( $detail['src'] ); ?>" alt="<?php echo esc_attr( $detail['alt'] ); ?>" loading="lazy">
-					<?php icon( 'expand' ); ?>
-				</button>
-			<?php endif; ?>
+		<?php
+		if ( count( $photos ) > 1 ) :
+			$detail = end( $photos );
+			?>
+			<button type="button" class="arch" data-gallery data-room="<?php echo count( $photos ) - 1; ?>" aria-label="Enlarge <?php echo esc_attr( $detail['room'] ); ?> photo">
+				<img src="<?php echo esc_url( $detail['src'] ); ?>" alt="<?php echo esc_attr( $detail['alt'] ); ?>" loading="lazy">
+				<?php icon( 'expand' ); ?>
+			</button>
+		<?php endif; ?>
 		<div class="features">
 			<h3>Key features</h3>
 			<ul>
@@ -200,7 +229,9 @@ function tour_button() {
 					<a href="<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $home['phone'] ); ?></a>
 				<?php endif; ?>
 			</div>
-			<?php if ( $can_visit ) { tour_button(); } ?>
+			<?php if ( $can_visit ) : ?>
+				<?php tour_button(); ?>
+			<?php endif; ?>
 		</div>
 	</section>
 </main>
@@ -222,7 +253,11 @@ function tour_button() {
 	</div>
 </dialog>
 
-<?php if ( $can_visit ) { require __DIR__ . '/booking.php'; } ?>
-<?php wp_footer(); ?>
+<?php
+if ( $can_visit ) {
+	require __DIR__ . '/booking.php';
+}
+wp_footer();
+?>
 </body>
 </html>

@@ -7,7 +7,7 @@ Explore Casa Amália, a fictional three-bedroom villa in Porto de Mós, Lagos, P
 1. Choose **View gallery**. Use the arrows, swipe or select a room below the main photo. Press Escape to return. Open **Floor plan** to see how the rooms connect.
 2. Select **Request a Tour**, choose **Open house** and pick Saturday at **11:00 AM**. Try Alex Sample and `alex@example.org`. The time zone is Europe/Lisbon.
 3. Choose **Send request**. Follow **Review tour requests in WordPress** to find the pending request with its address, time and contact details. Click **Confirm**.
-4. Request a **Private showing**. The chosen time disappears for other visitors while pending or confirmed. **Cancel** it in **Tour Requests** to release that slot. Several people can attend an open house, once per email address per time.
+4. Return to the property in the same Playground. The open house still accepts other email addresses. Request a **Private showing** and note its date and time. That slot disappears while the request is pending or confirmed. Choose **Cancel** in **Tour Requests**, then revisit the property to verify the slot is available again.
 5. In **Property Settings**, set **Status** to **Sold** and save. Public booking closes immediately, including requests from older open tabs. Existing requests stay in the inbox for the agent to review.
 
 This is a local demo. Requests live in the current Playground database. Use fictional contact information. Confirmation changes the status in WordPress. No messages are sent, and there is no external calendar or shared booking service. Save your Playground to retain changes.
@@ -33,11 +33,15 @@ npx @wp-playground/cli@latest server --blueprint=./blueprints/real-estate-open-h
 Open [the local property page](http://127.0.0.1:9400/). Keep the `plugin/` directory alongside `blueprint.json`. To distribute the [Blueprint bundle](https://wordpress.github.io/wordpress-playground/blueprints/bundles/), zip those two entries at the archive root.
 
 ```sh
-(cd blueprints/real-estate-open-house && zip -r ../../real-estate-open-house.zip blueprint.json plugin)
-npx @wp-playground/cli@latest server --blueprint=./real-estate-open-house.zip
+(cd blueprints/real-estate-open-house && zip -X -r ../../real-estate-open-house.zip blueprint.json plugin -x '*.DS_Store')
+npx @wp-playground/cli@latest server --blueprint=./real-estate-open-house.zip --port=9400
 ```
 
-To test against a fresh, disposable instance, install this repository's dependencies and run the following command in another terminal once Playground is ready. It requires Chromium for Playwright or Google Chrome. The test creates sample requests and a draft and restores the listing to **Available**.
+## Verify the tour workflow
+
+Start a fresh instance with either command above. Install the repository dependencies and have Playwright Chromium or Google Chrome available. Run the test in another terminal once Playground is ready. The test creates sample requests and a draft and restores the listing to **Available**.
+
+Let the test open the site first so it can use the initial administrator sign-in. It creates a separate visitor session.
 
 ```sh
 node blueprints/real-estate-open-house/smoke.mjs http://127.0.0.1:9400

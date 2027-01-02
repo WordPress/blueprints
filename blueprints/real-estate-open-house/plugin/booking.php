@@ -1,13 +1,19 @@
 <?php
+/**
+ * Tour request form for a property listing.
+ *
+ * @package RealEstateOpenHouse
+ */
+
 namespace Playground\OpenHouse;
 
 defined( 'ABSPATH' ) || exit;
 
 $schedule = array();
-foreach ( $times as $type => $starts ) {
+foreach ( $times as $tour_type => $starts ) {
 	foreach ( $starts as $start ) {
 		$date = new \DateTimeImmutable( $start, wp_timezone() );
-		$schedule[ $type ][ $date->format( 'l, F j, Y' ) ][ $start ] = $date->format( 'g:i A' );
+		$schedule[ $tour_type ][ $date->format( 'l, F j, Y' ) ][ $start ] = $date->format( 'g:i A' );
 	}
 }
 ?>
@@ -21,9 +27,14 @@ foreach ( $times as $type => $starts ) {
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'oh_tour_' . $page_id ) ); ?>">
 		<fieldset class="types">
 			<legend>Visit type</legend>
-			<?php foreach ( array( 'open' => 'Open house', 'private' => 'Private showing' ) as $type => $label ) : ?>
+			<?php
+			foreach ( array(
+				'open'    => 'Open house',
+				'private' => 'Private showing',
+			) as $tour_type => $label ) :
+				?>
 				<label>
-					<input type="radio" name="type" value="<?php echo esc_attr( $type ); ?>" <?php checked( array_key_first( $schedule ), $type ); ?> <?php disabled( empty( $times[ $type ] ) ); ?>>
+					<input type="radio" name="type" value="<?php echo esc_attr( $tour_type ); ?>" <?php checked( array_key_first( $schedule ), $tour_type ); ?> <?php disabled( empty( $times[ $tour_type ] ) ); ?>>
 					<span><?php echo esc_html( $label ); ?></span>
 				</label>
 			<?php endforeach; ?>

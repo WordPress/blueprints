@@ -1,0 +1,181 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Personal Trainer Sessions",
+		"author": "fellyph",
+		"description": "Browse class photos, book private training or join a small group. Manage capacity, waitlists, student reviews and messages in WordPress.",
+		"categories": [
+			"Websites & Stores",
+			"Appointments",
+			"Fitness",
+			"Small Business"
+		]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Maya Reed Personal Training",
+				"blogdescription": "",
+				"timezone_string": "America/Chicago"
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/images"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/trainer.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/trainer.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/schedule.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/schedule.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/schedule-admin.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/schedule-admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/feedback.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/feedback.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/profile.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/profile.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/seed.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/seed.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/studio.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/forms.php",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/forms.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/studio.js",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.js"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/studio.css",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/studio.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/fonts/instrument.woff2",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/fonts/instrument-license.txt",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/fonts/instrument-license.txt"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/images/maya.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/maya.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/images/strength.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/strength.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/images/private.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/private.webp"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/personal-trainer-sessions/images/conditioning.webp",
+			"data": {
+				"resource": "bundled",
+				"path": "./plugin/images/conditioning.webp"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "personal-trainer-sessions/trainer.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/personal-trainer-sessions/seed.php';",
+			"progress": {
+				"caption": "Setting up class photos, sessions and student reviews"
+			}
+		}
+	]
+}

@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-labelledby="title description">
+  <title id="title">Single-storey villa floor plan</title>
+  <desc id="description">A step-free entrance on the north side opens into the living area. The kitchen and dining table are to the west. A hall leads to two bedrooms, a shared bathroom and a primary suite. Two bedrooms have private bathrooms. South-facing doors open onto an arched terrace and pool.</desc>
+  <style>
+    text { font: 500 16px Georgia, serif; text-anchor: middle; fill: #233a31 }
+    .detail { fill: none; stroke: #8d9688; stroke-width: 1.15; stroke-linejoin: round }
+    .fixture { fill: #fffef9; stroke: #879283; stroke-width: 1.25; stroke-linejoin: round }
+    .soft { fill: #f0eadc }
+    .wood { fill: #e6decb }
+    .wall { fill: none; stroke: #233a31; stroke-width: 5.5; stroke-linecap: square }
+    .outside { stroke-width: 9 }
+    .glass { fill: none; stroke: #61796e; stroke-width: 1.35 }
+    .plant { fill: #e9ecde; stroke: #a4af96; stroke-width: 1.25 }
+  </style>
+  <defs>
+    <pattern id="stone" width="27" height="28" patternUnits="userSpaceOnUse" x="112" y="502">
+      <rect width="27" height="28" fill="#efe9da"/>
+      <path d="M27 0H0V28" stroke="#ded8c9" fill="none" stroke-width="1.25"/>
+    </pattern>
+    <g id="tree" class="plant">
+      <path d="M-39-5Q-46-21-26-26Q-22-43-6-38Q9-47 20-34Q40-35 37-15Q51 2 38 12Q40 30 19 32Q8 46-5 38Q-23 45-28 29Q-47 24-39 9Z"/>
+      <path fill="none" d="M-30-13Q-26-22-17-20M-15-28Q-4-36 11-27M23-25Q36-17 28-5M33 8Q28 22 17 20M6 30Q-3 34-13 25M-28 19Q-38 10-29-1M-4-17L1 3 19-9M4 1L12 16M-14 15L1 3-18-6M-6 10L-5 20M9-20L-1-8"/>
+      <circle r="3" cx="1" cy="3"/>
+    </g>
+    <g id="leaf" class="plant"><path d="M0 0Q-10-12-2-29Q7-18 0 0Z"/></g>
+    <g id="palm">
+      <use xlink:href="#leaf"/><use xlink:href="#leaf" transform="rotate(45)"/>
+      <use xlink:href="#leaf" transform="rotate(90)"/><use xlink:href="#leaf" transform="rotate(135)"/>
+      <use xlink:href="#leaf" transform="rotate(180)"/><use xlink:href="#leaf" transform="rotate(225)"/>
+      <use xlink:href="#leaf" transform="rotate(270)"/><use xlink:href="#leaf" transform="rotate(315)"/>
+    </g>
+    <g id="bed" class="fixture">
+      <rect x="-36" y="0" width="72" height="88" rx="3"/>
+      <rect x="-33" y="5" width="31" height="16" rx="4"/>
+      <rect x="2" y="5" width="31" height="16" rx="4"/>
+      <path d="M-36 24H36V36H-36Z" class="soft"/>
+      <path d="M-36 70H36V82H-36Z" class="wood"/>
+      <rect x="-61" y="0" width="21" height="21" class="wood"/>
+      <rect x="40" y="0" width="21" height="21" class="wood"/>
+      <circle cx="-50" cy="10" r="6"/><circle cx="50" cy="10" r="6"/>
+    </g>
+    <g id="closet" class="fixture">
+      <rect class="soft" width="25" height="90"/>
+      <path d="M0 0L25 45H0L25 0M0 45L25 90H0L25 45" class="detail"/>
+    </g>
+    <g id="basin" class="fixture">
+      <rect width="44" height="22" class="wood"/>
+      <rect x="6" y="3" width="32" height="15" rx="5"/>
+      <path d="M22 0V7"/>
+    </g>
+    <g id="wc" class="fixture">
+      <rect width="20" height="7" rx="1"/>
+      <path d="M2 7V18A8 9 0 0 0 18 18V7Z"/>
+    </g>
+    <g id="shower" class="detail">
+      <rect width="96" height="42" fill="#fffef9"/>
+      <path d="M0 0L96 42M0 42L96 0" opacity=".55"/>
+      <circle cx="48" cy="21" r="3" fill="#fffef9"/>
+    </g>
+    <g id="chair" class="fixture">
+      <rect x="-10" y="-10" width="20" height="20" rx="4"/>
+      <path d="M-10-6H10"/>
+    </g>
+    <g id="armchair" class="fixture">
+      <rect x="-19" y="-18" width="38" height="36" rx="8"/>
+      <rect x="-13" y="-11" width="26" height="29" rx="4" class="soft"/>
+    </g>
+    <g id="door" class="glass">
+      <path d="M0 0V-38H2V0"/>
+      <path d="M0-38A38 38 0 0 1 38 0" stroke-width="1" opacity=".8"/>
+    </g>
+    <g id="arch" class="detail">
+      <path d="M0 0Q54-20 108 0" stroke-dasharray="4 3"/>
+      <rect x="-5" y="-5" width="10" height="10" fill="#233a31" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1100" height="720" fill="#faf9f4"/>
+  <!-- Garden and level approach -->
+  <path d="M335 0V72H402V0M226 586V704H788V586" fill="#f3efe5"/>
+  <use xlink:href="#tree" transform="translate(70 56) scale(.93)"/>
+  <use xlink:href="#palm" transform="translate(117 33) scale(.7)"/>
+  <use xlink:href="#palm" transform="translate(58 139)"/>
+  <use xlink:href="#tree" transform="translate(48 383) scale(.75)"/>
+  <use xlink:href="#palm" transform="translate(76 457) scale(.73)"/>
+  <use xlink:href="#tree" transform="translate(95 637) scale(1.34)"/>
+  <use xlink:href="#palm" transform="translate(171 614) scale(.8)"/>
+  <use xlink:href="#tree" transform="translate(178 661) scale(.6)"/>
+  <use xlink:href="#tree" transform="translate(1043 237) scale(.9)"/>
+  <use xlink:href="#palm" transform="translate(1031 303) scale(.78)"/>
+  <use xlink:href="#palm" transform="translate(927 549)"/>
+  <use xlink:href="#tree" transform="translate(987 616) scale(1.45)"/>
+  <use xlink:href="#tree" transform="translate(903 658) scale(.83)"/>
+  <use xlink:href="#palm" transform="translate(835 634) scale(.86)"/>
+  <g transform="translate(1043 70)">
+    <text y="-30">N</text>
+    <circle r="20" fill="none" stroke="#859688"/>
+    <path d="M0-23L-6 12 0 6 6 12Z" fill="#233a31"/>
+    <path d="M0-16V5L4 9Z" fill="#faf9f4"/>
+  </g>
+  <!-- Floor finishes -->
+  <rect x="112" y="72" width="876" height="430" fill="#fffef9"/>
+  <path fill="#f5f0e5" d="M520 72H864V243H520ZM665 303H876V502H665Z"/>
+  <path fill="#e9eee9" d="M416 72H520V243H416ZM864 72H988V243H864ZM876 303H988V502H876Z"/>
+  <rect x="112" y="502" width="756" height="84" fill="url(#stone)"/>
+  <!-- Built-ins and furniture -->
+  <g class="fixture">
+    <path class="soft" d="M117 77H310V103H143V241H117Z"/>
+    <path class="detail" d="M155 77V103M239 77V103M276 77V103M117 129H143M117 195H143M117 218H143"/>
+    <rect x="177" y="81" width="40" height="18" rx="3"/>
+    <path d="M197 79V87M193 82V98"/>
+    <rect x="120" y="143" width="20" height="38" rx="2"/>
+    <circle cx="130" cy="153" r="6"/><circle cx="130" cy="171" r="6"/>
+    <rect x="195" y="144" width="107" height="38" class="soft"/>
+    <circle cx="212" cy="195" r="9"/><circle cx="249" cy="195" r="9"/><circle cx="285" cy="195" r="9"/>
+    <rect x="389" y="130" width="23" height="81" class="soft"/>
+    <path d="M389 130L412 211M389 211L412 130"/>
+  </g>
+  <use xlink:href="#shower" x="420" y="77"/>
+  <use xlink:href="#wc" transform="translate(516 134) rotate(90)"/>
+  <use xlink:href="#basin" transform="translate(516 189) rotate(90)"/>
+  <use xlink:href="#bed" transform="translate(524 139) rotate(-90)"/>
+  <use xlink:href="#closet" x="663" y="80"/>
+  <use xlink:href="#bed" transform="translate(860 139) rotate(90)"/>
+  <use xlink:href="#closet" x="696" y="80"/>
+  <use xlink:href="#shower" transform="translate(868 77) scale(1.2 1)"/>
+  <use xlink:href="#wc" transform="translate(984 132) rotate(90)"/>
+  <use xlink:href="#basin" transform="translate(984 187) rotate(90)"/>
+  <use xlink:href="#bed" transform="translate(778 307) scale(1.05)"/>
+  <use xlink:href="#closet" x="847" y="407"/>
+  <use xlink:href="#basin" x="882" y="307"/>
+  <use xlink:href="#basin" x="936" y="307"/>
+  <use xlink:href="#wc" transform="translate(984 355) rotate(90)"/>
+  <use xlink:href="#shower" transform="translate(880 448) scale(1.08 1.16)"/>
+  <g class="fixture">
+    <rect x="161" y="346" width="147" height="60" rx="13" class="wood"/>
+    <use xlink:href="#chair" x="143" y="376" transform="rotate(-90 143 376)"/>
+    <use xlink:href="#chair" x="326" y="376" transform="rotate(90 326 376)"/>
+    <use xlink:href="#chair" x="185" y="331"/><use xlink:href="#chair" x="235" y="331"/><use xlink:href="#chair" x="285" y="331"/>
+    <use xlink:href="#chair" transform="translate(185 421) rotate(180)"/>
+    <use xlink:href="#chair" transform="translate(235 421) rotate(180)"/>
+    <use xlink:href="#chair" transform="translate(285 421) rotate(180)"/>
+    <rect x="426" y="306" width="172" height="131" class="soft" stroke="#d7d4be"/>
+    <path d="M406 321Q406 315 412 315H440Q446 315 446 321V392H503Q510 392 510 399V424Q510 431 503 431H412Q406 431 406 425Z"/>
+    <path d="M414 318V423H507M415 354H446M415 392H446M462 392V423" fill="none"/>
+    <ellipse cx="506" cy="356" rx="32" ry="21" class="wood"/>
+    <circle cx="519" cy="355" r="7"/>
+    <use xlink:href="#armchair" transform="translate(574 318) rotate(29)"/>
+    <use xlink:href="#armchair" transform="translate(574 411) rotate(145)"/>
+    <rect x="641" y="313" width="20" height="124" class="wood"/>
+    <path d="M649 338V412" stroke-width="4"/>
+    <use xlink:href="#palm" transform="translate(638 474) scale(.6)"/>
+    <use xlink:href="#palm" transform="translate(692 474) scale(.6)"/>
+    <use xlink:href="#closet" transform="translate(957 247) scale(1 .58)"/>
+    <use xlink:href="#palm" transform="translate(933 272) scale(.6)"/>
+  </g>
+  <!-- Masonry, glazing and door clearances -->
+  <path class="wall outside" d="M112 125V72H155M274 72H341M392 72H463M497 72H556M646 72H741M832 72H906M944 72H988V502H944M897 502H830M720 502H598M404 502H313M165 502H112V438M112 313V212"/>
+  <path class="wall" d="M316 72V242M416 72V243H428M471 243H638M520 72V243M682 243H700M692 72V243M744 243H988M864 72V180M864 224V243M665 502V303H673M717 303H988M876 303V343M876 387V502"/>
+  <g class="glass">
+    <path d="M155 70H274V74H155ZM463 70H497V74H463ZM556 70H646V74H556ZM741 70H832V74H741ZM906 70H944V74H906ZM110 125V212H114V125ZM110 313V438H114V313Z"/>
+    <path d="M165 500H313V504H165ZM404 500H598V504H404ZM720 500H830V504H720ZM897 500H944V504H897Z"/>
+    <path d="M239 497V507M500 497V507M775 497V507M112 373H118"/>
+  </g>
+  <use xlink:href="#door" transform="translate(345 72) scale(1.14 -1.14)"/>
+  <use xlink:href="#door" transform="translate(431 243)"/>
+  <use xlink:href="#door" transform="translate(679 243) scale(-1 1)"/>
+  <use xlink:href="#door" transform="translate(703 243)"/>
+  <use xlink:href="#door" transform="translate(864 221) rotate(90) scale(-1 1)"/>
+  <use xlink:href="#door" transform="translate(676 303) scale(1 -1)"/>
+  <use xlink:href="#door" transform="translate(876 346) rotate(90)"/>
+  <!-- Shaded arcade and pool -->
+  <g transform="translate(112 585)">
+    <use xlink:href="#arch"/><use xlink:href="#arch" x="108"/><use xlink:href="#arch" x="216"/>
+    <use xlink:href="#arch" x="324"/><use xlink:href="#arch" x="432"/>
+    <use xlink:href="#arch" x="540"/><use xlink:href="#arch" x="648"/>
+    <rect x="751" y="-5" width="10" height="10" fill="#233a31"/>
+  </g>
+  <use xlink:href="#palm" transform="translate(136 532) scale(.65)"/>
+  <use xlink:href="#armchair" transform="translate(267 541) rotate(-57)"/>
+  <circle cx="323" cy="542" r="14" class="fixture"/>
+  <use xlink:href="#armchair" transform="translate(378 541) rotate(57)"/>
+  <use xlink:href="#palm" transform="translate(843 536) scale(.65)"/>
+  <g class="fixture">
+    <rect x="647" y="525" width="144" height="38" rx="5"/>
+    <path d="M659 561V532H780V561M699 532V561M740 532V561"/>
+    <rect x="299" y="603" width="400" height="99" fill="#f9f8ef"/>
+    <rect x="305" y="609" width="388" height="87" fill="#c1dfd9" stroke="#72998e"/>
+    <path d="M317 609V696M329 609V696M341 609V696" stroke="#91bab2"/>
+  </g>
+  <g class="detail" stroke-width="1.6">
+    <path d="M368 19V53M361 45L368 53 375 45"/>
+  </g>
+  <text x="353" y="174">Entry</text>
+  <text x="232" y="242">Kitchen</text>
+  <text x="468" y="179">Bath 1</text>
+  <text x="582" y="217">Bedroom 2</text>
+  <text x="799" y="217">Bedroom 3</text>
+  <text x="926" y="179">Bath 2</text>
+  <text x="930" y="415">Bath 3</text>
+  <text x="764" y="458">Primary suite</text>
+  <text x="234" y="466">Dining</text>
+  <text x="508" y="466">Living room</text>
+  <text x="512" y="549" stroke="#efe9da" stroke-width="5" paint-order="stroke">Arched terrace</text>
+  <text x="499" y="659">Pool</text>
+</svg>

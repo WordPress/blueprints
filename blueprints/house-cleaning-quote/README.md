@@ -9,8 +9,8 @@ Sundrop House Cleaning is a fictional residential cleaning business in Austin, T
 1. Select **Standard**, one bedroom and one bathroom. Use the markers on the miniature house to check what the team cleans in each room. Choose **Deep** or **Move-out** to compare tasks, then switch back to **Standard**.
 2. Select **Every two weeks**. The $120 base rate drops to $108. Open **Add extras** and choose **Inside oven**. Check **Price breakdown**. The 10% discount applies only to the base rate. The oven adds $30 and 30 minutes, bringing the visit to **$138 for 2 hours 30 minutes**. Removing the oven restores the $108 estimate.
 3. With the oven selected, click **Choose a time**. Pick ZIP code `78704`, a date and 10 AM. Enter a sample address, name and email such as `alex@example.org`. Choose **Request this clean** and note the reference.
-4. Follow **Review requests in WordPress** or open **Cleanings** in the dashboard. Verify the estimate, the 10 AM to 12:30 PM visit and its **Pending** status. Check the same day in a new tab. Overlapping times are unavailable.
-5. Choose **Confirm** to accept the appointment. Choose **Cancel** to release the time. Refresh the calendar to see the opening again.
+4. Follow **Review requests in WordPress** or open **Cleanings** in the dashboard. Verify the estimate, the 10 AM to 12:30 PM visit and its **Pending** status. Choose **Visit site** in the same Playground and rebuild the same estimate for that date. 10 AM and noon are unavailable. 12:30 PM is the first opening after the visit.
+5. Use **Manage cleanings** in the footer. Choose **Confirm** to accept the appointment, then **Cancel** to release it. Return to the same date and verify that 10 AM is available again.
 
 ## How scheduling works
 
@@ -42,6 +42,8 @@ npx @wp-playground/cli@latest server --blueprint=./house-cleaning-quote.zip --po
 ## Verify the workflow
 
 Use a fresh instance with the repository dependencies and Playwright Chromium or Google Chrome installed. Run the test in a second terminal.
+
+Let the test open the site first so it can use the initial administrator sign-in. It creates a separate visitor session.
 
 ```sh
 node blueprints/house-cleaning-quote/smoke.mjs http://127.0.0.1:9400

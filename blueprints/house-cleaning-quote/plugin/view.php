@@ -1,10 +1,19 @@
 <?php
-/** Quote calculator and first-visit booking page. */
+/**
+ * Quote calculator and first-visit booking page.
+ *
+ * @package Playground\Cleaning
+ */
 
 namespace Playground\Cleaning;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Render a decorative SVG icon.
+ *
+ * @param string $name Icon identifier.
+ */
 function icon( string $name ) {
 	static $icons = array(
 		'pin'      => 'M19 10C19 15 12 22 12 22S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
@@ -23,9 +32,12 @@ function icon( string $name ) {
 		'move-out' => 'M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5v4',
 		'menu'     => 'M3 6h18M3 12h18M3 18h18',
 	);
-	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', $icons[ $name ] );
+	printf( '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="%s"/></svg>', esc_attr( $icons[ $name ] ) );
 }
 
+/**
+ * Render the Sundrop wordmark.
+ */
 function logo() {
 	?>
 	<a class="brand" href="#top" aria-label="Sundrop House Cleaning home">
@@ -47,7 +59,7 @@ $services = array(
 	'deep'     => array( 'Deep', 'Everything in a standard clean, plus baseboards, door frames, cabinet fronts and extra attention to bathroom tile.' ),
 	'move-out' => array( 'Move-out', 'A deep clean for an empty home, including the insides of closets, drawers and cabinets. Available as a one-time visit.' ),
 );
-$rooms = array(
+$rooms    = array(
 	'bedroom' => array( 'Bedroom', 'Dust furniture and vacuum floors.', 'Wipe baseboards and door frames.', 'Clean inside empty closets.' ),
 	'bath'    => array( 'Bathroom', 'Clean the tub, toilet, sink and mirror.', 'Scrub the tile and wipe baseboards.', 'Wipe inside vanity drawers.' ),
 	'kitchen' => array( 'Kitchen', 'Wipe counters, sink and stovetop.', 'Wash cabinet fronts and trim.', 'Clean inside empty cabinets.' ),
@@ -96,7 +108,12 @@ the_post();
 						</div>
 					</fieldset>
 					<div class="rooms">
-						<?php foreach ( array( 'bedrooms' => array( 'Bedrooms', 'bed', 5 ), 'bathrooms' => array( 'Bathrooms', 'bath', 4 ) ) as $key => $room ) : ?>
+						<?php
+						foreach ( array(
+							'bedrooms'  => array( 'Bedrooms', 'bed', 5 ),
+							'bathrooms' => array( 'Bathrooms', 'bath', 4 ),
+						) as $key => $room ) :
+							?>
 							<div>
 								<label for="<?php echo esc_attr( $key ); ?>"><?php icon( $room[1] ); ?><?php echo esc_html( $room[0] ); ?></label>
 								<div class="stepper">
@@ -114,7 +131,9 @@ the_post();
 								<label>
 									<input type="radio" name="frequency" value="<?php echo esc_attr( $key ); ?>" data-label="<?php echo esc_attr( $label ); ?>" <?php checked( 'once', $key ); ?>>
 									<span><?php echo esc_html( $label ); ?>
-										<?php if ( $rates['discounts'][ $key ] ) : ?><small>Save <?php echo (int) $rates['discounts'][ $key ]; ?>%</small><?php endif; ?>
+										<?php if ( $rates['discounts'][ $key ] ) : ?>
+											<small>Save <?php echo (int) $rates['discounts'][ $key ]; ?>%</small>
+										<?php endif; ?>
 									</span>
 								</label>
 							<?php endforeach; ?>

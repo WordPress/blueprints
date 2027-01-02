@@ -1,41 +1,71 @@
 <?php
-/** Private appointment inbox and rates for the cleaning crew. */
+/**
+ * Private appointment inbox and rates for the cleaning crew.
+ *
+ * @package Playground\Cleaning
+ */
 
 namespace Playground\Cleaning;
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_menu', static function () {
-	add_menu_page( 'Cleanings', 'Cleanings', 'manage_options', 'sd-bookings', __NAMESPACE__ . '\inbox', 'dashicons-calendar-alt' );
-	add_submenu_page( 'sd-bookings', 'Rates & Coverage', 'Rates & Coverage', 'manage_options', 'sd-settings', __NAMESPACE__ . '\rates_page' );
-} );
+add_action(
+	'admin_menu',
+	static function () {
+		add_menu_page( 'Cleanings', 'Cleanings', 'manage_options', 'sd-bookings', __NAMESPACE__ . '\inbox', 'dashicons-calendar-alt' );
+		add_submenu_page( 'sd-bookings', 'Rates & Coverage', 'Rates & Coverage', 'manage_options', 'sd-settings', __NAMESPACE__ . '\rates_page' );
+	}
+);
 
+/**
+ * Require permission to manage cleanings and rates.
+ */
 function require_manager() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'You cannot manage cleanings.', '', 403 );
 	}
 }
 
-add_action( 'admin_post_sd_status', static function () {
-	global $wpdb;
-	require_manager();
-	$id = (int) field( 'id' );
-	check_admin_referer( 'sd_status_' . $id );
-	$status = field( 'status' );
-	// A cancelled time may have been booked again. Never reopen the old request.
-	$from = 'confirmed' === $status ? "status = 'pending'" : "status IN ('pending', 'confirmed')";
-	if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) || 1 !== $wpdb->query( $wpdb->prepare(
-		"UPDATE {$wpdb->prefix}sd_bookings SET status = %s WHERE id = %d AND $from", $status, $id
-	) ) ) {
-		wp_die( 'This request could not be updated. Reload the list and try again.', '', array( 'response' => 409, 'back_link' => true ) );
+add_action(
+	'admin_post_sd_status',
+	static function () {
+		global $wpdb;
+		require_manager();
+		$id = (int) field( 'id' );
+		check_admin_referer( 'sd_status_' . $id );
+		$status = field( 'status' );
+		// A cancelled time may have been booked again. Never reopen the old request.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Enforce valid status transitions atomically on the bookings table.
+		if ( ! in_array( $status, array( 'confirmed', 'cancelled' ), true ) || 1 !== $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->prefix}sd_bookings SET status = %s WHERE id = %d
+				AND (status = 'pending' OR (status = 'confirmed' AND %s = 'cancelled'))",
+				$status,
+				$id,
+				$status
+			)
+		) ) {
+			wp_die(
+				'This request could not be updated. Reload the list and try again.',
+				'',
+				array(
+					'response'  => 409,
+					'back_link' => true,
+				)
+			);
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=sd-bookings' ) );
+		exit;
 	}
-	wp_safe_redirect( admin_url( 'admin.php?page=sd-bookings' ) );
-	exit;
-} );
+);
 
+/**
+ * Render the private appointment list and status controls.
+ */
 function inbox() {
 	global $wpdb;
 	require_manager();
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Show current requests from the private table after status changes.
 	$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}sd_bookings ORDER BY start_local, id" );
 	?>
 	<div class="wrap">
@@ -87,10 +117,30 @@ function inbox() {
 	<?php
 }
 
+/**
+ * Stop a settings update and display the validation error.
+ *
+ * @param string $message Message describing the invalid setting.
+ */
 function rates_error( string $message ) {
-	wp_die( esc_html( $message ), 'Check rates and coverage', array( 'response' => 400, 'back_link' => true ) );
+	wp_die(
+		esc_html( $message ),
+		'Check rates and coverage',
+		array(
+			'response'  => 400,
+			'back_link' => true,
+		)
+	);
 }
 
+/**
+ * Validate a whole number from the rates form.
+ *
+ * @param string $field Field name.
+ * @param int    $min Minimum allowed value.
+ * @param int    $max Maximum allowed value.
+ * @return int Submitted value within the permitted range.
+ */
 function rate( string $field, int $min = 0, int $max = 999 ): int {
 	$value = field( $field );
 	if ( ! preg_match( '/^[0-9]{1,3}$/', $value ) || (int) $value < $min || (int) $value > $max ) {
@@ -99,37 +149,49 @@ function rate( string $field, int $min = 0, int $max = 999 ): int {
 	return (int) $value;
 }
 
-add_action( 'admin_post_sd_rates', static function () {
-	require_manager();
-	check_admin_referer( 'sd_rates' );
-	$rates = settings();
-	foreach ( $rates['services'] as $key => $service ) {
-		$rates['services'][ $key ]['price'] = rate( $key, 1 );
-	}
-	foreach ( array( 'bedroom', 'bathroom' ) as $room ) {
-		$rates[ $room ] = rate( $room );
-	}
-	foreach ( array( 'weekly', 'biweekly' ) as $frequency ) {
-		$rates['discounts'][ $frequency ] = rate( $frequency, 0, 90 );
-	}
-	foreach ( $rates['extras'] as $key => $extra ) {
-		$name = sanitize_text_field( field( 'label_' . $key ) );
-		if ( '' === $name || mb_strlen( $name ) > 40 ) {
-			rates_error( 'Give each extra a name of up to 40 characters.' );
+add_action(
+	'admin_post_sd_rates',
+	static function () {
+		require_manager();
+		check_admin_referer( 'sd_rates' );
+		$rates = settings();
+		foreach ( $rates['services'] as $key => $service ) {
+			$rates['services'][ $key ]['price'] = rate( $key, 1 );
 		}
-		$rates['extras'][ $key ]['name']  = $name;
-		$rates['extras'][ $key ]['price'] = rate( $key );
+		foreach ( array( 'bedroom', 'bathroom' ) as $room ) {
+			$rates[ $room ] = rate( $room );
+		}
+		foreach ( array( 'weekly', 'biweekly' ) as $frequency ) {
+			$rates['discounts'][ $frequency ] = rate( $frequency, 0, 90 );
+		}
+		foreach ( $rates['extras'] as $key => $extra ) {
+			$name = sanitize_text_field( field( 'label_' . $key ) );
+			if ( '' === $name || mb_strlen( $name ) > 40 ) {
+				rates_error( 'Give each extra a name of up to 40 characters.' );
+			}
+			$rates['extras'][ $key ]['name']  = $name;
+			$rates['extras'][ $key ]['price'] = rate( $key );
+		}
+		$codes = preg_split( '/[\s,]+/', field( 'zips' ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( ! $codes || preg_grep( '/^[0-9]{5}$/', $codes, PREG_GREP_INVERT ) ) {
+			rates_error( 'Enter one or more five-digit ZIP codes separated by commas or spaces.' );
+		}
+		$rates['zips'] = array_values( array_unique( $codes ) );
+		update_option( 'sd_settings', $rates );
+		wp_safe_redirect( admin_url( 'admin.php?page=sd-settings&saved=1' ) );
+		exit;
 	}
-	$codes = preg_split( '/[\s,]+/', field( 'zips' ), -1, PREG_SPLIT_NO_EMPTY );
-	if ( ! $codes || preg_grep( '/^[0-9]{5}$/', $codes, PREG_GREP_INVERT ) ) {
-		rates_error( 'Enter one or more five-digit ZIP codes separated by commas or spaces.' );
-	}
-	$rates['zips'] = array_values( array_unique( $codes ) );
-	update_option( 'sd_settings', $rates );
-	wp_safe_redirect( admin_url( 'admin.php?page=sd-settings&saved=1' ) );
-	exit;
-} );
+);
 
+/**
+ * Render a labeled number field for the rates form.
+ *
+ * @param string $label Field label.
+ * @param string $key Field name.
+ * @param int    $value Current value.
+ * @param int    $min Minimum allowed value.
+ * @param int    $max Maximum allowed value.
+ */
 function number_input( string $label, string $key, int $value, int $min = 0, int $max = 999 ) {
 	?>
 	<label><?php echo esc_html( $label ); ?>
@@ -138,13 +200,21 @@ function number_input( string $label, string $key, int $value, int $min = 0, int
 	<?php
 }
 
+/**
+ * Render the rates and coverage settings form.
+ */
 function rates_page() {
 	require_manager();
 	$rates = settings();
 	?>
 	<div class="wrap">
 		<h1>Rates &amp; Coverage</h1>
-		<?php if ( isset( $_GET['saved'] ) ) : ?><div class="notice notice-success"><p>Settings saved.</p></div><?php endif; ?>
+		<?php
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display a static notice after saving settings.
+		if ( isset( $_GET['saved'] ) ) :
+			?>
+			<div class="notice notice-success"><p>Settings saved.</p></div>
+		<?php endif; ?>
 		<p>Enter whole-dollar prices. Changes apply to new requests. Saved estimates keep their original prices.</p>
 		<form id="sd-rates" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 			<?php wp_nonce_field( 'sd_rates' ); ?>
